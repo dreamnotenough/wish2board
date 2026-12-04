@@ -40,3 +40,22 @@ tools/export.sh <sessionId> out
 - 画布/网表/DRC 类 API 要求文档已打开且激活：先 `openDocument(uuid)` + `waitForDocumentReady(tabId)`。
 - `saveFile` 会弹保存对话框，CLI 环境不可用 → 用 base64 回传再落盘。
 - 路径一律正斜杠。
+
+## 5. 网络：github.com 直连不通时
+
+本机实测（2026-12-05）：`api.github.com` 直连正常（200，0.3 s），但 `github.com:443` 直连超时，表现为：
+
+```
+fatal: unable to access 'https://github.com/...': Failed to connect to github.com:443 after 22125 ms
+```
+
+排查顺序：先确认 `api.github.com` 是否也失败（能通说明不是整体断网，是本域被拦/被降速）；再找本机代理端口（Clash 类常见 7890/7897）。本机 7897 可用，按仓库作用域配代理即可，不动全局配置：
+
+```bash
+git config http.proxy  http://127.0.0.1:7897
+git config https.proxy http://127.0.0.1:7897
+HTTPS_PROXY=http://127.0.0.1:7897 GIT_TERMINAL_PROMPT=0 git push -u origin main
+```
+
+`git config` 写在 `.git/config`（仓库本地），换机器/换网络不受影响。不要用 `--global`，否则离开这个网络后所有仓库都会绕代理。
+
