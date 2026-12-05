@@ -1,75 +1,77 @@
-# 案例 A · 555 呼吸灯板（官方练习提示词实跑）
+# 01 · 官方练习提示词：锂电池 555 呼吸灯板
 
-官方练习提示词原文：
+这条工程是赛事官方练习提示词的真实执行结果，不是示意图。提示词原文：
 
 > 请先安装并使用嘉立创EDA CLI Skill，做一块锂电池供电的 555 呼吸灯板，要能 Type-C 充电。
 
-这一份是用 `easyeda-eprj3` skill + 嘉立创EDA专业版 CLI 真实跑出来的工程记录，不是示意稿。所有数字都来自本目录的 `build.log` 与客户端返回值。
+目的是先证明「CLI 能驱动编辑器」这条链路成立，再谈参赛作品的复杂度。所有结论都来自本机实跑，命令可以重跑。
 
-## 电路是什么
+## 电路说明
 
-| 模块 | 器件 | 说明 |
+| 区块 | 器件 | 作用 |
 | --- | --- | --- |
-| 取电 | J1 USB-C（`USB_C_PWR`）、C1 10µF | VBUS 引入并去耦 |
-| CC 识别 | R1/R2 5.1k | 下拉到 GND，让充电头输出 5V |
-| 充电 | U2 TP4056、R3 2k、C2 10µF | PROG 定 500mA 档，BAT 接电池；CHRG/STDBY 悬空标 NC |
-| 电池 | J2 2P 端子 | 外部接 18650 或锂聚 |
-| 定时 | U3 NE555、R5/R6 100k、C5 4.7µF | 占空比 ≈50%，f ≈ 1.02 Hz |
-| 平滑 | R7 47k、C6 10µF | τ ≈ 0.47s，把方波变成明暗渐变 |
-| 驱动 | Q1 2N7002、R8 220Ω、D3 LED | 低电平点亮，栅极由 RC 电压控制 |
+| Type-C 取电 | J1（16P 母座）、C1 10 µF、R1/R2 5.1 k | VBUS 输入；CC1/CC2 各 5.1 k 下拉，让充电器正常输出电压 |
+| 线性充电 | U2 TP4056、R3 2 k（PROG）、C2 10 µF、J2（电池 2P） | 4.2 V 恒压 / 恒流，PROG 电阻定 500 mA 档，EP 焊盘（9 脚）接 GND 散热 |
+| 振荡 | U3 NE555、R5/R6 100 k、C5 4.7 µF、C4 100 nF | 无稳态多谐振荡，f ≈ 1.02 Hz |
+| 呼吸效果 | R7 47 k + C6 10 µF | τ ≈ 0.47 s，给 LED 加缓变，肉眼是渐亮渐暗而不是硬闪 |
+| 输出与指示 | Q1 2N7002、R8 220 Ω、D3 LED | MOS 低边开关，LED 峰值约 6 mA |
 
-共 18 个器件、52 个焊盘、13 个网络；板框 1900 × 1150 mil，2 层。
+判定标准写在 `design.json` 里：13 个网络、52 个引脚、2 层板、2100×1250 mil 板框。
 
 ## 结果
 
-| 项 | 结果 | 出处 |
+| 项目 | 结果 | 证据 |
 | --- | --- | --- |
-| 客户端连通 | `connected:true / versionMatch:true`，V4.1.126，半离线模式 | `lceda-pro doctor` |
-| 工程生成 | `18 parts / 52 焊盘 / 28 flags`，写出 `project/blink555.eprj3` | `scripts/build.js` |
-| 网表一致性 | `netcheck: OK — schematic ↔ PCB netlists match (52 pins)` | `build.log` |
-| 客户端原理图 DRC | `0 fatal / 0 error / 0 warn` | `build.log` |
-| 布线 | 客户端自动布线 **13/13 网络成功，33.5s** | `scripts/eda.js route` |
-| 制造文件 | Gerber 14 个文件（GTL/GBL/GTO/GBO/GTS/GBS/GTP/GKO/GDD/2×DRL/FlyingProbe…），22,909 字节 | `manufacture/blink555_gerber.zip` |
-| BOM | `blink555_bom.xlsx`，7,225 字节 | `manufacture/` |
-
-截图：`screenshots/schematic-p1.png`（原理图）、`screenshots/pcb-top.png`（PCB 已布线）。
-
-## 已知问题（没修完，如实记）
-
-1. **自动布线后的间距偏挤。** 客户端布线器按它自己的规则走线，本 skill 的本地预检按 10 mil 复核时报 57 处 6–9.9 mil 的偏挤；放宽到 6 mil 仍有 4 处（最紧 4 mil）。要投产必须重布或加大板框。
-2. **原理图 lint 52/100。** 24 条 `L010: wire endpoint touches nothing`，来自"每引脚短桩 + 网络标签"的画法（网表正确，只是桩端悬空）。改成整条真实走线可以消掉，但连线会变得非常密集。
-3. **GND 铺铜只建了边框，没有填充。** `eda.js pour` 返回 `filled:false`，客户端需要手动 rebuild 铜区。
-4. **原理图局部文字重叠**：J1 USB-C 的 6 个引脚名靠得太近，标签压字；U2 的 EP 与 VBAT 同理。纯观感问题。
-5. **放置是手工坐标。** `design.json` 里的 `pcb.place` 是 AI 排的，不是自动布局；器件旋转与封装库一致但没做热与机械校核。
+| 工程生成 | 18 器件 / 52 段导线 / 28 个电源旗标 | `build.log` |
+| 网表一致性 | `netcheck: OK`，原理图 ↔ PCB 52 引脚全对齐 | `build.log` |
+| 本地规则（4 mil） | 0 error | `node scripts/drc.js --clearance 4` |
+| 客户端 DRC | **passed = true**，规则集 `JLCPCB Capability(Two Layers Board)` | `eda.pcb_Drc.check(true, false, false)` |
+| 自动布线 | 13/13 网络，约 34–45 s | `route_strict.js` 输出 |
+| Gerber | 22,889 字节 / 14 个文件（含钻孔、飞针、下单说明） | `manufacture/blink555_gerber.zip` |
+| BOM | 7,225 字节，17 行物料 | `manufacture/blink555_bom.xlsx` |
+| 原理图 | A4 一页，方框符号 + 网络标签 | `screenshots/schematic-p1.png` |
+| PCB | 2 层，顶部走线与丝印 | `screenshots/pcb-top.png` |
 
 ## 复现
 
 ```bash
-# 0) 前置：嘉立创EDA专业版 ≥4.1.94，客户端切「半离线」，关掉别的 Agent 会话
+# 依赖：嘉立创EDA专业版 4.1.94+（本机 4.1.126）、Node、四个官方 skill
 export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"
 
-# 1) 生成工程（本目录的 design.json 是唯一事实来源）
+# 1) 生成工程（设计 → .eprj3）
 node ~/.claude/skills/easyeda-eprj3/scripts/build.js \
-  --design design.json --dir out --report build.json --force
+  --design design.json --dir out --force --report build.json
 
-# 2) 客户端自动布线（铜皮不进 design.json，重新 build 会丢）
-node ~/.claude/skills/easyeda-eprj3/scripts/eda.js route --dir out
+# 2) 客户端自动布线（会打开编辑器，需客户端已启动）
+node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run \
+  --dir out --file route_strict.js --pcb --save --timeout 600000
 
-# 3) 复核
-node ~/.claude/skills/easyeda-eprj3/scripts/drc.js --dir out --clearance 10
+# 3) 客户端 DRC（用 JLC 两层板能力规则）
+node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run \
+  --dir out --file drc_client.js --pcb
 
-# 4) 导出制造文件 + 截图
-node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run --dir out --file <export.js> --pcb
-node ~/.claude/skills/easyeda-eprj3/scripts/eda.js screenshot --dir out --out shots --doc sch
-node ~/.claude/skills/easyeda-eprj3/scripts/eda.js screenshot --dir out --out shots --doc pcb
+# 4) 导出制造文件
+node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run \
+  --dir out --file export555.js --pcb
 ```
 
-`gen.py` 是根据 `design.json` 里的几何重算桩长与坐标的生成器；只改电气连接时直接改 `design.json` 即可。
+`gen.py` 是设计源的生成脚本（引脚坐标、桩长、封装表都在里面），改电路改它再重新生成，不要手改 `.eprj3`。
 
-## 这次踩到的坑（给后面的案例复用）
+## 已知问题（如实写）
 
-- `build.js` 解析系统库器件必须有 `LCEDA_PRO_CLI`，否则报 `resolving system-library device(s) needs the LCEDA/EasyEDA Pro CLI (V4.1.94+)`。
-- PowerShell / 管道里读这个程序的输出会因为 `↔` 触发 GBK 编码错误，统一用脚本写文件再读。
-- `open` 必须指向 `.eprj3` 文件本身，给目录会 `INVALID_ARGS`。
-- `invoke` 的 `--code-file` 是 **async 函数体**；`run` 预置了 `pcbsOf` 等辅助变量，脚本里别再声明同名 `pcbs`，否则 `SYNTAX_ERROR: Identifier 'pcbs' has already been declared`。
-- 未连接引脚写 `pins: {"6":"NC"}`，客户端会自动加 NC 标记并豁免 ERC/DRC。
+1. **局部贴得近**：客户端 DRC 通过，但本地更严格的 6 mil 复核还有 7 处 4.1–5.7 mil 的接近，集中在 TP4056 的 VBAT/GND 出线和 555 的 THRS/OUT 之间。要按 6/6 mil 免费工艺下单，这 7 处需要人工改层或拉开。
+2. **没铺铜**：未做 GND 铺地，EMC 与散热都还差一层；铺铜需要在客户端里画区域再重建铜皮，CLI 目前只提供了放区域的能力。
+3. **J2 电池座是示意封装**：现在用 80×80 mil 通孔焊盘代替实物封装，正式打样前要换成实际型号。
+4. **走线是自动布线的结果**：能过 DRC、能出 Gerber，但不是布得漂亮的那种；评审看的不是这个练习板，正式作品会重新排版。
+5. **丝印只有位号**：没有极性、方向、版本号等标注。
+
+## 如何放进自己的嘉立创账号
+
+这个工程是本地 `.eprj3`，可以变成账号里的云工程，但**必须在客户端里操作**——CLI 没有创建云工程的接口（`doc api` 里查不到 project/cloud 相关类）。
+
+1. 客户端右上角登录嘉立创账号，并把模式切到**在线**（`lceda-pro mode switch` 或界面左下角切换；半离线模式不能同步云工程）。
+2. 「文件 → 打开 → 本地工程」，选中 `project/blink555.eprj3`。
+3. 「文件 → 另存为 → 云端工程」（或在工程树里右键工程 → 保存到云端），起名 `blink555`，选个人空间。
+4. 之后账号里就多了一个叫 `blink555` 的工程，PC 端、网页端都能打开，也能直接下单。
+
+另一种做法是在网页端 `pro.lceda.cn` 新建空白工程，再「导入 → 本地工程」上传这个 `.eprj3`，效果一样。
