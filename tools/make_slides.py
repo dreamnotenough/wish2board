@@ -275,8 +275,8 @@ addEventListener('keydown',e=>{{if(['ArrowRight','ArrowDown',' ','PageDown'].inc
   else if(e.key.toLowerCase()==='a')autoplay();
   else if(e.key.toLowerCase()==='f'){{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}}}});
 addEventListener('click',()=>show(i+1));
-const m=location.hash.match(/^#(\d+)$/);show(m?Number(m[1])-1:0);
-addEventListener('hashchange',()=>{{const h=location.hash.match(/^#(\d+)$/);if(h)show(Number(h[1])-1);}});
+const m=location.hash.match(/^#([0-9]+)$/);show(m?Number(m[1])-1:0);
+addEventListener('hashchange',()=>{{const h=location.hash.match(/^#([0-9]+)$/);if(h)show(Number(h[1])-1);}});
 </script></body></html>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")

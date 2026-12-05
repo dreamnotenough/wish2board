@@ -161,6 +161,19 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 
 MIT，见 [LICENSE](LICENSE)。
 
+## 复现性验证（干净克隆跑过）
+
+2026-12-05 把仓库 clone 到空目录、不带任何本地状态，按 README 走了一遍：
+
+| 动作 | 结果 |
+| --- | --- |
+| `python agent/selftest.py` | 31/31 通过（不需要客户端、不联网） |
+| `python agent/pipeline.py --case cases/C --skip-llm` | 12.4 s 返回 4 条拒单理由，写 `cases/C/replay/` |
+| `python tools/make_slides.py` | 重新生成 `docs/demo-slides.html`，与仓库里的字节数一致 |
+| `cases/A/out/manufacture/` | Gerber 23,032 B、BOM 7,228 B 都在仓库里，可直接下载 |
+
+生成案例 A/B 需要本机装嘉立创 EDA 专业版（4.1.70+）；没有客户端时会返回 `status: no-client` 并说明原因。
+
 ## 自检与提交
 
 - 判定逻辑回归：`python agent/selftest.py` → **24/24 通过**（契约校验、拒单规则、频率换算、lock 比对）
