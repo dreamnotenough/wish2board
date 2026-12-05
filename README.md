@@ -40,6 +40,20 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
+## 长什么样
+
+案例 A 生成后，客户端截出来的原理图与 PCB（脚本自动抓图，未人工修改）：
+
+| 原理图（555 定时 + 充电 + LED 驱动） | PCB（2 层，2150×1250 mil，6/6 mil） |
+| --- | --- |
+| ![](docs/images/case-A-schematic.png) | ![](docs/images/case-A-pcb.png) |
+
+案例 B 是同一个工程改版后的样子（C5 换 10 µF、OUT 加 TP1），可以对照看「只改了该改的」：
+
+| 原理图 | PCB |
+| --- | --- |
+| ![](docs/images/case-B-schematic.png) | ![](docs/images/case-B-pcb.png) |
+
 ## 三个案例的真实结果（2026-12-05 本机实跑）
 
 | 案例 | 许愿 | 结果 | 关键证据 |
