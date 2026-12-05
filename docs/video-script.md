@@ -109,3 +109,14 @@ python agent/matrix.py --case cases/A
 - [ ] `agent/matrix/matrix.md` 是当天跑的结果
 - [ ] 录屏时关掉无关窗口与通知；终端字号 ≥16pt
 - [ ] 旁白不念"已完成/已通过"以外的判断，数字与 `report.json` 一致
+
+## 配套：一键演示脚本
+
+录屏时直接跑这条，终端会打印「这一段该讲什么」，跑完把画面剪进去即可：
+
+```bash
+bash tools/demo.sh          # 全流程约 8 分钟
+bash tools/demo.sh A        # 只跑案例 A
+```
+
+日志同时落在 `scratch/demo/<时间>/transcript.log`，剪片时对照时间点。
