@@ -11,7 +11,7 @@
 | 区块 | 器件 | 作用 |
 | --- | --- | --- |
 | Type-C 取电 | J1（16P 母座）、C1 10 µF、R1/R2 5.1 k | VBUS 输入；CC1/CC2 各 5.1 k 下拉，让充电器正常输出电压 |
-| 线性充电 | U2 TP4056、R3 2 k（PROG）、C2 10 µF、J2（电池 2P） | 4.2 V 恒压 / 恒流，PROG 电阻定 500 mA 档，EP 焊盘（9 脚）接 GND 散热 |
+| 线性充电 | U2 TP4056、R3 2 k（PROG）、C2 10 µF、J2（2.54 mm 2P 排针） | 4.2 V 恒压 / 恒流，PROG 电阻定 500 mA 档，EP 焊盘（9 脚）接 GND 散热 |
 | 振荡 | U3 NE555、R5/R6 100 k、C5 4.7 µF、C4 100 nF | 无稳态多谐振荡，f ≈ 1.02 Hz |
 | 呼吸效果 | R7 47 k + C6 10 µF | τ ≈ 0.47 s，给 LED 加缓变，肉眼是渐亮渐暗而不是硬闪 |
 | 输出与指示 | Q1 2N7002、R8 220 Ω、D3 LED | MOS 低边开关，LED 峰值约 6 mA |
@@ -24,11 +24,12 @@
 | --- | --- | --- |
 | 工程生成 | 18 器件 / 52 段导线 / 28 个电源旗标 | `build.log` |
 | 网表一致性 | `netcheck: OK`，原理图 ↔ PCB 52 引脚全对齐 | `build.log` |
-| 本地规则（6 mil / 4 mil） | 各 1 处 3.9 mil（GND 走线贴 NE555 第 7 脚） | `node scripts/drc.js --clearance 6` |
+| 本地规则 6 mil | 4 处 4.6 mil（GND 与 THRS 并行走线并行过近） | `node scripts/drc.js --clearance 6` |
+| 本地规则 4 mil | 1 处 2.1 mil（GND 过孔贴 NE555 第 2 脚） | `node scripts/drc.js --clearance 4` |
 | 客户端 DRC | **passed = true**，规则集 `JLCPCB Capability(Two Layers Board)` | `eda.pcb_Drc.check(true, false, false)` |
 | 自动布线 | 13/13 网络，约 34–45 s | `route_strict.js` 输出 |
-| Gerber | 23,183 字节 / 14 个文件（含钻孔、飞针、下单说明） | `manufacture/blink555_gerber.zip` |
-| BOM | 7,226 字节，17 行物料 | `manufacture/blink555_bom.xlsx` |
+| Gerber | 23,151 字节 / 14 个文件（含钻孔、飞针、下单说明） | `manufacture/blink555_gerber.zip` |
+| BOM | 7,229 字节，17 行物料 | `manufacture/blink555_bom.xlsx` |
 | 原理图 | A4 一页，方框符号 + 网络标签 | `screenshots/schematic-p1.png` |
 | PCB | 2 层，顶部走线与丝印 | `screenshots/pcb-top.png` |
 
@@ -59,9 +60,9 @@ node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run \
 
 ## 已知问题（如实写）
 
-1. **一处贴近**：客户端 DRC 通过，但本地更严格的自检还剩 1 处——GND 走线与 NE555 第 7 脚（DISCH）只差 3.9 mil。按 6/6 mil 免费工艺下单前，这一处要改成换层或绕开。
+1. **并行间距偏紧**：客户端 DRC 通过，但本地自检 6 mil 口径下还有 4 处 4.6 mil——GND 与 THRS 两条干线并行段贴得近；4 mil 口径只剩 1 处 2.1 mil（GND 过孔贴 NE555 第 2 脚）。自动布线器不保证本地口径，这几处要人工改层或绕开。
 2. **没铺铜**：未做 GND 铺地，EMC 与散热都还差一层；铺铜需要在客户端里画区域再重建铜皮，CLI 目前只提供了放区域的能力。
-3. **J2 电池座是示意封装**：现在用 80×80 mil 通孔焊盘代替实物封装，正式打样前要换成实际型号。
+3. **J2 改成了 2.54 mm 双排针封装**（`HDR-2.54-2P`，焊盘 60×60 mil、孔距 100 mil），可以直接焊 2P 排针或杜邦线；若用带卡扣的电池座，仍要按实际型号换封装。
 4. **走线是自动布线的结果**：能过 DRC、能出 Gerber，但不是布得漂亮的那种；评审看的不是这个练习板，正式作品会重新排版。
 5. **丝印只有位号**：没有极性、方向、版本号等标注。
 
