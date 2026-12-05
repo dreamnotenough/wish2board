@@ -1,6 +1,7 @@
-# WishBoard 许愿板
+# DreamEDA 许愿台（WishBoard）
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
+> 报名项目名：**DreamEDA 许愿台：把愿望变成工程**；仓库名 `wish2board`，代码里的产品名是 WishBoard。
 > 话题：#嘉立创EDA AI生态热身赛
 
 许愿板把「需求 → 契约 → 电路 → 工程 → 检查 → 制造文件」整条链路交给 Agent；人只做两件事：说出愿望、判断结果对不对。

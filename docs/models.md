@@ -26,6 +26,20 @@
 
 一条案例算"通过"必须同时满足：生成的 .eprj3 能打开、netcheck 一致、DRC 0 error、BOM 无缺料、契约验收项全过。任何一项不过记失败并写明失败点，不当作"部分通过"美化。
 
+## 本轮实测结果（2026-12-05，案例 A，同一愿望同一校验）
+
+| 厂商 | 模型（含版本） | 首答时延 | tokens | 结论 |
+| --- | --- | --- | --- | --- |
+| 阿里通义 | `Qwen3.8-Flash (0.52x)` | 4.1 s | 1,664 | PASS |
+| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | 6.8 s | 1,549 | PASS |
+| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | 2.4 s | 1,383 | PASS |
+| DeepSeek | `Deepseek-V4-Pro (3.60x)` | 7.2 s | 1,960 | PASS |
+
+判定不是让模型自评，而是它输出的契约必须过 `agent/contract.py` 的字段与取值校验。原始记录：`agent/matrix/matrix.{csv,json,md}`。
+运行：`python agent/matrix.py --case cases/A`。
+
+**一个坑**：本通道的模型 id 必须带倍率后缀（如 `Qwen3.8-Flash (0.52x)`），去掉后缀会返回 `503 无可用路由`。
+
 ## 模型清单（当前通道可用）
 
 DeepSeek-V4.1-Flash、Deepseek-V4-Pro、GLM-5.3、GLM-5.3-Flash、GLM-5.3-FlashX、Kimi-K2.7、Kimi-K3、Mimo-V2.6-Flash、Mimo-V2.6-Pro、MiniMax-M3、MiniMax-M3.1-Flash-Preview、Prime-Astra、Prime-Sol、Prime-Terra、Qwen3.8-Flash、Qwen3.8-Max。
