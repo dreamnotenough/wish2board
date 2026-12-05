@@ -14,3 +14,6 @@ Thumbs.db
 
 # 离线复跑目录（--skip-llm），不是真实运行记录
 cases/*/replay/
+
+# Windows 本地快捷方式（只在桌面用，不进仓库）
+*.url
