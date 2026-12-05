@@ -29,6 +29,17 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 模型 key 从环境变量 `BAOMIAO_API_KEY` 或 `D:/DeepSeekHarness/dsh-home/.credentials.yaml` 读取，**不进仓库**（仓库里只有 `.env.example`）。
 
+## 文档索引
+
+| 文档 | 给谁看 | 内容 |
+| --- | --- | --- |
+| [`docs/design-notes.md`](docs/design-notes.md) | 懂电路的评审 | 每个数值的来处：充电电流、555 频率、呼吸 RC、LED 限流、布局约束、刻意没做的事 |
+| [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
+| [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
+| [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单 |
+| [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
+| [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
+
 ## 三个案例的真实结果（2026-12-05 本机实跑）
 
 | 案例 | 许愿 | 结果 | 关键证据 |
