@@ -81,7 +81,7 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     report["lock"] = built["lock_report"]
     report["parse_trace"] = trace
     report["sec"] = round(time.time() - t0, 1)
-    dump(case_dir / "report.json", report)
+    dump(dst / "report.json", report)
     report_html.build_html(dst)
     return report
 

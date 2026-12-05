@@ -121,6 +121,12 @@ agent/
 4. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
 5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
 
+## 没有装 EDA 客户端时能跑到哪一步
+
+生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126）。没有客户端或没启动时，`pipeline` 会在开跑前探一次 `doctor`，直接返回 `status: no-client` 并写一份对应报告，不会跑到一半抛栈。
+
+这种机器上仍然能跑的是：`python agent/selftest.py`（24 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
+
 ## 安装与依赖
 
 - 嘉立创EDA 专业版 **4.1.70+**（实测 4.1.126，`lceda-pro doctor` 需 `connected:true`）；CLI 的输出**只能用 Git Bash/WSL 捕获**，PowerShell 拿不到。

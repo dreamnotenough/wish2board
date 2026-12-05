@@ -165,7 +165,9 @@ def alternative_list(rep: dict) -> str:
 
 
 def build_refusal_html(case_dir: Path, rep: dict, c: dict) -> Path:
-    name = case_dir.name
+    name = rep.get("case") or case_dir.name
+    if case_dir.name == "replay":
+        name = f"{name}（复跑）"
     body = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>WishBoard 体检报告 · 案例 {esc(name)}（拒单）</title><style>{CSS}</style></head><body>
@@ -198,12 +200,51 @@ def build_refusal_html(case_dir: Path, rep: dict, c: dict) -> Path:
     return out
 
 
+def build_failed_html(case_dir: Path, rep: dict, c: dict) -> Path:
+    """跑不完的两种情况：没有客户端（no-client）或生成就失败（build-failed）。"""
+    name = rep.get("case") or case_dir.name
+    if case_dir.name == "replay":
+        name = f"{name}（复跑）"
+    status = rep.get("status")
+    title = "没跑起来：缺客户端" if status == "no-client" else "没跑起来：生成失败"
+    msg = rep.get("message") or ""
+    tail = (rep.get("steps", {}).get("build", {}) or {}).get("tail") or []
+    tail_html = ("<pre>" + esc("\n".join(tail)) + "</pre>") if tail else ""
+    body = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>WishBoard 体检报告 · 案例 {esc(name)}（{esc(title)}）</title><style>{CSS}</style></head><body>
+<h1>WishBoard 体检报告 · 案例 {esc(name)}</h1>
+<div class="sub">项目 {esc(c.get('name', '—'))}　·　模型 <span class="mono">{esc(rep.get('model', '—'))}</span>
+　·　状态 {badge(False, '—', esc(title))}</div>
+
+<h2>一句话结论</h2>
+<p>{esc(title)}：{esc(msg) or '生成本身失败，看下面的原始输出。'}</p>
+{tail_html}
+
+<h2>愿望解析</h2>
+<table><tr><th style="width:24%">字段</th><th>值</th></tr>{contract_rows(c)}</table>
+
+<h2>复现</h2>
+<pre>python agent/pipeline.py --case cases/{esc(name)} --model "{esc(rep.get('model', 'Qwen3.8-Flash (0.52x)'))}"</pre>
+
+<div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 cases/{esc(name)}/report.json 自动生成。</div>
+</body></html>"""
+    out = case_dir / "out" / "report.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(body, encoding="utf-8")
+    return out
+
+
 def build_html(case_dir: Path) -> Path:
     rep = load(case_dir)
     c = rep.get("contract") or {}
-    name = case_dir.name
+    name = rep.get("case") or case_dir.name
+    if case_dir.name == "replay":
+        name = f"{name}（复跑）"
     if rep.get("_refusal"):
         return build_refusal_html(case_dir, rep, c)
+    if rep.get("status") not in ("ok", None):
+        return build_failed_html(case_dir, rep, c)
     trace = rep.get("parse_trace") or {}
     if isinstance(trace, list):
         trace = trace[-1] if trace else {}

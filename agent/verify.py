@@ -52,9 +52,31 @@ def _gates(text: str) -> dict:
     return g
 
 
+def client_ready() -> tuple[bool, str]:
+    """开跑前先探一次客户端。没装/没启动就别让它跑到一半才炸。"""
+    if not Path(CLI).exists():
+        return False, f"没找到客户端：{CLI}（可用环境变量 LCEDA_PRO_CLI 指到 lceda-pro.exe）"
+    r = _run([CLI, "doctor"], timeout=90)
+    j = _json_of(r["out"]) or {}
+    v = j.get("value") or {}
+    if v.get("connected") and v.get("versionMatch"):
+        return True, f"connected，{v.get('bridgeVersion')}"
+    return False, "客户端存在但 CLI 未连通（先在客户端里打开一次、并确认 CLI 已启用）"
+
+
 def verify(design_path: Path, out_dir: Path, name: str = "wishboard") -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     report: dict = {"design": str(design_path), "project": str(out_dir), "steps": {}}
+
+    ok, why = client_ready()
+    report["client"] = {"ready": ok, "detail": why}
+    if not ok:
+        report["status"] = "no-client"
+        report["message"] = (
+            f"{why}。本仓库的生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126），"
+            "没有客户端时只有契约校验、拒单判定和自检能跑："
+            "`python agent/selftest.py`、`python agent/pipeline.py --case cases/C --skip-llm`。")
+        return report
 
     # 1) 生成工程
     build = _run(["node", str(SKILL / "scripts" / "build.js"),
