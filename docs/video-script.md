@@ -83,7 +83,7 @@ python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"
 python agent/matrix.py --case cases/A
 ```
 
-矩阵表：4 家厂商（通义 / 智谱 / Kimi / DeepSeek）全 PASS，时延 2.4–7.2 s。
+矩阵表:9 个模型 / 7 家厂商全 PASS，首答 2.32–11.49 s。
 
 **旁白**：
 > 同一份愿望、同一套校验，换四家模型都能过。判定标准是契约校验，不是模型自己说行。

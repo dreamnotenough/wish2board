@@ -10,7 +10,7 @@
 | 中文 README | `README.md`：一句话跑案例、三案例结果、架构、已知限制 | 已完成 |
 | 目标验收表 | `README.md` 「目标验收表」一节，8 行全部可对照 | 已完成，已填实测值 |
 | ≥3 个可运行测试案例 | `cases/A`、`cases/B`、`cases/C`，各自 `python agent/pipeline.py --case X` 可复跑 | 已完成 |
-| 从启动起连续 commit | 8 个提交：`3898f45`→`5f869c6`→`26fe417`→`0d94528`→…→`1d5c69f` | 已完成 |
+| 从启动起连续 commit | 从 `3898f45` 起持续提交，最新见 `git log`（评审可核对日期分布） | 已完成 |
 | 项目演示视频（3–5 分钟） | 脚本与录制清单见 `docs/video-script.md` | **待录**（需要你的屏幕与声音） |
 | README 与视频话题 `#嘉立创EDA AI生态热身赛` | README 首屏已带话题 | 已完成；视频发布时别忘了 |
 
@@ -19,18 +19,23 @@
 | 维度 | 我们做到什么 | 证据位置 |
 | --- | --- | --- |
 | AI 评审：对照立项目标逐项核验 | 立项写的「一句话 → 可打样工程 + 增量改版 + 拒单」三件事都有可跑的命令 | `agent/pipeline.py`、`cases/*/report.json` |
-| 代码 | 契约校验、拒单规则、块库、改版 lock 比对、双道 DRC、导出 | `agent/*.py`，24 条自检 `python agent/selftest.py` 全过 |
+| 代码 | 契约校验、拒单规则、块库、改版 lock 比对、双道 DRC、导出 | `agent/*.py`，31 条自检 `python agent/selftest.py` 全过（含 7 条证据完整性回归） |
 | 测试记录 | 三个案例的 build/DRC/导出原始输出全部入库 | `cases/*/out/*.json`、`build.log` |
 | 视频 | 脚本已写，含每条命令的预期输出 | `docs/video-script.md` |
 
 ## 三、模型兼容加分
 
-| 厂商 | 模型（带版本） | 结论 | 证据 |
+| 厂商 | 模型（含倍率） | 结论 | 证据 |
 | --- | --- | --- | --- |
-| 阿里通义 | `Qwen3.8-Flash (0.52x)` | PASS 4.1 s | `agent/matrix/matrix.csv` |
-| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | PASS 6.8 s | 同上 |
-| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | PASS 2.4 s | 同上 |
-| DeepSeek | `Deepseek-V4-Pro (3.60x)` | PASS 7.2 s | 同上 |
+| 阿里通义（DashScope 兼容口） | `Qwen3.8-Flash (0.52x)` | PASS 4.44 s | `agent/matrix/matrix.csv` |
+| 阿里通义（DashScope 兼容口） | `Qwen3.8-Max (4.80x)` | PASS 11.49 s | `agent/matrix/matrix.csv` |
+| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | PASS 4.9 s | `agent/matrix/matrix.csv` |
+| 智谱 GLM | `GLM-5.3 (3.20x)` | PASS 5.45 s | `agent/matrix/matrix.csv` |
+| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | PASS 2.82 s | `agent/matrix/matrix.csv` |
+| DeepSeek | `Deepseek-V4-Pro (3.60x)` | PASS 7.7 s | `agent/matrix/matrix.csv` |
+| MiniMax | `MiniMax-M3 (1.84x)` | PASS 2.32 s | `agent/matrix/matrix.csv` |
+| 小米 Mimo | `Mimo-V2.6-Pro (1.20x)` | PASS 8.03 s | `agent/matrix/matrix.csv` |
+| Prime | `Prime-Sol (2.00x)` | PASS 3.99 s | `agent/matrix/matrix.csv` |
 
 复跑：`python agent/matrix.py --case cases/A`。
 
