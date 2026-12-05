@@ -176,6 +176,6 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 自检与提交
 
-- 判定逻辑回归：`python agent/selftest.py` → **24/24 通过**（契约校验、拒单规则、频率换算、lock 比对）
+- 判定逻辑回归：`python agent/selftest.py` → **31/31 通过**（契约校验、拒单规则、频率换算、lock 比对、证据完整性 7 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
