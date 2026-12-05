@@ -101,6 +101,6 @@ MIT，见 [LICENSE](LICENSE)。
 | 自动布线 | 13/13 网络，33.5 秒 |
 | 制造文件 | Gerber 14 文件（22,909 B）、BOM（7,225 B） |
 
-布线后按嘉立创客户端 DRC（规则集 `JLCPCB Capability(Two Layers Board)`）复核 **passed = true**，本地 4 mil 复核 0 error；按更严的 6 mil 自检只剩 1 处 3.9 mil（GND 贴 NE555 第 7 脚），如实记在该目录 README。另有两处已知不足：原理图 lint 52/100（短桩+网络标签画法的固有告警）、未做 GND 铺铜。
+布线后按嘉立创客户端 DRC（规则集 `JLCPCB Capability(Two Layers Board)`）复核 **passed = true**，本地 4 mil 复核 0 error；按本地 6 mil 口径自检 0 error（7 处偏挤已逐条改掉），只剩无铺铜与两个 NC 焊盘两条 warning，如实记在该目录 README。另有两处已知不足：原理图 lint 52/100（短桩+网络标签画法的固有告警）、未做 GND 铺铜。
 
 这条记录的意义：证明「一句话 → 可编辑工程 → 制造文件」的链路在你本机成立，也标出了真实工程量——生成容易，把版图做到可投产是另一回事。
