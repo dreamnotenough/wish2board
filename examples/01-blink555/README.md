@@ -16,7 +16,7 @@
 | 呼吸效果 | R7 47 k + C6 10 µF | τ ≈ 0.47 s，给 LED 加缓变，肉眼是渐亮渐暗而不是硬闪 |
 | 输出与指示 | Q1 2N7002、R8 220 Ω、D3 LED | MOS 低边开关，LED 峰值约 6 mA |
 
-判定标准写在 `design.json` 里：13 个网络、52 个引脚、2 层板、2100×1250 mil 板框。
+判定标准写在 `design.json` 里：13 个网络、52 个引脚、2 层板、2150×1250 mil 板框。
 
 ## 结果
 
@@ -24,11 +24,11 @@
 | --- | --- | --- |
 | 工程生成 | 18 器件 / 52 段导线 / 28 个电源旗标 | `build.log` |
 | 网表一致性 | `netcheck: OK`，原理图 ↔ PCB 52 引脚全对齐 | `build.log` |
-| 本地规则（4 mil） | 0 error | `node scripts/drc.js --clearance 4` |
+| 本地规则（6 mil / 4 mil） | 各 1 处 3.9 mil（GND 走线贴 NE555 第 7 脚） | `node scripts/drc.js --clearance 6` |
 | 客户端 DRC | **passed = true**，规则集 `JLCPCB Capability(Two Layers Board)` | `eda.pcb_Drc.check(true, false, false)` |
 | 自动布线 | 13/13 网络，约 34–45 s | `route_strict.js` 输出 |
-| Gerber | 22,889 字节 / 14 个文件（含钻孔、飞针、下单说明） | `manufacture/blink555_gerber.zip` |
-| BOM | 7,225 字节，17 行物料 | `manufacture/blink555_bom.xlsx` |
+| Gerber | 23,183 字节 / 14 个文件（含钻孔、飞针、下单说明） | `manufacture/blink555_gerber.zip` |
+| BOM | 7,226 字节，17 行物料 | `manufacture/blink555_bom.xlsx` |
 | 原理图 | A4 一页，方框符号 + 网络标签 | `screenshots/schematic-p1.png` |
 | PCB | 2 层，顶部走线与丝印 | `screenshots/pcb-top.png` |
 
@@ -59,7 +59,7 @@ node ~/.claude/skills/easyeda-eprj3/scripts/eda.js run \
 
 ## 已知问题（如实写）
 
-1. **局部贴得近**：客户端 DRC 通过，但本地更严格的 6 mil 复核还有 7 处 4.1–5.7 mil 的接近，集中在 TP4056 的 VBAT/GND 出线和 555 的 THRS/OUT 之间。要按 6/6 mil 免费工艺下单，这 7 处需要人工改层或拉开。
+1. **一处贴近**：客户端 DRC 通过，但本地更严格的自检还剩 1 处——GND 走线与 NE555 第 7 脚（DISCH）只差 3.9 mil。按 6/6 mil 免费工艺下单前，这一处要改成换层或绕开。
 2. **没铺铜**：未做 GND 铺地，EMC 与散热都还差一层；铺铜需要在客户端里画区域再重建铜皮，CLI 目前只提供了放区域的能力。
 3. **J2 电池座是示意封装**：现在用 80×80 mil 通孔焊盘代替实物封装，正式打样前要换成实际型号。
 4. **走线是自动布线的结果**：能过 DRC、能出 Gerber，但不是布得漂亮的那种；评审看的不是这个练习板，正式作品会重新排版。
