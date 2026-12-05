@@ -122,11 +122,26 @@ def test_lock() -> None:
           any("跳过" in n for n in compose._check_lock(["mount_holes"], before, before)["notes"]))
 
 
+def report_files_ok() -> None:
+    root = Path(__file__).resolve().parents[1] / "cases"
+    for case in ("A", "B"):
+        rp = root / case / "report.json"
+        ok = rp.exists()
+        check(f"{case} 的真实 report.json 存在", ok)
+        if ok:
+            d = json.loads(rp.read_text(encoding="utf-8"))
+            check(f"{case} report.status == ok", d.get("status") == "ok")
+            check(f"{case} 客户端 DRC 记录在案", "drc_client" in d.get("steps", {}))
+    rc = root / "C" / "refusal.json"
+    check("C 的 refusal.json 存在", rc.exists())
+
+
 def main() -> int:
     test_contract()
     test_feasible()
     test_compose()
     test_lock()
+    report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1
 

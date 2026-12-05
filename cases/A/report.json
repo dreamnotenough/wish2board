@@ -1,13 +1,63 @@
 {
   "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
-  "project": "F:\\嘉立创比赛\\wish2board\\cases\\A\\replay\\out",
-  "steps": {},
-  "client": {
-    "ready": false,
-    "detail": "没找到客户端：D:/lceda-pro/nonexistent.exe（可用环境变量 LCEDA_PRO_CLI 指到 lceda-pro.exe）"
+  "project": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
+  "steps": {
+    "build": {
+      "code": 0,
+      "sec": 85.2,
+      "gates": {
+        "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+        "lint": "52",
+        "drc": "96",
+        "validate": "0 errors, 0 warnings"
+      },
+      "log": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\build.log"
+    },
+    "drc_local": {
+      "code": 0,
+      "sec": 0.2,
+      "errors": 0,
+      "warnings": 2,
+      "score": 94,
+      "findings": [
+        {
+          "code": "D006",
+          "level": "warn",
+          "msg": "no copper pour on the board (expected a ground plane)",
+          "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+        },
+        {
+          "code": "D007",
+          "level": "warn",
+          "msg": "2 pad(s) have no net: U2.6 U2.7",
+          "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
+        }
+      ]
+    },
+    "drc_client": {
+      "code": 0,
+      "sec": 23.1,
+      "cfg": "JLCPCB Capability(Two Layers Board)",
+      "passed": true
+    },
+    "export": {
+      "code": 0,
+      "sec": 23.5,
+      "files": {
+        "wishboard-A_gerber.zip": 23032,
+        "wishboard-A_bom.xlsx": 7228
+      }
+    },
+    "shot_sch": {
+      "code": 0,
+      "sec": 22.5
+    },
+    "shot_pcb": {
+      "code": 0,
+      "sec": 26.6
+    }
   },
-  "status": "no-client",
-  "message": "没找到客户端：D:/lceda-pro/nonexistent.exe（可用环境变量 LCEDA_PRO_CLI 指到 lceda-pro.exe）。本仓库的生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126），没有客户端时只有契约校验、拒单判定和自检能跑：`python agent/selftest.py`、`python agent/pipeline.py --case cases/C --skip-llm`。",
+  "status": "ok",
   "case": "A",
   "model": "Qwen3.8-Flash (0.52x)",
   "contract": {
@@ -53,8 +103,7 @@
   "lock": {
     "ok": true,
     "checked": [],
-    "errors": [],
-    "notes": []
+    "errors": []
   },
   "parse_trace": [
     {
@@ -65,5 +114,5 @@
       "ok": true
     }
   ],
-  "sec": 0.0
+  "sec": 181.2
 }
