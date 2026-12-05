@@ -37,6 +37,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
 | [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
 | [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单 |
+| [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（12 秒/页）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
@@ -158,4 +159,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 - 判定逻辑回归：`python agent/selftest.py` → **24/24 通过**（契约校验、拒单规则、频率换算、lock 比对）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
-- 演示脚本：`docs/video-script.md`
+- 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
