@@ -11,3 +11,6 @@ Thumbs.db
 # 临时实验目录（案例产物是有意入库的证据，不在此列）
 /tmp/
 /scratch/
+
+# 离线复跑目录（--skip-llm），不是真实运行记录
+cases/*/replay/

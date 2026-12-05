@@ -39,6 +39,9 @@ def dump(path: Path, obj) -> None:
 
 def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     wish = (case_dir / "wish.md").read_text(encoding="utf-8").strip()
+    # 离线复跑（--skip-llm）写到 replay/，绝不覆盖上一次真实运行留下的 contract/refusal/out
+    dst = (case_dir / "replay") if skip_llm else case_dir
+    dst.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
     if skip_llm and (case_dir / "contract.json").exists():
@@ -47,7 +50,7 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     else:
         got = parse.parse(wish, model)
         contract, trace = got["contract"], got["trace"]
-    dump(case_dir / "contract.json",
+    dump(dst / "contract.json",
          {"wish": wish, "model": model, "trace": trace, "contract": contract})
 
     feasible = compose.check_feasible(contract)
@@ -55,19 +58,19 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
         refusal = {"status": "refused", "reasons": feasible["reasons"],
                    "alternatives": feasible["alternatives"], "contract": contract,
                    "model": model, "sec": round(time.time() - t0, 1)}
-        dump(case_dir / "refusal.json", refusal)
+        dump(dst / "refusal.json", refusal)
         return refusal
 
     built = compose.compose(contract)
-    dump(case_dir / "design.json", built["design"])
-    dump(case_dir / "diff.json", {"diff": built["diff"], "lock": built["lock_report"]})
+    dump(dst / "design.json", built["design"])
+    dump(dst / "diff.json", {"diff": built["diff"], "lock": built["lock_report"]})
     if built["lock_report"]["checked"] and not built["lock_report"]["ok"]:
         return {"status": "lock-violated", "lock": built["lock_report"], "diff": built["diff"]}
 
     if not do_verify:
         return {"status": "composed", "diff": built["diff"], "lock": built["lock_report"]}
 
-    out = case_dir / "out"
+    out = dst / "out"
     report = verify.verify(case_dir / "design.json", out, name=f"wishboard-{case_dir.name}")
     report["case"] = case_dir.name
     report["model"] = model

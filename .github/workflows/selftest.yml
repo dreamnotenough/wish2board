@@ -1,0 +1,24 @@
+name: selftest
+
+# 只跑「不需要客户端、不需要模型 key」的判定逻辑回归。
+# 三个案例要开嘉立创EDA客户端，跑不了 CI，放在本机执行（见 README）。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 契约 / 拒单 / 组合 / lock 自检
+        working-directory: agent
+        run: python selftest.py
+      - name: 案例 C 拒单可离线复现
+        run: python agent/pipeline.py --case cases/C --skip-llm --no-verify
