@@ -4,15 +4,15 @@
   "trace": [
     {
       "attempt": 1,
-      "latency_s": 12.43,
-      "tokens": 2547,
-      "chars": 198,
+      "latency_s": 12.59,
+      "tokens": 2189,
+      "chars": 191,
       "ok": true
     }
   ],
   "contract": {
-    "name": "百瓦PD降压板",
-    "summary": "USB PD 100W 输出并降压 3.3V 给 MCU 的 4 层板",
+    "name": "PD降压板",
+    "summary": "5元4层板，USB PD 100W输出并降压3.3V给MCU",
     "blocks": [
       "pd-sink",
       "dc-dc"

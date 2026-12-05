@@ -4,9 +4,10 @@
 #   bash tools/demo.sh            # 全部跑（约 8 分钟）
 #   bash tools/demo.sh A          # 只跑案例 A
 #
-# 输出同时在终端和 scratch/demo/<时间>/transcript.log，录完可直接对照剪视频。
+# 输出同时写进 scratch/demo/<时间>/transcript.log，录完可直接对照剪视频。
 
 set -u
+set -o pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 CASE="${1:-ALL}"
@@ -17,17 +18,18 @@ export PYTHONIOENCODING=utf-8
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG_DIR="scratch/demo/$STAMP"
 mkdir -p "$LOG_DIR"
-exec > >(tee -a "$LOG_DIR/transcript.log") 2>&1
+LOG="$LOG_DIR/transcript.log"
+: > "$LOG"
 
-say() { printf '\n\033[1;36m### %s\033[0m\n' "$*"; }
-run() { printf '\033[0;33m$ %s\033[0m\n' "$*"; eval "$@"; }
+say() { printf '\n\033[1;36m### %s\033[0m\n' "$*" | tee -a "$LOG"; }
+run() { printf '\033[0;33m$ %s\033[0m\n' "$*" | tee -a "$LOG"; eval "$@" 2>&1 | tee -a "$LOG"; }
 
-say "0. 环境自检（先说清：客户端在跑、CLI 能连上、skill 在）"
-run "\"$LCEDA_PRO_CLI\" doctor"
-run "python agent/selftest.py"
+say "0. 环境自检：客户端在跑、CLI 能连上、skill 在"
+run '"$LCEDA_PRO_CLI" doctor'
+run 'python agent/selftest.py'
 
 if [ "$CASE" = "ALL" ] || [ "$CASE" = "C" ]; then
-  say "C. 不可行的愿望 —— 拒单也是能力（关键片段：12 秒给结论，不生成坏板）"
+  say "C. 不可行的愿望 —— 拒单也是能力（关键片段：十几秒给结论，不生成坏板）"
   run "python agent/pipeline.py --case cases/C --model \"$MODEL\""
 fi
 
@@ -50,5 +52,5 @@ if [ "$CASE" = "ALL" ]; then
   run "python agent/matrix.py --case cases/A"
 fi
 
-say "结束。产物：cases/*/out/（工程、Gerber、BOM、截图、两份 DRC 原始输出）"
-say "本次日志：$LOG_DIR/transcript.log"
+say "结束。产物在 cases/*/out/（工程、Gerber、BOM、截图、两份 DRC 原始输出）"
+say "本次日志：$LOG"
