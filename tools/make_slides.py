@@ -3,7 +3,7 @@
     python tools/make_slides.py
 
 读 cases/*/report.json、cases/C/refusal.json、agent/matrix/matrix.json、cases/*/wish.md，
-输出 docs/demo-slides.html：单文件、无外部依赖、←/→/空格翻页、按 A 自动播放（默认 12 秒一页）。
+输出 docs/demo-slides.html：单文件、无外部依赖、←/→/空格翻页、按 A 自动播放（默认 16 秒一页，11 页约 3 分钟）。
 图片用相对路径引用 cases/*/out/shots，所以整个仓库拷走也能放。
 """
 
@@ -244,6 +244,20 @@ def build() -> Path:
 </section>
 
 <section class="slide">
+  <h2>仓库：每个数字都能点开核对</h2>
+  <p class="lead">评审可以按这条路径逐项复现，不必听我口头解释。</p>
+  <table>
+    <tr><th style="width:32%">位置</th><th>里面是什么</th></tr>
+    <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 31 项</td></tr>
+    <tr><td><code>cases/A B C</code></td><td>wish.md → contract.json → design.json → report.json → out/（.eprj3 + Gerber + BOM + 截图 + 体检报告）</td></tr>
+    <tr><td><code>examples/01-blink555</code></td><td>官方练习提示词的真实执行记录，只当工具链证据，不是作品</td></tr>
+    <tr><td><code>docs/</code></td><td>设计依据 · 模型矩阵 · 提交清单 · 视频脚本 · 本放映页</td></tr>
+    <tr><td><code>.github/workflows</code></td><td>CI：自检 31 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
+  </table>
+  <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 31/31；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
+</section>
+
+<section class="slide">
   <h2>边界与下一步</h2>
   <div class="grid3">
     <div><p class="big">4</p><p class="muted">已验证功能块（USB-C 取电 / 充电 / 555 定时 / LED 驱动）</p></div>
@@ -269,7 +283,7 @@ const bar=document.getElementById('bar'),hint=document.getElementById('hint');
 function show(n){{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));
   bar.style.width=((i+1)/slides.length*100)+'%';hint.textContent=(i+1)+' / '+slides.length;}}
 function autoplay(){{if(timer){{clearInterval(timer);timer=null;return;}}
-  timer=setInterval(()=>show(i+1),12000);}}
+  timer=setInterval(()=>show(i+1),16000);}}
 addEventListener('keydown',e=>{{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))show(i+1);
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(i-1);
   else if(e.key.toLowerCase()==='a')autoplay();
