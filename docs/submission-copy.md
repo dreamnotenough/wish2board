@@ -56,3 +56,34 @@ Python 3（契约/组合/判定/报告）、Node.js 18+（调用嘉立创EDA CLI
 3. 视频里至少出现一次「输入一句话」和一次「拒单」的画面——这两段最能说明不是演示动画。
 4. 提交页填的项目名与报名时的完全一致，别写 WishBoard 当项目名（WishBoard 是代码里的产品名）。
 5. 提交后把页面截图存下来，作品提交和报名一样只有一次。
+
+## 仓库 About（GitHub 右侧「⚙ Edit repository details」，30 秒填完）
+
+Description（一行，直接粘）：
+
+```
+DreamEDA 许愿台：一句话生成可打样的 .eprj3 工程（嘉立创EDA AI 生态热身赛 · AI Agent 赛道）
+```
+
+Topics（逐个加，回车隔开）：
+
+```
+easyeda  jlcpcb  eda  ai-agent  llm  pcb  schematic  kicad-alternative  workflow  python  nodejs
+```
+
+Website 留空即可；不要勾 Include in the home page（避免把练习工程顶到首页）。
+
+## 视频发布时（B 站/小红书/抖音任选）
+
+标题：
+
+```
+DreamEDA 许愿台：一句话生成可打样 PCB｜嘉立创EDA AI生态热身赛
+```
+
+简介首行（话题必带）：
+
+```
+用嘉立创EDA CLI 做一个许愿式硬件生成 Agent，含三个可运行案例与 9 模型实测。#嘉立创EDA AI生态热身赛
+```
+
