@@ -1,0 +1,118 @@
+{
+  "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
+  "project": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
+  "steps": {
+    "build": {
+      "code": 0,
+      "sec": 85.2,
+      "gates": {
+        "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+        "lint": "52",
+        "drc": "96",
+        "validate": "0 errors, 0 warnings"
+      },
+      "log": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\build.log"
+    },
+    "drc_local": {
+      "code": 0,
+      "sec": 0.2,
+      "errors": 0,
+      "warnings": 2,
+      "score": 94,
+      "findings": [
+        {
+          "code": "D006",
+          "level": "warn",
+          "msg": "no copper pour on the board (expected a ground plane)",
+          "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+        },
+        {
+          "code": "D007",
+          "level": "warn",
+          "msg": "2 pad(s) have no net: U2.6 U2.7",
+          "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
+        }
+      ]
+    },
+    "drc_client": {
+      "code": 0,
+      "sec": 23.1,
+      "cfg": "JLCPCB Capability(Two Layers Board)",
+      "passed": true
+    },
+    "export": {
+      "code": 0,
+      "sec": 23.5,
+      "files": {
+        "wishboard-A_gerber.zip": 23032,
+        "wishboard-A_bom.xlsx": 7228
+      }
+    },
+    "shot_sch": {
+      "code": 0,
+      "sec": 22.5
+    },
+    "shot_pcb": {
+      "code": 0,
+      "sec": 26.6
+    }
+  },
+  "status": "ok",
+  "case": "A",
+  "model": "Qwen3.8-Flash (0.52x)",
+  "contract": {
+    "name": "锂电呼吸灯",
+    "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 15,
+    "layers": 2,
+    "lock": [],
+    "changes": []
+  },
+  "diff": {
+    "board_before": [
+      2150,
+      1250
+    ],
+    "board_after": [
+      2150,
+      1250
+    ],
+    "parts_added": [],
+    "parts_removed": [],
+    "nets_after": 14,
+    "changes": []
+  },
+  "lock": {
+    "ok": true,
+    "checked": [],
+    "errors": []
+  },
+  "parse_trace": [
+    {
+      "attempt": 1,
+      "latency_s": 3.54,
+      "tokens": 1582,
+      "chars": 269,
+      "ok": true
+    }
+  ],
+  "sec": 181.2
+}

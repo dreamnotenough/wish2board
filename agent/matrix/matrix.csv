@@ -1,0 +1,5 @@
+﻿model,vendor,case,ok,errors,latency_s,tokens,blocks,sec
+Qwen3.8-Flash (0.52x),阿里通义（DashScope 兼容口）,A,True,,4.1,1664,"usb-c-sink,li-charger,timer-555,led-driver",4.1
+GLM-5.3-Flash (0.32x),智谱 GLM,A,True,,6.8,1549,"usb-c-sink,li-charger,timer-555,led-driver",6.8
+Kimi-K2.7 (2.60x),月之暗面 Kimi,A,True,,2.39,1383,"usb-c-sink,li-charger,timer-555,led-driver",2.4
+Deepseek-V4-Pro (3.60x),DeepSeek,A,True,,7.2,1960,"usb-c-sink,li-charger,timer-555,led-driver",7.2

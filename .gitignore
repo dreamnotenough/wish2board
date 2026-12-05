@@ -1,7 +1,13 @@
-out/
+# 依赖与缓存
 node_modules/
-*.log
+__pycache__/
+*.pyc
+.env
+
+# 系统垃圾
 .DS_Store
 Thumbs.db
-__pycache__/
-.env
+
+# 临时实验目录（案例产物是有意入库的证据，不在此列）
+/tmp/
+/scratch/

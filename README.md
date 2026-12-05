@@ -3,104 +3,117 @@
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
 > 话题：#嘉立创EDA AI生态热身赛
 
-许愿板把"需求 → 电路 → 工程 → 检查 → 制造文件"整条链路交给 Agent，人来做的只有两件事：说出愿望、看结果对不对。
+许愿板把「需求 → 契约 → 电路 → 工程 → 检查 → 制造文件」整条链路交给 Agent；人只做两件事：说出愿望、判断结果对不对。
 
 ```
-一句愿望  ──►  wish.json  ──►  .eprj3 工程  ──►  DRC/网表检查  ──►  Gerber + BOM + 坐标
-（自然语言）   （可验收契约）    （原理图+PCB）      （一票否决）        （可直接下单）
+一句愿望 ──► wish.json 契约 ──► 功能块组合 ──► .eprj3 工程 ──► 双道 DRC ──► Gerber / BOM
+（自然语言）  （白名单+硬约束）   （确定性脚本）   （原理图+PCB）    （本地6mil+嘉立创口径）（可直接下单）
 ```
 
-## 为什么是"许愿"
+## 一句话跑一个案例
 
-硬件外包最常见的浪费不在画板，而在"说的和做的不是一件事"：需求口头描述、方案拍脑袋、做完才发现电源不够、封装买不到。许愿板的做法是**先把愿望编译成契约**——`wish.json` 里写清功能块、电源轨、接口、尺寸、成本上限和验收标准，后面每一步都对着这份契约验收。契约过不了的愿望（比如 10 块钱的 5G 主板），Agent 会直接拒绝并给出可行替代，而不是硬做一版废板。
+```bash
+# 依赖：嘉立创EDA 专业版 4.1.70+（实测 4.1.126）、Node 18+、Python 3.10+
+export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"     # 客户端 CLI 路径
+export EASYEDA_SKILL="D:/<你的 skill 目录>/easyeda-eprj3"
+
+python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"   # 许愿 → 出图（约 3 分钟）
+python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"   # 增量改版 + lock 校验
+python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"   # 不可行 → 拒单 + 替代方案
+python agent/matrix.py  --case cases/A                                    # 多模型兼容矩阵
+```
+
+模型 key 从环境变量 `BAOMIAO_API_KEY` 或 `D:/DeepSeekHarness/dsh-home/.credentials.yaml` 读取，**不进仓库**（仓库里只有 `.env.example`）。
+
+## 三个案例的真实结果（2026-12-05 本机实跑）
+
+| 案例 | 许愿 | 结果 | 关键证据 |
+| --- | --- | --- | --- |
+| A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（6 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
+| B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
+| C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
+
+各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
+
+## 多模型兼容矩阵（同一愿望、同一解析器、只换模型）
+
+| 厂商 | 模型（含版本） | 解析 | 首答时延 | tokens |
+| --- | --- | --- | --- | --- |
+| 阿里通义 | `Qwen3.8-Flash (0.52x)` | PASS | 4.1 s | 1,664 |
+| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | PASS | 6.8 s | 1,549 |
+| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | PASS | 2.4 s | 1,383 |
+| DeepSeek | `Deepseek-V4-Pro (3.60x)` | PASS | 7.2 s | 1,960 |
+
+**4/4 通过**，明细与判定标准见 `agent/matrix/matrix.md`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验。
+
+## 为什么是「许愿」
+
+硬件外包最贵的浪费不在画板，而在「说的和做的不是一件事」：需求口头描述、方案拍脑袋，做完才发现电源不够、封装买不到。许愿板把愿望**先编译成契约**——`wish.json` 里写清功能块、频率、尺寸、成本上限、锁定项和验收项，后面每一步都对着这份契约验收。契约过不了的愿望（5 元做 4 层 PD 板），Agent 直接拒绝并给三条可行改写，而不是硬做一版废板。
 
 ## 对齐官方挑战目标
 
-赛事的「许愿式硬件开发」写明了五步，本项目的设计逐条对应：
-
-| 官方挑战目标 | 本项目的做法 |
-| --- | --- |
-| 从一句产品构想出发，拆解功能指标、器件选型、成本与结构约束 | 构想 → `wish.json` 契约（功能块、电源轨、IO、板框、成本上限、验收项） |
-| 端到端生成可编辑的原理图、PCB、BOM 与全套制造文件 | CLI + Source API 生成 `.eprj3`，导出 Gerber / BOM / 坐标 |
-| 用户追加或变更需求后，在原工程上精准完成增量改版 | 契约 diff → 定位受影响子图 → 只重生成相关部分 |
-| 完整保留已锁定的设计约束 | `wish.json` 的 `lock` 清单（板框、安装孔、已定料、最小线宽），改版不得触碰 |
-| 闭环复验电气规则、可制造性与受影响的关键指标 | 每次改动重跑 netcheck / DRC / lint / 工艺规则 / BOM，出前后对照与放行结论 |
-
-`lock` 与增量改版是本次新加的设计，工具链还没实现，属于 W2–W5 的活；README 里不写成"已完成"。
-
-## 三个可运行案例（预期结果）
-
-| 案例 | 许愿内容 | 预期结果 |
+| 官方挑战目标 | 本项目的实现 | 在哪看 |
 | --- | --- | --- |
-| A 呼吸灯 | "USB-C 供电的 555 呼吸灯，能充电" | 生成 .eprj3；ERC/DRC 0 error；Gerber 层齐全 |
-| B 增量改版 | "指示灯换成 0603 封装，加一个轻触按键" | 契约 diff 只重生成相关子图；`lock` 内约束不变；出前后网表与受影响指标对照 |
-| C 负例 | "5G 手机主板，成本 10 元" | 拒绝并给出 3 条可行改写；不生成工程 |
+| 拆解功能指标、器件选型、成本与结构约束 | 自然语言 → `wish.json`（白名单字段 + 范围校验，不合格回传模型重试） | `agent/parse.py`、`agent/contract.py`、`cases/*/contract.json` |
+| 端到端生成可编辑的原理图、PCB、BOM 与制造文件 | 功能块库 → 组合 → 确定性脚本生成 `.eprj3` → 导出 Gerber/BOM | `agent/library.py`、`agent/compose.py`、`cases/A/out/` |
+| 追加/变更需求后做增量改版 | 契约里的 `changes`（set / add_part）只改受影响器件与网络 | `agent/compose.py`、`cases/B/diff.json` |
+| 完整保留已锁定的设计约束 | `lock`（板框/安装孔/引脚映射/器件位置）逐项比对，违规即失败 | `lock` 校验输出在 `cases/B/report.json` |
+| 闭环复验电气规则、可制造性与受影响指标 | 每次改动重跑：网表一致性 → 本地 6 mil DRC → 嘉立创客户端 DRC → 重新导出 | `agent/verify.py`、两份 DRC 原始 JSON |
 
-运行方式（详见各案例目录的 `run.md`）：
+## 架构
 
-```bash
-node skills/easyeda-eprj3/scripts/build.js --design examples/00-smoke/design.json --dir out/00-smoke --report out/build.json
-"D:/lceda-pro/lceda-pro.exe" doctor
-"D:/lceda-pro/lceda-pro.exe" open --path out/00-smoke/ai-resistor-link.eprj3 --headless true
+```
+agent/
+  contract.py   契约字段白名单 + 校验（模型输出不合格就指出哪一条）
+  parse.py      愿望 → 契约（失败回传错误重试一次，成功率可测）
+  library.py    功能块库（6 块，proven / draft / planned 三档可信度）
+  compose.py    可行性判定（拒单） + 契约 → design.json（改频率/改封装/加块）
+  verify.py     生成工程 → 本地 DRC → 客户端 DRC → 导出 → 截图
+  pipeline.py   一条命令跑完案例，产物落在 cases/<id>/
+  matrix.py     同一愿望跑多家模型，出兼容矩阵
+  tools/        编辑器内执行的两段代码：drc.js（嘉立创口径）、export.js（Gerber/BOM）
 ```
 
-## 实测记录（2026-12-05，本机）
+判定与解释分离：**模型只负责把愿望翻成契约**，能不能做、做得对不对，全由规则和检查器说话。这样同一份愿望换模型跑，结论一致。
 
-本仓库的 `examples/00-smoke` 是真的跑出来的，不是示意图：
+## 已知限制（不吹）
 
-| 环节 | 命令/接口 | 结果 |
-| --- | --- | --- |
-| 连通性 | `lceda-pro doctor` | `connected:true`，bridge 4.1.126，版本匹配 |
-| 工程生成 | `build.js --design design.json` | 2 器件 / 6 线段 / 2 过孔；validate 0 error；lint 100；drc 100；netcheck OK |
-| 打开工程 | `open --headless true` | 返回 sessionId，1.06 s |
-| 制造文件 | `pcb_ManufactureData.getGerberFile()` | Gerber 压缩包 13 个文件（GTL/GBL/GTO/GBO/GTS/GBS/GTP/GKO + 2 个钻孔 + 飞针 + 钻孔图），13,254 字节 |
-| BOM | `pcb_ManufactureData.getBomFile('xlsx')` | 6,682 字节，表头 No./Quantity/Comment/Designator/Footprint/Value/Manufacturer Part/Manufacturer |
-
-产物见 `examples/00-smoke/output/`。
+1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
+2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
+3. **GND 铺铜未填充**：`pcb_PrimitivePour.create` + `rebuildCopperRegion()` 能建区域，但填充会压住走线；CLI 没有"重建铜皮"的独立接口，铺铜需在 GUI 里做。当前板 2 条 warning 之一就是 `D006 无铺铜`。
+4. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
+5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
 
 ## 安装与依赖
 
-- 嘉立创EDA专业版客户端 **4.1.70 以上**（本项目实测 4.1.126），内置 CLI 无需额外安装。
-- Node.js 18+（实测 v24.14.1）、Python 3.10+（实测 3.14.5）。
-- 客户端 Skill 包：`easyeda-cli`、`easyeda-eprj3`、`easyeda-format`、`easyeda-schematic-net-fanout`，安装位置见 `docs/setup.md`。
-- 模型：任意 OpenAI 兼容通道（本项目用 DSH 内置的"宝猫 API"通道，一个 key 覆盖 16 个模型），不绑定厂商。
+- 嘉立创EDA 专业版 **4.1.70+**（实测 4.1.126，`lceda-pro doctor` 需 `connected:true`）；CLI 的输出**只能用 Git Bash/WSL 捕获**，PowerShell 拿不到。
+- Node.js 18+（实测 24.14.1）、Python 3.10+（实测 3.14.5）。
+- Skill 包：`easyeda-cli`、`easyeda-eprj3`、`easyeda-format`、`easyeda-schematic-net-fanout`（安装见 `docs/setup.md`）。
+- 模型：任意 OpenAI 兼容通道；本项目用 DSH 内置通道，一个 key 覆盖 16 个模型，不绑定厂商。
+- 网络：`github.com` 直连不通时按 `docs/setup.md` 第 5 节配代理。
 
 ## 目录
 
 ```
-docs/          架构、模型矩阵、环境搭建
-examples/      愿望案例（design.json + run.md + 实测产物）
-skills/        随仓库固定的 skill 版本（保证复现）
+agent/         Agent 本体（判可行、组合、验收、矩阵）
+cases/         A 合规 / B 改版 / C 拒单，各含需求、契约、设计、报告、产物
+examples/      官方练习提示词实跑的 555 呼吸灯工程（含 Gerber/BOM/截图）
+docs/          架构、环境与网络、模型矩阵、演示视频脚本
 ```
 
 ## 目标验收表
 
-| 维度 | 验收标准 | 证据 |
+| 维度 | 验收标准 | 实测证据 |
 | --- | --- | --- |
-| 自动化 | 3 个案例一条命令产出 .eprj3 + Gerber | 运行日志 |
-| 正确性 | netcheck OK、DRC 0 error、BOM 无缺料 | 报告 JSON |
-| 增量改版 | 案例 B 改完，`lock` 内约束逐条不变 | 前后 diff 与 lock 校验输出 |
-| 闭环复验 | 每次改动后自动重跑检查并出放行结论 | 前后两份报告 |
-| 鲁棒性 | 负例 100% 拒绝并给出替代 | 负例测试记录 |
-| 多模型 | ≥ 6 家模型跑同一测试集 | 兼容性矩阵 |
-| 可复现 | 干净机器按 README 跑出同样结果 | 复现记录 |
+| 自动化 | 一个案例一条命令产出 `.eprj3` + Gerber + BOM | `python agent/pipeline.py --case cases/A`，约 3 分钟 |
+| 正确性 | 网表一致、本地 6 mil DRC 0 error、客户端 DRC passed | A：52 pins / 0 error / passed=true；B：53 pins / 0 error / passed=true |
+| 增量改版 | 改完只有目标器件与受影响的网络变化 | B：`C5 4.7uF→10uF` + `TP1(OUT)`，板框未动 |
+| 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |
+| 闭环复验 | 每次改动自动重跑四项检查并留存原始输出 | 每案例 `out/build.log`、`drc-local.json`、`drc-client.json` |
+| 鲁棒性 | 不可行愿望被拒绝并给出替代 | C：4 条理由 + 3 条替代，未生成工程 |
+| 多模型 | ≥3 家厂商同一套样例实测 | 4 家 4/4 通过（见矩阵） |
+| 可复现 | 干净机器按 README 跑出同样结果 | 依赖与命令见 `docs/setup.md` |
 
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
-
-## 实测记录：官方练习提示词（555 呼吸灯板）
-
-`examples/01-blink555/` 是官方练习提示词的真实执行结果，不是示意稿：18 个器件、52 个焊盘、13 个网络，客户端自动布线 13/13 成功，导出 14 个 Gerber 文件与 BOM，网表一致性检查通过。
-
-| 环节 | 结果 |
-| --- | --- |
-| 工程生成 | `blink555.eprj3`，18 器件 / 52 焊盘 |
-| 网表一致性 | `schematic ↔ PCB netlists match (52 pins)` |
-| 客户端原理图 DRC | 0 fatal / 0 error / 0 warn |
-| 自动布线 | 13/13 网络，33.5 秒 |
-| 制造文件 | Gerber 14 文件（22,909 B）、BOM（7,225 B） |
-
-布线后按嘉立创客户端 DRC（规则集 `JLCPCB Capability(Two Layers Board)`）复核 **passed = true**，本地 4 mil 复核 0 error；按本地 6 mil 口径自检 0 error（7 处偏挤已逐条改掉），只剩无铺铜与两个 NC 焊盘两条 warning，如实记在该目录 README。另有两处已知不足：原理图 lint 52/100（短桩+网络标签画法的固有告警）、未做 GND 铺铜。
-
-这条记录的意义：证明「一句话 → 可编辑工程 → 制造文件」的链路在你本机成立，也标出了真实工程量——生成容易，把版图做到可投产是另一回事。

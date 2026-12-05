@@ -1,0 +1,31 @@
+{
+  "wish": "5 元以内做一块 4 层板，带 USB PD 100W 输出，再带一个 3.3V 降压给 MCU。",
+  "model": "Qwen3.8-Flash (0.52x)",
+  "trace": [
+    {
+      "attempt": 1,
+      "latency_s": 12.43,
+      "tokens": 2547,
+      "chars": 198,
+      "ok": true
+    }
+  ],
+  "contract": {
+    "name": "百瓦PD降压板",
+    "summary": "USB PD 100W 输出并降压 3.3V 给 MCU 的 4 层板",
+    "blocks": [
+      "pd-sink",
+      "dc-dc"
+    ],
+    "outputs": [],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 5,
+    "layers": 4,
+    "lock": [],
+    "changes": []
+  }
+}

@@ -1,0 +1,112 @@
+created blink555 at C:\Users\ASUS\AppData\Local\Temp\jlcdemo\blink555\out9
+library: 1 multi-pin part(s) use a self-drawn inline symbol, not the official library — reference the system-library device with "ic": J1
+schematic: 18 parts in 0 blocks across 1 sheet(s), 52 wire segments, 28 power flags, 0 net ports
+library: placing 3 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 18/18 part(s); removed 0 stale footprint(s), moved 18
+  client: placed 28 power flag(s) through the source API
+  client: drew 52 wire chain(s) through the source API
+  client: placed 36/36 designator/name row(s) via updateAttribute
+  client: marked 2 NC pin(s) no-connect
+pcb: 18 footprints · 154 copper segments · 13 vias (routed)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 60,240 touches nothing
+  lint L010: wire endpoint 260,230 touches nothing
+  lint L010: wire endpoint 200,240 touches nothing
+  lint L010: wire endpoint 260,290 touches nothing
+  lint L010: wire endpoint 395,230 touches nothing
+  lint L010: wire endpoint 440,330 touches nothing
+  lint L010: wire endpoint 205,550 touches nothing
+  lint L010: wire endpoint 400,540 touches nothing
+  lint L010: wire endpoint 160,520 touches nothing
+  lint L010: wire endpoint 80,590 touches nothing
+  lint L010: wire endpoint 385,550 touches nothing
+  lint L010: wire endpoint 160,450 touches nothing
+  lint L010: wire endpoint 80,520 touches nothing
+  lint L010: wire endpoint 415,530 touches nothing
+  lint L010: wire endpoint 410,450 touches nothing
+  lint L010: wire endpoint 190,540 touches nothing
+  lint L010: wire endpoint 460,630 touches nothing
+  lint L010: wire endpoint 540,630 touches nothing
+  lint L010: wire endpoint 580,630 touches nothing
+  lint L010: wire endpoint 695,630 touches nothing
+  lint L010: wire endpoint 900,630 touches nothing
+  lint L010: wire endpoint 940,630 touches nothing
+  lint L010: wire endpoint 740,670 touches nothing
+  lint L010: wire endpoint 1020,630 touches nothing
+lint score 52/100 (0 error(s), 24 warning(s))
+  drc D001: track (VBUS) is 6.1 mil from pad J1.A5 (CC1) at [321,426] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBUS) is 6.1 mil from pad J1.B5 (CC2) at [321,426] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 6.8 mil from via (PROG) at [781,506] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 7.3 mil from pad C5.1 (THRS) at [1024,860] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 8.2 mil from pad U2.7 () at [780,663] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 8.2 mil from pad U2.8 (VBUS) at [780,663] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 9.6 mil from track (THRS) at [1187,733] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 9.6 mil from track (THRS) at [1103,766] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 8.6 mil from pad C1.1 (VBUS) at [434,349] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 6.8 mil from pad C4.1 (CTRL) at [1433,359] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 6.5 mil from pad U3.2 (THRS) at [1433,359] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 6.5 mil from pad U3.3 (OUT) at [1433,359] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 7.8 mil from pad U3.4 (VBAT) at [1433,359] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 7.8 mil from pad U3.4 (VBAT) at [1513,345] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 9.2 mil from track (VBAT) at [1459,261] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 9.2 mil from track (VBAT) at [1105,192] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 7.5 mil from pad R5.1 (VBAT) at [1105,192] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 9.2 mil from track (VBAT) at [774,238] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (CTRL) is 6.3 mil from via (GND) at [1372,421] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (THRS) is 7.6 mil from pad C5.2 (GND) at [1087,809] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBAT) is 9.1 mil from pad C4.2 (GND) at [1490,239] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBAT) is 7.5 mil from pad C4.2 (GND) at [1556,338] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 6.6 mil from pad R1.1 (CC1) at [518,471] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 7.5 mil from pad R2.1 (CC2) at [462,650] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (CC1) is 6.1 mil from via (CC2) at [411,525] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (CC2) is 8.8 mil from pad J1.B4A9 (VBUS) at [389,481] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBUS) is 6.1 mil from pad U2.1 (GND) at [818,411] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBUS) is 6.1 mil from pad U2.2 (PROG) at [818,411] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBUS) is 6.1 mil from pad U2.3 (GND) at [818,411] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBUS) is 8.4 mil from pad U2.1 (GND) at [702,444] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBAT) is 8.5 mil from pad C2.2 (GND) at [783,316] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VBAT) is 6.1 mil from pad U2.4 (VBUS) at [928,499] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad J1.B4A9 (VBUS) is 6.2 mil from via (CC2) at [415,463] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad R2.2 (GND) is 7.4 mil from via (CC2) at [610,620] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U3.2 (THRS) is 7.3 mil from via (GND) at [1415,411] — min 10
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D006: no copper pour on the board (expected a ground plane)
+      fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+drc score 0/100 (35 error(s), 1 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (52 pins)
+build finished with 35 DRC error(s) — fix the design rules or pass --allow-drc

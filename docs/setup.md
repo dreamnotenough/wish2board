@@ -59,3 +59,27 @@ HTTPS_PROXY=http://127.0.0.1:7897 GIT_TERMINAL_PROMPT=0 git push -u origin main
 
 `git config` 写在 `.git/config`（仓库本地），换机器/换网络不受影响。不要用 `--global`，否则离开这个网络后所有仓库都会绕代理。
 
+
+## 6. 把工程放进你的嘉立创账号
+
+CLI 侧**没有**创建/上传「账号云工程」的接口（`SYS_Project`、`EDA_Project`、`SYS_Cloud` 查询均失败，`dmt_Project.getAllProjectsUuid()` 在 CLI 会话里返回 0），所以这一步必须靠 GUI。三条路按可行性排序：
+
+1. **客户端内另存（推荐）**：
+   ```bash
+   "D:/lceda-pro/lceda-pro.exe" open --path F:/嘉立创比赛/wish2board/cases/A/out/wishboard-A.eprj3
+   ```
+   客户端弹出工程后：文件 → 另存为 → 选择「云端/账号工程」→ 起名保存。之后在「所有工程」里就能看到，能继续手工改、也能直接下单。
+2. **网页端导入**：登录嘉立创EDA → 工作区 → 导入 → 选择本地 `.eprj3`，相当于在云端新建一份。
+3. **拷进账号同步目录**：`sys_FileSystem.getProjectsPaths()` 返回本地工程根，把 `.eprj3` 放进去后重开客户端，会出现在本地工程列表（仍是本地工程，不自动上云）。
+
+注意：CLI 会话通常是**半离线**（`mode query` 报 `HALF_OFFLINE`），客户端标题栏可能显示「全在线」——两者不是同一处状态，判断登录态要看 GUI，不要拿 CLI 的 mode 当账号状态。
+
+## 7. 跑 Agent 需要的环境变量
+
+```bash
+export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"      # 生成工程时解析系统库器件要用
+export EASYEDA_SKILL="D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
+export BAOMIAO_API_KEY="..."                            # 或写进 DSH 的 .credentials.yaml，仓库不存明文
+```
+
+`agent/verify.py` 会依次调用 skill 的 `build.js`（生成）、`drc.js`（本地 6 mil）、`eda.js run`（客户端 DRC + 导出）、`eda.js screenshot`（截图）。任何一步失败都会把原始输出留在 `cases/<id>/out/`。

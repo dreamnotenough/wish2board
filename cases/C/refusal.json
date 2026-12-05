@@ -1,0 +1,46 @@
+{
+  "status": "refused",
+  "reasons": [
+    {
+      "code": "NOT_IMPLEMENTED",
+      "detail": "['pd-sink', 'dc-dc'] 在库里只是登记（planned），没有生成能力"
+    },
+    {
+      "code": "INCOMPLETE_CHAIN",
+      "detail": "缺少完成链路所必需的块：['led-driver', 'li-charger', 'timer-555', 'usb-c-sink']"
+    },
+    {
+      "code": "LAYERS",
+      "detail": "v1 只出 2 层板，收到 4 层"
+    },
+    {
+      "code": "BUDGET",
+      "detail": "整板打样+器件约需 12 元起，收到 5 元"
+    }
+  ],
+  "alternatives": [
+    "去掉 USB PD / 降压这类需要协议控制器与电感的部分，只做「Type-C 取电 + 充电 + 555 定时 + LED」这条已验证链路",
+    "改成 2 层板：这块板最复杂只到 555 定时，2 层足够，打样也便宜一半以上",
+    "把预算放到 15 元（5 元打样档 + 18 个器件），其余需求不变"
+  ],
+  "contract": {
+    "name": "百瓦PD降压板",
+    "summary": "USB PD 100W 输出并降压 3.3V 给 MCU 的 4 层板",
+    "blocks": [
+      "pd-sink",
+      "dc-dc"
+    ],
+    "outputs": [],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 5,
+    "layers": 4,
+    "lock": [],
+    "changes": []
+  },
+  "model": "Qwen3.8-Flash (0.52x)",
+  "sec": 12.4
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "model": "Qwen3.8-Flash (0.52x)",
+    "vendor": "阿里通义（DashScope 兼容口）",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 4.1,
+    "tokens": 1664,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 4.1
+  },
+  {
+    "model": "GLM-5.3-Flash (0.32x)",
+    "vendor": "智谱 GLM",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 6.8,
+    "tokens": 1549,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 6.8
+  },
+  {
+    "model": "Kimi-K2.7 (2.60x)",
+    "vendor": "月之暗面 Kimi",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 2.39,
+    "tokens": 1383,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 2.4
+  },
+  {
+    "model": "Deepseek-V4-Pro (3.60x)",
+    "vendor": "DeepSeek",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 7.2,
+    "tokens": 1960,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 7.2
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "diff": {
+    "board_before": [
+      2150,
+      1250
+    ],
+    "board_after": [
+      2150,
+      1250
+    ],
+    "parts_added": [],
+    "parts_removed": [],
+    "nets_after": 14,
+    "changes": []
+  },
+  "lock": {
+    "ok": true,
+    "checked": [],
+    "errors": []
+  }
+}

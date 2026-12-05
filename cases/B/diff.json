@@ -1,0 +1,53 @@
+{
+  "diff": {
+    "board_before": [
+      2150,
+      1250
+    ],
+    "board_after": [
+      2150,
+      1250
+    ],
+    "parts_added": [
+      "TP1"
+    ],
+    "parts_removed": [],
+    "nets_after": 14,
+    "changes": [
+      {
+        "op": "set",
+        "target": "C5",
+        "field": "value",
+        "from": "4.7uF",
+        "to": "10uF"
+      },
+      {
+        "op": "add_part",
+        "id": "TP1",
+        "net": "OUT",
+        "pcb": [
+          1532.5,
+          530.09,
+          0
+        ],
+        "sch": [
+          900,
+          700,
+          0
+        ]
+      }
+    ]
+  },
+  "lock": {
+    "ok": true,
+    "checked": [
+      "board_outline",
+      "mount_holes",
+      "part_placement"
+    ],
+    "errors": [],
+    "notes": [
+      "本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）"
+    ]
+  }
+}

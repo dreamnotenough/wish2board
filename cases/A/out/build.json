@@ -1,0 +1,590 @@
+{
+  "dir": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
+  "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
+  "name": "锂电呼吸灯",
+  "schematic": {
+    "parts": 18,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 52,
+    "flags": 28,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 18,
+    "mode": "routed",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 154,
+    "vias": 13,
+    "board": {
+      "width": 2150,
+      "height": 1250
+    },
+    "rats": 0
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "USB_C",
+      "value": "USB-C 16P",
+      "footprint": "FP_USB-C_SMD-TYPE-C-31-M-12_1_PWR",
+      "lcsc": null
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "U2",
+      "device": "TP4056",
+      "value": "TP4056",
+      "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+      "lcsc": null
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "2k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "J2",
+      "device": "BAT",
+      "value": "BAT 2P",
+      "footprint": "FP_HDR-2.54-2P",
+      "lcsc": null
+    },
+    {
+      "ref": "U3",
+      "device": "NE555",
+      "value": "NE555",
+      "footprint": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "lcsc": null
+    },
+    {
+      "ref": "R5",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R6",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C5",
+      "device": null,
+      "value": "4.7uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C4",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R7",
+      "device": null,
+      "value": "47k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C6",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "Q1",
+      "device": "2N7002",
+      "value": "2N7002",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "lcsc": null
+    },
+    {
+      "ref": "R8",
+      "device": null,
+      "value": "220R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "D3",
+      "device": null,
+      "value": "LED-R",
+      "footprint": "LED0603",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 84882,
+  "generatedAt": "2026-12-05T02:21:54.749Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 47,
+          "pins": 82,
+          "nets": 13,
+          "unconnected": 2
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 54,
+          "nets": 13
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 52,
+        "nets": 13,
+        "parts": 18
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 54
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 52,
+          "nets": 13,
+          "parts": 18
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 54
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 1
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 1
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\sch\\Schematic1\\P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 60,240 touches nothing",
+            "at": "60,240"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 260,230 touches nothing",
+            "at": "260,230"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,240 touches nothing",
+            "at": "200,240"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 260,290 touches nothing",
+            "at": "260,290"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 395,230 touches nothing",
+            "at": "395,230"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 440,330 touches nothing",
+            "at": "440,330"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 205,550 touches nothing",
+            "at": "205,550"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,540 touches nothing",
+            "at": "400,540"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 160,520 touches nothing",
+            "at": "160,520"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 80,590 touches nothing",
+            "at": "80,590"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 385,550 touches nothing",
+            "at": "385,550"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 160,450 touches nothing",
+            "at": "160,450"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 80,520 touches nothing",
+            "at": "80,520"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 415,530 touches nothing",
+            "at": "415,530"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 410,450 touches nothing",
+            "at": "410,450"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 190,540 touches nothing",
+            "at": "190,540"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 460,630 touches nothing",
+            "at": "460,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 540,630 touches nothing",
+            "at": "540,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 580,630 touches nothing",
+            "at": "580,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 695,630 touches nothing",
+            "at": "695,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 900,630 touches nothing",
+            "at": "900,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 940,630 touches nothing",
+            "at": "940,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 740,670 touches nothing",
+            "at": "740,670"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1020,630 touches nothing",
+            "at": "1020,630"
+          }
+        ],
+        "score": 52,
+        "counts": {
+          "parts": 18,
+          "wires": 52
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 60,240 touches nothing",
+        "at": "60,240"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 260,230 touches nothing",
+        "at": "260,230"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,240 touches nothing",
+        "at": "200,240"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 260,290 touches nothing",
+        "at": "260,290"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 395,230 touches nothing",
+        "at": "395,230"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 440,330 touches nothing",
+        "at": "440,330"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 205,550 touches nothing",
+        "at": "205,550"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,540 touches nothing",
+        "at": "400,540"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 160,520 touches nothing",
+        "at": "160,520"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 80,590 touches nothing",
+        "at": "80,590"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 385,550 touches nothing",
+        "at": "385,550"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 160,450 touches nothing",
+        "at": "160,450"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 80,520 touches nothing",
+        "at": "80,520"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 415,530 touches nothing",
+        "at": "415,530"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 410,450 touches nothing",
+        "at": "410,450"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 190,540 touches nothing",
+        "at": "190,540"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 460,630 touches nothing",
+        "at": "460,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 540,630 touches nothing",
+        "at": "540,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 580,630 touches nothing",
+        "at": "580,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 695,630 touches nothing",
+        "at": "695,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 900,630 touches nothing",
+        "at": "900,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 940,630 touches nothing",
+        "at": "940,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 740,670 touches nothing",
+        "at": "740,670"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1020,630 touches nothing",
+        "at": "1020,630"
+      }
+    ],
+    "errors": 0,
+    "warnings": 24,
+    "score": 52
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [
+      {
+        "code": "D006",
+        "level": "warn",
+        "msg": "no copper pour on the board (expected a ground plane)",
+        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+      }
+    ],
+    "errors": 0,
+    "warnings": 1,
+    "score": 96,
+    "counts": {
+      "pads": 54,
+      "tracks": 154,
+      "vias": 13,
+      "pours": 0
+    }
+  }
+}

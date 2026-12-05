@@ -1,0 +1,72 @@
+{
+  "name": "呼吸灯改版",
+  "owner_uuid": "55fc11c25eeaa2ff49fa3a0eaa7beaf4",
+  "creator_uuid": "55fc11c25eeaa2ff49fa3a0eaa7beaf4",
+  "created_at": "2026-12-05 10:27:58",
+  "updated_at": "2026-12-05 10:27:59",
+  "modifier_uuid": "55fc11c25eeaa2ff49fa3a0eaa7beaf4",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "6fdfa9796de15d86": {
+        "uuid": "6fdfa9796de15d86",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "7587325b5a40bee1": {
+        "uuid": "7587325b5a40bee1",
+        "name": "Schematic1",
+        "board": "6fdfa9796de15d86",
+        "source": "",
+        "version": "1796437730943",
+        "updateTime": 1796437730943
+      }
+    },
+    "sheets": {
+      "9a3f8a74416480b5": {
+        "uuid": "9a3f8a74416480b5",
+        "title": "P1",
+        "schematic_uuid": "7587325b5a40bee1",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796437730943",
+        "updateTime": 1796437730943
+      }
+    },
+    "pcbs": {
+      "55ba06b561a773c3": {
+        "uuid": "55ba06b561a773c3",
+        "title": "PCB1",
+        "board": "6fdfa9796de15d86",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796437724876",
+        "updateTime": 1796437724876
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "55fc11c25eeaa2ff49fa3a0eaa7beaf4"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
