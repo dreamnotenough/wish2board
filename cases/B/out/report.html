@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>WishBoard 体检报告 · 案例 B</title><style>
+:root { --navy:#17456E; --blue:#1B5A8C; --line:#E3E8EF; --ink:#1F2937; --mute:#6B7280; }
+* { box-sizing:border-box; }
+body { margin:0; padding:40px 48px 64px; font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+       color:var(--ink); background:#fff; max-width:980px; }
+h1 { font-size:26px; margin:0 0 6px; color:var(--navy); letter-spacing:.5px; }
+.sub { color:var(--mute); font-size:13px; margin-bottom:22px; }
+h2 { font-size:15px; margin:34px 0 10px; color:var(--navy); padding-bottom:6px; border-bottom:2px solid var(--line);
+     break-after:avoid; page-break-after:avoid; }
+table { width:100%; border-collapse:collapse; margin:8px 0 4px; }
+th { background:var(--navy); color:#fff; font-weight:600; text-align:left; padding:8px 10px; font-size:12.5px; }
+td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px; }
+tr:nth-child(even) td { background:#FAFBFC; }
+.badge { display:inline-block; padding:2px 9px; border-radius:10px; font-size:12px; font-weight:600; }
+.ok { background:#E7F5EC; color:#1E7B45; }
+.warn { background:#FDF3E3; color:#9A6209; }
+.bad { background:#FBEAEA; color:#A32020; }
+.cards { display:flex; gap:12px; margin:14px 0 6px; flex-wrap:wrap; }
+.card { flex:1 1 200px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+.card .k { color:var(--mute); font-size:12px; }
+.card .v { font-size:19px; font-weight:700; margin-top:2px; }
+.mono { font-family:Consolas,"Courier New",monospace; font-size:12.5px; }
+.muted { color:var(--mute); }
+.grid { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; break-inside:avoid; page-break-inside:avoid; }
+.grid figure { margin:0; flex:1 1 440px; }
+.grid img { width:100%; border:1px solid var(--line); border-radius:6px; }
+figcaption { color:var(--mute); font-size:12px; margin-top:6px; }
+pre { background:#F5F7FA; border:1px solid var(--line); border-radius:6px; padding:12px 14px;
+      font-family:Consolas,"Courier New",monospace; font-size:12.5px; overflow:auto; }
+.foot { margin-top:36px; color:var(--mute); font-size:12px; border-top:1px solid var(--line); padding-top:10px; }
+</style></head><body>
+<h1>WishBoard 体检报告 · 案例 B</h1>
+<div class="sub">项目 呼吸灯改版　·　模型 <span class="mono">Qwen3.8-Flash (0.52x)</span>
+　·　状态 <span class="badge ok">生成通过</span></div>
+
+<h2>一句话结论</h2>
+<p>三道闸门全部通过，已导出可直接下单的制造文件。</p>
+
+<h2>闸门</h2>
+<table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
+<th style="width:48%">明细</th><th>耗时</th></tr><tr><td>生成工程<br><span class='muted'>netcheck / lint / drc / validate</span></td><td><span class="badge ok">通过</span></td><td><span class="mono">netcheck</span>: OK — schematic ↔ PCB netlists match (53 pins)<br><span class="mono">lint</span>: 50<br><span class="mono">drc</span>: 96<br><span class="mono">validate</span>: 0 errors, 0 warnings</td><td class='mono'>89.7 s</td></tr><tr><td>本地 DRC（6 mil）<br><span class='muted'>规则引擎逐条复核</span></td><td><span class="badge ok">通过</span></td><td>0 error / 2 warning<br>评分 <span class="mono">94/100</span></td><td class='mono'>0.2 s</td></tr><tr><td>客户端 DRC<br><span class='muted'>嘉立创工艺规则集</span></td><td><span class="badge ok">通过</span></td><td>规则集 <span class="mono">JLCPCB Capability(Two Layers Board)</span></td><td class='mono'>26.3 s</td></tr><tr><td>导出制造文件<br><span class='muted'>Gerber / BOM</span></td><td><span class="badge ok">通过</span></td><td>wishboard-B_gerber.zip · 22.7 KB<br>wishboard-B_bom.xlsx · 7.1 KB</td><td class='mono'>23.6 s</td></tr></table>
+
+<h2>愿望解析</h2>
+<table><tr><th style="width:24%">字段</th><th>值</th></tr><tr><td>项目名</td><td class='mono'>呼吸灯改版</td></tr><tr><td>一句话</td><td class='mono'>0.5Hz呼吸并加定时器输出测试点</td></tr><tr><td>功能块</td><td class='mono'>[&#x27;usb-c-sink&#x27;, &#x27;li-charger&#x27;, &#x27;timer-555&#x27;, &#x27;led-driver&#x27;, &#x27;test-point&#x27;]</td></tr><tr><td>频率 Hz</td><td class='mono'>0.5</td></tr><tr><td>板框上限 mm</td><td class='mono'>[60, 40]</td></tr><tr><td>预算 元</td><td class='mono'>15</td></tr><tr><td>层数</td><td class='mono'>2</td></tr><tr><td>锁定项</td><td class='mono'>[&#x27;board_outline&#x27;, &#x27;mount_holes&#x27;, &#x27;part_placement&#x27;]</td></tr></table>
+<p class="muted">解析耗时 <span class="mono">22.1 s</span>，
+消耗 <span class="mono">3608</span> tokens，尝试 <span class="mono">1</span> 次。</p>
+
+<h2>改版差异</h2>
+<table><tr><th style='width:14%'>动作</th><th style='width:22%'>对象</th><th style='width:34%'>变化</th><th>位置 / 网络</th></tr><tr><td>改字段</td><td class='mono'>C5.value</td><td class='mono'>4.7uF → 10uF</td><td>—</td></tr><tr><td>新增器件</td><td class='mono'>TP1</td><td class='mono'>OUT</td><td class='mono'>[1532.5, 530.09, 0]</td></tr></table>
+
+<h2>锁定项校验</h2>
+<p><span class="badge ok">锁定项没有被破坏</span> <span class='muted'>校验项：board_outline、mount_holes、part_placement</span></p>
+
+<h2>检查明细</h2>
+<table><tr><th style='width:9%'>规则</th><th style='width:9%'>级别</th><th style='width:46%'>现象</th><th>建议</th></tr><tr><td class='mono'>D006</td><td><span class='badge warn'>warn</span></td><td>no copper pour on the board (expected a ground plane)</td><td class='muted'>add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required</td></tr><tr><td class='mono'>D007</td><td><span class='badge warn'>warn</span></td><td>2 pad(s) have no net: U2.6 U2.7</td><td class='muted'>re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry</td></tr></table>
+
+<h2>产物</h2>
+<div class="grid">
+  <figure><img src="shots/sch/P1.png" alt="原理图"></figure>
+  <figure><img src="shots/pcb/pcb.png" alt="PCB"></figure>
+</div>
+<p class="muted">完整文件在 <span class="mono">cases/B/out/</span>：
+工程 <span class="mono">*.eprj3</span>、<span class="mono">manufacture/</span>（Gerber、BOM）、
+<span class="mono">build.json</span> / <span class="mono">drc-local.json</span> / <span class="mono">drc-client.json</span> / <span class="mono">export.json</span>。</p>
+
+<h2>复现</h2>
+<pre>python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"</pre>
+
+<div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 report.json 自动生成；
+数字与 cases/B/report.json 一致，没有人工修改。</div>
+</body></html>

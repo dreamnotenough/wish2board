@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>WishBoard 体检报告 · 案例 C（拒单）</title><style>
+:root { --navy:#17456E; --blue:#1B5A8C; --line:#E3E8EF; --ink:#1F2937; --mute:#6B7280; }
+* { box-sizing:border-box; }
+body { margin:0; padding:40px 48px 64px; font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+       color:var(--ink); background:#fff; max-width:980px; }
+h1 { font-size:26px; margin:0 0 6px; color:var(--navy); letter-spacing:.5px; }
+.sub { color:var(--mute); font-size:13px; margin-bottom:22px; }
+h2 { font-size:15px; margin:34px 0 10px; color:var(--navy); padding-bottom:6px; border-bottom:2px solid var(--line);
+     break-after:avoid; page-break-after:avoid; }
+table { width:100%; border-collapse:collapse; margin:8px 0 4px; }
+th { background:var(--navy); color:#fff; font-weight:600; text-align:left; padding:8px 10px; font-size:12.5px; }
+td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px; }
+tr:nth-child(even) td { background:#FAFBFC; }
+.badge { display:inline-block; padding:2px 9px; border-radius:10px; font-size:12px; font-weight:600; }
+.ok { background:#E7F5EC; color:#1E7B45; }
+.warn { background:#FDF3E3; color:#9A6209; }
+.bad { background:#FBEAEA; color:#A32020; }
+.cards { display:flex; gap:12px; margin:14px 0 6px; flex-wrap:wrap; }
+.card { flex:1 1 200px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+.card .k { color:var(--mute); font-size:12px; }
+.card .v { font-size:19px; font-weight:700; margin-top:2px; }
+.mono { font-family:Consolas,"Courier New",monospace; font-size:12.5px; }
+.muted { color:var(--mute); }
+.grid { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; break-inside:avoid; page-break-inside:avoid; }
+.grid figure { margin:0; flex:1 1 440px; }
+.grid img { width:100%; border:1px solid var(--line); border-radius:6px; }
+figcaption { color:var(--mute); font-size:12px; margin-top:6px; }
+pre { background:#F5F7FA; border:1px solid var(--line); border-radius:6px; padding:12px 14px;
+      font-family:Consolas,"Courier New",monospace; font-size:12.5px; overflow:auto; }
+.foot { margin-top:36px; color:var(--mute); font-size:12px; border-top:1px solid var(--line); padding-top:10px; }
+</style></head><body>
+<h1>WishBoard 体检报告 · 案例 C</h1>
+<div class="sub">项目 百瓦PD降压板　·　模型 <span class="mono">Qwen3.8-Flash (0.52x)</span>
+　·　状态 <span class="badge bad">拒单</span></div>
+
+<h2>一句话结论</h2>
+<p>这个愿望没有生成工程：它超出了当前能力边界（2 层、已验证的四块链路、12 元起）。
+判定在 <span class="mono">12.4 s</span> 内完成，没有画一块注定打不了的板。</p>
+
+<h2>为什么拒</h2>
+<table><tr><th style='width:22%'>规则</th><th>判据</th></tr><tr><td class='mono'>NOT_IMPLEMENTED</td><td>[&#x27;pd-sink&#x27;, &#x27;dc-dc&#x27;] 在库里只是登记（planned），没有生成能力</td></tr><tr><td class='mono'>INCOMPLETE_CHAIN</td><td>缺少完成链路所必需的块：[&#x27;led-driver&#x27;, &#x27;li-charger&#x27;, &#x27;timer-555&#x27;, &#x27;usb-c-sink&#x27;]</td></tr><tr><td class='mono'>LAYERS</td><td>v1 只出 2 层板，收到 4 层</td></tr><tr><td class='mono'>BUDGET</td><td>整板打样+器件约需 12 元起，收到 5 元</td></tr></table>
+
+<h2>还想要的话，三选一</h2>
+<ol><li>去掉 USB PD / 降压这类需要协议控制器与电感的部分，只做「Type-C 取电 + 充电 + 555 定时 + LED」这条已验证链路</li><li>改成 2 层板：这块板最复杂只到 555 定时，2 层足够，打样也便宜一半以上</li><li>把预算放到 15 元（5 元打样档 + 18 个器件），其余需求不变</li></ol>
+
+<h2>愿望解析</h2>
+<table><tr><th style="width:24%">字段</th><th>值</th></tr><tr><td>项目名</td><td class='mono'>百瓦PD降压板</td></tr><tr><td>一句话</td><td class='mono'>USB PD 100W 输出并降压 3.3V 给 MCU 的 4 层板</td></tr><tr><td>功能块</td><td class='mono'>[&#x27;pd-sink&#x27;, &#x27;dc-dc&#x27;]</td></tr><tr><td>频率 Hz</td><td class='mono'>1.0</td></tr><tr><td>板框上限 mm</td><td class='mono'>[60, 40]</td></tr><tr><td>预算 元</td><td class='mono'>5</td></tr><tr><td>层数</td><td class='mono'>4</td></tr><tr><td>锁定项</td><td class='mono'>[]</td></tr></table>
+
+<h2>复现</h2>
+<pre>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</pre>
+
+<div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 cases/C/refusal.json 自动生成，
+数字与原始记录一致。</div>
+</body></html>

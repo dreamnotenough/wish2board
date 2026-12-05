@@ -28,6 +28,7 @@ from pathlib import Path
 
 import compose
 import parse
+import report_html
 import verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,7 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
                    "alternatives": feasible["alternatives"], "contract": contract,
                    "model": model, "sec": round(time.time() - t0, 1)}
         dump(dst / "refusal.json", refusal)
+        report_html.build_html(dst)
         return refusal
 
     built = compose.compose(contract)
@@ -80,6 +82,7 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     report["parse_trace"] = trace
     report["sec"] = round(time.time() - t0, 1)
     dump(case_dir / "report.json", report)
+    report_html.build_html(dst)
     return report
 
 
