@@ -54,6 +54,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | --- | --- |
 | ![](docs/images/case-B-schematic.png) | ![](docs/images/case-B-pcb.png) |
 
+每个案例还会自动生成一份**可离线打开的体检报告**：`cases/A/out/report.html`、`cases/B/out/report.html`、`cases/C/out/report.html`。内容是闸门状态、愿望解析、改版差异、锁定项校验、检查明细、原理图与 PCB 截图、复现命令，数字与 `report.json` 一一对应，可以直接发给评审或在浏览器里打印成 PDF。
+
 ## 三个案例的真实结果（2026-12-05 本机实跑）
 
 | 案例 | 许愿 | 结果 | 关键证据 |
