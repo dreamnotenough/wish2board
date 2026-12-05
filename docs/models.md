@@ -30,13 +30,17 @@
 
 | 厂商 | 模型（含版本） | 首答时延 | tokens | 结论 |
 | --- | --- | --- | --- | --- |
-| 阿里通义 | `Qwen3.8-Flash (0.52x)` | 4.1 s | 1,664 | PASS |
-| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | 6.8 s | 1,549 | PASS |
-| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | 2.4 s | 1,383 | PASS |
-| DeepSeek | `Deepseek-V4-Pro (3.60x)` | 7.2 s | 1,960 | PASS |
+| 阿里通义 | `Qwen3.8-Flash (0.52x)` | 4.4 s | 1,632 | PASS |
+| 阿里通义 | `Qwen3.8-Max (4.80x)` | 11.5 s | 1,690 | PASS |
+| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | 4.9 s | 1,411 | PASS |
+| 智谱 GLM | `GLM-5.3 (3.20x)` | 5.5 s | 1,552 | PASS |
+| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | 2.8 s | 1,382 | PASS |
+| DeepSeek | `Deepseek-V4-Pro (3.60x)` | 7.7 s | 1,914 | PASS |
+| MiniMax | `MiniMax-M3 (1.84x)` | 2.3 s | 1,497 | PASS |
+| 小米 Mimo | `Mimo-V2.6-Pro (1.20x)` | 8.0 s | 1,343 | PASS |
+| Prime | `Prime-Sol (2.00x)` | 4.0 s | 1,345 | PASS |
 
-判定不是让模型自评，而是它输出的契约必须过 `agent/contract.py` 的字段与取值校验。原始记录：`agent/matrix/matrix.{csv,json,md}`。
-运行：`python agent/matrix.py --case cases/A`。
+9 个模型 / 7 家厂商 9/9 通过。
 
 **一个坑**：本通道的模型 id 必须带倍率后缀（如 `Qwen3.8-Flash (0.52x)`），去掉后缀会返回 `503 无可用路由`。
 

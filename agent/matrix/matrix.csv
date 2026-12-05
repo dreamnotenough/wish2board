@@ -1,5 +1,10 @@
 ﻿model,vendor,case,ok,errors,latency_s,tokens,blocks,sec
-Qwen3.8-Flash (0.52x),阿里通义（DashScope 兼容口）,A,True,,4.1,1664,"usb-c-sink,li-charger,timer-555,led-driver",4.1
-GLM-5.3-Flash (0.32x),智谱 GLM,A,True,,6.8,1549,"usb-c-sink,li-charger,timer-555,led-driver",6.8
-Kimi-K2.7 (2.60x),月之暗面 Kimi,A,True,,2.39,1383,"usb-c-sink,li-charger,timer-555,led-driver",2.4
-Deepseek-V4-Pro (3.60x),DeepSeek,A,True,,7.2,1960,"usb-c-sink,li-charger,timer-555,led-driver",7.2
+Qwen3.8-Flash (0.52x),阿里通义（DashScope 兼容口）,A,True,,4.44,1632,"usb-c-sink,li-charger,timer-555,led-driver",4.4
+Qwen3.8-Max (4.80x),阿里通义（DashScope 兼容口）,A,True,,11.49,1690,"usb-c-sink,li-charger,timer-555,led-driver",11.5
+GLM-5.3-Flash (0.32x),智谱 GLM,A,True,,4.9,1411,"usb-c-sink,li-charger,timer-555,led-driver",4.9
+GLM-5.3 (3.20x),智谱 GLM,A,True,,5.45,1552,"usb-c-sink,li-charger,timer-555,led-driver",5.5
+Kimi-K2.7 (2.60x),月之暗面 Kimi,A,True,,2.82,1382,"usb-c-sink,li-charger,timer-555,led-driver",2.8
+Deepseek-V4-Pro (3.60x),DeepSeek,A,True,,7.7,1914,"usb-c-sink,li-charger,timer-555,led-driver",7.7
+MiniMax-M3 (1.84x),MiniMax,A,True,,2.32,1497,"usb-c-sink,li-charger,timer-555,led-driver",2.3
+Mimo-V2.6-Pro (1.20x),小米 Mimo,A,True,,8.03,1343,"usb-c-sink,li-charger,timer-555,led-driver",8.0
+Prime-Sol (2.00x),Prime,A,True,,3.99,1345,"usb-c-sink,li-charger,timer-555,led-driver",4.0

@@ -24,9 +24,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 VENDORS = {
     "Qwen3.8-Flash (0.52x)": "阿里通义（DashScope 兼容口）",
+    "Qwen3.8-Max (4.80x)": "阿里通义（DashScope 兼容口）",
     "GLM-5.3-Flash (0.32x)": "智谱 GLM",
+    "GLM-5.3 (3.20x)": "智谱 GLM",
     "Kimi-K2.7 (2.60x)": "月之暗面 Kimi",
     "Deepseek-V4-Pro (3.60x)": "DeepSeek",
+    "MiniMax-M3 (1.84x)": "MiniMax",
+    "Mimo-V2.6-Pro (1.20x)": "小米 Mimo",
+    "Prime-Sol (2.00x)": "Prime",
 }
 
 

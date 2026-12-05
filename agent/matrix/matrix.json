@@ -5,10 +5,21 @@
     "case": "A",
     "ok": true,
     "errors": "",
-    "latency_s": 4.1,
-    "tokens": 1664,
+    "latency_s": 4.44,
+    "tokens": 1632,
     "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
-    "sec": 4.1
+    "sec": 4.4
+  },
+  {
+    "model": "Qwen3.8-Max (4.80x)",
+    "vendor": "阿里通义（DashScope 兼容口）",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 11.49,
+    "tokens": 1690,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 11.5
   },
   {
     "model": "GLM-5.3-Flash (0.32x)",
@@ -16,10 +27,21 @@
     "case": "A",
     "ok": true,
     "errors": "",
-    "latency_s": 6.8,
-    "tokens": 1549,
+    "latency_s": 4.9,
+    "tokens": 1411,
     "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
-    "sec": 6.8
+    "sec": 4.9
+  },
+  {
+    "model": "GLM-5.3 (3.20x)",
+    "vendor": "智谱 GLM",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 5.45,
+    "tokens": 1552,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 5.5
   },
   {
     "model": "Kimi-K2.7 (2.60x)",
@@ -27,10 +49,10 @@
     "case": "A",
     "ok": true,
     "errors": "",
-    "latency_s": 2.39,
-    "tokens": 1383,
+    "latency_s": 2.82,
+    "tokens": 1382,
     "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
-    "sec": 2.4
+    "sec": 2.8
   },
   {
     "model": "Deepseek-V4-Pro (3.60x)",
@@ -38,9 +60,42 @@
     "case": "A",
     "ok": true,
     "errors": "",
-    "latency_s": 7.2,
-    "tokens": 1960,
+    "latency_s": 7.7,
+    "tokens": 1914,
     "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
-    "sec": 7.2
+    "sec": 7.7
+  },
+  {
+    "model": "MiniMax-M3 (1.84x)",
+    "vendor": "MiniMax",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 2.32,
+    "tokens": 1497,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 2.3
+  },
+  {
+    "model": "Mimo-V2.6-Pro (1.20x)",
+    "vendor": "小米 Mimo",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 8.03,
+    "tokens": 1343,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 8.0
+  },
+  {
+    "model": "Prime-Sol (2.00x)",
+    "vendor": "Prime",
+    "case": "A",
+    "ok": true,
+    "errors": "",
+    "latency_s": 3.99,
+    "tokens": 1345,
+    "blocks": "usb-c-sink,li-charger,timer-555,led-driver",
+    "sec": 4.0
   }
 ]

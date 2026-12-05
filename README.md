@@ -40,12 +40,17 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 | 厂商 | 模型（含版本） | 解析 | 首答时延 | tokens |
 | --- | --- | --- | --- | --- |
-| 阿里通义 | `Qwen3.8-Flash (0.52x)` | PASS | 4.1 s | 1,664 |
-| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | PASS | 6.8 s | 1,549 |
-| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | PASS | 2.4 s | 1,383 |
-| DeepSeek | `Deepseek-V4-Pro (3.60x)` | PASS | 7.2 s | 1,960 |
+| 阿里通义 | `Qwen3.8-Flash (0.52x)` | PASS | 4.4 s | 1,632 |
+| 阿里通义 | `Qwen3.8-Max (4.80x)` | PASS | 11.5 s | 1,690 |
+| 智谱 GLM | `GLM-5.3-Flash (0.32x)` | PASS | 4.9 s | 1,411 |
+| 智谱 GLM | `GLM-5.3 (3.20x)` | PASS | 5.5 s | 1,552 |
+| 月之暗面 Kimi | `Kimi-K2.7 (2.60x)` | PASS | 2.8 s | 1,382 |
+| DeepSeek | `Deepseek-V4-Pro (3.60x)` | PASS | 7.7 s | 1,914 |
+| MiniMax | `MiniMax-M3 (1.84x)` | PASS | 2.3 s | 1,497 |
+| 小米 Mimo | `Mimo-V2.6-Pro (1.20x)` | PASS | 8.0 s | 1,343 |
+| Prime | `Prime-Sol (2.00x)` | PASS | 4.0 s | 1,345 |
 
-**4/4 通过**，明细与判定标准见 `agent/matrix/matrix.md`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验。
+**9 个模型 / 7 家厂商全部通过**（阿里 2、智谱 2、月之暗面、DeepSeek、MiniMax、小米、Prime），明细见 `agent/matrix/matrix.md`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验——同一愿望、同一校验、只换模型。
 
 ## 为什么是「许愿」
 
