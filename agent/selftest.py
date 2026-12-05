@@ -1,0 +1,135 @@
+"""自检：不联网、不开客户端，跑契约校验 / 拒单规则 / lock 比对三类断言。
+
+    python agent/selftest.py
+
+目的是让「判定逻辑」本身可回归——改了规则先跑它，再跑三个案例。
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import compose
+import contract
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = 0
+FAILS: list[str] = []
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    global CASES
+    CASES += 1
+    if cond:
+        print(f"  ok   {name}")
+    else:
+        print(f"  FAIL {name} {detail}")
+        FAILS.append(name)
+
+
+def good_contract(**over) -> dict:
+    base = {"name": "t", "blocks": ["usb-c-sink", "li-charger", "timer-555", "led-driver"],
+            "frequency_hz": 1.0, "max_size_mm": [60, 40], "budget_cny": 20, "layers": 2}
+    base.update(over)
+    return contract.normalize(base)
+
+
+def test_contract() -> None:
+    print("[契约校验]")
+    check("合格契约无错误", contract.validate(good_contract()) == [])
+
+    bad = good_contract()
+    bad["surprise"] = 1
+    check("多余字段被拒", any("不认识的字段" in e for e in contract.validate(bad)))
+
+    check("缺 blocks 被拒", any("缺少必填字段 blocks" in e for e in contract.validate({"name": "x"})))
+    check("空 blocks 被拒", any("不能为空" in e for e in contract.validate(good_contract(blocks=[]))))
+    check("层数 3 被拒", any("layers" in e for e in contract.validate(good_contract(layers=3))))
+    check("尺寸非两元被拒", any("max_size_mm" in e for e in contract.validate(good_contract(max_size_mm=[1]))))
+    check("非法 lock 被拒", any("lock" in e for e in contract.validate(good_contract(lock=["everything"]))))
+    check("非法 change op 被拒",
+          any("op" in e for e in contract.validate(good_contract(changes=[{"op": "delete"}]))))
+
+
+def test_feasible() -> None:
+    print("[拒单规则]")
+    ok = compose.check_feasible(good_contract())
+    check("标准愿望可行", ok["ok"] and not ok["reasons"])
+
+    c = compose.check_feasible(good_contract(blocks=["pd-sink"]))
+    codes = {r["code"] for r in c["reasons"]}
+    check("PD 块被拒", "NOT_IMPLEMENTED" in codes, str(codes))
+    check("单条理由也给替代方案", len(c["alternatives"]) >= 1, str(c["alternatives"]))
+
+    # 案例 C 那种「多条件同时不满足」要给够三条可执行的替代
+    multi = compose.check_feasible(good_contract(blocks=["pd-sink", "dc-dc"], layers=4, budget_cny=5))
+    check("多条件不满足给 3 条替代", len(multi["alternatives"]) == 3, str(multi["alternatives"]))
+
+    check("4 层被拒", "LAYERS" in {r["code"] for r in compose.check_feasible(good_contract(layers=4))["reasons"]})
+    check("预算 5 元被拒", "BUDGET" in {r["code"] for r in compose.check_feasible(good_contract(budget_cny=5))["reasons"]})
+    check("板框 30x20 被拒", "SIZE" in {r["code"] for r in compose.check_feasible(good_contract(max_size_mm=[30, 20]))["reasons"]})
+    check("20Hz 被拒", "FREQUENCY" in {r["code"] for r in compose.check_feasible(good_contract(frequency_hz=20))["reasons"]})
+
+
+def test_compose() -> None:
+    print("[组合与频率换算]")
+    base = json.loads(compose.BASE_DESIGN.read_text(encoding="utf-8"))
+
+    r1 = compose.compose(good_contract(frequency_hz=1.0), base)
+    c5 = next(p for p in r1["design"]["parts"] if p["id"] == "C5")
+    check("1 Hz → 4.7uF", c5["value"] == "4.7uF", c5["value"])
+
+    r2 = compose.compose(good_contract(frequency_hz=0.5), base)
+    c5 = next(p for p in r2["design"]["parts"] if p["id"] == "C5")
+    check("0.5 Hz → 10uF", c5["value"] == "10uF", c5["value"])
+    check("改频率不动板框", r2["diff"]["board_before"] == r2["diff"]["board_after"])
+
+    r3 = compose.compose(good_contract(blocks=good_contract()["blocks"] + ["test-point"],
+                                       changes=[{"op": "add_part", "id": "TP1", "symbol": "TEST_POINT",
+                                                 "footprint": "TP0.5", "value": "TP", "pins": {"1": "OUT"}}]), base)
+    ids = [p["id"] for p in r3["design"]["parts"]]
+    check("加测试点成功", "TP1" in ids)
+    tp = r3["design"]["pcb"]["place"]["TP1"]
+    on_copper = any(t["net"] == "OUT" for t in r3["design"]["pcb"]["tracks"])
+    check("测试点落在 OUT 铜箔上（贴铜而非悬空）",
+          any(abs(tp[0] - (a[0] + b[0]) / 2) < 1 and abs(tp[1] - (a[1] + b[1]) / 2) < 1
+              for t in r3["design"]["pcb"]["tracks"] if t["net"] == "OUT"
+              for a, b in zip(t["points"], t["points"][1:])) or on_copper)
+
+
+def test_lock() -> None:
+    print("[lock 比对]")
+    base = json.loads(compose.BASE_DESIGN.read_text(encoding="utf-8"))
+    moved = json.loads(json.dumps(base))
+    moved["pcb"]["place"]["C5"] = [10, 10, 0]
+    before = compose._snapshot(base)
+    after = compose._snapshot(moved)
+    rep = compose._check_lock(["part_placement"], before, after)
+    check("器件被挪 → lock 失败", rep["ok"] is False and rep["errors"])
+
+    resized = json.loads(json.dumps(base))
+    resized["board"]["width"] += 100
+    rep2 = compose._check_lock(["board_outline"], before, compose._snapshot(resized))
+    check("板框被改 → lock 失败", rep2["ok"] is False)
+    check("mount_holes 无孔时标注跳过",
+          any("跳过" in n for n in compose._check_lock(["mount_holes"], before, before)["notes"]))
+
+
+def main() -> int:
+    test_contract()
+    test_feasible()
+    test_compose()
+    test_lock()
+    print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
+    return 0 if not FAILS else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

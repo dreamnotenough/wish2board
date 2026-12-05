@@ -118,3 +118,9 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
+
+## 自检与提交
+
+- 判定逻辑回归：`python agent/selftest.py` → **24/24 通过**（契约校验、拒单规则、频率换算、lock 比对）
+- 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
+- 演示脚本：`docs/video-script.md`
