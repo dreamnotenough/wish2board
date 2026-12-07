@@ -11,7 +11,7 @@
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 26598,
- "bom_bytes": 7230,
+ "gerber_bytes": 26596,
+ "bom_bytes": 7228,
  "note": "Inner1–4（id 15–18）全启用；内层 15/17 GND、16/18 VBAT，只建边界"
 }
