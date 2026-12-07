@@ -37,7 +37,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
 | [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
 | [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单 |
-| [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（12 秒/页）、F 全屏，直接录屏 |
+| [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，11 页约 3 分钟）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
@@ -125,7 +125,46 @@ agent/
 
 生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126）。没有客户端或没启动时，`pipeline` 会在开跑前探一次 `doctor`，直接返回 `status: no-client` 并写一份对应报告，不会跑到一半抛栈。
 
-这种机器上仍然能跑的是：`python agent/selftest.py`（24 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
+这种机器上仍然能跑的是：`python agent/selftest.py`（31 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
+
+## 安装步骤（干净机器照这个走）
+
+```bash
+# 1) 取代码
+git clone https://github.com/dreamnotenough/wish2board.git
+cd wish2board
+
+# 2) Python：只用标准库，不需要 pip 装包（3.10+）
+python -c "import sys; print(sys.version)"
+
+# 3) 嘉立创EDA 专业版 4.1.70+（实测 4.1.126），确认 CLI 通
+"D:/lceda-pro/lceda-pro.exe" doctor          # 需要 connected:true、versionMatch:true
+
+# 4) 四个官方 Skill（生成/校验 .eprj3 用；详见 docs/setup.md）
+git clone https://github.com/easyeda/easyeda-eprj3-skill        ~/.claude/skills/easyeda-eprj3
+git clone https://github.com/easyeda/easyeda-cli-skill          ~/.claude/skills/easyeda-cli
+git clone https://github.com/easyeda/easyeda-format-skill       ~/.claude/skills/easyeda-format
+git clone https://github.com/easyeda/easyeda-enhanced-schematic-skill ~/.claude/skills/easyeda-schematic-net-fanout
+
+# 5) 环境变量（CLI 路径与 skill 目录）
+export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"
+export EASYEDA_SKILL="$HOME/.claude/skills/easyeda-eprj3"
+
+# 6) 不碰客户端的自检（先确认判定逻辑没问题）
+python agent/selftest.py                      # 期望：31/31 通过
+```
+
+模型 key 只在跑真实解析时需要：`BAOMIAO_API_KEY`（或 `DSH_CREDENTIALS` 指向 `.credentials.yaml`），也可换任意 OpenAI 兼容端点（`WISHBOARD_BASE_URL`）。仓库里只有 `.env.example`，不含任何密钥。
+
+## 三个案例的预期结果
+
+| 案例 | 一条命令 | 预期结果（少一项就算失败） |
+| --- | --- | --- |
+| A 合规愿望 | `python agent/pipeline.py --case cases/A --model "<模型>"` | 契约 4 块 / `frequency_hz=1.0`；`netcheck` **52 pins** 一致；本地 6 mil **0 error**；客户端 DRC **passed=true**；导出 **14 个 Gerber + BOM**；总耗时约 3 分钟 |
+| B 增量改版 | `python agent/pipeline.py --case cases/B --model "<模型>"` | `diff.json` 只有两项（`C5 4.7uF→10uF`、新增 `TP1`）；**53 pins**；本地 0 error；客户端 passed；`lock` 三项 **0 违规** |
+| C 不可行愿望 | `python agent/pipeline.py --case cases/C --model "<模型>"` | 12 秒左右返回**拒单**：4 条理由（`NOT_IMPLEMENTED`/`INCOMPLETE_CHAIN`/`LAYERS`/`BUDGET`）+ 3 条替代；**不生成工程**；写 `refusal.json` |
+
+没有 EDA 客户端时，A/B 会返回 `status: no-client`（不是崩溃），C 与 `selftest.py` 仍可跑。
 
 ## 安装与依赖
 
@@ -154,7 +193,7 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 | 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |
 | 闭环复验 | 每次改动自动重跑四项检查并留存原始输出 | 每案例 `out/build.log`、`drc-local.json`、`drc-client.json` |
 | 鲁棒性 | 不可行愿望被拒绝并给出替代 | C：4 条理由 + 3 条替代，未生成工程 |
-| 多模型 | ≥3 家厂商同一套样例实测 | 4 家 4/4 通过（见矩阵） |
+| 多模型 | ≥3 家厂商同一套样例实测 | **7 家厂商 / 9 个模型 9/9 通过**（`agent/matrix/matrix.md`） |
 | 可复现 | 干净机器按 README 跑出同样结果 | 依赖与命令见 `docs/setup.md` |
 
 ## 许可
