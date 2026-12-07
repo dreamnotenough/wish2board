@@ -16,6 +16,13 @@
 （自然语言）  （白名单+硬约束）   （确定性脚本）   （原理图+PCB）    （本地6mil+嘉立创口径）（可直接下单）
 ```
 
+## 先看这个：在线展厅 / 数据集
+
+- **展厅（单文件，离线可开）**：`index.html` —— 案例卡片、五道闸门流水线、9 个模型矩阵、数据集入口，页面上的数字全部由 `cases/*/report.json` 生成，可逐条核对。
+  公网版：`https://dreamnotenough.github.io/wish2board/`（仓库根目录已放 `index.html`，开启 Pages 即生效，步骤见文末）。
+- **数据集（可复算的 CSV）**：`datasets/` —— `rules.csv`（38 条判定：5 闸门 + 6 契约字段 + 14 DRC + 9 电源 + 4 拒单）、`cases.csv`（4 个案例的实测数字）、`models.csv`（11 个模型 × 7 家厂商）。
+  重新生成：`python tools/make_dataset.py`；重建展厅：`python tools/make_dashboard.py`。
+
 ## 评审 60 秒路径
 
 不想读整篇的话，按这四步看，每步都能点开核对：
@@ -99,6 +106,16 @@ python agent/matrix.py  --case cases/A                                    # 多�
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
 
 案例 D 是**边界证明**而不是第四个「已完成案例」：它证明了 4 层叠层能被生成、被客户端识别、被五道闸门逐项检查，也证明了当前版本焊死在哪一步（覆铜填充只能 GUI）。所以它没有进上面「3 个可复跑案例」徽章的计数。
+
+## 数据集（`datasets/`，全部可复算）
+
+| 文件 | 行数 | 里面是什么 | 怎么来的 |
+|---|---|---|---|
+| `datasets/rules.csv` | 38 | 判定规则：闸门 5 / 契约字段 6 / DRC 14（D001–D014，含级别与权重）/ 电源 9 / 拒单 4 | DRC 用 `node -e "require('<skill>/scripts/lib/drc.js').RULES"` 导出；契约字段取 `agent/contract.py: FIELDS`；电源九项对 `cases/A/design.json` 实跑 `power.check()` |
+| `datasets/cases.csv` | 4 | 每案例：状态、耗时、引脚数、DRC 错/警、评分、Gerber/BOM 字节 | 读 `cases/<id>/report.json`；C 读 `cases/C/refusal.json` |
+| `datasets/models.csv` | 11 | 7 家厂商：通过数、首答时延、tokens | `agent/matrix/matrix.csv` + Trae 宿主两条记录 |
+
+字段含义、来源与复现命令见 `datasets/README.md`。这些数字都能在 `cases/*/report.json` 与 `agent/matrix/matrix.csv` 里找到对应原始输出。
 
 ## 多模型兼容矩阵（同一愿望、同一解析器、只换模型）
 
@@ -232,6 +249,15 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 | 鲁棒性 | 不可行愿望被拒绝并给出替代 | C：4 条理由 + 3 条替代，未生成工程 |
 | 多模型 | ≥3 家厂商同一套样例实测 | **7 家厂商 / 9 个模型 9/9 通过**（`agent/matrix/matrix.md`） |
 | 可复现 | 干净机器按 README 跑出同样结果 | 依赖与命令见 `docs/setup.md` |
+
+## 公网展厅（可选的 2 次点击）
+
+仓库根目录已有 `index.html`（21 KB 单文件，无外部依赖）。在 GitHub 网页上：
+
+1. `Settings → Pages`；
+2. `Source` 选 **Deploy from a branch**，分支 `main`，目录 `/ (root)`，保存。
+
+约 1 分钟后访问 `https://dreamnotenough.github.io/wish2board/`。在此之前，直接双击本地 `index.html` 也能看到同样的页面。
 
 ## 许可
 

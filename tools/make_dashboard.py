@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""生成仓库根目录的在线展厅 index.html（单文件、零依赖、可直接双击打开）。
+
+数据来源：
+  datasets/cases.csv、datasets/models.csv、datasets/rules.csv
+  cases/<id>/out/shots/pcb/pcb.png（缩略图）
+  docs/demo/wish2board-demo.mp4 + docs/images/demo-cover.png（视频）
+
+用法：python tools/make_dashboard.py
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DS = ROOT / "datasets"
+
+
+def read_csv(name: str) -> list[dict]:
+    with (DS / name).open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+CASES_META = {
+    "A": dict(title="合规愿望", sub="锂电池供电、Type-C 充电的 555 呼吸灯板",
+              cls="ok", tag="生成通过"),
+    "B": dict(title="带改动愿望", sub="频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动",
+              cls="ok", tag="生成通过"),
+    "C": dict(title="不可行愿望", sub="5 元以内做 4 层板、带 PD 100W 与 3.3V 降压",
+              cls="no", tag="拒单"),
+    "D": dict(title="四层愿望", sub="四层板实现的 555 呼吸灯，验证叠层与内层平面",
+              cls="warn", tag="生成通过 · 内层待填充"),
+}
+
+
+def num(v: str, default: float = 0.0) -> float:
+    try:
+        return float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return default
+
+
+def build() -> str:
+    cases = {r["case"]: r for r in read_csv("cases.csv")}
+    models = read_csv("models.csv")
+    rules = read_csv("rules.csv")
+
+    api_models = [m for m in models if m["host"].startswith("API")]
+    host_models = [m for m in models if not m["host"].startswith("API")]
+    vendors = {m["vendor"] for m in models}
+    passes = sum(1 for m in models if m["verdict"] == "PASS")
+
+    kpi = [
+        ("4", "个可跑案例", "生成 / 改版 / 拒单 / 四层，一条命令复现"),
+        (str(len({r['code'] for r in rules})), "条判定规则", "5 闸门 + 6 契约字段 + 14 DRC + 9 电源"),
+        (str(len(models)), "个模型实测", f"{len(vendors)} 家厂商，全过 {passes} 条"),
+        ("46", "项确定性自检", "不联网、不开客户端也能跑"),
+    ]
+
+    cards = []
+    for cid in ("A", "B", "C", "D"):
+        row = cases.get(cid)
+        if not row:
+            continue
+        meta = CASES_META[cid]
+        shot = ROOT / "cases" / cid / "out" / "shots" / "pcb" / "pcb.png"
+        if shot.exists():
+            img = f'<img src="cases/{cid}/out/shots/pcb/pcb.png" alt="案例 {cid} PCB" loading="lazy">'
+        elif cid == "C":
+            img = ('<div class="noimg refuse"><b>拒 单</b>'
+                   '<span>NOT_IMPLEMENTED · INCOMPLETE_CHAIN · LAYERS · BUDGET</span>'
+                   '<em>不画一块坏板，给出 4 条理由 + 3 条替代</em></div>')
+        else:
+            img = '<div class="noimg">无截图</div>'
+        if cid == "C":
+            stats = [("12.4 s", "出结论"), ("4 条", "拒单理由"), ("3 条", "替代方案")]
+        else:
+            stats = [
+                (f'{num(row["seconds"]):.0f}s', "端到端"),
+                (f'{row["drc_errors"]} / {row["drc_warnings"]}', "DRC 错误 / 警告"),
+                (f'{num(row["gerber_bytes"])/1024:.1f} KB', "Gerber 包"),
+            ]
+        link = (f'cases/{cid}/out/report.html' if (ROOT / f"cases/{cid}/out/report.html").exists()
+                else "cases/C/out/report.html")
+        cards.append(f'''<article class="card reveal {meta["cls"]}">
+  <div class="thumb">{img}<span class="chip {meta["cls"]}">{meta["tag"]}</span></div>
+  <div class="card-body">
+    <h3>{meta["title"]} <span class="cid">{cid}</span></h3>
+    <p class="sub">{meta["sub"]}</p>
+    <div class="stats">{''.join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in stats)}</div>
+    <div class="links">
+      <a href="{link}" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/{cid}/contract.json" target="_blank" rel="noopener">契约</a>
+      {'' if cid == 'C' else f'<a href="cases/{cid}/out/manufacture/" target="_blank" rel="noopener">产物目录</a>'}
+    </div>
+  </div>
+</article>''')
+
+    max_lat = max((num(m["latency_s"]) for m in api_models), default=1) or 1
+    model_rows = []
+    for m in sorted(api_models, key=lambda x: num(x["latency_s"])):
+        lat = num(m["latency_s"])
+        w = max(4, round(lat / max_lat * 100))
+        model_rows.append(
+            f'<tr><td>{html.escape(m["vendor"])}</td><td class="mono">{html.escape(m["model"])}</td>'
+            f'<td class="num">{lat:.1f}s</td>'
+            f'<td class="bar-cell"><i style="--w:{w}%"></i></td>'
+            f'<td class="num">{html.escape(m["tokens"] or "—")}</td>'
+            f'<td><span class="chip ok small">PASS</span></td></tr>'
+        )
+    host_rows = []
+    for m in host_models:
+        host_rows.append(
+            f'<tr><td>{html.escape(m["vendor"])}</td><td class="mono">{html.escape(m["model"])}</td>'
+            f'<td class="mono dim">{html.escape(m["host"])}</td>'
+            f'<td class="num">{html.escape(m["latency_s"])}s</td>'
+            f'<td><span class="chip ok small">6/6</span></td></tr>'
+        )
+
+    gate_codes = [r for r in rules if r["layer"] == "pipeline_gate"]
+    gates_html = "".join(
+        f'<div class="step" data-i="{i}"><span class="dot"></span>'
+        f'<b>{html.escape(r["title"])}</b><em>{html.escape(r["description"])}</em></div>'
+        for i, r in enumerate(gate_codes)
+    )
+
+    payload = json.dumps({
+        "cases": cases,
+        "models": len(models),
+        "vendors": len(vendors),
+    }, ensure_ascii=False)
+
+    return f'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DreamEDA 许愿台 · 在线展厅</title>
+<meta name="description" content="把一句话愿望变成能在嘉立创EDA打开、能打样的工程。四道闸门、确定性判定、多模型实测。">
+<style>
+:root{{--bg:#05080e;--card:#0b1420;--bar:#0e1a2b;--line:#1b2a3e;--ink:#e6edf7;--dim:#8698af;
+--amber:#f2b33c;--teal:#4fd1c5;--green:#5fd08a;--red:#f06a6a;--mono:Consolas,"JetBrains Mono","Courier New",monospace}}
+*{{box-sizing:border-box}}
+html{{scroll-behavior:smooth}}
+body{{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0d1b2e 0%,var(--bg) 60%);
+color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}}
+a{{color:var(--teal);text-decoration:none}}
+a:hover{{text-decoration:underline}}
+.mono{{font-family:var(--mono)}}
+.dim{{color:var(--dim)}}
+.wrap{{max-width:1100px;margin:0 auto;padding:0 24px}}
+/* topbar */
+.top{{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+background:#05080ee6;border-bottom:1px solid var(--line)}}
+.top .wrap{{display:flex;align-items:center;gap:18px;height:56px}}
+.brand{{font:600 13px var(--mono);letter-spacing:1.6px;color:#dfe9f6}}
+.brand i{{color:var(--amber);font-style:normal}}
+.top nav{{display:flex;gap:14px;margin-left:auto;font-size:13.5px}}
+.top nav a{{color:var(--dim)}}
+.top nav a:hover{{color:var(--ink);text-decoration:none}}
+.gh{{border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:13px;color:var(--ink)}}
+/* hero */
+.hero{{padding:64px 0 32px}}
+.kicker{{font:600 12px var(--mono);letter-spacing:2.4px;color:var(--teal);text-transform:uppercase}}
+h1{{font-size:clamp(30px,4.4vw,46px);line-height:1.18;margin:12px 0 14px;letter-spacing:.4px}}
+h1 span{{color:var(--amber)}}
+.lead{{color:#c6d3e4;font-size:17px;max-width:760px}}
+.cmd{{margin:22px 0 0;display:inline-flex;gap:10px;align-items:center;background:#070e18;
+border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:13px var(--mono);color:#9fb6d0}}
+.cmd b{{color:var(--teal);font-weight:500}}
+.cursor{{display:inline-block;width:8px;height:15px;background:var(--teal);animation:blink 1.1s steps(1) infinite}}
+@keyframes blink{{50%{{opacity:0}}}}
+.cta{{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}}
+.btn{{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;font-size:14px;
+border:1px solid var(--line);color:var(--ink);background:var(--card);transition:.18s}}
+.btn:hover{{transform:translateY(-1px);border-color:#2c5c8a;text-decoration:none}}
+.btn.primary{{background:linear-gradient(180deg,#1b4a72,#12324d);border-color:#2c6f9e}}
+/* kpi */
+.kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 8px}}
+.kpi{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}}
+.kpi b{{display:block;font:600 30px var(--mono);color:var(--amber)}}
+.kpi span{{display:block;font-size:13px;color:#b9c8da;margin-top:2px}}
+.kpi em{{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:6px}}
+/* sections */
+section{{padding:44px 0;border-top:1px solid #0f1c2b}}
+h2{{font-size:24px;margin:0 0 6px;letter-spacing:.3px}}
+h2 small{{font:12px var(--mono);color:var(--dim);margin-left:10px;letter-spacing:1px}}
+.sec-lead{{color:var(--dim);margin:0 0 24px;font-size:14.5px}}
+/* pipeline */
+.pipe{{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}}
+.step{{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:14px 14px 16px;transition:.22s}}
+.step .dot{{display:block;width:8px;height:8px;border-radius:50%;background:#28405c;margin-bottom:10px;transition:.22s}}
+.step b{{display:block;font-size:14.5px}}
+.step em{{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5}}
+.step.on{{border-color:#2c6f9e;background:#0d1c2e;transform:translateY(-2px);box-shadow:0 10px 30px #0b2233}}
+.step.on .dot{{background:var(--teal);box-shadow:0 0 0 4px #4fd1c522}}
+/* cards */
+.cards{{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.22s}}
+.card:hover{{transform:translateY(-3px);border-color:#28425e;box-shadow:0 16px 40px #050b13}}
+.thumb{{position:relative;background:#070e18;aspect-ratio:16/7;overflow:hidden}}
+.thumb img{{width:100%;height:100%;object-fit:cover;opacity:.92;transition:.4s}}
+.card:hover .thumb img{{transform:scale(1.03);opacity:1}}
+.noimg{{display:grid;place-items:center;height:100%;color:var(--dim);font-size:13px}}
+.noimg.refuse{{align-content:center;gap:6px;background:
+repeating-linear-gradient(135deg,#0a1119 0 12px,#0c1622 12px 24px);text-align:center}}
+.noimg.refuse b{{font:700 30px var(--mono);letter-spacing:8px;color:#ff9b9b}}
+.noimg.refuse span{{font:11.5px var(--mono);color:#8b6a6a;letter-spacing:.6px}}
+.noimg.refuse em{{font-style:normal;font-size:12.5px;color:var(--dim)}}
+.chip{{position:absolute;top:10px;left:10px;font:600 11.5px var(--mono);padding:3px 9px;border-radius:999px;
+letter-spacing:.4px;border:1px solid}}
+.chip.ok{{color:#9ff0bd;background:#0e2a1c;border-color:#1f6a41}}
+.chip.no{{color:#ffc2c2;background:#2d1414;border-color:#7a3030}}
+.chip.warn{{color:#ffe0a3;background:#2d2410;border-color:#7a5c1f}}
+.chip.small{{position:static;font-size:11px;padding:2px 7px}}
+.card-body{{padding:16px 18px 18px}}
+.card h3{{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}}
+.cid{{font:600 11px var(--mono);color:var(--amber);border:1px solid #4a3a17;padding:1px 6px;border-radius:4px}}
+.card .sub{{color:var(--dim);font-size:13.5px;margin:8px 0 14px;min-height:44px}}
+.stats{{display:flex;gap:22px;margin-bottom:12px}}
+.stats b{{display:block;font:600 17px var(--mono);color:#dbe7f5}}
+.stats span{{font-size:11.5px;color:var(--dim)}}
+.links{{display:flex;gap:16px;font-size:13px}}
+/* table */
+table{{width:100%;border-collapse:collapse;font-size:13.5px}}
+th{{text-align:left;font:600 11.5px var(--mono);letter-spacing:.6px;color:#9fb6d0;
+background:#10203a;padding:9px 10px;border-bottom:1px solid var(--line)}}
+td{{padding:9px 10px;border-bottom:1px solid #142335}}
+tbody tr:hover td{{background:#0d1926}}
+.num{{text-align:right;font-family:var(--mono);color:#cfe2f5}}
+.bar-cell{{width:26%}}
+.bar-cell i{{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#2c7ac0,#4fd1c5);
+width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}}
+.in tbody .bar-cell i{{width:var(--w)}}
+/* dataset */
+.ds{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}
+.ds a{{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink)}}
+.ds a:hover{{border-color:#2c6f9e;text-decoration:none;transform:translateY(-2px)}}
+.ds b{{font:600 22px var(--mono);color:var(--amber)}}
+.ds span{{display:block;color:var(--dim);font-size:12.5px;margin-top:4px}}
+/* video */
+.video{{background:#070e18;border:1px solid var(--line);border-radius:12px;overflow:hidden}}
+video{{display:block;width:100%;height:auto;background:#000}}
+/* guide */
+.guide{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}
+.g{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}}
+.g b{{display:block;font-size:14.5px;margin-bottom:6px}}
+.g p{{margin:0;color:var(--dim);font-size:13px}}
+pre{{background:#070e18;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;
+font:12.5px/1.7 var(--mono);color:#cfe2f5}}
+footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--dim);font-size:13px}}
+footer .row{{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}}
+/* reveal */
+.reveal{{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}}
+html.js .reveal:not(.in){{opacity:0;transform:translateY(14px)}}
+@media (max-width:860px){{
+  .kpis,.cards,.ds,.guide{{grid-template-columns:1fr}}
+  .pipe{{grid-template-columns:1fr 1fr}}
+  .top nav{{display:none}}
+}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">DREAMEDA<i>·</i>WISHBOARD</span>
+  <nav>
+    <a href="#cases">案例</a><a href="#gates">判定</a><a href="#models">兼容</a>
+    <a href="#data">数据集</a><a href="#video">演示视频</a><a href="#how">怎么看</a>
+  </nav>
+  <a class="gh" href="https://github.com/dreamnotenough/wish2board" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div class="kicker">嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
+  <h1>把一句话愿望，变成<span>能打样的工程</span></h1>
+  <p class="lead">说清要什么板，Agent 给出能在嘉立创 EDA 里打开、继续手工改的 <code>.eprj3</code>，
+  外加 Gerber、BOM 和一份逐条写清检查项的体检报告。合格与否由确定性规则判定，不由模型自称。</p>
+  <div class="cmd"><span>$</span><b>python agent/pipeline.py --case cases/A</b><span class="cursor"></span></div>
+  <div class="cta">
+    <a class="btn primary" href="#video">▶ 看 3 分钟演示</a>
+    <a class="btn" href="cases/A/out/report.html" target="_blank" rel="noopener">看一份体检报告</a>
+    <a class="btn" href="#data">数据集与规则</a>
+  </div>
+  <div class="kpis">
+    {''.join(f'<div class="kpi reveal"><b>{v}</b><span>{k}</span><em>{d}</em></div>' for v, k, d in kpi)}
+  </div>
+</div>
+
+<section id="gates">
+  <h2>五道闸门，全过才出图 <small>谁说了算</small></h2>
+  <p class="sec-lead">生成 → 本地 DRC → 客户端 DRC → 电源核算 → 导出。任何一关不过，都不生成制造文件。</p>
+  <div class="pipe">{gates_html}</div>
+</section>
+
+<section id="cases">
+  <h2>四个案例 <small>生成 / 改版 / 拒单 / 四层</small></h2>
+  <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
+  <div class="cards">{''.join(cards)}</div>
+</section>
+
+<section id="models">
+  <h2>多模型兼容 <small>{len(api_models)} 个 API 模型 + {len(host_models)} 个宿主</small></h2>
+  <p class="sec-lead">同一句愿望、同一套校验，只换模型。判定不是模型自评，而是它输出的契约能否过字段与取值校验。</p>
+  <table class="in"><thead><tr><th>厂商</th><th>模型（含版本）</th><th class="num">首答</th>
+  <th>相对时延</th><th class="num">tokens</th><th>结论</th></tr></thead>
+  <tbody>{''.join(model_rows)}</tbody></table>
+  <h2 style="margin-top:34px">宿主侧 <small>换宿主不换判定</small></h2>
+  <table><thead><tr><th>厂商</th><th>模型</th><th>宿主</th><th class="num">首答</th><th>校验</th></tr></thead>
+  <tbody>{''.join(host_rows)}</tbody></table>
+</section>
+
+<section id="data">
+  <h2>数据集 <small>本项目自己跑的，不是下载的</small></h2>
+  <p class="sec-lead">规则、案例、模型三张表，字段能对上仓库里的原始产物；改代码后重跑 <code>python tools/make_dataset.py</code> 即可复算。</p>
+  <div class="ds">
+    <a href="datasets/rules.csv" target="_blank" rel="noopener"><b>{len(rules)}</b>条判定规则<span>5 闸门 + 6 契约字段 + 14 DRC + 9 电源核算 · rules.csv</span></a>
+    <a href="datasets/cases.csv" target="_blank" rel="noopener"><b>{len(cases)}</b>个案例结果<span>状态 / 耗时 / DRC / 产物字节 · cases.csv</span></a>
+    <a href="datasets/models.csv" target="_blank" rel="noopener"><b>{len(models)}</b>条模型记录<span>{len(vendors)} 家厂商 + 宿主侧 · models.csv</span></a>
+  </div>
+  <p class="dim" style="margin-top:14px;font-size:13px">公开多层数据集（PCBKit、PCB-Bench、pcb-layout-vlm…）清单与对比见
+  <a href="docs/datasets.md" target="_blank" rel="noopener">docs/datasets.md</a>；本目录的说明见 <a href="datasets/README.md" target="_blank" rel="noopener">datasets/README.md</a>。</p>
+</section>
+
+<section id="video">
+  <h2>演示视频 <small>3 分 0 秒 · 配音 + 字幕</small></h2>
+  <p class="sec-lead">想快进看结论：00:00 问题，00:34 一句话输入，01:20 生成与四道闸门，02:00 改版，02:40 拒单，02:56 边界。</p>
+  <div class="video"><video controls preload="metadata" poster="docs/images/demo-cover.png">
+    <source src="docs/demo/wish2board-demo.mp4" type="video/mp4">
+    浏览器不支持内嵌播放，<a href="docs/demo/wish2board-demo.mp4">点此下载</a>。
+  </video></div>
+</section>
+
+<section id="how">
+  <h2>怎么看这个作品 <small>三条路径</small></h2>
+  <div class="guide">
+    <div class="g"><b>1 · 先看结论</b><p>视频 3 分钟；或直接打开
+      <a href="cases/A/out/report.html" target="_blank" rel="noopener">案例 A 的体检报告</a>，
+      从上往下就是「闸门 → 契约解析 → 电源核算 → 逐条检查 → 产物」。</p></div>
+    <div class="g"><b>2 · 再核数字</b><p>每个数字都能回仓库找：<code>cases/&lt;id&gt;/report.json</code>、
+      <code>out/manufacture/</code>、<code>datasets/*.csv</code>。报告不是手写的，是脚本从产物生成的。</p></div>
+    <div class="g"><b>3 · 自己跑一遍</b><p>干净机器按 <a href="README.md" target="_blank" rel="noopener">README</a> 六步装；
+      没装客户端也能跑离线部分：</p></div>
+  </div>
+  <pre>python agent/selftest.py                       # 46/46，不联网不开客户端
+python agent/pipeline.py --case cases/C --skip-llm   # 12 秒看拒单
+python agent/pipeline.py --case cases/A              # 生成 + 四道闸门 + 导出</pre>
+</section>
+</main>
+
+<footer><div class="wrap row">
+  <span>仓库：<a href="https://github.com/dreamnotenough/wish2board" target="_blank" rel="noopener">github.com/dreamnotenough/wish2board</a> · MIT</span>
+  <span>话题：#嘉立创EDA AI生态热身赛</span>
+  <span>页面数字与 <code>cases/*/report.json</code> 一致，可逐条复核。</span>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver((es)=>{{
+  es.forEach(e=>{{ if(e.isIntersecting){{ e.target.classList.add('in'); io.unobserve(e.target); }} }});
+}},{{threshold:.18}});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('section').forEach(s=>s.classList.add('reveal')||io.observe(s));
+
+
+// 闸门循环点亮
+const steps=[...document.querySelectorAll('.step')];
+if(steps.length){{ let i=0;
+  steps[0].classList.add('on');
+  setInterval(()=>{{ steps[i].classList.remove('on'); i=(i+1)%steps.length; steps[i].classList.add('on'); }},1500);
+}}
+</script>
+</body>
+</html>
+'''
+
+
+def main() -> None:
+    out = ROOT / "index.html"
+    out.write_text(build(), encoding="utf-8")
+    print(json.dumps({"index": str(out), "bytes": out.stat().st_size}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

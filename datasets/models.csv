@@ -1,0 +1,12 @@
+vendor,model,host,case,latency_s,tokens,verdict,evidence
+阿里通义（DashScope 兼容口）,Qwen3.8-Flash (0.52x),API（OpenAI 兼容口）,A,4.44,1632,PASS,agent/matrix/matrix.csv
+阿里通义（DashScope 兼容口）,Qwen3.8-Max (4.80x),API（OpenAI 兼容口）,A,11.49,1690,PASS,agent/matrix/matrix.csv
+智谱 GLM,GLM-5.3-Flash (0.32x),API（OpenAI 兼容口）,A,4.9,1411,PASS,agent/matrix/matrix.csv
+智谱 GLM,GLM-5.3 (3.20x),API（OpenAI 兼容口）,A,5.45,1552,PASS,agent/matrix/matrix.csv
+月之暗面 Kimi,Kimi-K2.7 (2.60x),API（OpenAI 兼容口）,A,2.82,1382,PASS,agent/matrix/matrix.csv
+DeepSeek,Deepseek-V4-Pro (3.60x),API（OpenAI 兼容口）,A,7.7,1914,PASS,agent/matrix/matrix.csv
+MiniMax,MiniMax-M3 (1.84x),API（OpenAI 兼容口）,A,2.32,1497,PASS,agent/matrix/matrix.csv
+小米 Mimo,Mimo-V2.6-Pro (1.20x),API（OpenAI 兼容口）,A,8.03,1343,PASS,agent/matrix/matrix.csv
+Prime,Prime-Sol (2.00x),API（OpenAI 兼容口）,A,3.99,1345,PASS,agent/matrix/matrix.csv
+智谱 GLM,GLM-5.3-Flash,Trae CN 3.4.24,A,16,,PASS,cases/trae/glm-5.3-flash.json
+DeepSeek,DeepSeek-V4.1-Flash,Trae CN 3.4.24,A,5,,PASS,cases/trae/deepseek-v4.1-flash.json

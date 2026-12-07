@@ -1,0 +1,39 @@
+layer,code,key,level,weight,title,description,source
+pipeline_gate,G1,build,error,,生成工程,调 CLI 打开 .eprj3，Source API 写原理图与 PCB，netcheck 必须一致,agent/pipeline.py · agent/verify.py
+pipeline_gate,G2,local_drc,error,,本地 DRC,6 mil 规则引擎逐条复核，输出评分与逐项建议,agent/pipeline.py · agent/verify.py
+pipeline_gate,G3,client_drc,error,,客户端 DRC,用嘉立创自带规则集 JLCPCB Capability 再跑一遍,agent/pipeline.py · agent/verify.py
+pipeline_gate,G4,power,error,,电源与偏置核算,九项确定性公式核算，全部在规格内才继续,agent/pipeline.py · agent/verify.py
+pipeline_gate,G5,export,error,,导出制造文件,Gerber / BOM / 报告，任一失败不出图,agent/pipeline.py · agent/verify.py
+contract,CT_name,name,error,,name,允许类型：str,agent/contract.py · FIELDS
+contract,CT_summary,summary,error,,summary,允许类型：str,agent/contract.py · FIELDS
+contract,CT_blocks,blocks,error,,blocks,允许类型：list,agent/contract.py · FIELDS
+contract,CT_outputs,outputs,error,,outputs,允许类型：list,agent/contract.py · FIELDS
+contract,CT_frequency_hz,frequency_hz,error,,frequency_hz,允许类型：int / float,agent/contract.py · FIELDS
+contract,CT_max_size_mm,max_size_mm,error,,max_size_mm,允许类型：list,agent/contract.py · FIELDS
+contract,CT_budget_cny,budget_cny,error,,budget_cny,允许类型：int / float,agent/contract.py · FIELDS
+contract,CT_layers,layers,error,,layers,允许类型：int,agent/contract.py · FIELDS
+contract,CT_lock,lock,error,,lock,允许类型：list,agent/contract.py · FIELDS
+contract,CT_changes,changes,error,,changes,允许类型：list,agent/contract.py · FIELDS
+drc,D001,D001,error,12,copper-to-copper spacing,copper-to-copper spacing,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D002,D002,error,8,track narrower than the minimum,track narrower than the minimum,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D003,D003,error,8,copper too close to the board edge,copper too close to the board edge,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D004,D004,error,12,net not fully routed,net not fully routed,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D005,D005,error,10,board outline missing or degenerate,board outline missing or degenerate,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D006,D006,warn,4,no ground pour,no ground pour,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D007,D007,warn,2,pad without a net,pad without a net,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D008,D008,warn,2,via geometry out of range,via geometry out of range,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D009,D009,error,6,drill below the manufacturing minimum,drill below the manufacturing minimum,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D010,D010,warn,3,annular ring below the minimum,annular ring below the minimum,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D011,D011,warn,2,silkscreen text overlaps a pad,silkscreen text overlaps a pad,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D012,D012,warn,2,track bends at an acute angle,track bends at an acute angle,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D013,D013,error,6,footprint body extents overlap,footprint body extents overlap,easyeda-eprj3/scripts/lib/drc.js · RULES
+drc,D014,D014,error,6,footprint body outside the board outline,footprint body outside the board outline,easyeda-eprj3/scripts/lib/drc.js · RULES
+power,P01,LED 工作电流,error,,LED 工作电流,3–15 mA｜I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220,agent/power.py · check()
+power,P02,R8 功耗,error,,R8 功耗,≤50 mW（0603 0.1W 的 50% 降额）｜P=I²R,agent/power.py · check()
+power,P03,555 振荡频率,error,,555 振荡频率,契约未写频率，仅记录｜f=1.44/((R5+2R6)·C5),agent/power.py · check()
+power,P04,充电电流,error,,充电电流,100–1000 mA｜Ibat(mA)=1200/Rprog(kΩ),agent/power.py · check()
+power,P05,R3 功耗,error,,R3 功耗,≤50 mW｜P=Vprog²/R，Vprog≈1.2V,agent/power.py · check()
+power,P06,VBUS 去耦,error,,VBUS 去耦,至少 1 µF｜C1,agent/power.py · check()
+power,P07,VBAT 去耦,error,,VBAT 去耦,至少 1 µF｜C2,agent/power.py · check()
+power,P08,CTRL 去耦,error,,CTRL 去耦,至少 100 nF｜C4,agent/power.py · check()
+power,P09,整板电流预算,error,,整板电流预算,参考：500 mAh 电池约 43 h｜信息项，不参与判定,agent/power.py · check()
