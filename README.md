@@ -14,6 +14,17 @@
 （自然语言）  （白名单+硬约束）   （确定性脚本）   （原理图+PCB）    （本地6mil+嘉立创口径）（可直接下单）
 ```
 
+## 评审 60 秒路径
+
+不想读整篇的话，按这四步看，每步都能点开核对：
+
+1. **数字** → 下面「三个案例的真实结果」表，每个数字对应 `cases/<id>/report.json` 与 `out/` 里的原始输出。
+2. **能跑吗** → `python agent/selftest.py`（31 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
+3. **模型兼容** → `docs/models.md`（9 模型 / 7 厂商）+ `docs/trae-validation.md`（Trae 宿主内 2 个模型实测）。
+4. **赛规逐条** → `docs/compliance-audit.md`（提交要求 / 兼容性 / 硬规则 → 证据 → 状态）。
+
+提交页每个字段怎么填、写成什么样，见 [`docs/submission-fields.md`](docs/submission-fields.md)。
+
 ## 一句话跑一个案例
 
 ```bash
@@ -39,6 +50,9 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单 |
 | [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，11 页约 3 分钟）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
+| [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
+| [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 你（交卷前） | 赛规逐条 → 证据 → 状态，含明确缺口 |
+| [`docs/submission-fields.md`](docs/submission-fields.md) | 你（提交页） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
 ## 长什么样
@@ -56,6 +70,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | ![](docs/images/case-B-schematic.png) | ![](docs/images/case-B-pcb.png) |
 
 每个案例还会自动生成一份**可离线打开的体检报告**：`cases/A/out/report.html`、`cases/B/out/report.html`、`cases/C/out/report.html`。内容是闸门状态、愿望解析、改版差异、锁定项校验、检查明细、原理图与 PCB 截图、复现命令，数字与 `report.json` 一一对应，可以直接发给评审或在浏览器里打印成 PDF。
+
+![案例 A 体检报告](docs/images/case-A-report.png)
 
 ## 三个案例的真实结果（2026-12-05 本机实跑）
 
@@ -82,6 +98,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | Prime | `Prime-Sol (2.00x)` | PASS | 4.0 s | 1,345 |
 
 **9 个模型 / 7 家厂商全部通过**（阿里 2、智谱 2、月之暗面、DeepSeek、MiniMax、小米、Prime），明细见 `agent/matrix/matrix.md`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验——同一愿望、同一校验、只换模型。
+
+**Agent 宿主侧另有一份记录**：在 Trae（Agent 模式）里用 `GLM-5.3-Flash`（16 s）与 `DeepSeek-V4.1-Flash`（5 s）对同一句愿望各跑一次，产出的契约用同一条 `python agent/check_contract.py <文件> --case A` 校验，两条都是六项全 PASS，`blocks` 也都落在 `usb-c-sink / li-charger / timer-555 / led-driver`。文件在 `cases/trae/`，步骤在 [`docs/trae-validation.md`](docs/trae-validation.md)——换宿主不换判定。
 
 ## 为什么是「许愿」
 

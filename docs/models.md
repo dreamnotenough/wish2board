@@ -47,3 +47,14 @@
 ## 模型清单（当前通道可用）
 
 DeepSeek-V4.1-Flash、Deepseek-V4-Pro、GLM-5.3、GLM-5.3-Flash、GLM-5.3-FlashX、Kimi-K2.7、Kimi-K3、Mimo-V2.6-Flash、Mimo-V2.6-Pro、MiniMax-M3、MiniMax-M3.1-Flash-Preview、Prime-Astra、Prime-Sol、Prime-Terra、Qwen3.8-Flash、Qwen3.8-Max。
+
+## 宿主侧（Agent 平台）验证
+
+除了直接调 API，官方也认「在 Agent 宿主里跑」。本项目在 **Trae CN 3.4.24**（Agent 模式、自动审批）里对同一句 `cases/A/wish.md` 各跑一次：
+
+| 厂商 | 模型 | 宿主 | 首答耗时 | 校验 |
+| --- | --- | --- | --- | --- |
+| 智谱 GLM | `GLM-5.3-Flash` | Trae | 16 s | `check_contract.py` 6/6 PASS |
+| DeepSeek | `DeepSeek-V4.1-Flash` | Trae | 5 s | `check_contract.py` 6/6 PASS |
+
+两条记录的文件在 `cases/trae/`，复跑步骤见 [`trae-validation.md`](trae-validation.md)。判定口径与本页 API 侧完全一致——**换宿主不换判定**。
