@@ -1,12 +1,16 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""把 docs/demo-slides.html 做成带配音与字幕的成片。
+"""把 docs/demo-slides.html 做成带配音、字幕、转场与背景音的成片。
 
-流程：无头 Edge 逐页截图 -> edge-tts 逐页配音 -> 按配音时长排片 ->
-faster-whisper 转写对齐 -> 烧字幕 + 混音 -> docs/demo/wish2board-demo-voiced.mp4
+流程：
+  1. 无头 Edge（2x 超采样）逐页截图
+  2. edge-tts 逐页配音
+  3. 排时间轴：每页 H = max(配音 + 间隔 + 转场重叠, 17s)，页间 xfade 转场
+  4. 音频：每页配音按页起点 adelay 后混音，加低频垫底与转场 whoosh
+  5. 字幕：按旁白文本 + 实测时长切句，烧进画面
+  6. 响度归一 + 编码
 
-只依赖本机已有：Edge、imageio-ffmpeg 的 ffmpeg、edge_tts、faster_whisper。
-中间文件全部落在系统临时目录，不污染仓库。
+只依赖本机已有：Edge、imageio-ffmpeg、edge_tts、numpy。中间文件全在系统临时目录。
 """
 from __future__ import annotations
 
@@ -18,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +37,11 @@ EDGE_CANDIDATES = [
 ]
 
 HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
+
+# 转场：按顺序循环，0.55s；只用不会让文字抖动的类型（无缩放）
+TRANSITIONS = ["fade", "smoothleft", "fade", "smoothup", "fade", "slideleft"]
+XFADE = 0.55
+LEAD = 0.28  # 每页配音相对画面起点延后一点
 
 
 def ffmpeg() -> str:
@@ -66,9 +76,7 @@ def duration(path: Path) -> float:
 def render_frames(pages: list[dict]) -> dict[str, Path]:
     frames = WORK / "frames"
     frames.mkdir(parents=True, exist_ok=True)
-    html = (SLIDES.read_text(encoding="utf-8")
-            .replace("</body>", HIDE_CSS + "</body>"))
-    # 相对路径在临时目录里会裂图：docs/images 一起搬，../cases 改成绝对 file URL
+    html = (SLIDES.read_text(encoding="utf-8").replace("</body>", HIDE_CSS + "</body>"))
     img_src = ROOT / "docs" / "images"
     if img_src.is_dir():
         shutil.copytree(img_src, WORK / "images", dirs_exist_ok=True)
@@ -83,7 +91,7 @@ def render_frames(pages: list[dict]) -> dict[str, Path]:
             run([
                 edge(), "--headless=new", "--disable-gpu", "--no-sandbox",
                 "--hide-scrollbars", "--window-size=1280,720",
-                "--force-device-scale-factor=1.5",
+                "--force-device-scale-factor=2",
                 f"--screenshot={png.as_posix()}",
                 "--virtual-time-budget=3500", f"{url}#{i}",
             ], timeout=120)
@@ -101,15 +109,12 @@ def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
     vo = WORK / "vo"
     vo.mkdir(parents=True, exist_ok=True)
     st = SCRIPT.stat().st_mtime
-    tracks = {}
+    tracks: dict[str, Path] = {}
 
     async def one(page: dict) -> None:
         mp3 = vo / f"{page['id']}.mp3"
-        if mp3.exists() and mp3.stat().st_mtime >= st and mp3.stat().st_size > 1000:
-            tracks[page["id"]] = mp3
-            return
-        c = edge_tts.Communicate(page["text"], voice, rate=rate)
-        await c.save(str(mp3))
+        if not (mp3.exists() and mp3.stat().st_mtime >= st and mp3.stat().st_size > 1000):
+            await edge_tts.Communicate(page["text"], voice, rate=rate).save(str(mp3))
         tracks[page["id"]] = mp3
 
     async def all_pages() -> None:
@@ -123,33 +128,99 @@ def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
     return tracks
 
 
-def build_narration(pages: list[dict], tracks: dict[str, Path], gap: float) -> tuple[Path, list[float], list[float]]:
-    ff = ffmpeg()
-    gap_mp3 = WORK / "gap.mp3"
-    if not gap_mp3.exists():
-        run([ff, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{gap:.2f}",
-             "-c:a", "libmp3lame", "-b:a", "48k", str(gap_mp3)])
-    gap_len = duration(gap_mp3)
+def layout(durs: list[float], gap: float) -> tuple[list[float], list[float], float]:
+    """返回每页起点、每页画面长度、总时长。页与页之间重叠 XFADE。"""
+    starts, holds = [], []
+    cur = 0.0
+    for i, d in enumerate(durs):
+        hold = round(max(d + gap + (XFADE if i < len(durs) - 1 else 0.0), 17.0), 3)
+        starts.append(round(cur, 3))
+        holds.append(hold)
+        cur = cur + hold - (XFADE if i < len(durs) - 1 else 0.0)
+    return starts, holds, round(cur, 3)
 
-    lines, cursor, starts, durs = [], 0.0, [], []
-    for page in pages:
-        mp3 = tracks[page["id"]]
-        d = duration(mp3)
-        starts.append(cursor)
-        durs.append(d)
-        lines.append(f"file '{mp3.as_posix()}'")
-        cursor += d
-        lines.append(f"file '{gap_mp3.as_posix()}'")
-        cursor += gap_len
-    concat = WORK / "audio_list.txt"
-    concat.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    out = WORK / "narration.mp3"
-    run([ff, "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(out)])
-    return out, starts, durs
+
+def write_wav(path: Path, samples, rate: int = 48000) -> None:
+    import numpy as np
+
+    x = np.clip(samples, -1.0, 1.0)
+    data = (x * 32767.0).astype(np.int16)
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(rate)
+        f.writeframes(data.tobytes())
+
+
+def make_bed(total: float, rate: int = 48000) -> Path:
+    """低频垫底：三音叠加 + 慢速呼吸，音量很低，只在人声空隙里托一层。"""
+    import numpy as np
+
+    n = int(total * rate)
+    t = np.arange(n) / rate
+    lfo = 0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t)
+    sig = (0.55 * np.sin(2 * np.pi * 110.0 * t)
+           + 0.32 * np.sin(2 * np.pi * 164.81 * t)
+           + 0.22 * np.sin(2 * np.pi * 220.0 * t))
+    sig = sig * (0.55 + 0.45 * lfo) * 0.05
+    fade = np.minimum(1.0, np.minimum(t / 1.5, (total - t) / 2.0).clip(0))
+    write_wav(WORK / "bed.wav", sig * fade, rate)
+    return WORK / "bed.wav"
+
+
+def make_whoosh(total: float, at: list[float], rate: int = 48000) -> Path:
+    """转场 whoosh：带包络的带通噪声，短促、很轻。"""
+    import numpy as np
+
+    n = int(total * rate)
+    out = np.zeros(n)
+    rng = np.random.default_rng(7)
+    dur = 0.42
+    m = int(dur * rate)
+    tt = np.arange(m) / rate
+    env = np.exp(-((tt - 0.16) ** 2) / (2 * 0.075 ** 2))
+    base = rng.normal(0, 1, m) * env
+    # 简易带通：差分去低频 + 简单平滑去极高频
+    base = np.diff(base, prepend=0.0)
+    kernel = np.ones(6) / 6.0
+    base = np.convolve(base, kernel, mode="same")
+    for s in at:
+        i = int(s * rate)
+        if 0 <= i < n - m:
+            out[i:i + m] += base * 0.12
+    write_wav(WORK / "whoosh.wav", out, rate)
+    return WORK / "whoosh.wav"
+
+
+def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
+                durs: list[float], total: float) -> Path:
+    ff = ffmpeg()
+    bed = make_bed(total)
+    whoosh = make_whoosh(total, [s - 0.12 for s in starts[1:]])
+    inputs: list[str] = []
+    filters: list[str] = []
+    labels: list[str] = []
+    for i, page in enumerate(pages):
+        inputs += ["-i", str(tracks[page["id"]])]
+        ms = int((starts[i] + LEAD) * 1000)
+        filters.append(f"[{i}:a]adelay={ms}|{ms},volume=1.0[a{i}]")
+        labels.append(f"[a{i}]")
+    k = len(pages)
+    inputs += ["-i", str(bed)]
+    filters.append(f"[{k}:a]volume=1.0[bed]")
+    inputs += ["-i", str(whoosh)]
+    filters.append(f"[{k + 1}:a]volume=1.0[wh]")
+    mix_in = "".join(labels) + "[bed][wh]"
+    filters.append(f"{mix_in}amix=inputs={k + 2}:normalize=0:dropout_transition=0[mixed]")
+    filters.append("[mixed]alimiter=limit=0.95[out]")
+    out = WORK / "narration_mix.wav"
+    run([ff, "-y", *inputs, "-filter_complex", ";".join(filters),
+         "-map", "[out]", "-t", f"{total:.3f}", "-ar", "48000", "-ac", "1",
+         "-c:a", "pcm_s16le", str(out)])
+    return out
 
 
 def split_text(text: str, max_len: int = 22) -> list[str]:
-    """按标点切成不超过 max_len 的短句，保证一行字幕不挤满屏。"""
     parts = re.split(r"(?<=[，。：；、？！])", text)
     rows: list[str] = []
     cur = ""
@@ -171,59 +242,6 @@ def split_text(text: str, max_len: int = 22) -> list[str]:
     return [r for r in rows if r]
 
 
-def build_srt(pages: list[dict], starts: list[float], durs: list[float]) -> Path:
-    """直接用旁白文本 + 实测时长排字幕，避免语音识别把专有名词听错。"""
-    blocks, n = [], 0
-    for i, page in enumerate(pages):
-        rows = split_text(page["text"])
-        weights = [len(r) for r in rows]
-        total_w = sum(weights) or 1
-        cursor = starts[i] + 0.15
-        span = max(0.6, durs[i] - 0.15)
-        for row, w in zip(rows, weights):
-            dur = span * w / total_w
-            n += 1
-            blocks.append(f"{n}\n{ts(cursor)} --> {ts(cursor + dur - 0.04)}\n{row}\n")
-            cursor += dur
-    srt = WORK / "narration.srt"
-    srt.write_text("\n".join(blocks), encoding="utf-8")
-    return srt
-
-
-def to_float32_wav(audio: Path) -> Path:
-    """先转成 16k 单声道 wav 并自己解码成 float32，绕开 PyAV 版本不兼容。"""
-    import numpy as np
-
-    wav = WORK / "narration16k.wav"
-    run([ffmpeg(), "-y", "-i", str(audio), "-ar", "16000", "-ac", "1",
-         "-c:a", "pcm_s16le", str(wav)])
-    import wave
-
-    with wave.open(str(wav), "rb") as f:
-        raw = f.readframes(f.getnframes())
-    samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-    return samples
-
-
-def transcribe(audio: Path, model_size: str) -> Path:
-    from faster_whisper import WhisperModel
-
-    model = WhisperModel(model_size, device="cpu", compute_type="int8")
-    samples = to_float32_wav(audio)
-    segments, _ = model.transcribe(samples, language="zh", vad_filter=True,
-                                   beam_size=1, condition_on_previous_text=False)
-    lines, n = [], 0
-    for seg in segments:
-        text = seg.text.strip()
-        if not text:
-            continue
-        n += 1
-        lines.append(f"{n}\n{ts(seg.start)} --> {ts(seg.end)}\n{text}\n")
-    srt = WORK / "narration.srt"
-    srt.write_text("\n".join(lines), encoding="utf-8")
-    return srt
-
-
 def ts(sec: float) -> str:
     ms = int(round(sec * 1000))
     h, ms = divmod(ms, 3600000)
@@ -232,28 +250,57 @@ def ts(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def render_clips(pages: list[dict], shots: dict[str, Path], durs: list[float], gap: float) -> Path:
+def build_srt(pages: list[dict], starts: list[float], durs: list[float]) -> Path:
+    blocks, n = [], 0
+    for i, page in enumerate(pages):
+        rows = split_text(page["text"])
+        weights = [len(r) for r in rows]
+        total_w = sum(weights) or 1
+        cursor = starts[i] + LEAD + 0.15
+        span = max(0.6, durs[i] - 0.15)
+        for row, w in zip(rows, weights):
+            dur = span * w / total_w
+            n += 1
+            blocks.append(f"{n}\n{ts(cursor)} --> {ts(cursor + dur - 0.05)}\n{row}\n")
+            cursor += dur
+    srt = WORK / "narration.srt"
+    srt.write_text("\n".join(blocks), encoding="utf-8")
+    return srt
+
+
+def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
     ff = ffmpeg()
     clips = WORK / "clips"
     clips.mkdir(parents=True, exist_ok=True)
-    lines = []
     for i, page in enumerate(pages):
-        hold = round(durs[i] + gap, 3)
+        hold = holds[i]
         clip = clips / f"{page['id']}.mp4"
-        vf = (f"scale=2040:1148:flags=lanczos,"
-              f"zoompan=z='min(1+0.00012*on,1.057)':d={int(hold*30)}:"
-              f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30,"
-              f"drawbox=x=0:y=ih-5:w='iw*t/{hold}':h=5:color=0x4FD1C5@0.85:t=fill,"
+        vf = (f"fps=30,scale=1920:1080:flags=lanczos,setsar=1,"
+              f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
               f"format=yuv420p")
         run([ff, "-y", "-loop", "1", "-i", str(shots[page["id"]]), "-vf", vf,
-             "-frames:v", str(int(hold * 30)), "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "20", str(clip)])
-        lines.append(f"file '{clip.as_posix()}'")
-    lst = WORK / "video_list.txt"
-    lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    silent = WORK / "video_only.mp4"
-    run([ff, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(silent)])
-    return silent
+             "-frames:v", str(int(round(hold * 30))), "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "17", str(clip)])
+    return clips
+
+
+def join_with_transitions(pages: list[dict], clips: Path, starts: list[float]) -> Path:
+    ff = ffmpeg()
+    n = len(pages)
+    inputs: list[str] = []
+    for page in pages:
+        inputs += ["-i", str(clips / f"{page['id']}.mp4")]
+    parts = []
+    prev = "[0:v]"
+    for i in range(1, n):
+        t = TRANSITIONS[(i - 1) % len(TRANSITIONS)]
+        out = f"[v{i}]"
+        parts.append(f"{prev}[{i}:v]xfade=transition={t}:duration={XFADE}:offset={starts[i] - XFADE:.3f}{out}")
+        prev = out
+    out = WORK / "video_only.mp4"
+    run([ff, "-y", *inputs, "-filter_complex", ";".join(parts), "-map", prev,
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(out)])
+    return out
 
 
 def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
@@ -264,20 +311,20 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
              "OutlineColour=&H80000000,BorderStyle=1,Outline=1,Shadow=0,MarginV=34")
     vf = (f"subtitles='{sub}':force_style='{style}',"
           f"fade=t=in:st=0:d=0.6,fade=t=out:st={max(0.0, total - 0.9):.3f}:d=0.9")
-    af = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    af = ("highpass=f=85,lowpass=f=11500,"
+          "acompressor=threshold=-19dB:ratio=2.6:attack=6:release=160:makeup=2,"
+          "loudnorm=I=-16:TP=-1.5:LRA=11")
     out.parent.mkdir(parents=True, exist_ok=True)
-    run([ff, "-y", "-i", str(silent), "-i", str(narration),
-         "-vf", vf, "-af", af,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", str(out)])
+    run([ff, "-y", "-i", str(silent), "-i", str(narration), "-vf", vf, "-af", af,
+         "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "1",
+         "-movflags", "+faststart", "-shortest", str(out)])
     return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--whisper-model", default="small")
     ap.add_argument("--out", default=str(OUT_DIR / "wish2board-demo.mp4"))
-    ap.add_argument("--asr-check", action="store_true", help="额外跑一遍 ASR 做复核（慢，默认关）")
     args = ap.parse_args()
 
     cfg = json.loads(SCRIPT.read_text(encoding="utf-8"))
@@ -285,30 +332,28 @@ def main() -> int:
     gap = float(cfg.get("gap_s", 0.45))
     WORK.mkdir(parents=True, exist_ok=True)
 
-    print(f"[1/6] 渲染 {len(pages)} 页画面")
+    print(f"[1/6] 渲染 {len(pages)} 页画面（2x 超采样）")
     shots = render_frames(pages)
     print("[2/6] 逐页配音", cfg["voice"], cfg["rate"])
     tracks = synth(pages, cfg["voice"], cfg["rate"])
-    print("[3/6] 拼旁白音轨")
-    narration, starts, durs = build_narration(pages, tracks, gap)
-    total = duration(narration)
-    print(f"      旁白 {total:.1f}s，{len(pages)} 段")
-    print("[4/6] 按旁白文本排字幕")
+    durs = [duration(tracks[p["id"]]) for p in pages]
+    starts, holds, total = layout(durs, gap)
+    print(f"      时间轴 {total:.1f}s，转场 {XFADE}s × {len(pages) - 1}，最短页 {min(holds):.1f}s")
+    print("[3/6] 混音（配音 + 垫底 + 转场）")
+    audio = build_audio(pages, tracks, starts, durs, total)
+    print("[4/6] 排字幕")
     srt = build_srt(pages, starts, durs)
-    if args.asr_check:
-        print("      ASR 复核（只报告，不替换字幕）")
-        asr = transcribe(narration, args.whisper_model)
-        print(f"      ASR 段数 {len(asr.read_text(encoding='utf-8').splitlines())} 行，见 {asr}")
-    print("[5/6] 排片 + 淡入淡出")
-    silent = render_clips(pages, shots, durs, gap)
-    print("[6/6] 烧字幕 + 混音 + 导出")
-    out = mux(silent, narration, srt, Path(args.out))
+    print("[5/6] 编码画面并加转场")
+    clips = render_clips(pages, shots, holds)
+    silent = join_with_transitions(pages, clips, starts)
+    print("[6/6] 烧字幕 + 导出")
+    out = mux(silent, audio, srt, Path(args.out))
     print(json.dumps({
         "out": str(out),
         "bytes": out.stat().st_size,
         "duration_s": round(duration(out), 2),
-        "narration_s": round(total, 2),
-        "pages": [{"id": p["id"], "start": round(starts[i], 2), "speech": round(durs[i], 2)}
+        "transitions": len(pages) - 1,
+        "pages": [{"id": p["id"], "start": starts[i], "hold": holds[i], "speech": round(durs[i], 2)}
                   for i, p in enumerate(pages)],
         "work": str(WORK),
     }, ensure_ascii=False, indent=2))

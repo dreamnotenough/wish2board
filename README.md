@@ -1,7 +1,7 @@
 # DreamEDA 许愿台（WishBoard）
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
-[![演示视频](https://img.shields.io/badge/演示视频-3:00_配音字幕_1080p_控制台版-2C7AC0)](docs/demo/wish2board-demo.mp4)
+[![演示视频](https://img.shields.io/badge/演示视频-3:41_配音字幕_1080p_转场版-2C7AC0)](docs/demo/wish2board-demo.mp4)
 [![案例](https://img.shields.io/badge/案例-3_可复跑-5FD08A)](cases)
 
 
@@ -51,13 +51,15 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 ## 文档索引
 
+> 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 3 分 41 秒，配音+字幕，见 [docs/demo/](docs/demo/)。
+
 | 文档 | 给谁看 | 内容 |
 | --- | --- | --- |
 | [`docs/design-notes.md`](docs/design-notes.md) | 懂电路的评审 | 每个数值的来处：充电电流、555 频率、呼吸 RC、LED 限流、布局约束、刻意没做的事 |
 | [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
 | [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
 | [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
-| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 0 秒 / 23 MB（控制台风格），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
+| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 42 秒 / 9.8 MB（转场版），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
 | [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 9.8 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 你（改词重录） | 11 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/demo/jianying-project.md`](docs/demo/jianying-project.md) | 你（继续剪） | **剪映可编辑工程**：11 段画面 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
@@ -79,6 +81,12 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | 原理图（555 定时 + 充电 + LED 驱动） | PCB（2 层，2150×1250 mil，6/6 mil） |
 | --- | --- |
 | ![](docs/images/case-A-schematic.png) | ![](docs/images/case-A-pcb.png) |
+
+板子的第二轮重做（2026-12-08）：布局按焊盘外框重排、客户端自动布线、补齐丝印，并加了 6 层版本。
+
+| 2 层定稿（案例 A） | 6 层跑通（案例 E） |
+| --- | --- |
+| ![](cases/A/out/shots/pcb/pcb.png) | ![](cases/E/out/pcb.png) |
 
 案例 B 是同一个工程改版后的样子（C5 换 10 µF、OUT 加 TP1），可以对照看「只改了该改的」：
 
@@ -170,7 +178,8 @@ agent/
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
 2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
 3. **GND 铺铜未填充**：`pcb_PrimitivePour.create` + `rebuildCopperRegion()` 能建区域，但填充会压住走线；CLI 没有"重建铜皮"的独立接口，铺铜需在 GUI 里做。当前板 2 条 warning 之一就是 `D006 无铺铜`。
-4. **4 层板只到「平面边界」**：内层铜皮能建、层能启用、DRC 能过，但 4.1.126 的 API 对纯脚本创建的覆铜 `rebuildCopperRegion()` 返回 `undefined`，填充必须在 GUI 里重建一次；案例 D 因此记 `planes-unfilled`。3 层仍直接拒单。
+4. **4/6 层板只到「平面边界」**：内层铜皮能建、层能启用、DRC 能过（案例 E 六层已跑通），但 4.1.126 的 API 对纯脚本创建的覆铜 `rebuildCopperRegion()` 返回 `undefined`，填充必须在 GUI 里重建一次；案例 D 记 `planes-unfilled`，案例 E 同样只到边界。3 层仍直接拒单。
+5. **布线间距按 0.10 mm 口径**：客户端布线器按约 3.9 mil 走线，本地 4 mil 校验 0 error；按 5 mil 校验会剩 3–4 处 4.1 mil 近失（U2 上方 GND↔PROG、Q1/U3 附近），已如实写在 `docs/pcb-layout.md`。
 5. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
 5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
 
@@ -281,5 +290,5 @@ MIT，见 [LICENSE](LICENSE)。
 - 判定逻辑回归：`python agent/selftest.py` → **46/46 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
-- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，3 分 0 秒，23 MB，配音 + 硬字幕；画面为控制台 HUD 风格（顶栏状态条 / 步骤标签 / 底部命令行 + 实时进度）），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
+- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，3 分 42 秒，9.8 MB，配音 + 硬字幕；画面为控制台 HUD 风格，页间 xfade 转场、底部实时进度条），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
 - 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛`**，把链接填回提交页即可

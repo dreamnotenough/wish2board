@@ -1,7 +1,7 @@
 {
-  "dir": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
-  "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
-  "name": "锂电呼吸灯",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\fin\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\fin\\design.json",
+  "name": "锂电呼吸灯-布局A",
   "schematic": {
     "parts": 18,
     "blocks": [],
@@ -15,16 +15,16 @@
   },
   "pcb": {
     "parts": 18,
-    "mode": "routed",
+    "mode": "placed-only",
     "source": "client-update",
     "layout": "ai-authored",
-    "tracks": 154,
-    "vias": 13,
+    "tracks": 0,
+    "vias": 0,
     "board": {
       "width": 2150,
       "height": 1250
     },
-    "rats": 0
+    "rats": 13
   },
   "bom": [
     {
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 84882,
-  "generatedAt": "2026-12-05T02:21:54.749Z",
+  "elapsed_ms": 89204,
+  "generatedAt": "2026-12-07T16:59:26.800Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -262,7 +262,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\fin\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
@@ -567,23 +567,19 @@
     "score": 52
   },
   "drc": {
-    "mode": "routed",
-    "skipped": [],
-    "findings": [
-      {
-        "code": "D006",
-        "level": "warn",
-        "msg": "no copper pour on the board (expected a ground plane)",
-        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-      }
+    "mode": "placed-only",
+    "skipped": [
+      "D004",
+      "D006"
     ],
+    "findings": [],
     "errors": 0,
-    "warnings": 1,
-    "score": 96,
+    "warnings": 0,
+    "score": 100,
     "counts": {
       "pads": 54,
-      "tracks": 154,
-      "vias": 13,
+      "tracks": 0,
+      "vias": 0,
       "pours": 0
     }
   }

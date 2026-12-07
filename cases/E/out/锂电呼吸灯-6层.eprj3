@@ -1,0 +1,72 @@
+{
+  "name": "锂电呼吸灯-6层",
+  "owner_uuid": "db60063a3354194485f6043e134b5e4f",
+  "creator_uuid": "db60063a3354194485f6043e134b5e4f",
+  "created_at": "2026-12-08 01:07:20",
+  "updated_at": "2026-12-08 01:09:24",
+  "modifier_uuid": "db60063a3354194485f6043e134b5e4f",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "233d7e9c2530ef5d": {
+        "uuid": "233d7e9c2530ef5d",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "9cc1baa72311e76e": {
+        "uuid": "9cc1baa72311e76e",
+        "name": "Schematic1",
+        "board": "233d7e9c2530ef5d",
+        "source": "",
+        "version": "1796663295847",
+        "updateTime": 1796663295847
+      }
+    },
+    "sheets": {
+      "c1f62c3578499777": {
+        "uuid": "c1f62c3578499777",
+        "title": "P1",
+        "schematic_uuid": "9cc1baa72311e76e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796663295847",
+        "updateTime": 1796663295847
+      }
+    },
+    "pcbs": {
+      "edcef9bdc99ad184": {
+        "uuid": "edcef9bdc99ad184",
+        "title": "PCB1",
+        "board": "233d7e9c2530ef5d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796663438011",
+        "updateTime": 1796663438011
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "db60063a3354194485f6043e134b5e4f"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

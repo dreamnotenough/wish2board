@@ -1,19 +1,19 @@
 {
-  "duration_s": 179.63,
+  "duration_s": 221.8,
   "width": 1920,
   "height": 1080,
   "fps": 30.0,
   "has_audio": true,
   "audio_codec": "aac",
-  "audio_rate": 96000,
+  "audio_rate": 48000,
   "audio_channels": "mono",
-  "bytes": 24570863,
-  "mb": 23.43,
+  "bytes": 10275539,
+  "mb": 9.8,
   "loudness": {
-    "input_i": -17.3,
-    "input_tp": -1.09,
-    "input_lra": 3.4,
-    "input_thresh": -27.86
+    "input_i": -16.52,
+    "input_tp": -1.32,
+    "input_lra": 3.1,
+    "input_thresh": -26.66
   },
   "black_segments": [],
   "checks": {
