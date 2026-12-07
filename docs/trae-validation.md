@@ -60,9 +60,27 @@ PASS  层数匹配          2 层
 
 | 厂商 | 模型（含版本/标识） | 宿主 | 产出文件 | 校验结果 | 首答耗时 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
-|  |  | Trae | `cases/trae/…json` | PASS / FAIL |  |  |
+| 智谱 GLM | GLM-5.3-Flash（Trae 内置，0.08×） | Trae CN 3.4.24 / Agent 模式 / 自动审批 | `cases/trae/glm-5.3-flash.json` | **PASS** 6/6 | 16 s | 2026-12-07 实测 |
+| DeepSeek | DeepSeek-V4.1-Flash（Trae 内置，0.06× 闲时） | 同上 | `cases/trae/deepseek-v4.1-flash.json` | **PASS** 6/6 | 5 s | 2026-12-07 实测 |
 
 判定口径与 `agent/matrix/matrix.md` 完全一致：**同一作品版本 + 同一组测试样例 + 只统计实测通过**。
+
+### 实测原始输出（两次都是同一句话、同一套字段）
+
+```
+$ python agent/check_contract.py cases/trae/glm-5.3-flash.json --case A
+契约指纹  : 555-breathing-led / 1.0 Hz / 15.0 元 / 2 层
+PASS  白名单字段 / 功能块覆盖 / 只用已验证块 / 频率在预期区间 / 预算不超 / 层数匹配
+结论      : 通过（可用于兼容性记录）
+
+$ python agent/check_contract.py cases/trae/deepseek-v4.1-flash.json --case A
+契约指纹  : 555-breathing-led / 1.0 Hz / 15.0 元 / 2 层
+结论      : 通过（可用于兼容性记录）
+```
+
+两份契约的 `blocks` 都是 `["usb-c-sink","li-charger","timer-555","led-driver"]`——不同厂商的模型在同一份库、同一套校验下给出一致的结构，这正是「兼容性」要证明的东西。
+
+> 说明：第二次跑时提示词里写的文件名是 `deepseek-v4-pro.json`，但当时 Trae 实际选中的模型是 `DeepSeek-V4.1-Flash`（下拉里上一项），因此落盘后按真实模型改名，记录以模型名为准。要换别的模型，按本节步骤重跑即可，文件名跟模型名一致。
 
 ## 与 API 侧矩阵的关系
 

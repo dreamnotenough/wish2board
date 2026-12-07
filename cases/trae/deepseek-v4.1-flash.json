@@ -1,0 +1,12 @@
+{
+  "name": "555-breathing-led",
+  "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板，1 Hz 呼吸，2 层板，板框不超过 60x40 mm，成本 15 元以内",
+  "blocks": ["usb-c-sink", "li-charger", "timer-555", "led-driver"],
+  "outputs": [
+    {"id": "D3", "behavior": "breathing"}
+  ],
+  "frequency_hz": 1,
+  "max_size_mm": [60, 40],
+  "budget_cny": 15,
+  "layers": 2
+}
