@@ -34,7 +34,12 @@ CASES_META = {
               cls="no", tag="拒单"),
     "D": dict(title="四层愿望", sub="四层板实现的 555 呼吸灯，验证叠层与内层平面",
               cls="warn", tag="生成通过 · 内层待填充"),
+    "E": dict(title="六层愿望", sub="同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计",
+              cls="ok", tag="已跑通"),
 }
+
+
+CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七"}
 
 
 def num(v: str, default: float = 0.0) -> float:
@@ -55,19 +60,22 @@ def build() -> str:
     passes = sum(1 for m in models if m["verdict"] == "PASS")
 
     kpi = [
-        ("4", "个可跑案例", "生成 / 改版 / 拒单 / 四层，一条命令复现"),
+        (str(len(cases)), "个可跑案例", "生成 / 改版 / 拒单 / 四层 / 六层，一条命令复现"),
         (str(len({r['code'] for r in rules})), "条判定规则", "5 闸门 + 6 契约字段 + 14 DRC + 9 电源"),
         (str(len(models)), "个模型实测", f"{len(vendors)} 家厂商，全过 {passes} 条"),
         ("46", "项确定性自检", "不联网、不开客户端也能跑"),
     ]
 
     cards = []
-    for cid in ("A", "B", "C", "D"):
+    for cid in ("A", "B", "C", "D", "E"):
         row = cases.get(cid)
         if not row:
             continue
         meta = CASES_META[cid]
         shot = ROOT / "cases" / cid / "out" / "shots" / "pcb" / "pcb.png"
+        alt = ROOT / "cases" / cid / "out" / "pcb.png"
+        if not shot.exists() and alt.exists():
+            shot = alt
         if shot.exists():
             img = f'<img src="cases/{cid}/out/shots/pcb/pcb.png" alt="案例 {cid} PCB" loading="lazy">'
         elif cid == "C":
@@ -299,7 +307,7 @@ html.js .reveal:not(.in){{transform:translateY(10px)}}
 </section>
 
 <section id="cases">
-  <h2>四个案例 <small>生成 / 改版 / 拒单 / 四层</small></h2>
+  <h2>{CN[len(cards)]}个案例 <small>生成 / 改版 / 拒单 / 四层 / 六层</small></h2>
   <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
   <div class="cards">{''.join(cards)}</div>
 </section>

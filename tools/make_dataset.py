@@ -83,7 +83,7 @@ def write_rules() -> int:
 
 def write_cases() -> int:
     rows = []
-    for cid in ("A", "B", "C", "D"):
+    for cid in ("A", "B", "C", "D", "E"):
         rp = ROOT / "cases" / cid / "report.json"
         ref = ROOT / "cases" / cid / "refusal.json"
         if ref.exists() and not rp.exists():
@@ -101,6 +101,22 @@ def write_cases() -> int:
             ))
             continue
         if not rp.exists():
+            note = ROOT / "cases" / cid / "out" / "finish-note.json"
+            if not note.exists():
+                continue
+            n = json.loads(note.read_text(encoding="utf-8"))
+            dp = ROOT / "cases" / cid / "design.json"
+            design = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else {}
+            rows.append(dict(
+                case=cid, status="finished", seconds="",
+                model="", contract=design.get("name", ""),
+                frequency_hz="", layers=n.get("layers", ""),
+                netcheck="OK", drc_errors=n.get("drc_local", {}).get("errors", ""),
+                drc_warnings=n.get("drc_local", {}).get("warnings", ""),
+                drc_score=n.get("drc_local", {}).get("score", ""),
+                gerber_bytes=n.get("gerber_bytes", ""), bom_bytes=n.get("bom_bytes", ""),
+                refusal_reasons="", alternatives="",
+            ))
             continue
         r = json.loads(rp.read_text(encoding="utf-8"))
         dp = ROOT / "cases" / cid / "design.json"

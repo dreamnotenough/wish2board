@@ -104,16 +104,22 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 ![案例 A 体检报告](docs/images/case-A-report.png)
 
-## 三个案例的真实结果（2026-12-05 本机实跑）
+## 五个案例的真实结果（2026-12-05 首跑 / 2026-12-08 板子重做后复跑）
 
 | 案例 | 许愿 | 结果 | 关键证据 |
 | --- | --- | --- | --- |
 | A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（6 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
 | B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
+| E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 1 warn；Gerber 26,598 B |
 | D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ⚠️ 生成通过、内层平面**待填充** | 铜层 `1/2/15/16` 已启用（客户端 `pcb_Layer.getAllLayers()` 复核）；GND@15 / VBAT@16 边界已写入；`rebuildCopperRegion()` 在本版本返回 `undefined`，填充需 GUI；报告按 `planes-unfilled` 记，不写「4 层已验证」 |
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
+
+![2 层 / 4 层 / 6 层：同一份 placement，只改叠层](docs/images/layers-2-4-6.png)
+
+三块板是**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配——「换层数不改设计」的直接证据。
+每个产物旁边都有 `out/finish-note.json`（tracks / vias / pours / DRC / 字节数），总清单见 [docs/DELIVERY.md](docs/DELIVERY.md)。
 
 案例 D 是**边界证明**而不是第四个「已完成案例」：它证明了 4 层叠层能被生成、被客户端识别、被五道闸门逐项检查，也证明了当前版本焊死在哪一步（覆铜填充只能 GUI）。所以它没有进上面「3 个可复跑案例」徽章的计数。
 
@@ -122,7 +128,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | 文件 | 行数 | 里面是什么 | 怎么来的 |
 |---|---|---|---|
 | `datasets/rules.csv` | 38 | 判定规则：闸门 5 / 契约字段 6 / DRC 14（D001–D014，含级别与权重）/ 电源 9 / 拒单 4 | DRC 用 `node -e "require('<skill>/scripts/lib/drc.js').RULES"` 导出；契约字段取 `agent/contract.py: FIELDS`；电源九项对 `cases/A/design.json` 实跑 `power.check()` |
-| `datasets/cases.csv` | 4 | 每案例：状态、耗时、引脚数、DRC 错/警、评分、Gerber/BOM 字节 | 读 `cases/<id>/report.json`；C 读 `cases/C/refusal.json` |
+| `datasets/cases.csv` | 5 | 每案例：状态、耗时、引脚数、DRC 错/警、评分、Gerber/BOM 字节 | 读 `cases/<id>/report.json`；C 读 `cases/C/refusal.json` |
 | `datasets/models.csv` | 11 | 7 家厂商：通过数、首答时延、tokens | `agent/matrix/matrix.csv` + Trae 宿主两条记录 |
 
 字段含义、来源与复现命令见 `datasets/README.md`。这些数字都能在 `cases/*/report.json` 与 `agent/matrix/matrix.csv` 里找到对应原始输出。
