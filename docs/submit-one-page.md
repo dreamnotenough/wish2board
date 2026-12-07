@@ -50,7 +50,7 @@ DreamEDA 许愿台是一个面向嘉立创EDA的「许愿式」硬件生成 Agen
 
 ```
 Python 3（契约 / 组合 / 判定 / 报告）、Node.js 18+（调用嘉立创EDA CLI、生成 .eprj3）、
-嘉立创EDA专业版 4.1.126 内置 CLI、OpenAI 兼容多模型接入、GitHub Actions 自检（31 项）
+嘉立创EDA专业版 4.1.126 内置 CLI、OpenAI 兼容多模型接入、GitHub Actions 自检（41 项，含电源核算）
 ```
 
 ## 3. 三分钟数字卡（被追问时照读）

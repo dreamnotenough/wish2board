@@ -123,6 +123,22 @@ def finding_rows(rep: dict) -> str:
             "<th style='width:46%'>现象</th><th>建议</th></tr>" + "".join(rows) + "</table>")
 
 
+def power_block(rep: dict) -> str:
+    pw = rep.get("power") or {}
+    rows = pw.get("rows") or []
+    if not rows:
+        return "<p class='muted'>本案例没有电源核算结果。</p>"
+    body = "".join(
+        f"<tr><td>{esc(r['name'])}</td><td class='mono'>{esc(r['value'])}</td>"
+        f"<td class='mono'>{esc(r['limit'])}</td><td>{badge(bool(r['ok']))}</td>"
+        f"<td class='mono'>{esc(r['note'])}</td></tr>"
+        for r in rows)
+    return (f"<table><tr><th style='width:16%'>项目</th><th style='width:30%'>设计值</th>"
+            f"<th style='width:24%'>限值</th><th style='width:8%'>结论</th><th>算式</th></tr>{body}</table>"
+            f"<p class='muted'>{esc(pw.get('summary', ''))}　·　"
+            f"由 <span class='mono'>agent/power.py</span> 用确定性公式算出，不调模型</p>")
+
+
 def diff_block(rep: dict, case_name: str) -> str:
     d = rep.get("diff") or {}
     changes = d.get("changes") or []
@@ -206,7 +222,8 @@ def build_failed_html(case_dir: Path, rep: dict, c: dict) -> Path:
     if case_dir.name == "replay":
         name = f"{name}（复跑）"
     status = rep.get("status")
-    title = "没跑起来：缺客户端" if status == "no-client" else "没跑起来：生成失败"
+    title = {"no-client": "没跑起来：缺客户端",
+             "power-failed": "没生成：电源核算未通过"}.get(status, "没跑起来：生成失败")
     msg = rep.get("message") or ""
     tail = (rep.get("steps", {}).get("build", {}) or {}).get("tail") or []
     tail_html = ("<pre>" + esc("\n".join(tail)) + "</pre>") if tail else ""
@@ -220,6 +237,7 @@ def build_failed_html(case_dir: Path, rep: dict, c: dict) -> Path:
 <h2>一句话结论</h2>
 <p>{esc(title)}：{esc(msg) or '生成本身失败，看下面的原始输出。'}</p>
 {tail_html}
+{('<h2>电源与偏置核算</h2>' + power_block(rep)) if rep.get("power") else ''}
 
 <h2>愿望解析</h2>
 <table><tr><th style="width:24%">字段</th><th>值</th></tr>{contract_rows(c)}</table>
@@ -261,7 +279,7 @@ def build_html(case_dir: Path) -> Path:
 　·　状态 {badge(verdict, status_txt, status_txt)}</div>
 
 <h2>一句话结论</h2>
-<p>{'三道闸门全部通过，已导出可直接下单的制造文件。' if verdict else '这个愿望没有被生成：判定为不可行，理由见下。'}</p>
+<p>{'四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。' if verdict else '这个愿望没有被生成：判定为不可行，理由见下。'}</p>
 
 <h2>闸门</h2>
 <table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
@@ -277,6 +295,9 @@ def build_html(case_dir: Path) -> Path:
 
 <h2>锁定项校验</h2>
 {lock_block(rep)}
+
+<h2>电源与偏置核算</h2>
+{power_block(rep)}
 
 <h2>检查明细</h2>
 {finding_rows(rep)}

@@ -28,6 +28,7 @@ from pathlib import Path
 
 import compose
 import parse
+import power
 import report_html
 import verify
 
@@ -69,6 +70,17 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     if built["lock_report"]["checked"] and not built["lock_report"]["ok"]:
         return {"status": "lock-violated", "lock": built["lock_report"], "diff": built["diff"]}
 
+    # 电源与偏置核算：网表/DRC 管不到工作点，这一层用确定性公式先算一遍
+    pw = power.check(built["design"], contract)
+    dump(dst / "power.json", pw)
+    if not pw["ok"]:
+        failed = {"status": "power-failed", "case": case_dir.name, "model": model,
+                  "contract": contract, "power": pw, "diff": built["diff"],
+                  "message": pw["summary"], "sec": round(time.time() - t0, 1)}
+        dump(dst / "report.json", failed)
+        report_html.build_html(dst)
+        return failed
+
     if not do_verify:
         return {"status": "composed", "diff": built["diff"], "lock": built["lock_report"]}
 
@@ -79,6 +91,7 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     report["contract"] = contract
     report["diff"] = built["diff"]
     report["lock"] = built["lock_report"]
+    report["power"] = pw
     report["parse_trace"] = trace
     report["sec"] = round(time.time() - t0, 1)
     dump(dst / "report.json", report)

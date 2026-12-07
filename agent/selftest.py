@@ -13,6 +13,7 @@ from pathlib import Path
 
 import compose
 import contract
+import power
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -136,11 +137,43 @@ def report_files_ok() -> None:
     check("C 的 refusal.json 存在", rc.exists())
 
 
+
+def test_power() -> None:
+    """电源与偏置核算：公式、量纲、超限判定三项都要能回归。"""
+    print("电源核算")
+    check("220R 解析成 220 欧", power.parse_value("220R") == 220)
+    check("5.1k 解析成 5100 欧", power.parse_value("5.1k") == 5100)
+    check("4.7uF 解析成 4.7e-6 法", abs((power.parse_value("4.7uF") or 0) - 4.7e-6) < 1e-12)
+    check("100nF 解析成 1e-7 法", abs((power.parse_value("100nF") or 0) - 1e-7) < 1e-12)
+    check("无法解析的字符串返回 None", power.parse_value("LED-R") is None)
+
+    design = json.loads((ROOT / "examples/01-blink555/design.json").read_text(encoding="utf-8"))
+    base = good_contract()
+    r = power.check(design, base)
+    check("基准设计电源核算全过", r["ok"], r["summary"])
+    check("555 频率算出来接近 1 Hz",
+          any(row["name"].startswith("555") and "1.0" in row["value"] or "1.02" in row["value"]
+              for row in r["rows"]))
+    check("记录 LED 电流在 3-15 mA",
+          any(row["name"].startswith("LED 工作电流") and row["ok"] for row in r["rows"]))
+
+    hot = json.loads(json.dumps(design))
+    for q in hot["parts"]:
+        if q["id"] == "R8":
+            q["value"] = "22R"
+    r2 = power.check(hot, base)
+    check("R8 改 22R 会被判超限", not r2["ok"], r2["summary"])
+
+    r3 = power.check(design, good_contract(frequency_hz=4.0))
+    check("契约频率与 RC 对不上会拒", not r3["ok"], r3["summary"])
+
+
 def main() -> int:
     test_contract()
     test_feasible()
     test_compose()
     test_lock()
+    test_power()
     report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1

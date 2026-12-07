@@ -1,182 +1,261 @@
 {
-  "design": "F:\\嘉立创比赛\\wish2board\\cases\\B\\design.json",
-  "project": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out",
-  "steps": {
-    "build": {
-      "code": 0,
-      "sec": 89.7,
-      "gates": {
-        "netcheck": "OK — schematic ↔ PCB netlists match (53 pins)",
-        "lint": "50",
-        "drc": "96",
-        "validate": "0 errors, 0 warnings"
-      },
-      "log": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out\\build.log"
-    },
-    "drc_local": {
-      "code": 0,
-      "sec": 0.2,
-      "errors": 0,
-      "warnings": 2,
-      "score": 94,
-      "findings": [
-        {
-          "code": "D006",
-          "level": "warn",
-          "msg": "no copper pour on the board (expected a ground plane)",
-          "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-        },
-        {
-          "code": "D007",
-          "level": "warn",
-          "msg": "2 pad(s) have no net: U2.6 U2.7",
-          "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-        }
-      ]
-    },
-    "drc_client": {
-      "code": 0,
-      "sec": 26.3,
-      "cfg": "JLCPCB Capability(Two Layers Board)",
-      "passed": true
-    },
-    "export": {
-      "code": 0,
-      "sec": 23.6,
-      "files": {
-        "wishboard-B_gerber.zip": 23248,
-        "wishboard-B_bom.xlsx": 7289
-      }
-    },
-    "shot_sch": {
-      "code": 0,
-      "sec": 24.6
-    },
-    "shot_pcb": {
-      "code": 0,
-      "sec": 26.4
-    }
+ "design": "F:\\嘉立创比赛\\wish2board\\cases\\B\\design.json",
+ "project": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out",
+ "steps": {
+  "build": {
+   "code": 0,
+   "sec": 89.7,
+   "gates": {
+    "netcheck": "OK — schematic ↔ PCB netlists match (53 pins)",
+    "lint": "50",
+    "drc": "96",
+    "validate": "0 errors, 0 warnings"
+   },
+   "log": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out\\build.log"
   },
-  "status": "ok",
-  "case": "B",
-  "model": "Qwen3.8-Flash (0.52x)",
-  "contract": {
-    "name": "呼吸灯改版",
-    "summary": "0.5Hz呼吸并加定时器输出测试点",
-    "blocks": [
-      "usb-c-sink",
-      "li-charger",
-      "timer-555",
-      "led-driver",
-      "test-point"
-    ],
-    "outputs": [
-      {
-        "id": "LED1",
-        "kind": "led",
-        "behavior": "breathing"
-      }
-    ],
-    "frequency_hz": 0.5,
-    "max_size_mm": [
-      60,
-      40
-    ],
-    "budget_cny": 15,
-    "layers": 2,
-    "lock": [
-      "board_outline",
-      "mount_holes",
-      "part_placement"
-    ],
-    "changes": [
-      {
-        "op": "set",
-        "target": "C5",
-        "field": "value",
-        "value": "10uF"
-      },
-      {
-        "op": "add_part",
-        "id": "TP1",
-        "symbol": "TEST_POINT",
-        "footprint": "TP0.5",
-        "value": "TP",
-        "pins": {
-          "1": "OUT"
-        },
-        "pcb_place": [
-          2040,
-          950,
-          0
-        ],
-        "sch_place": [
-          900,
-          700,
-          0
-        ]
-      }
-    ]
-  },
-  "diff": {
-    "board_before": [
-      2150,
-      1250
-    ],
-    "board_after": [
-      2150,
-      1250
-    ],
-    "parts_added": [
-      "TP1"
-    ],
-    "parts_removed": [],
-    "nets_after": 14,
-    "changes": [
-      {
-        "op": "set",
-        "target": "C5",
-        "field": "value",
-        "from": "4.7uF",
-        "to": "10uF"
-      },
-      {
-        "op": "add_part",
-        "id": "TP1",
-        "net": "OUT",
-        "pcb": [
-          1532.5,
-          530.09,
-          0
-        ],
-        "sch": [
-          900,
-          700,
-          0
-        ]
-      }
-    ]
-  },
-  "lock": {
-    "ok": true,
-    "checked": [
-      "board_outline",
-      "mount_holes",
-      "part_placement"
-    ],
-    "errors": [],
-    "notes": [
-      "本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）"
-    ]
-  },
-  "parse_trace": [
+  "drc_local": {
+   "code": 0,
+   "sec": 0.2,
+   "errors": 0,
+   "warnings": 2,
+   "score": 94,
+   "findings": [
     {
-      "attempt": 1,
-      "latency_s": 22.1,
-      "tokens": 3608,
-      "chars": 870,
-      "ok": true
+     "code": "D006",
+     "level": "warn",
+     "msg": "no copper pour on the board (expected a ground plane)",
+     "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+    },
+    {
+     "code": "D007",
+     "level": "warn",
+     "msg": "2 pad(s) have no net: U2.6 U2.7",
+     "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
     }
+   ]
+  },
+  "drc_client": {
+   "code": 0,
+   "sec": 26.3,
+   "cfg": "JLCPCB Capability(Two Layers Board)",
+   "passed": true
+  },
+  "export": {
+   "code": 0,
+   "sec": 23.6,
+   "files": {
+    "wishboard-B_gerber.zip": 23248,
+    "wishboard-B_bom.xlsx": 7289
+   }
+  },
+  "shot_sch": {
+   "code": 0,
+   "sec": 24.6
+  },
+  "shot_pcb": {
+   "code": 0,
+   "sec": 26.4
+  }
+ },
+ "status": "ok",
+ "case": "B",
+ "model": "Qwen3.8-Flash (0.52x)",
+ "contract": {
+  "name": "呼吸灯改版",
+  "summary": "0.5Hz呼吸并加定时器输出测试点",
+  "blocks": [
+   "usb-c-sink",
+   "li-charger",
+   "timer-555",
+   "led-driver",
+   "test-point"
   ],
-  "sec": 190.8
+  "outputs": [
+   {
+    "id": "LED1",
+    "kind": "led",
+    "behavior": "breathing"
+   }
+  ],
+  "frequency_hz": 0.5,
+  "max_size_mm": [
+   60,
+   40
+  ],
+  "budget_cny": 15,
+  "layers": 2,
+  "lock": [
+   "board_outline",
+   "mount_holes",
+   "part_placement"
+  ],
+  "changes": [
+   {
+    "op": "set",
+    "target": "C5",
+    "field": "value",
+    "value": "10uF"
+   },
+   {
+    "op": "add_part",
+    "id": "TP1",
+    "symbol": "TEST_POINT",
+    "footprint": "TP0.5",
+    "value": "TP",
+    "pins": {
+     "1": "OUT"
+    },
+    "pcb_place": [
+     2040,
+     950,
+     0
+    ],
+    "sch_place": [
+     900,
+     700,
+     0
+    ]
+   }
+  ]
+ },
+ "diff": {
+  "board_before": [
+   2150,
+   1250
+  ],
+  "board_after": [
+   2150,
+   1250
+  ],
+  "parts_added": [
+   "TP1"
+  ],
+  "parts_removed": [],
+  "nets_after": 14,
+  "changes": [
+   {
+    "op": "set",
+    "target": "C5",
+    "field": "value",
+    "from": "4.7uF",
+    "to": "10uF"
+   },
+   {
+    "op": "add_part",
+    "id": "TP1",
+    "net": "OUT",
+    "pcb": [
+     1532.5,
+     530.09,
+     0
+    ],
+    "sch": [
+     900,
+     700,
+     0
+    ]
+   }
+  ]
+ },
+ "lock": {
+  "ok": true,
+  "checked": [
+   "board_outline",
+   "mount_holes",
+   "part_placement"
+  ],
+  "errors": [],
+  "notes": [
+   "本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）"
+  ]
+ },
+ "parse_trace": [
+  {
+   "attempt": 1,
+   "latency_s": 22.1,
+   "tokens": 3608,
+   "chars": 870,
+   "ok": true
+  }
+ ],
+ "sec": 190.8,
+ "power": {
+  "ok": true,
+  "rows": [
+   {
+    "name": "LED 工作电流",
+    "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "limit": "3–15 mA",
+    "ok": true,
+    "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
+   },
+   {
+    "name": "R8 功耗",
+    "value": "7.1 mW",
+    "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+    "ok": true,
+    "note": "P=I²R"
+   },
+   {
+    "name": "555 振荡频率",
+    "value": "0.480 Hz（R5=100k, R6=100k, C5=10µF）",
+    "limit": "契约 0.5 Hz，偏差 ≤8%",
+    "ok": true,
+    "note": "f=1.44/((R5+2R6)·C5)"
+   },
+   {
+    "name": "充电电流",
+    "value": "600 mA（R3=2kΩ）",
+    "limit": "100–1000 mA",
+    "ok": true,
+    "note": "Ibat(mA)=1200/Rprog(kΩ)"
+   },
+   {
+    "name": "R3 功耗",
+    "value": "0.72 mW",
+    "limit": "≤50 mW",
+    "ok": true,
+    "note": "P=Vprog²/R，Vprog≈1.2V"
+   },
+   {
+    "name": "VBUS 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C1"
+   },
+   {
+    "name": "VBAT 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C2"
+   },
+   {
+    "name": "CTRL 去耦",
+    "value": "100 nF",
+    "limit": "至少 100 nF",
+    "ok": true,
+    "note": "C4"
+   },
+   {
+    "name": "整板电流预算",
+    "value": "11.5 mA（LED+555+充电芯片静态）",
+    "limit": "参考：500 mAh 电池约 43 h",
+    "ok": true,
+    "note": "信息项，不参与判定"
+   }
+  ],
+  "summary": "全部在规格内",
+  "inputs": {
+   "VBAT": 3.7,
+   "VF_LED": 2.0,
+   "VDS_ON": 0.05,
+   "R8": 220.0,
+   "R5": 100000.0,
+   "R6": 100000.0,
+   "C5": 9.999999999999999e-06,
+   "R3": 2000.0
+  }
+ }
 }

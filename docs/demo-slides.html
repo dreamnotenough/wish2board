@@ -58,7 +58,7 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
     <tr><th style="width:26%">卡点</th><th>现状</th><th style="width:34%">许愿台的做法</th></tr>
     <tr><td>看懂需求</td><td>自然语言里缺指标、缺约束</td><td>先编译成<b>契约</b>，字段不全就追问、不猜</td></tr>
     <tr><td>画图</td><td>手工放器件、连线、布线</td><td>六类功能块按契约组合，脚本落几何</td></tr>
-    <tr><td>检查</td><td>EDA 自带 DRC 只管电气</td><td>网表 + 本地 6 mil + 客户端嘉立创规则集，<b>三道闸门</b></td></tr>
+    <tr><td>检查</td><td>EDA 自带 DRC 只管电气</td><td>网表 + 本地 6 mil + 客户端嘉立创规则集 + 电源核算，<b>四道闸门</b></td></tr>
     <tr><td>改需求</td><td>重画一遍，旧约束容易破</td><td>契约 diff + <b>锁定项</b>比对，只动该动的</td></tr>
     <tr><td>做不了</td><td>硬生成一块坏板</td><td>直接拒单，给触发条件和替代方案</td></tr>
   </table>
@@ -95,7 +95,7 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
 </section>
 
 <section class="slide">
-  <h2>生成：52 个引脚、三道闸门全过</h2>
+  <h2>生成：52 个引脚、四道闸门全过</h2>
   <div class="two">
     <div>
       <table>
@@ -174,13 +174,13 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
   <p class="lead">评审可以按这条路径逐项复现，不必听我口头解释。</p>
   <table>
     <tr><th style="width:32%">位置</th><th>里面是什么</th></tr>
-    <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 31 项</td></tr>
+    <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 41 项</td></tr>
     <tr><td><code>cases/A B C</code></td><td>wish.md → contract.json → design.json → report.json → out/（.eprj3 + Gerber + BOM + 截图 + 体检报告）</td></tr>
     <tr><td><code>examples/01-blink555</code></td><td>官方练习提示词的真实执行记录，只当工具链证据，不是作品</td></tr>
     <tr><td><code>docs/</code></td><td>设计依据 · 模型矩阵 · 提交清单 · 视频脚本 · 本放映页</td></tr>
-    <tr><td><code>.github/workflows</code></td><td>CI：自检 31 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
+    <tr><td><code>.github/workflows</code></td><td>CI：自检 41 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
   </table>
-  <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 31/31；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
+  <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 41/41；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
 </section>
 
 <section class="slide">

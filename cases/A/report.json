@@ -1,118 +1,197 @@
 {
-  "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
-  "project": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
-  "steps": {
-    "build": {
-      "code": 0,
-      "sec": 85.2,
-      "gates": {
-        "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
-        "lint": "52",
-        "drc": "96",
-        "validate": "0 errors, 0 warnings"
-      },
-      "log": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\build.log"
-    },
-    "drc_local": {
-      "code": 0,
-      "sec": 0.2,
-      "errors": 0,
-      "warnings": 2,
-      "score": 94,
-      "findings": [
-        {
-          "code": "D006",
-          "level": "warn",
-          "msg": "no copper pour on the board (expected a ground plane)",
-          "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-        },
-        {
-          "code": "D007",
-          "level": "warn",
-          "msg": "2 pad(s) have no net: U2.6 U2.7",
-          "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-        }
-      ]
-    },
-    "drc_client": {
-      "code": 0,
-      "sec": 23.1,
-      "cfg": "JLCPCB Capability(Two Layers Board)",
-      "passed": true
-    },
-    "export": {
-      "code": 0,
-      "sec": 23.5,
-      "files": {
-        "wishboard-A_gerber.zip": 23032,
-        "wishboard-A_bom.xlsx": 7228
-      }
-    },
-    "shot_sch": {
-      "code": 0,
-      "sec": 22.5
-    },
-    "shot_pcb": {
-      "code": 0,
-      "sec": 26.6
-    }
+ "design": "F:\\嘉立创比赛\\wish2board\\cases\\A\\design.json",
+ "project": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out",
+ "steps": {
+  "build": {
+   "code": 0,
+   "sec": 85.2,
+   "gates": {
+    "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+    "lint": "52",
+    "drc": "96",
+    "validate": "0 errors, 0 warnings"
+   },
+   "log": "F:\\嘉立创比赛\\wish2board\\cases\\A\\out\\build.log"
   },
-  "status": "ok",
-  "case": "A",
-  "model": "Qwen3.8-Flash (0.52x)",
-  "contract": {
-    "name": "锂电呼吸灯",
-    "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板",
-    "blocks": [
-      "usb-c-sink",
-      "li-charger",
-      "timer-555",
-      "led-driver"
-    ],
-    "outputs": [
-      {
-        "id": "LED1",
-        "kind": "led",
-        "behavior": "breathing"
-      }
-    ],
-    "frequency_hz": 1.0,
-    "max_size_mm": [
-      60,
-      40
-    ],
-    "budget_cny": 15,
-    "layers": 2,
-    "lock": [],
-    "changes": []
-  },
-  "diff": {
-    "board_before": [
-      2150,
-      1250
-    ],
-    "board_after": [
-      2150,
-      1250
-    ],
-    "parts_added": [],
-    "parts_removed": [],
-    "nets_after": 14,
-    "changes": []
-  },
-  "lock": {
-    "ok": true,
-    "checked": [],
-    "errors": []
-  },
-  "parse_trace": [
+  "drc_local": {
+   "code": 0,
+   "sec": 0.2,
+   "errors": 0,
+   "warnings": 2,
+   "score": 94,
+   "findings": [
     {
-      "attempt": 1,
-      "latency_s": 3.54,
-      "tokens": 1582,
-      "chars": 269,
-      "ok": true
+     "code": "D006",
+     "level": "warn",
+     "msg": "no copper pour on the board (expected a ground plane)",
+     "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+    },
+    {
+     "code": "D007",
+     "level": "warn",
+     "msg": "2 pad(s) have no net: U2.6 U2.7",
+     "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
     }
+   ]
+  },
+  "drc_client": {
+   "code": 0,
+   "sec": 23.1,
+   "cfg": "JLCPCB Capability(Two Layers Board)",
+   "passed": true
+  },
+  "export": {
+   "code": 0,
+   "sec": 23.5,
+   "files": {
+    "wishboard-A_gerber.zip": 23032,
+    "wishboard-A_bom.xlsx": 7228
+   }
+  },
+  "shot_sch": {
+   "code": 0,
+   "sec": 22.5
+  },
+  "shot_pcb": {
+   "code": 0,
+   "sec": 26.6
+  }
+ },
+ "status": "ok",
+ "case": "A",
+ "model": "Qwen3.8-Flash (0.52x)",
+ "contract": {
+  "name": "锂电呼吸灯",
+  "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板",
+  "blocks": [
+   "usb-c-sink",
+   "li-charger",
+   "timer-555",
+   "led-driver"
   ],
-  "sec": 181.2
+  "outputs": [
+   {
+    "id": "LED1",
+    "kind": "led",
+    "behavior": "breathing"
+   }
+  ],
+  "frequency_hz": 1.0,
+  "max_size_mm": [
+   60,
+   40
+  ],
+  "budget_cny": 15,
+  "layers": 2,
+  "lock": [],
+  "changes": []
+ },
+ "diff": {
+  "board_before": [
+   2150,
+   1250
+  ],
+  "board_after": [
+   2150,
+   1250
+  ],
+  "parts_added": [],
+  "parts_removed": [],
+  "nets_after": 14,
+  "changes": []
+ },
+ "lock": {
+  "ok": true,
+  "checked": [],
+  "errors": []
+ },
+ "parse_trace": [
+  {
+   "attempt": 1,
+   "latency_s": 3.54,
+   "tokens": 1582,
+   "chars": 269,
+   "ok": true
+  }
+ ],
+ "sec": 181.2,
+ "power": {
+  "ok": true,
+  "rows": [
+   {
+    "name": "LED 工作电流",
+    "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "limit": "3–15 mA",
+    "ok": true,
+    "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
+   },
+   {
+    "name": "R8 功耗",
+    "value": "7.1 mW",
+    "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+    "ok": true,
+    "note": "P=I²R"
+   },
+   {
+    "name": "555 振荡频率",
+    "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+    "limit": "契约 1 Hz，偏差 ≤8%",
+    "ok": true,
+    "note": "f=1.44/((R5+2R6)·C5)"
+   },
+   {
+    "name": "充电电流",
+    "value": "600 mA（R3=2kΩ）",
+    "limit": "100–1000 mA",
+    "ok": true,
+    "note": "Ibat(mA)=1200/Rprog(kΩ)"
+   },
+   {
+    "name": "R3 功耗",
+    "value": "0.72 mW",
+    "limit": "≤50 mW",
+    "ok": true,
+    "note": "P=Vprog²/R，Vprog≈1.2V"
+   },
+   {
+    "name": "VBUS 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C1"
+   },
+   {
+    "name": "VBAT 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C2"
+   },
+   {
+    "name": "CTRL 去耦",
+    "value": "100 nF",
+    "limit": "至少 100 nF",
+    "ok": true,
+    "note": "C4"
+   },
+   {
+    "name": "整板电流预算",
+    "value": "11.5 mA（LED+555+充电芯片静态）",
+    "limit": "参考：500 mAh 电池约 43 h",
+    "ok": true,
+    "note": "信息项，不参与判定"
+   }
+  ],
+  "summary": "全部在规格内",
+  "inputs": {
+   "VBAT": 3.7,
+   "VF_LED": 2.0,
+   "VDS_ON": 0.05,
+   "R8": 220.0,
+   "R5": 100000.0,
+   "R6": 100000.0,
+   "C5": 4.7e-06,
+   "R3": 2000.0
+  }
+ }
 }

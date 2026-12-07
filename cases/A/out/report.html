@@ -36,7 +36,7 @@ pre { background:#F5F7FA; border:1px solid var(--line); border-radius:6px; paddi
 　·　状态 <span class="badge ok">生成通过</span></div>
 
 <h2>一句话结论</h2>
-<p>三道闸门全部通过，已导出可直接下单的制造文件。</p>
+<p>四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。</p>
 
 <h2>闸门</h2>
 <table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
@@ -52,6 +52,9 @@ pre { background:#F5F7FA; border:1px solid var(--line); border-radius:6px; paddi
 
 <h2>锁定项校验</h2>
 <p class='muted'>本案例没有声明锁定项。</p>
+
+<h2>电源与偏置核算</h2>
+<table><tr><th style='width:16%'>项目</th><th style='width:30%'>设计值</th><th style='width:24%'>限值</th><th style='width:8%'>结论</th><th>算式</th></tr><tr><td>LED 工作电流</td><td class='mono'>5.7 mA（R8=220Ω，3.3V 最坏情况）</td><td class='mono'>3–15 mA</td><td><span class="badge ok">通过</span></td><td class='mono'>I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220</td></tr><tr><td>R8 功耗</td><td class='mono'>7.1 mW</td><td class='mono'>≤50 mW（0603 0.1W 的 50% 降额）</td><td><span class="badge ok">通过</span></td><td class='mono'>P=I²R</td></tr><tr><td>555 振荡频率</td><td class='mono'>1.021 Hz（R5=100k, R6=100k, C5=4.7µF）</td><td class='mono'>契约 1 Hz，偏差 ≤8%</td><td><span class="badge ok">通过</span></td><td class='mono'>f=1.44/((R5+2R6)·C5)</td></tr><tr><td>充电电流</td><td class='mono'>600 mA（R3=2kΩ）</td><td class='mono'>100–1000 mA</td><td><span class="badge ok">通过</span></td><td class='mono'>Ibat(mA)=1200/Rprog(kΩ)</td></tr><tr><td>R3 功耗</td><td class='mono'>0.72 mW</td><td class='mono'>≤50 mW</td><td><span class="badge ok">通过</span></td><td class='mono'>P=Vprog²/R，Vprog≈1.2V</td></tr><tr><td>VBUS 去耦</td><td class='mono'>10.0 µF</td><td class='mono'>至少 1 µF</td><td><span class="badge ok">通过</span></td><td class='mono'>C1</td></tr><tr><td>VBAT 去耦</td><td class='mono'>10.0 µF</td><td class='mono'>至少 1 µF</td><td><span class="badge ok">通过</span></td><td class='mono'>C2</td></tr><tr><td>CTRL 去耦</td><td class='mono'>100 nF</td><td class='mono'>至少 100 nF</td><td><span class="badge ok">通过</span></td><td class='mono'>C4</td></tr><tr><td>整板电流预算</td><td class='mono'>11.5 mA（LED+555+充电芯片静态）</td><td class='mono'>参考：500 mAh 电池约 43 h</td><td><span class="badge ok">通过</span></td><td class='mono'>信息项，不参与判定</td></tr></table><p class='muted'>全部在规格内　·　由 <span class='mono'>agent/power.py</span> 用确定性公式算出，不调模型</p>
 
 <h2>检查明细</h2>
 <table><tr><th style='width:9%'>规则</th><th style='width:9%'>级别</th><th style='width:46%'>现象</th><th>建议</th></tr><tr><td class='mono'>D006</td><td><span class='badge warn'>warn</span></td><td>no copper pour on the board (expected a ground plane)</td><td class='muted'>add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required</td></tr><tr><td class='mono'>D007</td><td><span class='badge warn'>warn</span></td><td>2 pad(s) have no net: U2.6 U2.7</td><td class='muted'>re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry</td></tr></table>
