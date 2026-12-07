@@ -90,8 +90,8 @@ def validate(obj: Any) -> list[str]:
         errs.append("frequency_hz 必须为正数")
     if "budget_cny" in obj and _is_num(obj["budget_cny"]) and obj["budget_cny"] <= 0:
         errs.append("budget_cny 必须为正数")
-    if "layers" in obj and isinstance(obj["layers"], int) and obj["layers"] not in (1, 2, 4):
-        errs.append("layers 只支持 1 / 2 / 4")
+    if "layers" in obj and isinstance(obj["layers"], int) and obj["layers"] not in (2, 4, 6):
+        errs.append("layers 只支持 2 / 4 / 6（平台只允许偶数层）")
 
     lock = obj.get("lock")
     if isinstance(lock, list):

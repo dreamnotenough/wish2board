@@ -41,11 +41,28 @@ LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir out \
   --file "$ROOT/tools/pour_fill.js" --pcb > pour-fill.json
 
 if [ "$LAYERS" -ge 4 ]; then
-  # 内层：GND / VBAT 交替，4 层用 15,16；6 层用 15,16,17,18
+  # 内层：先建平面边界，再用同一套填充脚本把平面真正填上
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" pour --dir out --net GND \
     --outline "60,60,2090,1190" --layers 15,17 >> pour.json
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" pour --dir out --net VBAT \
     --outline "60,60,2090,1190" --layers 16,18 >> pour.json
+  ROOT_WIN="$(cygpath -m "$ROOT")" python - <<'PYEOF'
+import json, os, pathlib
+d = json.load(open('design.json', encoding='utf-8'))
+planes = d.get('power_planes') or []
+if planes:
+    body = pathlib.Path(os.environ['ROOT_WIN']) / 'tools' / 'pour_fill.js'
+    src = body.read_text(encoding='utf-8')
+    old = ("const A = (typeof args !== 'undefined' && args) ? args\n"
+           "  : (typeof __ARGS !== 'undefined' ? __ARGS : {});")
+    src = src.replace(old, 'const A = __ARGS;')
+    args = {'planes': planes, 'clear': 15}
+    pathlib.Path('run_planes.js').write_text('const __ARGS = ' + json.dumps(args) + ';\n' + src, encoding='utf-8')
+    print('inner planes:', planes)
+PYEOF
+  LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir out \
+    --file run_planes.js --pcb > pour-fill-inner.json
+  rm -f run_planes.js
 fi
 
 echo "[5/5] 导出与截图"

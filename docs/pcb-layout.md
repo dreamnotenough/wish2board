@@ -66,31 +66,30 @@ U2 上方 GND↔PROG 一带与 Q1/U3 附近）——这一点如实写在报告�
    `pcb_PrimitiveFill.create(layer, ['R', x, y, w, h], 'GND', 0, 10, false)` 逐块落铜；矩形外扩 1 mil 互相搭接，最后只保留**与 GND 铜相连的连通块**，避免悬空孤岛被 DRC 判成 Connection Error。
 
 参数与净空：`grid=10 mil`、`clear=15 mil`（15 − 半格对角 7.07 ≈ 8 mil 净空，稳过嘉立创 6 mil 规则）、板边内缩 25 mil。
-实测：A 层 1 有 184 块、层 2 因该层没有 GND 铜而不铺；D 201/33 块；E 177/22 块。客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed**，本地 4 mil 口径 0 error。
+外层实测：A 184 块（第 2 层没有 GND 铜，不铺）、D 198 块、E 235 块。客户端 DRC 全部 **passed**，本地 4 mil 口径 0 error / 1 warning。
 
-内层电源平面（4/6 层的 15–18）仍是 pour 边界：`pcb_PrimitiveFill` 的 `layer` 只接受外层填充层枚举，内层要先在 GUI 里重建一次。这一点在 README 的已知限制里如实写着。
+**内层电源平面也填上了。** 同一个 `pcb_PrimitiveFill.create` 接受内层 id（15–18），所以 `pcb_finish.sh` 在 4/6 层时会额外生成一个 `run_planes.js`，
+按 `power_planes` 逐层铺：D 的 `15:GND 13 块 / 16:VBAT 45 块`，E 的 `15:GND 19 / 16:VBAT 53 / 17:GND 37 / 18:VBAT 37`。
+内层没有走线，障碍只有通孔焊盘与过孔，所以块数比外层少、平面更完整。
 
-## 5. 层数：2 层与 6 层都跑通
+Gerber 里能直接验：D 的 `Gerber_InnerLayer1.G1` 2,747 B、`G2` 6,999 B；E 的 `G1–G4` 3.3–8.1 KB，都不是空层。
+
+> 口径提醒：客户端 DRC 的规则集名仍显示 `JLCPCB Capability(Two Layers Board)`——4/6 层板也按这套两层档规则跑，等于比四层档更保守，不是放宽。
+
+## 5. 层数：2 / 4 / 6 全部跑通（平台只支持偶数层）
 
 | | 案例 A（2 层） | 案例 D（4 层） | 案例 E（6 层） |
-| --- | --- | --- | --- |
-| 叠层 | Top / Bottom | Top / Bottom + Inner1–2（15–16） | Top / Bottom + Inner1–4（15–18） |
-| 内层平面 | — | 15 GND / 16 VBAT | 15 GND / 16 VBAT / 17 GND / 18 VBAT |
-| netcheck | OK（52 pins） | OK（52 pins） | OK（52 pins） |
-| 本地 DRC（4 mil） | 0 error / 1 warning | 0 error / 1 warning | 0 error / 1 warning |
-| 客户端 DRC | passed（JLCPCB Capability） | passed | passed |
-| 布线 | 155 tracks / 6 vias | 138 tracks / 7 vias | 131 tracks / 8 vias |
-| Gerber | 23,881 B | 25,112 B | 26,598 B |
-| BOM | 7,228 B | 7,228 B | 7,230 B |
+|---|---|---|---|
+| build | `netcheck OK（52 pins）` | 同 | 同 |
+| 布线 | 155 段 / 6 过孔 | 129 段 / 8 过孔 | 135 段 / 8 过孔 |
+| 丝印 | 5 条 + 位号 | 同 | 同 |
+| 铺铜 | 外层 184 块 | 外层 198 + 内层 58 | 外层 235 + 内层 146 |
+| 本地 DRC（4 mil） | 0 error / 1 warn | 0 error / 1 warn | 0 error / 1 warn |
+| 客户端 DRC | passed | passed | passed |
+| Gerber | 27,711 B（16 文件） | 30,677 B（16 文件，含 G1/G2） | 34,517 B（18 文件，含 G1–G4） |
 
-三个案例是**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配——这也是「换层数不改设计」
-最直接的证据。每份产物旁边都有 `out/finish-note.json`，记录该次重做的 tracks/vias/pours/DRC/字节数。
-
-唯一 warning 是 `D007 U2.6 / U2.7 无网络`——TP4056 的 STDBY/CHRG 是开漏状态脚，本设计不接 MCU，
-属于设计性 NC，不是漏连。
-
-4 层（案例 D）走的是同一条流水线，差别只是内层平面为 15 GND / 16 VBAT；它的状态记 `planes-unfilled`，
-原因同上（填充要一次 GUI 点击）。
+**3 层、5 层不存在**：嘉立创 EDA 的板层只支持偶数（`build.js` 直接拒绝：`board.layers must be an even integer from 2 to 32`），
+所以「二层到六层」在平台允许的范围内就是 2 / 4 / 6 三档，三档都已有产物与 DRC 记录；契约校验也按这条规则判，非 2/4/6 直接拒单。
 
 ## 6. 复现
 

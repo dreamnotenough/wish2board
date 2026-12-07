@@ -49,9 +49,11 @@ def check_feasible(c: dict) -> dict:
         reasons.append({"code": "INCOMPLETE_CHAIN",
                         "detail": f"缺少完成链路所必需的块：{missing}"})
 
-    if c["layers"] not in (1, 2, 4):
+    # 嘉立创 EDA 只支持偶数层（build.js: board.layers must be an even integer 2..32），
+    # 本项目实测覆盖 2 / 4 / 6 层；奇数层在平台层面就不存在，直接判不可行。
+    if c["layers"] not in (2, 4, 6):
         reasons.append({"code": "LAYERS",
-                        "detail": f"只支持 1 / 2 / 4 层（2 层已验证，4 层需内层铺铜复核），收到 {c['layers']} 层"})
+                        "detail": f"只支持 2 / 4 / 6 层（平台只允许偶数层，2/4/6 均已实测），收到 {c['layers']} 层"})
 
     if c["budget_cny"] < BUDGET_FLOOR:
         reasons.append({"code": "BUDGET",
@@ -109,8 +111,13 @@ def compose(c: dict, base: dict | None = None) -> dict:
     design.setdefault("pcb", {})["rules"] = {"clearance": 6.0, "minTrack": 8.0, "edge": 12.0}
     # 层数来自契约：4 层时内层 15/16 作电源与地平面，由 verify 在客户端里铺铜并重建填充
     design.setdefault("board", {})["layers"] = c["layers"]
-    if c["layers"] == 4:
-        design["power_planes"] = [{"layer": 15, "net": "GND"}, {"layer": 16, "net": "VBAT"}]
+    # 4 层及以上给内层电源平面：GND / VBAT 交替，内层 id 从 15 起
+    planes = []
+    inner = list(range(15, 15 + max(0, c["layers"] - 2)))
+    for i, layer in enumerate(inner):
+        planes.append({"layer": layer, "net": "GND" if i % 2 == 0 else "VBAT"})
+    if planes:
+        design["power_planes"] = planes
     else:
         design.pop("power_planes", None)
     applied: list[dict] = []

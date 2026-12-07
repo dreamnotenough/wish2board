@@ -11,13 +11,15 @@
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 30853,
- "bom_bytes": 7229,
+ "gerber_bytes": 34517,
+ "bom_bytes": 7228,
  "note": "Inner1–4（id 15–18）全启用；内层 15/17 GND、16/18 VBAT，只建边界",
- "fills": 199,
+ "fills": 381,
  "fills_layer": {
   "1": 177,
   "2": 22
  },
- "fill_note": "外层 GND 用 Fill 矩形填充（10 mil 栅格，净空 15 mil，仅保留与 GND 相连的连通块）；内层平面仍为边界，需 GUI 重建"
+ "fill_note": "外层 GND 与内层电源平面都用 Fill 矩形填充（10 mil 栅格 / 净空 15 mil / 只留连通块）；客户端 DRC 通过",
+ "fills_outer": 235,
+ "fills_inner": 146
 }
