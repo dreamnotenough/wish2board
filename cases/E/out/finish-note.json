@@ -2,7 +2,7 @@
  "layers": 6,
  "run": "2026-12-08",
  "tool": "tools/pcb_finish.sh",
- "tracks": 131,
+ "tracks": 135,
  "vias": 8,
  "pours": 6,
  "drc_local": {

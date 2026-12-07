@@ -2,8 +2,8 @@
  "layers": 4,
  "run": "2026-12-08",
  "tool": "tools/pcb_finish.sh",
- "tracks": 138,
- "vias": 7,
+ "tracks": 129,
+ "vias": 8,
  "pours": 6,
  "drc_local": {
   "clearance_mil": 4,
