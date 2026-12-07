@@ -71,6 +71,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/positioning.md`](docs/positioning.md) | 评审 | 与群友作品（easyboard / eprj3-lens）的对照、这轮补了什么、四层板验收门槛 |
 | [`docs/app.html`](docs/app.html) | 评审 / 你 | **静态控制台**：案例卡片、产物链接、愿望→命令生成器（双击即开，不起服务） |
 | [`docs/datasets.md`](docs/datasets.md) | 评审 | 多层板公开数据清单（PCBKit / PCB-Bench / pcb-layout-vlm / pcbworld）+ 我的证据链边界 |
+| [`docs/datasets-downloaded.md`](docs/datasets-downloaded.md) | 已下载到本机的公开数据集：来源、大小、SHA-256、内容与许可 |
 | [`docs/submission-fields.md`](docs/submission-fields.md) | 你（提交页） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 

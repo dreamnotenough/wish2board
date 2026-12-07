@@ -36,3 +36,17 @@
 2. 跑客户端 DRC，确认内层平面不引入新的 clearance 违规；
 3. 把这套流程写成 `verify.py` 的一个可选步骤，并要求「填充数 > 0」才算过闸门；
 4. 过了以上三条，才把 `compose.check_feasible` 的 4 层从「允许」升级为「proven」，README 才改口径。
+
+## 六、已经下到本机的数据集（2026-12-08）
+
+六个包、约 104.7 MB，全部 SHA-256 校验通过，落盘在 `F:\嘉立创比赛\datasets\`：
+
+| 包 | 内容 | 大小 |
+| --- | --- | --- |
+| PCB 缺陷分割 test/valid | 61 张板照片 + COCO 分割标注，4 类缺陷 | 3.0 MB |
+| PCB-Layout | 说明 + 两张 1080p 预览（全量 3.5 GB 未下） | 9.1 MB |
+| OmniLayout-Benchmark | 1,681 个 EAGLE 板布局图的预处理/评估代码（数据暂撤） | 1.6 MB |
+| DeepPCB | 1,500 对图像 + 1,504 个标注，6 类缺陷 | 91.0 MB |
+
+复现：`python tools/fetch_datasets.py --root "F:/嘉立创比赛/datasets"`（`--verify-only` 只校验）。
+细节与许可见 [`datasets-downloaded.md`](datasets-downloaded.md)。
