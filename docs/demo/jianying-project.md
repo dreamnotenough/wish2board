@@ -7,11 +7,12 @@
 
 | 项 | 值 |
 | --- | --- |
-| 草稿名 | `WishBoard 演示 v2` |
-| 路径 | `E:\剪映\JianyingPro Drafts\WishBoard 演示 v2`（`F:\yingyin\剪映\JianyingPro Drafts` 是同一处的另一条路径） |
+| 草稿名 | `WishBoard 演示 v3` |
+| 路径 | `E:\剪映\JianyingPro Drafts\WishBoard 演示 v3`（`F:\yingyin\剪映\JianyingPro Drafts` 是同一处的另一条路径） |
 | 剪映版本 | 11.6.0.14552（`F:\JianyingPro\11.6.0.14552`） |
 | 画布 | 1920×1080 / 30 fps |
 | 时长 | 180.38 s（主轨 11 段，与成片一致） |
+| 画面版本 | 控制台 HUD 风格（2026-12-07 改版后的 11 页，旧草稿 v2 是改版前的画面） |
 | 轨道 | `main_video` 11 段 · `subtitle` 53 条 · `bgm` 1 段 |
 | 素材 | 已复制进草稿的 `media/` 目录，**草稿可整体拷走**，不依赖临时目录 |
 
@@ -19,7 +20,7 @@
 
 ```bash
 python tools/make_voiced_video.py        # 先出 clips/s01..s11.mp4、vo/narration.mp3|srt
-bash tools/make_jianying_draft.sh        # 建草稿：11 段画面 + 旁白 + 字幕
+bash tools/make_jianying_draft.sh "WishBoard 演示 v3"   # 建草稿：11 段画面 + 旁白 + 字幕
 ```
 
 脚本用的是 [jianying-tool](https://pypi.org/project/jianying-tool/) 0.5.0（11.x 原生封装草稿）。
@@ -42,7 +43,7 @@ export failed: first result card: the point (699, 809) belongs to hwnd=..., not 
 
 所以自动导出停在「差点就能点」的位置。**手动只要三步**：
 
-1. 打开剪映 → 首页「最近项目」里找到 `WishBoard 演示 v2`
+1. 打开剪映 → 首页「最近项目」里找到 `WishBoard 演示 v3`
 2. 双击打开 → 右上角「导出」
 3. 分辨率 1080P / 帧率 30 / 格式 mp4 → 导出到任意目录
 
