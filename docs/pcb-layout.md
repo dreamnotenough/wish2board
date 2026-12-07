@@ -71,15 +71,19 @@ U2 上方 GND↔PROG 一带与 Q1/U3 附近）——这一点如实写在报告�
 
 ## 5. 层数：2 层与 6 层都跑通
 
-| | 案例 A（2 层） | 案例 E（6 层） |
-| --- | --- | --- |
-| 叠层 | Top / Bottom | Top / Bottom + Inner1–4（id 15–18） |
-| 内层平面 | — | 15 GND / 16 VBAT / 17 GND / 18 VBAT |
-| netcheck | OK（52 pins） | OK（52 pins） |
-| 本地 DRC（4 mil） | 0 error / 1 warning | 0 error / 1 warning |
-| 客户端 DRC | passed（JLCPCB Capability） | passed |
-| Gerber | 23,881 B | 26,598 B |
-| BOM | 7,228 B | 7,230 B |
+| | 案例 A（2 层） | 案例 D（4 层） | 案例 E（6 层） |
+| --- | --- | --- | --- |
+| 叠层 | Top / Bottom | Top / Bottom + Inner1–2（15–16） | Top / Bottom + Inner1–4（15–18） |
+| 内层平面 | — | 15 GND / 16 VBAT | 15 GND / 16 VBAT / 17 GND / 18 VBAT |
+| netcheck | OK（52 pins） | OK（52 pins） | OK（52 pins） |
+| 本地 DRC（4 mil） | 0 error / 1 warning | 0 error / 1 warning | 0 error / 1 warning |
+| 客户端 DRC | passed（JLCPCB Capability） | passed | passed |
+| 布线 | 155 tracks / 6 vias | 138 tracks / 7 vias | 131 tracks / 8 vias |
+| Gerber | 23,881 B | 25,112 B | 26,598 B |
+| BOM | 7,228 B | 7,228 B | 7,230 B |
+
+三个案例是**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配——这也是「换层数不改设计」
+最直接的证据。每份产物旁边都有 `out/finish-note.json`，记录该次重做的 tracks/vias/pours/DRC/字节数。
 
 唯一 warning 是 `D007 U2.6 / U2.7 无网络`——TP4056 的 STDBY/CHRG 是开漏状态脚，本设计不接 MCU，
 属于设计性 NC，不是漏连。

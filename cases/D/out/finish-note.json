@@ -1,0 +1,17 @@
+{
+ "layers": 4,
+ "run": "2026-12-08",
+ "tool": "tools/pcb_finish.sh",
+ "tracks": 138,
+ "vias": 7,
+ "pours": 6,
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "gerber_bytes": 25112,
+ "bom_bytes": 7228,
+ "note": "内层 15 GND / 16 VBAT，只建边界未填充；报告仍按 planes-unfilled 记"
+}

@@ -1,0 +1,17 @@
+{
+ "layers": 6,
+ "run": "2026-12-08",
+ "tool": "tools/pcb_finish.sh",
+ "tracks": 131,
+ "vias": 8,
+ "pours": 6,
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "gerber_bytes": 26598,
+ "bom_bytes": 7230,
+ "note": "Inner1–4（id 15–18）全启用；内层 15/17 GND、16/18 VBAT，只建边界"
+}
