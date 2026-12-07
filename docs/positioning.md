@@ -52,8 +52,10 @@
 - 格式层：官方 [easyeda-eprj3-format](https://github.com/easyeda/easyeda-eprj3-format) 与
   [格式文档](https://prodocs.lceda.cn/cn/format/index/) 里，层由 `multiline`/层 id 决定，内层从 15 起；
   `easyeda-eprj3` skill 的 `build.js` 支持 `board.layers=4`，能写出四层叠层。
-- 卡点：内层电源/地平面在 CLI 侧只能建区域，`filled:false`，**填充要用户在 GUI 里重建**；
-  没有客户端在跑时，我无法证明 DRC/网表/铜皮三件事都对。
+- 卡点：内层电源/地平面在 CLI 侧只能先建区域（`filled:false`）；官方 `easyeda-eprj3` skill 的
+  `eda.js pour --layers 1,2` 能调客户端 `pcb_PrimitivePour.create` + `rebuildCopperRegion` 重建铜皮，
+  但那**需要客户端在跑**。本轮客户端没起（`connected:false`），所以无法证明 DRC/网表/铜皮三件事都对。
+  另外该 skill 明确：本地 DRC 是预检，叠层/阻抗/真实间距要到客户端里复核。
 - 验收门槛（写死，避免自欺）：四层案例必须同时满足
   ① 叠层与阻抗表落进工程；② 内层平面在 GUI 重建后 `netcheck` 一致；③ 客户端 DRC 0 error；
   ④ 报告里给出层数与平面连通性的截图。四条缺一不算「支持四层」。
