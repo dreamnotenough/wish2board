@@ -185,7 +185,7 @@ agent/
 
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
 2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
-3. **GND 铺铜未填充**：`pcb_PrimitivePour.create` + `rebuildCopperRegion()` 能建区域，但填充会压住走线；CLI 没有"重建铜皮"的独立接口，铺铜需在 GUI 里做。当前板 2 条 warning 之一就是 `D006 无铺铜`。
+3. **铺铜：外层已填充，内层仍是边界**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改用 `pcb_PrimitiveFill.create` 按 10 mil 栅格生成 GND 填充矩形（净空 15 mil、只保留与 GND 相连的连通块），两层板 A 有 184 块、4 层 D 有 234 块、6 层 E 有 199 块；内层电源平面仍是 pour 边界，需要在客户端点一次「重建覆铜」。方法见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
 4. **4/6 层板只到「平面边界」**：内层铜皮能建、层能启用、DRC 能过（案例 E 六层已跑通），但 4.1.126 的 API 对纯脚本创建的覆铜 `rebuildCopperRegion()` 返回 `undefined`，填充必须在 GUI 里重建一次；案例 D 记 `planes-unfilled`，案例 E 同样只到边界。3 层仍直接拒单。
 5. **布线间距按 0.10 mm 口径**：客户端布线器按约 3.9 mil 走线，本地 4 mil 校验 0 error；按 5 mil 校验会剩 3–4 处 4.1 mil 近失（U2 上方 GND↔PROG、Q1/U3 附近），已如实写在 `docs/pcb-layout.md`。
 5. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。

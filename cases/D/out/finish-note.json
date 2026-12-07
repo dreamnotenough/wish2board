@@ -11,7 +11,13 @@
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 25112,
- "bom_bytes": 7228,
- "note": "内层 15 GND / 16 VBAT，只建边界未填充；报告仍按 planes-unfilled 记"
+ "gerber_bytes": 30268,
+ "bom_bytes": 7229,
+ "note": "内层 15 GND / 16 VBAT，只建边界未填充；报告仍按 planes-unfilled 记",
+ "fills": 234,
+ "fills_layer": {
+  "1": 201,
+  "2": 33
+ },
+ "fill_note": "外层 GND 用 Fill 矩形填充（10 mil 栅格，净空 15 mil，仅保留与 GND 相连的连通块）；内层平面仍为边界，需 GUI 重建"
 }

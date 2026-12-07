@@ -3,4 +3,4 @@ A,ok,181.2,Qwen3.8-Flash (0.52x),锂电呼吸灯,1.0,2,OK — schematic ↔ PCB 
 B,ok,190.8,Qwen3.8-Flash (0.52x),呼吸灯改版,0.5,2,OK — schematic ↔ PCB netlists match (53 pins),0,2,94,23248,7289,0,0
 C,refused,12.4,Qwen3.8-Flash (0.52x),百瓦PD降压板,1.0,4,—,,,,,,4,3
 D,planes-unfilled,182.5,Qwen3.8-Flash (0.52x),四层呼吸灯,1.0,4,OK — schematic ↔ PCB netlists match (52 pins),0,1,98,24459,7229,0,0
-E,finished,,,锂电呼吸灯-6层,,6,OK,0,1,98,26596,7228,,
+E,finished,,,锂电呼吸灯-6层,,6,OK,0,1,98,30853,7229,,

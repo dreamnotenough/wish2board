@@ -3,8 +3,9 @@
 # 用法：bash tools/pcb_finish.sh <工程目录> [PCB名]
 #   <工程目录> 里有 design.json 与 out/ 目录（build.js 的输出）
 #
-# 说明：4.1.126 的 CLI 无法真正填充覆铜（rebuildCopperRegion 返回 undefined），
-# 这里只建边界；填充需在客户端界面里点一次「重建覆铜」，见 docs/pcb-layout.md。
+# 铺铜用两步：eda.js pour 建边界（可被 GUI 识别），再用 tools/pour_fill.js
+# 在客户端里按 10 mil 栅格生成 GND 填充矩形（只保留与 GND 铜相连的连通块，
+# 避免悬空孤岛）。4.1.126 的 rebuildCopperRegion 不可用，这条路径绕开它。
 set -euo pipefail
 
 DIR="${1:?用法: bash tools/pcb_finish.sh <工程目录> [PCB名]}"
@@ -31,10 +32,14 @@ add_text "BAT 3.7V"   1090 960 46
 add_text "LED"        2060 880 40
 add_text "GND"        1150 1170 40
 
-echo "[4/5] 铺铜边界（GND，正反两层）"
+echo "[4/5] 铺铜：边界 + GND 填充"
 LAYERS=$(python -c "import json;print(json.load(open('design.json',encoding='utf-8'))['board'].get('layers',2))")
 LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" pour --dir out --net GND \
   --outline "60,60,2090,1190" --layers 1,2 > pour.json
+# 真正填充（外层 GND）
+LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir out \
+  --file "$ROOT/tools/pour_fill.js" --pcb > pour-fill.json
+
 if [ "$LAYERS" -ge 4 ]; then
   # 内层：GND / VBAT 交替，4 层用 15,16；6 层用 15,16,17,18
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" pour --dir out --net GND \

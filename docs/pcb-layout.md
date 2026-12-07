@@ -57,17 +57,18 @@ U2 上方 GND↔PROG 一带与 Q1/U3 附近）——这一点如实写在报告�
 位号（R1/R2/U2…）由封装自动渲染。第一版把 `LED` 放在 D3 焊盘上，被 D011 检出，已下移 140 mil。
 **丝印必须在最后一次 `build.js --force` 之后加**，否则会被覆盖。
 
-## 4. 铺铜：边界能建，填充要一次点击
+## 4. 铺铜：边界 + GND 填充矩形
 
-`eda.js pour` 能在第 1/2 层（以及 4/6 层时的 15–18 层）建出 GND/VBAT 的覆铜**边界**，
-但当前客户端 4.1.126 存在硬限制：
+4.1.126 的 `rebuildCopperRegion()` 返回 `undefined`，官方文档也写了「纯 API 创建的覆铜重建会报内部错误」，所以不能走「建 pour → 重建」这条路。最终方案是两步：
 
-- `pcb_PrimitivePour.create(...)` 建出来的覆铜 `filled: false`；
-- `rebuildCopperRegion()` 返回 `undefined`（官方 API 文档 `IPCB_PrimitivePour.md` 也注明纯 API 覆铜重建会报内部错误）；
-- 用 GUI 重新打开工程也不会自动填充。
+1. `eda.js pour --net GND --outline 60,60,2090,1190 --layers 1,2` 建 pour 边界（GUI 里能识别、能手动重建）；
+2. `tools/pour_fill.js` 在客户端里按 **10 mil 栅格**算一张覆盖栅格：把非 GND 的焊盘（按外接框）、走线（按线宽+净空）、过孔（按直径）标成障碍，剩余格子贪心合并成矩形，再用
+   `pcb_PrimitiveFill.create(layer, ['R', x, y, w, h], 'GND', 0, 10, false)` 逐块落铜；矩形外扩 1 mil 互相搭接，最后只保留**与 GND 铜相连的连通块**，避免悬空孤岛被 DRC 判成 Connection Error。
 
-所以在客户端里手动点一次「重建覆铜」（PCB 编辑器 → 选中覆铜 → 右键重建，或 `工具 → 重建覆铜`）即可，
-其它都已经就位。这一步在视频里也讲清楚了——**不把"边界"说成"已铺铜"**。
+参数与净空：`grid=10 mil`、`clear=15 mil`（15 − 半格对角 7.07 ≈ 8 mil 净空，稳过嘉立创 6 mil 规则）、板边内缩 25 mil。
+实测：A 层 1 有 184 块、层 2 因该层没有 GND 铜而不铺；D 201/33 块；E 177/22 块。客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed**，本地 4 mil 口径 0 error。
+
+内层电源平面（4/6 层的 15–18）仍是 pour 边界：`pcb_PrimitiveFill` 的 `layer` 只接受外层填充层枚举，内层要先在 GUI 里重建一次。这一点在 README 的已知限制里如实写着。
 
 ## 5. 层数：2 层与 6 层都跑通
 
@@ -102,11 +103,11 @@ bash tools/pcb_finish.sh "$(pwd)/cases/A" PCB1
 bash tools/pcb_finish.sh "$(pwd)/cases/E" PCB1
 ```
 
-脚本做五件事：`build.js --force` → `eda.js route` → 五条丝印 → 铺铜（外层 + 内层）→ 导出 Gerber/BOM + 截图 + DRC。
+脚本做六件事：`build.js --force` → `eda.js route` → 五条丝印 → 铺铜边界 → **GND 填充矩形** → 导出 Gerber/BOM + 截图 + DRC。
 结果落在 `<case>/out/`：`*.eprj3`、`manufacture/wishboard-*_gerber.zip`、`manufacture/wishboard-*_bom.xlsx`、`pcb.png`、`drc.json`、`pour.json`。
 
 ## 7. 已知问题
 
 - 截图右下会看到一条多余的板框线（客户端把 outline 画了两遍，第二遍偏移），不影响 Gerber 与 DRC，属显示问题。
-- 铺铜填充需要手动点一次（见第 4 节）。
+- 内层电源平面仍需在 GUI 里重建一次（外层已由 `pour_fill.js` 填满，见第 4 节）。
 - 客户端布线器按 0.10 mm 间距，若要严格 5 mil，需要在客户端里调布线规则或手工推开 U2 上方与 Q1 两处。

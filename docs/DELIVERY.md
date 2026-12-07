@@ -28,7 +28,7 @@
 - 丝印五条：`555 BLINKER`（70 mil 高）、`USB-C 5V`、`BAT 3.7V`、`LED`、`GND`；位号由封装自动渲染，未压焊盘。
 - 板框核对：`Gerber_BoardOutlineLayer.GKO` 只有一段闭合矩形 `(0,0)→(54.61,31.75) mm`，与 2150×1250 mil 一致。
 - 每个产物旁有 `out/finish-note.json`：tracks / vias / pours / DRC / 字节数 / 备注。
-- 复现：`bash tools/pcb_finish.sh <工程目录> PCB1`（build → 自动布线 → 丝印 → 铺铜边界 → 导出 → 截图 → 本地 DRC）。
+- 复现：`bash tools/pcb_finish.sh <工程目录> PCB1`（build → 自动布线 → 丝印 → 铺铜边界 + GND 填充 → 导出 → 截图 → 本地 DRC）。
 
 ## 3. 五个案例（一条命令一个）
 

@@ -1,6 +1,6 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\four\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\four\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD\\design.json",
   "name": "锂电呼吸灯-4层",
   "schematic": {
     "parts": 18,
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 89901,
-  "generatedAt": "2026-12-07T17:16:38.745Z",
+  "elapsed_ms": 74982,
+  "generatedAt": "2026-12-07T18:37:27.409Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -262,7 +262,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\four\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
