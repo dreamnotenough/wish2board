@@ -53,6 +53,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 0 秒 / 17 MB，旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
 | [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 9.8 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 你（改词重录） | 11 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
+| [`docs/demo/jianying-project.md`](docs/demo/jianying-project.md) | 你（继续剪） | **剪映可编辑工程**：11 段画面 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
 | [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，11 页约 3 分钟）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |

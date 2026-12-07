@@ -33,9 +33,9 @@ https://github.com/dreamnotenough/wish2board
 （上传后把链接填这里；B 站 / 小红书 / 抖音 / 视频号均可，别设私密）
 ```
 
-- **片子已经渲染好了**：仓库里 `docs/demo/wish2board-demo.mp4`（1920×1080、2 分 56 秒、9.8 MB）。直接下载上传，不用再录。
-- 想自己重新生成：`bash tools/make-demo-video.sh`（Edge 无头截图 + ffmpeg，一分钟出片）。
-- 想更有说服力：按 `docs/video-script.md` 的逐页念稿补一遍画外音再上传；没有时间就用现成的静默版，信息全在画面里。
+- **片子已经渲染好了，带配音和字幕**：仓库里 `docs/demo/wish2board-demo.mp4`（1920×1080、3 分 0 秒、17 MB，旁白 11 段 + 硬字幕，QC 五项全过）。直接下载上传，不用再录。
+- 静音版留作对照：`docs/demo/wish2board-demo-silent.mp4`（2 分 56 秒）。
+- 想改词重录：只改 `docs/demo/vo/script.json` 里对应页的 `text`，再跑 `python tools/make_voiced_video.py`；质检跑 `python tools/qc_video.py`。
 - 视频简介第一行必须带话题：`#嘉立创EDA AI生态热身赛`。
 - 上传后自己用手机流量点开一次，确认能播、不是私密。
 
