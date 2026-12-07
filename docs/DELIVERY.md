@@ -61,6 +61,19 @@ API 到不了——这是实测结论，不是没试：
 | 关掉用 GUI 重开工程 | 覆铜仍不自动填充 |
 | 合成点击菜单 / UIAutomation / Alt+T | 菜单不展开，UIA 查不到菜单项 |
 
+
+### 2026-12-08 补测：走网桥拿页面 DOM 也不行
+
+| 尝试 | 结果 |
+| --- | --- |
+| 起 `easyeda-api` 网桥（49620）→ `/execute` 拿到页面 `document` | 可以拿到 `document`（`title = 嘉立创EDA(专业版)`），但该窗口停在**开始页**，顶层菜单只有 文件/视图/工具/高级/设置/帮助 |
+| 在开始页点「工具」 | 菜单项只有 日志… / 网表对比… / PCB对比…，没有重建覆铜 |
+| 用网桥 `dmt_Project.openProject(path)` | 返回 `false`（该入口只对已登记的工程目录生效） |
+| 改用 CLI `lceda-pro open` 打开工程 | 工程确实打开了（`sessionId 9dce6d4b…`），但网桥窗口仍是开始页，PCB 编辑器的菜单抓不到 |
+| 在开始页调 `pcb_PrimitiveComponent.getAll()` | 抛 `Cannot read properties of null` —— 这是**窗口上下文不对**，不是工程损坏：同两个工程用 CLI 会话调，B 返回 19 个器件、A 返回 18 个，一切正常 |
+
+结论不变：填充那一下只能人在 GUI 里点。
+
 **人要做的一次点击**：打开 `cases/A/out/锂电呼吸灯-布局A.eprj3` → 右键任意覆铜 →「重建覆铜」（或菜单 工具 → 重建覆铜），保存。
 填完之后告诉我，我重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
 
