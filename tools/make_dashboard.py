@@ -256,8 +256,8 @@ font:12.5px/1.7 var(--mono);color:#cfe2f5}}
 footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--dim);font-size:13px}}
 footer .row{{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}}
 /* reveal */
-.reveal{{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}}
-html.js .reveal:not(.in){{opacity:0;transform:translateY(14px)}}
+.reveal{{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}}
+html.js .reveal:not(.in){{transform:translateY(10px)}}
 @media (max-width:860px){{
   .kpis,.cards,.ds,.guide{{grid-template-columns:1fr}}
   .pipe{{grid-template-columns:1fr 1fr}}
@@ -361,6 +361,7 @@ python agent/pipeline.py --case cases/A              # 生成 + 四道闸门 + �
 
 <script>
 document.documentElement.classList.add('js');
+setTimeout(function(){{document.querySelectorAll('.reveal').forEach(function(e){{e.classList.add('in')}})}},1200);
 const io = new IntersectionObserver((es)=>{{
   es.forEach(e=>{{ if(e.isIntersecting){{ e.target.classList.add('in'); io.unobserve(e.target); }} }});
 }},{{threshold:.18}});
