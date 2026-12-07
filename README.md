@@ -69,6 +69,10 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | --- | --- |
 | ![](docs/images/case-B-schematic.png) | ![](docs/images/case-B-pcb.png) |
 
+改版到底动了多少？把两张 PCB 截图逐像素相减，**整块板只有 304 个像素不同**——新增 TP1 的丝印与焊盘；C5 是 0603 同封装换值，PCB 上看不出，体现在 BOM 与网表（4.7µF→10µF）。板框、走线、其余器件位置逐像素一致，这是「锁定项不许动」最直观的证据：
+
+![案例 B 改版差异](docs/images/case-B-diff.png)
+
 每个案例还会自动生成一份**可离线打开的体检报告**：`cases/A/out/report.html`、`cases/B/out/report.html`、`cases/C/out/report.html`。内容是闸门状态、愿望解析、改版差异、锁定项校验、检查明细、原理图与 PCB 截图、复现命令，数字与 `report.json` 一一对应，可以直接发给评审或在浏览器里打印成 PDF。
 
 ![案例 A 体检报告](docs/images/case-A-report.png)

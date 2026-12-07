@@ -24,8 +24,10 @@
 | 1 | 至少验证一家厂商；每家注明模型名称及版本 | `agent/matrix/matrix.md`：9 模型 / 7 厂商，逐行含厂商、模型 id（带倍率后缀即版本标识）、时延、tokens | ✅ 超出要求 |
 | 2 | 附测试样例、预期结果及运行命令 | `cases/A/wish.md`（样例）+ `docs/models.md`（预期与判定）+ `python agent/matrix.py --case cases/A`（命令） | ✅ |
 | 3 | 同一作品版本 + 同一组测试样例，只统计实测通过的厂商，同一家只计一次 | 同一解析器、同一校验、同一 `wish.md`；矩阵按厂商去重计数 | ✅ |
-| 4 | 支持云端 API / Agent 宿主 / 本地模型接入 | 主路径是 OpenAI 兼容云端 API；**Agent 宿主（Trae）侧尚未留记录** | ⬜ 进行中 |
+| 4 | 支持云端 API / Agent 宿主 / 本地模型接入 | 主路径是 OpenAI 兼容云端 API；Trae 宿主内已补两个模型的实测记录（`cases/trae/`） | ✅ |
 | 5 | 实测通过的厂商越多，加分越多 | 7 家：阿里通义、智谱 GLM、月之暗面 Kimi、DeepSeek、MiniMax、小米 Mimo、Prime | ✅ |
+
+> **关于「官方端点直连」**：目前全部记录走 OpenAI 兼容口（宝猫 API / 阿里云百炼兼容口），没有厂商官方计费账户。2026-12-07 实测：百炼兼容口 `GET /models` 返回 200，`chat/completions` 返回 `Arrearage`（账户欠费），故官方直连未完成。这一点如实写在 `docs/models.md`，不冒充直连；若评审要求直连记录，需要先开通对应厂商的付费账户。
 
 ## 三、参赛须知里的硬规则
 
