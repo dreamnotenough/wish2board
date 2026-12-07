@@ -1,0 +1,219 @@
+{
+ "design": "F:\\嘉立创比赛\\wish2board\\cases\\D\\design.json",
+ "project": "F:\\嘉立创比赛\\wish2board\\cases\\D\\out",
+ "steps": {
+  "build": {
+   "code": 0,
+   "sec": 62.9,
+   "gates": {
+    "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+    "lint": "52",
+    "drc": "96",
+    "validate": "0 errors, 0 warnings"
+   },
+   "log": "F:\\嘉立创比赛\\wish2board\\cases\\D\\out\\build.log"
+  },
+  "pour": {
+   "planes": [
+    {
+     "net": "GND",
+     "layer": 15,
+     "outline": "20,20,2130,1230",
+     "code": 0,
+     "saved": true,
+     "filled": false,
+     "fillErr": null
+    },
+    {
+     "net": "VBAT",
+     "layer": 16,
+     "outline": "20,20,2130,1230",
+     "code": 0,
+     "saved": true,
+     "filled": false,
+     "fillErr": null
+    }
+   ]
+  },
+  "drc_local": {
+   "code": 0,
+   "sec": 0.1,
+   "errors": 0,
+   "warnings": 1,
+   "score": 98,
+   "findings": [
+    {
+     "code": "D007",
+     "level": "warn",
+     "msg": "2 pad(s) have no net: U2.6 U2.7",
+     "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
+    }
+   ]
+  },
+  "drc_client": {
+   "code": 0,
+   "sec": 18.5,
+   "cfg": "JLCPCB Capability(Two Layers Board)",
+   "passed": true
+  },
+  "export": {
+   "code": 0,
+   "sec": 17.3,
+   "files": {
+    "wishboard-D_gerber.zip": 24459,
+    "wishboard-D_bom.xlsx": 7229
+   }
+  },
+  "shot_sch": {
+   "code": 0,
+   "sec": 16.9
+  },
+  "shot_pcb": {
+   "code": 0,
+   "sec": 18.3
+  }
+ },
+ "client": {
+  "ready": true,
+  "detail": "connected，4.1.126.e878aa07"
+ },
+ "status": "planes-unfilled",
+ "case": "D",
+ "model": "Qwen3.8-Flash (0.52x)",
+ "contract": {
+  "name": "四层呼吸灯",
+  "summary": "四层板实现的 Type-C 充电锂电池供电 555 呼吸灯",
+  "blocks": [
+   "usb-c-sink",
+   "li-charger",
+   "timer-555",
+   "led-driver"
+  ],
+  "outputs": [
+   {
+    "id": "LED1",
+    "kind": "led",
+    "behavior": "breathing"
+   }
+  ],
+  "frequency_hz": 1.0,
+  "max_size_mm": [
+   60,
+   40
+  ],
+  "budget_cny": 20,
+  "layers": 4,
+  "lock": [],
+  "changes": []
+ },
+ "diff": {
+  "board_before": [
+   2150,
+   1250
+  ],
+  "board_after": [
+   2150,
+   1250
+  ],
+  "parts_added": [],
+  "parts_removed": [],
+  "nets_after": 14,
+  "changes": []
+ },
+ "lock": {
+  "ok": true,
+  "checked": [],
+  "errors": [],
+  "notes": []
+ },
+ "power": {
+  "ok": true,
+  "rows": [
+   {
+    "name": "LED 工作电流",
+    "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "limit": "3–15 mA",
+    "ok": true,
+    "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
+   },
+   {
+    "name": "R8 功耗",
+    "value": "7.1 mW",
+    "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+    "ok": true,
+    "note": "P=I²R"
+   },
+   {
+    "name": "555 振荡频率",
+    "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+    "limit": "契约 1 Hz，偏差 ≤8%",
+    "ok": true,
+    "note": "f=1.44/((R5+2R6)·C5)"
+   },
+   {
+    "name": "充电电流",
+    "value": "600 mA（R3=2kΩ）",
+    "limit": "100–1000 mA",
+    "ok": true,
+    "note": "Ibat(mA)=1200/Rprog(kΩ)"
+   },
+   {
+    "name": "R3 功耗",
+    "value": "0.72 mW",
+    "limit": "≤50 mW",
+    "ok": true,
+    "note": "P=Vprog²/R，Vprog≈1.2V"
+   },
+   {
+    "name": "VBUS 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C1"
+   },
+   {
+    "name": "VBAT 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C2"
+   },
+   {
+    "name": "CTRL 去耦",
+    "value": "100 nF",
+    "limit": "至少 100 nF",
+    "ok": true,
+    "note": "C4"
+   },
+   {
+    "name": "整板电流预算",
+    "value": "11.5 mA（LED+555+充电芯片静态）",
+    "limit": "参考：500 mAh 电池约 43 h",
+    "ok": true,
+    "note": "信息项，不参与判定"
+   }
+  ],
+  "summary": "全部在规格内",
+  "inputs": {
+   "VBAT": 3.7,
+   "VF_LED": 2.0,
+   "VDS_ON": 0.05,
+   "R8": 220.0,
+   "R5": 100000.0,
+   "R6": 100000.0,
+   "C5": 4.7e-06,
+   "R3": 2000.0
+  }
+ },
+ "parse_trace": [
+  {
+   "attempt": 1,
+   "latency_s": 7.3,
+   "tokens": 1662,
+   "chars": 273,
+   "ok": true
+  }
+ ],
+ "sec": 182.5,
+ "pour_note": "内层平面已建边界，但当前客户端版本（4.1.126）的 API 重建覆铜返回 undefined，填充需在客户端里手动重建一次；本报告不按「4 层已验证」计。"
+}

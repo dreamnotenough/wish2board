@@ -70,10 +70,10 @@ def test_feasible() -> None:
     check("单条理由也给替代方案", len(c["alternatives"]) >= 1, str(c["alternatives"]))
 
     # 案例 C 那种「多条件同时不满足」要给够三条可执行的替代
-    multi = compose.check_feasible(good_contract(blocks=["pd-sink", "dc-dc"], layers=4, budget_cny=5))
+    multi = compose.check_feasible(good_contract(blocks=["pd-sink", "dc-dc"], layers=3, budget_cny=5))
     check("多条件不满足给 3 条替代", len(multi["alternatives"]) == 3, str(multi["alternatives"]))
 
-    check("4 层被拒", "LAYERS" in {r["code"] for r in compose.check_feasible(good_contract(layers=4))["reasons"]})
+    check("3 层被拒", "LAYERS" in {r["code"] for r in compose.check_feasible(good_contract(layers=3))["reasons"]})
     check("预算 5 元被拒", "BUDGET" in {r["code"] for r in compose.check_feasible(good_contract(budget_cny=5))["reasons"]})
     check("板框 30x20 被拒", "SIZE" in {r["code"] for r in compose.check_feasible(good_contract(max_size_mm=[30, 20]))["reasons"]})
     check("20Hz 被拒", "FREQUENCY" in {r["code"] for r in compose.check_feasible(good_contract(frequency_hz=20))["reasons"]})
@@ -168,12 +168,35 @@ def test_power() -> None:
     check("契约频率与 RC 对不上会拒", not r3["ok"], r3["summary"])
 
 
+def test_layers() -> None:
+    """四层板：判定放行、设计里带层数与内层平面；三层仍是拒单。"""
+    four = good_contract(layers=4)
+    res = compose.check_feasible(four)
+    check("4 层契约判为可行", res["ok"], str(res["reasons"]))
+
+    three = good_contract(layers=3)
+    res3 = compose.check_feasible(three)
+    check("3 层契约被拒", not res3["ok"] and any(r["code"] == "LAYERS" for r in res3["reasons"]), str(res3["reasons"]))
+
+    built = compose.compose(four)
+    board = built["design"]["board"]
+    check("设计里 board.layers = 4", board.get("layers") == 4, str(board))
+    planes = built["design"].get("power_planes") or []
+    check("4 层带两块内层平面（GND@15 / VBAT@16）",
+          [pl["layer"] for pl in planes] == [15, 16] and [pl["net"] for pl in planes] == ["GND", "VBAT"],
+          str(planes))
+
+    two = compose.compose(good_contract(layers=2))
+    check("2 层设计里没有内层平面字段", "power_planes" not in two["design"], "power_planes 应该被移除")
+
+
 def main() -> int:
     test_contract()
     test_feasible()
     test_compose()
     test_lock()
     test_power()
+    test_layers()
     report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1

@@ -1,0 +1,39 @@
+{
+  "wish": "# 案例 D：同一句话，要四层板\n\n做一块锂电池供电、Type-C 充电的 555 呼吸灯板，1 Hz 呼吸，层数要四层：内层走电源和地，外层放器件和信号。板框不超过 60x40 mm，预算 20 元以内。\n\n（与案例 A 的差别只有「四层」和三块内层平面：GND 放 Inner1、VBAT 放 Inner2。用来验证同一套判定链能不能把层数变化接住。）",
+  "model": "Qwen3.8-Flash (0.52x)",
+  "trace": [
+    {
+      "attempt": 1,
+      "latency_s": 7.3,
+      "tokens": 1662,
+      "chars": 273,
+      "ok": true
+    }
+  ],
+  "contract": {
+    "name": "四层呼吸灯",
+    "summary": "四层板实现的 Type-C 充电锂电池供电 555 呼吸灯",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 20,
+    "layers": 4,
+    "lock": [],
+    "changes": []
+  }
+}

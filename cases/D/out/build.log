@@ -1,0 +1,43 @@
+created 四层呼吸灯 at F:\嘉立创比赛\wish2board\cases\D\out
+library: 1 multi-pin part(s) use a self-drawn inline symbol, not the official library — reference the system-library device with "ic": J1
+schematic: 18 parts in 0 blocks across 1 sheet(s), 52 wire segments, 28 power flags, 0 net ports
+library: placing 3 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 18/18 part(s); removed 0 stale footprint(s), moved 18
+  client: placed 28 power flag(s) through the source API
+  client: drew 52 wire chain(s) through the source API
+  client: placed 36/36 designator/name row(s) via updateAttribute
+  client: marked 2 NC pin(s) no-connect
+pcb: 18 footprints · 154 copper segments · 13 vias (routed)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 60,240 touches nothing
+  lint L010: wire endpoint 260,230 touches nothing
+  lint L010: wire endpoint 200,240 touches nothing
+  lint L010: wire endpoint 260,290 touches nothing
+  lint L010: wire endpoint 395,230 touches nothing
+  lint L010: wire endpoint 440,330 touches nothing
+  lint L010: wire endpoint 205,550 touches nothing
+  lint L010: wire endpoint 400,540 touches nothing
+  lint L010: wire endpoint 160,520 touches nothing
+  lint L010: wire endpoint 80,590 touches nothing
+  lint L010: wire endpoint 385,550 touches nothing
+  lint L010: wire endpoint 160,450 touches nothing
+  lint L010: wire endpoint 80,520 touches nothing
+  lint L010: wire endpoint 415,530 touches nothing
+  lint L010: wire endpoint 410,450 touches nothing
+  lint L010: wire endpoint 190,540 touches nothing
+  lint L010: wire endpoint 460,630 touches nothing
+  lint L010: wire endpoint 540,630 touches nothing
+  lint L010: wire endpoint 580,630 touches nothing
+  lint L010: wire endpoint 695,630 touches nothing
+  lint L010: wire endpoint 900,630 touches nothing
+  lint L010: wire endpoint 940,630 touches nothing
+  lint L010: wire endpoint 740,670 touches nothing
+  lint L010: wire endpoint 1020,630 touches nothing
+lint score 52/100 (0 error(s), 24 warning(s))
+  drc D006: no copper pour on the board (expected a ground plane)
+      fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+drc score 96/100 (0 error(s), 1 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (52 pins)
+四层呼吸灯.eprj3 at F:\嘉立创比赛\wish2board\cases\D\out — 18 components, 52 wire segments, lint 52/100, drc 96/100 (routed).
+

@@ -49,8 +49,9 @@ def check_feasible(c: dict) -> dict:
         reasons.append({"code": "INCOMPLETE_CHAIN",
                         "detail": f"缺少完成链路所必需的块：{missing}"})
 
-    if c["layers"] not in (1, 2):
-        reasons.append({"code": "LAYERS", "detail": f"v1 只出 2 层板，收到 {c['layers']} 层"})
+    if c["layers"] not in (1, 2, 4):
+        reasons.append({"code": "LAYERS",
+                        "detail": f"只支持 1 / 2 / 4 层（2 层已验证，4 层需内层铺铜复核），收到 {c['layers']} 层"})
 
     if c["budget_cny"] < BUDGET_FLOOR:
         reasons.append({"code": "BUDGET",
@@ -106,6 +107,12 @@ def compose(c: dict, base: dict | None = None) -> dict:
     design["name"] = c["name"] or "wishboard"
     # 声明本板按 6/6 mil 工艺（嘉立创 2 层免费档）做，DRC 口径与之一致
     design.setdefault("pcb", {})["rules"] = {"clearance": 6.0, "minTrack": 8.0, "edge": 12.0}
+    # 层数来自契约：4 层时内层 15/16 作电源与地平面，由 verify 在客户端里铺铜并重建填充
+    design.setdefault("board", {})["layers"] = c["layers"]
+    if c["layers"] == 4:
+        design["power_planes"] = [{"layer": 15, "net": "GND"}, {"layer": 16, "net": "VBAT"}]
+    else:
+        design.pop("power_planes", None)
     applied: list[dict] = []
 
     # 1) 频率 → C5（定时电容）

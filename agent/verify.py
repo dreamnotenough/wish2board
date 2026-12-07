@@ -91,6 +91,39 @@ def verify(design_path: Path, out_dir: Path, name: str = "wishboard") -> dict:
         report["steps"]["build"]["tail"] = (build["out"] + build["err"]).strip().splitlines()[-6:]
         return report
 
+    # 1.5) 内层电源/地平面：只有 4 层板需要，铺铜边界由板框决定，填充在客户端里重建
+    try:
+        design_obj = json.loads(Path(design_path).read_text(encoding="utf-8"))
+    except Exception:
+        design_obj = {}
+    planes = design_obj.get("power_planes") or []
+    if planes:
+        board = design_obj.get("board") or {}
+        w, h = int(board.get("width", 0)), int(board.get("height", 0))
+        inset = 20
+        box = f"{inset},{inset},{max(inset + 1, w - inset)},{max(inset + 1, h - inset)}"
+        report["steps"]["pour"] = {"planes": []}
+        for pl in planes:
+            pr = _run(["node", str(SKILL / "scripts" / "eda.js"), "pour",
+                       "--dir", str(out_dir), "--net", str(pl["net"]),
+                       "--outline", box, "--layers", str(pl["layer"]),
+                       "--name", f"{pl['net']} plane L{pl['layer']}",
+                       "--timeout", "300000"])
+            pj = _json_of(pr["out"]) or {}
+            pv = pj.get("value") or {}
+            pours = pv.get("pours") or []
+            report["steps"]["pour"]["planes"].append({
+                "net": pl["net"], "layer": pl["layer"], "outline": box,
+                "code": pr["code"], "saved": pv.get("saved"),
+                "filled": bool(pours and pours[0].get("filled")),
+                "fillErr": (pours[0].get("fillErr") if pours else None),
+            })
+            (out_dir / f"pour-L{pl['layer']}.json").write_text(pr["out"] or pr["err"], encoding="utf-8")
+        unfilled = [p for p in report["steps"]["pour"]["planes"] if not p.get("filled")]
+        if unfilled:
+            report["pour_note"] = ("内层平面已建边界，但当前客户端版本（4.1.126）的 API 重建覆铜返回 undefined，"
+                                   "填充需在客户端里手动重建一次；本报告不按「4 层已验证」计。")
+
     # 2) 本地 DRC（比客户端更严的自定口径）
     local = _run(["node", str(SKILL / "scripts" / "drc.js"), "--dir", str(out_dir),
                   "--json", "--clearance", "6"])
@@ -135,5 +168,6 @@ def verify(design_path: Path, out_dir: Path, name: str = "wishboard") -> dict:
                   "--dir", str(out_dir), "--out", str(shots / sub), "--doc", doc])
         report["steps"][f"shot_{doc}"] = {"code": r["code"], "sec": r["sec"]}
 
-    report["status"] = "ok"
+    report["status"] = "planes-unfilled" if (report["steps"].get("pour", {}).get("planes")
+                                              and any(not p.get("filled") for p in report["steps"]["pour"]["planes"])) else "ok"
     return report

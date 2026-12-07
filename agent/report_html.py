@@ -19,6 +19,7 @@ GATE_LABEL = {
     "drc_local": ("本地 DRC（6 mil）", "规则引擎逐条复核"),
     "drc_client": ("客户端 DRC", "嘉立创工艺规则集"),
     "export": ("导出制造文件", "Gerber / BOM"),
+    "pour": ("内层铺铜（4 层）", "内层平面：边界 / 填充"),
 }
 
 CSS = """
@@ -74,6 +75,27 @@ def badge(ok: bool, text_ok="通过", text_bad="未通过") -> str:
     return f'<span class="badge {cls}">{txt}</span>'
 
 
+
+
+def summary_line(rep: dict, verdict: bool) -> str:
+    if not verdict:
+        return "这个愿望没有被生成：判定为不可行，理由见下。"
+    if rep.get("pour_note"):
+        return "四道闸门通过；4 层板的内层平面还需在客户端重建一次填充，见下。"
+    return "四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。"
+
+def plane_note(rep: dict) -> str:
+    note = rep.get("pour_note")
+    if not note:
+        return ""
+    planes = (rep.get("steps", {}).get("pour", {}) or {}).get("planes") or []
+    rows = "".join(
+        f"<tr><td class='mono'>{esc(p.get('net'))}</td><td class='mono'>内层 {esc(p.get('layer'))}</td>"
+        f"<td>{'已填充' if p.get('filled') else '只有边界，未填充'}</td></tr>" for p in planes)
+    return (f"<h2>内层平面（4 层）</h2>"
+            f"<table><tr><th>网络</th><th>层</th><th>填充</th></tr>{rows}</table>"
+            f"<p class='muted'>{esc(note)}</p>")
+
 def gate_rows(rep: dict) -> str:
     steps = rep["steps"]
     rows = []
@@ -87,6 +109,13 @@ def gate_rows(rep: dict) -> str:
             ok = st.get("errors") == 0
             detail = (f'{esc(st.get("errors"))} error / {esc(st.get("warnings"))} warning'
                       f'<br>评分 <span class="mono">{esc(st.get("score"))}/100</span>')
+        elif key == "pour":
+            planes = st.get("planes") or []
+            ok = bool(planes) and all(pl.get("filled") for pl in planes)
+            detail = "<br>".join(
+                f'{esc(pl.get("net"))} @ 内层 {esc(pl.get("layer"))}：'
+                f'{"已填充" if pl.get("filled") else "只有边界，未填充"}'
+                for pl in planes) or "没有内层平面"
         elif key == "drc_client":
             ok = bool(st.get("passed"))
             detail = f'规则集 <span class="mono">{esc(st.get("cfg"))}</span>'
@@ -261,14 +290,14 @@ def build_html(case_dir: Path) -> Path:
         name = f"{name}（复跑）"
     if rep.get("_refusal"):
         return build_refusal_html(case_dir, rep, c)
-    if rep.get("status") not in ("ok", None):
+    if rep.get("status") not in ("ok", "planes-unfilled", None):
         return build_failed_html(case_dir, rep, c)
     trace = rep.get("parse_trace") or {}
     if isinstance(trace, list):
         trace = trace[-1] if trace else {}
     shots = case_dir / "out" / "shots"
     has_shots = (shots / "sch").exists()
-    verdict = rep.get("status") == "ok"
+    verdict = rep.get("status") in ("ok", "planes-unfilled")
     status_txt = "生成通过" if verdict else "拒单 / 未通过"
 
     body = f"""<!doctype html>
@@ -276,11 +305,12 @@ def build_html(case_dir: Path) -> Path:
 <title>WishBoard 体检报告 · 案例 {esc(name)}</title><style>{CSS}</style></head><body>
 <h1>WishBoard 体检报告 · 案例 {esc(name)}</h1>
 <div class="sub">项目 {esc(c.get('name', '—'))}　·　模型 <span class="mono">{esc(rep.get('model', '—'))}</span>
-　·　状态 {badge(verdict, status_txt, status_txt)}</div>
+　·　状态 {badge(verdict, status_txt, status_txt)}{'（内层平面待填充）' if rep.get('pour_note') else ''}</div>
 
 <h2>一句话结论</h2>
-<p>{'四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。' if verdict else '这个愿望没有被生成：判定为不可行，理由见下。'}</p>
+<p>{summary_line(rep, verdict)}</p>
 
+{plane_note(rep)}
 <h2>闸门</h2>
 <table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
 <th style="width:48%">明细</th><th>耗时</th></tr>{gate_rows(rep) if verdict else ''}</table>

@@ -248,13 +248,13 @@ def build() -> Path:
   <p class="lead">评审可以按这条路径逐项复现，不必听我口头解释。</p>
   <table>
     <tr><th style="width:32%">位置</th><th>里面是什么</th></tr>
-    <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 41 项</td></tr>
+    <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 46 项</td></tr>
     <tr><td><code>cases/A B C</code></td><td>wish.md → contract.json → design.json → report.json → out/（.eprj3 + Gerber + BOM + 截图 + 体检报告）</td></tr>
     <tr><td><code>examples/01-blink555</code></td><td>官方练习提示词的真实执行记录，只当工具链证据，不是作品</td></tr>
     <tr><td><code>docs/</code></td><td>设计依据 · 模型矩阵 · 提交清单 · 视频脚本 · 本放映页</td></tr>
-    <tr><td><code>.github/workflows</code></td><td>CI：自检 41 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
+    <tr><td><code>.github/workflows</code></td><td>CI：自检 46 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
   </table>
-  <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 41/41；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
+  <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 46/46；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
 </section>
 
 <section class="slide">
@@ -264,7 +264,8 @@ def build() -> Path:
     <div><p class="big">3</p><p class="muted">可运行案例（生成 / 改版 / 拒单），一条命令复跑</p></div>
     <div><p class="big">{passed}</p><p class="muted">模型实测通过，覆盖 {vendors} 家厂商</p></div>
   </div>
-  <p class="lead" style="margin-top:22px">做不了的都写在 README 的「已知限制」里：不做自动布线、不重建铺铜、不做 PD / DCDC、不能从命令行建云工程。</p>
+  <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层与双 DRC 已过，内层平面填充要在客户端重建一次——记 <span class="mono">planes-unfilled</span>，不算已验证。</p>
+  <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做自动布线、不重建铺铜、不做 PD / DCDC、不能从命令行建云工程。</p>
   <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛</p>
 </section>
 <div class="bar" id="bar"></div>

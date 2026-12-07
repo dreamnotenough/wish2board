@@ -21,7 +21,7 @@
 不想读整篇的话，按这四步看，每步都能点开核对：
 
 1. **数字** → 下面「三个案例的真实结果」表，每个数字对应 `cases/<id>/report.json` 与 `out/` 里的原始输出。
-2. **能跑吗** → `python agent/selftest.py`（41 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
+2. **能跑吗** → `python agent/selftest.py`（46 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
 3. **模型兼容** → `docs/models.md`（9 模型 / 7 厂商）+ `docs/trae-validation.md`（Trae 宿主内 2 个模型实测）。
 4. **赛规逐条** → `docs/compliance-audit.md`（提交要求 / 兼容性 / 硬规则 → 证据 → 状态）。
 
@@ -56,6 +56,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
 | [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 你（交卷前） | 赛规逐条 → 证据 → 状态，含明确缺口 |
 | [`docs/positioning.md`](docs/positioning.md) | 评审 | 与群友作品（easyboard / eprj3-lens）的对照、这轮补了什么、四层板验收门槛 |
+| [`docs/app.html`](docs/app.html) | 评审 / 你 | **静态控制台**：案例卡片、产物链接、愿望→命令生成器（双击即开，不起服务） |
+| [`docs/datasets.md`](docs/datasets.md) | 评审 | 多层板公开数据清单（PCBKit / PCB-Bench / pcb-layout-vlm / pcbworld）+ 我的证据链边界 |
 | [`docs/submission-fields.md`](docs/submission-fields.md) | 你（提交页） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
@@ -88,8 +90,11 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（6 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
 | B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
+| D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ⚠️ 生成通过、内层平面**待填充** | 铜层 `1/2/15/16` 已启用（客户端 `pcb_Layer.getAllLayers()` 复核）；GND@15 / VBAT@16 边界已写入；`rebuildCopperRegion()` 在本版本返回 `undefined`，填充需 GUI；报告按 `planes-unfilled` 记，不写「4 层已验证」 |
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
+
+案例 D 是**边界证明**而不是第四个「已完成案例」：它证明了 4 层叠层能被生成、被客户端识别、被五道闸门逐项检查，也证明了当前版本焊死在哪一步（覆铜填充只能 GUI）。所以它没有进上面「3 个可复跑案例」徽章的计数。
 
 ## 多模型兼容矩阵（同一愿望、同一解析器、只换模型）
 
@@ -144,14 +149,15 @@ agent/
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
 2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
 3. **GND 铺铜未填充**：`pcb_PrimitivePour.create` + `rebuildCopperRegion()` 能建区域，但填充会压住走线；CLI 没有"重建铜皮"的独立接口，铺铜需在 GUI 里做。当前板 2 条 warning 之一就是 `D006 无铺铜`。
-4. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
+4. **4 层板只到「平面边界」**：内层铜皮能建、层能启用、DRC 能过，但 4.1.126 的 API 对纯脚本创建的覆铜 `rebuildCopperRegion()` 返回 `undefined`，填充必须在 GUI 里重建一次；案例 D 因此记 `planes-unfilled`。3 层仍直接拒单。
+5. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
 5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
 
 ## 没有装 EDA 客户端时能跑到哪一步
 
 生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126）。没有客户端或没启动时，`pipeline` 会在开跑前探一次 `doctor`，直接返回 `status: no-client` 并写一份对应报告，不会跑到一半抛栈。
 
-这种机器上仍然能跑的是：`python agent/selftest.py`（41 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
+这种机器上仍然能跑的是：`python agent/selftest.py`（46 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
 
 ## 安装步骤（干净机器照这个走）
 
@@ -177,7 +183,7 @@ export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"
 export EASYEDA_SKILL="$HOME/.claude/skills/easyeda-eprj3"
 
 # 6) 不碰客户端的自检（先确认判定逻辑没问题）
-python agent/selftest.py                      # 期望：41/41 通过
+python agent/selftest.py                      # 期望：46/46 通过
 ```
 
 模型 key 只在跑真实解析时需要：`BAOMIAO_API_KEY`（或 `DSH_CREDENTIALS` 指向 `.credentials.yaml`），也可换任意 OpenAI 兼容端点（`WISHBOARD_BASE_URL`）。仓库里只有 `.env.example`，不含任何密钥。
@@ -189,6 +195,7 @@ python agent/selftest.py                      # 期望：41/41 通过
 | A 合规愿望 | `python agent/pipeline.py --case cases/A --model "<模型>"` | 契约 4 块 / `frequency_hz=1.0`；`netcheck` **52 pins** 一致；本地 6 mil **0 error**；客户端 DRC **passed=true**；导出 **14 个 Gerber + BOM**；总耗时约 3 分钟 |
 | B 增量改版 | `python agent/pipeline.py --case cases/B --model "<模型>"` | `diff.json` 只有两项（`C5 4.7uF→10uF`、新增 `TP1`）；**53 pins**；本地 0 error；客户端 passed；`lock` 三项 **0 违规** |
 | C 不可行愿望 | `python agent/pipeline.py --case cases/C --model "<模型>"` | 12 秒左右返回**拒单**：4 条理由（`NOT_IMPLEMENTED`/`INCOMPLETE_CHAIN`/`LAYERS`/`BUDGET`）+ 3 条替代；**不生成工程**；写 `refusal.json` |
+| D 四层愿望 | `python agent/pipeline.py --case cases/D --model "<模型>"` | `board.layers=4`；铜层 1/2/15/16 启用；**52 pins**、本地 0 error、客户端 passed、导出 Gerber；`report.status` 为 **`planes-unfilled`**，`out/pour-L15.json` 与 `pour-L16.json` 里 `filled:false`（这是预期结果，不是失败） |
 
 没有 EDA 客户端时，A/B 会返回 `status: no-client`（不是崩溃），C 与 `selftest.py` 仍可跑。
 
@@ -232,7 +239,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 | 动作 | 结果 |
 | --- | --- |
-| `python agent/selftest.py` | 41/41 通过（不需要客户端、不联网） |
+| `python agent/selftest.py` | 46/46 通过（不需要客户端、不联网） |
 | `python agent/pipeline.py --case cases/C --skip-llm` | 12.4 s 返回 4 条拒单理由，写 `cases/C/replay/` |
 | `python tools/make_slides.py` | 重新生成 `docs/demo-slides.html`，与仓库里的字节数一致 |
 | `cases/A/out/manufacture/` | Gerber 23,032 B、BOM 7,228 B 都在仓库里，可直接下载 |
@@ -241,7 +248,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 自检与提交
 
-- 判定逻辑回归：`python agent/selftest.py` → **41/41 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条）
+- 判定逻辑回归：`python agent/selftest.py` → **46/46 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
 - 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，2 分 56 秒，9.8 MB），由放映页逐页无头渲染 + ffmpeg 合成，重建命令 `bash tools/make-demo-video.sh`；画面里的每个数字都来自 `cases/*/report.json`

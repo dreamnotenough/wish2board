@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "name": "LED 工作电流",
+      "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+      "limit": "3–15 mA",
+      "ok": true,
+      "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
+    },
+    {
+      "name": "R8 功耗",
+      "value": "7.1 mW",
+      "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+      "ok": true,
+      "note": "P=I²R"
+    },
+    {
+      "name": "555 振荡频率",
+      "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+      "limit": "契约 1 Hz，偏差 ≤8%",
+      "ok": true,
+      "note": "f=1.44/((R5+2R6)·C5)"
+    },
+    {
+      "name": "充电电流",
+      "value": "600 mA（R3=2kΩ）",
+      "limit": "100–1000 mA",
+      "ok": true,
+      "note": "Ibat(mA)=1200/Rprog(kΩ)"
+    },
+    {
+      "name": "R3 功耗",
+      "value": "0.72 mW",
+      "limit": "≤50 mW",
+      "ok": true,
+      "note": "P=Vprog²/R，Vprog≈1.2V"
+    },
+    {
+      "name": "VBUS 去耦",
+      "value": "10.0 µF",
+      "limit": "至少 1 µF",
+      "ok": true,
+      "note": "C1"
+    },
+    {
+      "name": "VBAT 去耦",
+      "value": "10.0 µF",
+      "limit": "至少 1 µF",
+      "ok": true,
+      "note": "C2"
+    },
+    {
+      "name": "CTRL 去耦",
+      "value": "100 nF",
+      "limit": "至少 100 nF",
+      "ok": true,
+      "note": "C4"
+    },
+    {
+      "name": "整板电流预算",
+      "value": "11.5 mA（LED+555+充电芯片静态）",
+      "limit": "参考：500 mAh 电池约 43 h",
+      "ok": true,
+      "note": "信息项，不参与判定"
+    }
+  ],
+  "summary": "全部在规格内",
+  "inputs": {
+    "VBAT": 3.7,
+    "VF_LED": 2.0,
+    "VDS_ON": 0.05,
+    "R8": 220.0,
+    "R5": 100000.0,
+    "R6": 100000.0,
+    "C5": 4.7e-06,
+    "R3": 2000.0
+  }
+}

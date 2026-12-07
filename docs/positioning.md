@@ -36,29 +36,35 @@
 - **不做选型商城、不做固件烧录、不做 ngspice 仿真**：这些是 easyboard 已经做厚的部分，我做了也追不上，
   而且会把「一条命令复跑三条案例」这条最硬的优势稀释掉。我的电源核算是**代数级**（分压、限流、RC 频率、功耗降额），
   明确不叫「电路仿真」，两者不混淆。
-- **四层/六层不写「已支持」**：`compose.py` 目前只放行 1/2 层，四层会命中 `LAYERS` 拒单并给出替代方案。
-  原因是内层铜皮（电源/地平面）在 CLI 里只能放区域、`filled:false`，重建铜皮必须在 GUI 里做；
-  在没有客户端在跑的情况下端到端验证不了，我不会把它写成能力。路线图和判据写在第 5 节。
+- **四层放行、六层不写「已支持」**：`compose.py` 现在放行 1/2/4 层，3 层与 6 层仍命中 `LAYERS` 拒单。
+  4 层的实测结果是：叠层能生成、客户端能识别（1/2/15/16 启用）、DRC 能过，但内层铜皮只能建边界，
+  `rebuildCopperRegion()` 在当前版本返回 `undefined`，填充必须在 GUI 里做一次。所以案例 D 记 `planes-unfilled`，
+  README 的徽章计数仍是「3 个可复跑案例」。判据与实测见第 5 节。
 
 ## 四、这轮之后，评审能多看到什么
 
 1. 报告多一节「电源与偏置核算」，九项全带公式与限值，结论可手算复核；
-2. 自检从 31 项涨到 41 项，多出的 10 项专门锁这节（含「把 R8 改成 22 Ω 必须超限」这种反例）；
+2. 自检从 31 项涨到 46 项，多出的 15 项锁「电源核算 + 层数判定」（含「把 R8 改成 22 Ω 必须超限」「4 层可行、3 层拒单」这种反例）；
 3. 演示视频与幻灯片同步改成「四道闸门」，不留下旧口径；
-4. 边界更诚实：能算的写进闸门，算不了的（内层铺铜、PD/DCDC、自动布线）继续写「做不了」。
+4. 边界更诚实：能算的写进闸门，算不了的（内层铺铜填充、PD/DCDC、自动布线）继续写「做不了」；
+5. 多两个可点开的东西：静态控制台 `docs/app.html`（案例卡片 + 产物链接 + 愿望→命令）与《多层板公开数据清单》`docs/datasets.md`。
 
-## 五、四层板：实现路径与验收门槛（未完成，先说清）
+## 五、四层板：跑到哪一步、还差什么（2026-12-07 实测）
 
 - 格式层：官方 [easyeda-eprj3-format](https://github.com/easyeda/easyeda-eprj3-format) 与
   [格式文档](https://prodocs.lceda.cn/cn/format/index/) 里，层由 `multiline`/层 id 决定，内层从 15 起；
   `easyeda-eprj3` skill 的 `build.js` 支持 `board.layers=4`，能写出四层叠层。
-- 卡点：内层电源/地平面在 CLI 侧只能先建区域（`filled:false`）；官方 `easyeda-eprj3` skill 的
-  `eda.js pour --layers 1,2` 能调客户端 `pcb_PrimitivePour.create` + `rebuildCopperRegion` 重建铜皮，
-  但那**需要客户端在跑**。本轮客户端没起（`connected:false`），所以无法证明 DRC/网表/铜皮三件事都对。
-  另外该 skill 明确：本地 DRC 是预检，叠层/阻抗/真实间距要到客户端里复核。
+- 本轮实测（客户端 4.1.126 在跑，`connected:true`）：案例 D 一条命令跑完——`board.layers=4`，
+  `pcb_Layer.getAllLayers()` 复核 1/2/15/16 为启用、17/18 关闭；netcheck `52 pins` 一致、lint 52、drc 96、
+  本地 6 mil **0 error / 1 warning**（评分 98）、客户端 DRC `passed=true`、导出 Gerber 24,459 B + BOM 7,229 B。
+- 卡点（已定位到 API 级）：`eda.js pour --layers 15/16` 能建出覆铜区域并落盘（`pour-L15.json` / `pour-L16.json`，`saved:true`），
+  但 `rebuildCopperRegion()` 返回 `undefined`、`pcb_PrimitivePoured.getAll()` 为空；官方 API 文档
+  `easyeda-api/references/classes/IPCB_PrimitivePour.md:1022` 也写明「纯 API 创建的覆铜，当前版本重建会报内部错误」。
+  所以内层平面只有边界、没有填充。
 - 验收门槛（写死，避免自欺）：四层案例必须同时满足
-  ① 叠层与阻抗表落进工程；② 内层平面在 GUI 重建后 `netcheck` 一致；③ 客户端 DRC 0 error；
-  ④ 报告里给出层数与平面连通性的截图。四条缺一不算「支持四层」。
+  ① 叠层落进工程（✅ 本轮做到）；② 内层平面填充后 `netcheck` 一致（❌ 未做，需 GUI 重建）；
+  ③ 客户端 DRC 0 error（✅ 本轮 `passed=true`）；④ 报告给出层数与平面填充证据（⚠️ 层数有、填充证据没有）。
+  四条缺一不算「支持四层」，所以现状是 **2.5/4**，状态记 `planes-unfilled`。
 
 ## 五点五、多层的公开数据与基准（2026-12-07 检索）
 
