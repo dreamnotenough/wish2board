@@ -55,6 +55,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
 | [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 你（交卷前） | 赛规逐条 → 证据 → 状态，含明确缺口 |
+| [`docs/positioning.md`](docs/positioning.md) | 评审 | 与群友作品（easyboard / eprj3-lens）的对照、这轮补了什么、四层板验收门槛 |
 | [`docs/submission-fields.md`](docs/submission-fields.md) | 你（提交页） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
