@@ -243,6 +243,7 @@ def render_clips(pages: list[dict], shots: dict[str, Path], durs: list[float], g
         vf = (f"scale=2040:1148:flags=lanczos,"
               f"zoompan=z='min(1+0.00012*on,1.057)':d={int(hold*30)}:"
               f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30,"
+              f"drawbox=x=0:y=ih-5:w='iw*t/{hold}':h=5:color=0x4FD1C5@0.85:t=fill,"
               f"format=yuv420p")
         run([ff, "-y", "-loop", "1", "-i", str(shots[page["id"]]), "-vf", vf,
              "-frames:v", str(int(hold * 30)), "-c:v", "libx264", "-preset", "veryfast",
@@ -259,15 +260,15 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
     ff = ffmpeg()
     total = duration(silent)
     sub = srt.as_posix().replace(":", r"\:")
-    style = ("FontName=Microsoft YaHei,FontSize=18,PrimaryColour=&H00FFFFFF,"
-             "OutlineColour=&H80000000,BorderStyle=1,Outline=1,Shadow=0,MarginV=28")
+    style = ("FontName=Microsoft YaHei,FontSize=20,PrimaryColour=&H00FFFFFF,"
+             "OutlineColour=&H80000000,BorderStyle=1,Outline=1,Shadow=0,MarginV=34")
     vf = (f"subtitles='{sub}':force_style='{style}',"
           f"fade=t=in:st=0:d=0.6,fade=t=out:st={max(0.0, total - 0.9):.3f}:d=0.9")
     af = "loudnorm=I=-16:TP=-1.5:LRA=11"
     out.parent.mkdir(parents=True, exist_ok=True)
     run([ff, "-y", "-i", str(silent), "-i", str(narration),
          "-vf", vf, "-af", af,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", str(out)])
     return out
 

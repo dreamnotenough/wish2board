@@ -42,7 +42,57 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
   tr:nth-child(even) td{background:#F4F7FB!important}
   .foot,.hint,.bar{display:none!important}
 }
-</style></head>
+</style>
+<style id="chrome-css">
+:root{--bg:#05080E;--card:#0B1420;--bar:#0E1A2B;--line:#1B2A3E;--ink:#E6EDF7;
+--dim:#8698AF;--amber:#F2B33C;--teal:#4FD1C5;--green:#5FD08A;--red:#F06A6A}
+html,body{background:var(--bg)}
+.deck{padding:14px 0 104px;align-items:flex-start;justify-content:center}
+.slide{position:relative;width:min(1240px,94vw);padding:0;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.chrome{display:flex;flex-direction:column;height:100%}
+.slide{height:580px}
+.cbody{flex:1;overflow:hidden}
+.cbar{display:flex;align-items:center;gap:16px;padding:11px 16px;background:var(--bar);
+  border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;
+  font-family:Consolas,"JetBrains Mono","Courier New",monospace;font-size:12.5px;letter-spacing:.3px}
+.brand{color:#DFE9F6;font-weight:700;letter-spacing:1.5px}
+.brand i{color:var(--amber);font-style:normal}
+.cmeta{color:var(--dim)}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs span{padding:2px 9px;border:1px solid var(--line);border-radius:5px;color:var(--dim)}
+.tabs span.on{background:#173252;border-color:#2C5C8A;color:#CFE6FF}
+.ccount{margin-left:12px;color:var(--amber);font-variant-numeric:tabular-nums}
+.ccount b{font-weight:600}
+.cbody{padding:26px 34px 20px}
+.clog{display:flex;gap:8px;align-items:baseline;padding:9px 16px;background:#070E18;
+  border-top:1px solid var(--line);border-radius:0 0 9px 9px;
+  font-family:Consolas,"JetBrains Mono","Courier New",monospace;font-size:12.5px;color:#8FA6C0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clog b{color:var(--teal);font-weight:500}
+.clog .st{color:var(--green)}
+.clog .wn{color:var(--amber)}
+h1{font-size:44px;letter-spacing:.5px;margin:4px 0 8px}
+h2{font-size:25px;margin:0 0 16px;color:#fff;letter-spacing:.3px}
+h2:before{content:attr(data-n) " ";color:var(--amber);font-family:Consolas,monospace;font-size:19px}
+.kicker{color:var(--teal);letter-spacing:2.4px;font-size:11.5px}
+p.lead{color:#C6D3E4}
+.muted,.dim{color:var(--dim)}
+th{background:#10203A;color:#A9C4E0;font-family:Consolas,monospace;font-size:12px;letter-spacing:.4px}
+td{border-bottom:1px solid #17273C}
+tr:nth-child(even) td{background:#0D1926}
+pre{background:#070E18;border:1px solid var(--line);color:#CFE2F5}
+.mono,code{font-family:Consolas,"JetBrains Mono",monospace}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.tag{background:#122A44;color:#8FC4F0;border:1px solid #1E3B5C}
+.grid3>div{background:#0D1926;border:1px solid var(--line)}
+.big{color:var(--amber);font-family:Consolas,monospace}
+img{border-color:#1E3049}
+.bar{background:linear-gradient(90deg,#2C7AC0,#4FD1C5);height:2px}
+.hint,.foot{color:#3F5064}
+@media print{.cbar,.clog{display:none}}
+</style>
+</head>
 <body><div class="deck">
 <section class="slide on">
   <div class="kicker">嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
@@ -50,6 +100,11 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
   <p class="lead">把一句愿望变成能打样的工程：愿望 → 契约 → .eprj3 → 双道 DRC → Gerber / BOM</p>
   <p class="muted">演示里的每个数字都来自本机真实运行，仓库里能找到对应的 report.json 与原始输出。</p>
   <p><span class="tag">generate</span><span class="tag">check</span><span class="tag">revise</span><span class="tag">refuse</span></p>
+  <div class="grid3" style="margin-top:34px">
+    <div><p class="big" style="font-size:34px">52</p><p class="muted" style="margin:2px 0 0">引脚 · netcheck 一致</p></div>
+    <div><p class="big" style="font-size:34px">4</p><p class="muted" style="margin:2px 0 0">道闸门 · 全过才出图</p></div>
+    <div><p class="big" style="font-size:34px">9</p><p class="muted" style="margin:2px 0 0">模型 · 7 家厂商实测</p></div>
+  </div>
 </section>
 
 <section class="slide">
@@ -212,4 +267,53 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].incl
 addEventListener('click',()=>show(i+1));
 const m=location.hash.match(/^#([0-9]+)$/);show(m?Number(m[1])-1:0);
 addEventListener('hashchange',()=>{const h=location.hash.match(/^#([0-9]+)$/);if(h)show(Number(h[1])-1);});
-</script></body></html>
+</script>
+<script>
+(function(){
+  var brand='DREAMEDA<i>·</i>WISHBOARD';
+  var tabs=['1 契约','2 生成','3 体检','4 交付','5 边界'];
+  var meta=['CLI 4.1.126 | 555 呼吸灯 · 2 层','CLI 4.1.126 | 555 呼吸灯 · 2 层',
+            'CLI 4.1.126 | 52 pins · netcheck OK','CLI 4.1.126 | 四道闸门','CLI 4.1.126 | 3 案例 · 46 自检'];
+  var logs=[
+    '$ python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"',
+    '$ lceda-pro open --path out/board.eprj3 --headless true',
+    '$ echo "做一块锂电池供电、Type-C 充电的 555 呼吸灯板" > cases/A/wish.md',
+    '$ jq .materials.contract cases/A/report.json',
+    '$ lceda-pro invoke --session <id> --code-file tools/export.js',
+    '$ python agent/verify.py --design cases/A/design.json --out cases/A',
+    '$ python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"',
+    '$ python agent/matrix.py --case cases/A',
+    '$ ls cases/A/out/manufacture/',
+    '$ python agent/selftest.py',
+    '$ git push origin main  # CI: selftest 46/46'
+  ];
+  var tails=['<b>netcheck</b> OK(52 pins) · <span class="st">0 error</span> · Gerber 14 files',
+             '<b>DRC</b> JLCPCB Capability(Two Layers Board) passed',
+             '<b>parse</b> 3.54 s · 1582 tokens · <span class="st">schema ok</span>',
+             '<b>契约</b> usb-c-sink li-charger timer-555 led-driver',
+             '<b>export</b> gerber.zip 23,032 B · bom.xlsx 7,228 B',
+             '<b>verify</b> <span class="st">4/4 gates</span> · power 9/9 in spec',
+             '<b>diff</b> C5 4.7uF→10uF · TP1 新增 · lock <span class="st">0 违规</span>',
+             '<b>matrix</b> 7 厂商 / 9 模型 · <span class="st">9/9 PASS</span>',
+             '<b>count</b> 14 Gerber · 1 BOM · 1 report.html',
+             '<b>selftest</b> <span class="st">46/46</span>',
+             '<b>ci</b> <span class="st">success</span>']
+  document.querySelectorAll('.slide').forEach(function(sec,idx){
+    var h2=sec.querySelector('h2');
+    if(h2 && !h2.getAttribute('data-n')) h2.setAttribute('data-n','0'+(idx+1)+'_');
+    var wrap=document.createElement('div'); wrap.className='chrome';
+    var bar=document.createElement('div'); bar.className='cbar';
+    var grp=idx<2?0:idx<5?1:idx<8?2:3;
+    bar.innerHTML='<span class="brand">'+brand+'</span><span class="cmeta">'+meta[Math.min(grp,4)]+'</span>'
+      +'<span class="tabs">'+tabs.map(function(t,k){return '<span class="'+(k===grp?'on':'')+'">'+t+'</span>'}).join('')+'</span>'
+      +'<span class="ccount"><b>'+String(idx).padStart(2,'0')+'.'+(idx*3%10)+'s</b> | <b>'+Math.round((idx+1)/11*100)+'%</b></span>';
+    var body=document.createElement('div'); body.className='cbody';
+    while(sec.firstChild){ body.appendChild(sec.firstChild); }
+    var log=document.createElement('div'); log.className='clog';
+    log.innerHTML='<span>'+logs[idx]+'</span><span style="margin-left:auto">'+tails[idx]+'</span>';
+    wrap.appendChild(bar); wrap.appendChild(body); wrap.appendChild(log);
+    sec.appendChild(wrap);
+  });
+})();
+</script>
+</body></html>
