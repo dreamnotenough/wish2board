@@ -174,3 +174,31 @@ bash tools/demo.sh A        # 只跑案例 A
 ```
 
 日志同时落在 `scratch/demo/<时间>/transcript.log`，剪片时对照时间点。
+
+## 成片（配音版）时间轴
+
+成片 [`docs/demo/wish2board-demo.mp4`](demo/wish2board-demo.mp4)：179.63 秒 / 1920×1080 / 17.07 MB / 响度 -17.3 LUFS（目标 −16±2），旁白 11 段由 `docs/demo/vo/script.json` 驱动，字幕按旁白文本排（不是语音识别，避免把「嘉立创 EDA」听成别的词）。
+
+| # | 页 | 起始 | 旁白 |
+| --- | --- | --- | --- |
+| 1 | 封面 | 0:00 | 14.8s |
+| 2 | 问题 | 0:15 | 18.4s |
+| 3 | 输入 | 0:34 | 13.6s |
+| 4 | 契约 | 0:48 | 16.9s |
+| 5 | 生成 | 1:05 | 16.8s |
+| 6 | 产物 | 1:22 | 16.2s |
+| 7 | 改版 | 1:39 | 17.4s |
+| 8 | 拒单 | 1:57 | 14.6s |
+| 9 | 多模型 | 2:12 | 15.1s |
+| 10 | 仓库 | 2:27 | 12.3s |
+| 11 | 边界 | 2:40 | 18.8s |
+
+重建与质检：
+
+```bash
+python tools/make_voiced_video.py      # 重渲染画面 + 重新配音 + 排字幕 + 合成
+python tools/qc_video.py               # 五项质检 -> qc-report.json / contact-sheet.png
+```
+
+改词只动 `docs/demo/vo/script.json` 里对应页的 `text`，再跑上面两条命令；配音、字幕、时长会跟着重算。
+需要真人声或剪映工程时见 `docs/demo/FILMORA-OR-JIANYING.md`（下一步）。

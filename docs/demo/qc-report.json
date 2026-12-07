@@ -1,0 +1,27 @@
+{
+  "duration_s": 179.63,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "has_audio": true,
+  "audio_codec": "aac",
+  "audio_rate": 96000,
+  "audio_channels": "mono",
+  "bytes": 17895816,
+  "mb": 17.07,
+  "loudness": {
+    "input_i": -17.3,
+    "input_tp": -1.09,
+    "input_lra": 3.4,
+    "input_thresh": -27.86
+  },
+  "black_segments": [],
+  "checks": {
+    "1080p": true,
+    "时长>=150s": true,
+    "有音轨": true,
+    "响度-16±2LUFS": true,
+    "无黑场": true
+  },
+  "pass": true
+}

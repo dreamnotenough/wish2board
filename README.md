@@ -1,7 +1,7 @@
 # DreamEDA 许愿台（WishBoard）
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
-[![演示视频](https://img.shields.io/badge/演示视频-2:56_1080p-2C7AC0)](docs/demo/wish2board-demo.mp4)
+[![演示视频](https://img.shields.io/badge/演示视频-3:00_配音字幕_1080p-2C7AC0)](docs/demo/wish2board-demo.mp4)
 [![案例](https://img.shields.io/badge/案例-3_可复跑-5FD08A)](cases)
 
 
@@ -50,7 +50,9 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
 | [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
 | [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
-| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **已渲染的演示视频**：1920×1080 / 2 分 56 秒 / 9.8 MB，由放映页逐页渲染合成，一条命令可重建 |
+| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 0 秒 / 17 MB，旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
+| [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 9.8 MB，无配音无字幕，留作对照 |
+| [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 你（改词重录） | 11 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，11 页约 3 分钟）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
@@ -251,5 +253,5 @@ MIT，见 [LICENSE](LICENSE)。
 - 判定逻辑回归：`python agent/selftest.py` → **46/46 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
-- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，2 分 56 秒，9.8 MB），由放映页逐页无头渲染 + ffmpeg 合成，重建命令 `bash tools/make-demo-video.sh`；画面里的每个数字都来自 `cases/*/report.json`
+- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，3 分 0 秒，17 MB，配音 + 硬字幕），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
 - 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛`**，把链接填回提交页即可
