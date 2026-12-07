@@ -58,7 +58,7 @@ https://github.com/dreamnotenough/wish2board
 不做自动布线（布线交给客户端）、不重建铺铜区域、不支持 USB PD / DCDC 等需要协议芯片与电感的块（遇到即拒单）、不能从命令行创建账号云工程（客户端未开放接口）、原理图 lint 因「桩线+网络标签」画法稳定在 50–52/100（网表不受影响）。
 
 四、复核路径
-仓库 README → 三个案例的真实结果表 → cases/A|B|C/out 的报表与原始 DRC 输出 → docs/trae-validation.md（宿主实测）→ docs/compliance-audit.md（赛规逐条对照）。
+仓库 README → 三个案例的真实结果表 → cases/A|B|C/out 的报表与原始 DRC 输出 → docs/trae-validation.md（宿主实测）→ docs/compliance-audit.md（赛规逐条对照）→ docs/demo/wish2board-demo.mp4（2 分 56 秒演示视频，随仓库提供，一条命令可重建）。
 ```
 
 > 如果评审更看重「模型兼容」，把第 3 条提到第 1 条前面；如果更看重「真跑通」，就保持现在的顺序。

@@ -1,6 +1,8 @@
 # DreamEDA 许愿台（WishBoard）
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
+[![演示视频](https://img.shields.io/badge/演示视频-2:56_1080p-2C7AC0)](docs/demo/wish2board-demo.mp4)
+[![案例](https://img.shields.io/badge/案例-3_可复跑-5FD08A)](cases)
 
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
