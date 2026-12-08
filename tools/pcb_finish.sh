@@ -19,18 +19,31 @@ echo "[1/5] 构建（placed-only 也可以，布线随后由客户端做）"
 LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/build.js" --design design.json --dir out --report build.json --force >/dev/null
 
 echo "[2/5] 客户端自动布线"
-LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" route --dir out > route.json
+# 客户端自动布线不是确定性的：同一份设计两次结果可能差几百条线，偶尔会留下
+# 一处 <4 mil 的近失（例如 U3.3 压到 VBAT 过孔）。所以按「布线 → 本地 DRC →
+# 不过就重来」循环，最多 4 次，并在 finish-note 里记录实际用了几次。
+ATTEMPTS=0
+for ATTEMPTS in 1 2 3 4; do
+  LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" route --dir out > "route-$ATTEMPTS.json"
+  ERRS=$(node "$SKILL/scripts/drc.js" --dir out --clearance 4 --json 2>/dev/null \
+    | python -c "import json,sys; d=json.load(sys.stdin); print(d.get('value',d).get('errors',0))" 2>/dev/null || echo 9)
+  if [ "$ERRS" = "0" ]; then break; fi
+done
+cp "route-$ATTEMPTS.json" route.json
+echo "布线尝试 ${ATTEMPTS} 次，本地 4 mil 错误 ${ERRS}"
 
 echo "[3/5] 丝印"
 add_text() {
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/add-pcb-text.js" --dir out --pcb "$PCB" \
     --value "$1" --x "$2" --y "$3" --layer 3 --size "$4" >/dev/null
 }
+# 丝印只贴在对应器件旁边，避免出现「有文字、没器件」的悬空标注
 add_text "555 BLINKER" 760 1170 70
-add_text "USB-C 5V"    300 960  46
-add_text "BAT 3.7V"   1090 960 46
-add_text "LED"        2060 880 40
-add_text "GND"        1150 1170 40
+add_text "USB-C 5V IN"  300 790  40
+add_text "BAT 3.7V"    1090 790  40
+add_text "+"           1030 700  46
+add_text "-"           1150 700  46
+add_text "LED"         2060 800  36
 
 echo "[4/5] 铺铜：边界 + GND 填充"
 LAYERS=$(python -c "import json;print(json.load(open('design.json',encoding='utf-8'))['board'].get('layers',2))")

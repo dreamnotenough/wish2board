@@ -5,17 +5,17 @@
     "nx": 210,
     "ny": 120,
     "layers": {
-      "1": {
-        "freeCells": 20327,
+      "1:GND": {
+        "freeCells": 20632,
         "totalCells": 25200,
-        "rects": 177
+        "rects": 158
       },
-      "2": {
-        "freeCells": 25134,
+      "2:GND": {
+        "freeCells": 24977,
         "totalCells": 25200,
-        "rects": 22
+        "rects": 61
       }
     },
-    "createdFills": 199
+    "createdFills": 219
   }
 }

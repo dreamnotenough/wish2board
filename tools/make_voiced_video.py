@@ -39,7 +39,14 @@ EDGE_CANDIDATES = [
 HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
 
 # 转场：按顺序循环，0.55s；只用不会让文字抖动的类型（无缩放）
-TRANSITIONS = ["fade", "smoothleft", "fade", "smoothup", "fade", "slideleft"]
+# 转场按「同一类型不连用」排：柔推 / 擦除 / 圆形展开 / 上滑 / 像素化 / 径向 /
+# 左右平滑推 / 横向切片。ffmpeg 的 xfade 有 50+ 种，这里只挑肉眼舒服、对静态
+# 图不糊的几种；整条片子里每种出现 1–2 次，避免重复感。
+TRANSITIONS = [
+    "smoothleft", "circleopen", "fade", "smoothup",
+    "wiperight", "pixelize", "slideup", "radial",
+    "smoothright", "hlslice", "circleclose", "fade",
+]
 XFADE = 0.55
 LEAD = 0.28  # 每页配音相对画面起点延后一点
 
@@ -192,11 +199,33 @@ def make_whoosh(total: float, at: list[float], rate: int = 48000) -> Path:
     return WORK / "whoosh.wav"
 
 
+def make_impact(total: float, at: list[float], rate: int = 48000) -> Path:
+    """低频落板音：55 Hz 正弦 + 快速衰减，用来给开场和「拒单」那一下加重量。"""
+    import numpy as np
+
+    n = int(total * rate)
+    out = np.zeros(n, dtype=np.float32)
+    for t0 in at:
+        i0 = int(t0 * rate)
+        if i0 >= n:
+            continue
+        dur = int(0.45 * rate)
+        t = np.arange(dur, dtype=np.float32) / rate
+        env = np.exp(-t * 9.0) * (1.0 - np.exp(-t * 120.0))
+        wave = (0.85 * np.sin(2 * np.pi * 55 * t) + 0.15 * np.sin(2 * np.pi * 110 * t)) * env
+        end = min(n, i0 + dur)
+        out[i0:end] += 0.18 * wave[: end - i0]
+    write_wav(WORK / "impact.wav", out, rate)
+    return WORK / "impact.wav"
+
+
 def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
                 durs: list[float], total: float) -> Path:
     ff = ffmpeg()
     bed = make_bed(total)
     whoosh = make_whoosh(total, [s - 0.12 for s in starts[1:]])
+    refusal_at = next((starts[i] for i, pg in enumerate(pages) if "拒单" in pg.get("title", "")), None)
+    impact = make_impact(total, [0.05] + ([refusal_at] if refusal_at else []))
     inputs: list[str] = []
     filters: list[str] = []
     labels: list[str] = []
@@ -210,8 +239,10 @@ def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
     filters.append(f"[{k}:a]volume=1.0[bed]")
     inputs += ["-i", str(whoosh)]
     filters.append(f"[{k + 1}:a]volume=1.0[wh]")
-    mix_in = "".join(labels) + "[bed][wh]"
-    filters.append(f"{mix_in}amix=inputs={k + 2}:normalize=0:dropout_transition=0[mixed]")
+    inputs += ["-i", str(impact)]
+    filters.append(f"[{k + 2}:a]volume=1.0[im]")
+    mix_in = "".join(labels) + "[bed][wh][im]"
+    filters.append(f"{mix_in}amix=inputs={k + 3}:normalize=0:dropout_transition=0[mixed]")
     filters.append("[mixed]alimiter=limit=0.95[out]")
     out = WORK / "narration_mix.wav"
     run([ff, "-y", *inputs, "-filter_complex", ";".join(filters),

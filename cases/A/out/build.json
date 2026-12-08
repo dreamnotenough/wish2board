@@ -1,6 +1,6 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkA2\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkA2\\design.json",
   "name": "锂电呼吸灯-布局A",
   "schematic": {
     "parts": 18,
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 74335,
-  "generatedAt": "2026-12-07T18:31:55.117Z",
+  "elapsed_ms": 77387,
+  "generatedAt": "2026-12-08T01:46:54.191Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -262,7 +262,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkA2\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
