@@ -198,3 +198,16 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
    （需要在客户端 DRC 规则里加豁免，而不是改设计）。
 
 `cases/K/` 仍保持已提交基线（壳孔 NC、8 根信号、2 个壳孔间距告警），未把试验结果写进仓库。
+
+### 2026-12-08 23:0x：16P 终于只剩 1 个告警
+
+按上一节第 1 条（壳孔接 GND + 板外走廊）重做后的结果：
+
+- 网表：`netcheck: OK — schematic ↔ PCB netlists match (62 pins)`（含 4 个壳孔）；
+- 布局：`J1 = [520,620,180]`（壳孔朝板外，右侧留出走线走廊），R1/R2 挪到 (700,240)/(700,1000) 让开 J1；
+- 布线：`route` 后 145 条线、7 个过孔；`pour_fill` 铺 GND（外两层）；
+- 本地 DRC（4 mil）：**1 个 error** —— `pad U3.3 (OUT) 2.7 mil from via (VBAT) at [1565,511]`，
+  这已经**不是 J1 的问题**，是 U3 输出脚与 VBAT 过孔的历史遗留；
+- 产物：`cases/K/out/manufacture/wishboard-K_gerber.zip`、`wishboard-K_bom.xlsx`，工程 `锂电呼吸灯-16P.eprj3`。
+
+下一轮把 U3 那个过孔挪开（或把 U3 顺时针 90° 重摆）即可归零；J1 这条线不再需要动。
