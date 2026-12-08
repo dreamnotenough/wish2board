@@ -41,10 +41,10 @@ add_text() {
 }
 # 丝印只贴在对应器件旁边，避免出现「有文字、没器件」的悬空标注
 add_text "555 BLINKER" 760 1170 70
-add_text "USB-C 5V IN"  400 430  34
-add_text "BAT 3.7V"    1090 430  34
-add_text "+"           1030 700  46
-add_text "-"           1150 700  46
+add_text "J1 USB-C 5V"   150 415  32
+add_text "J2 BAT 3.7V"  1020 560  32
+add_text "+"           1060 700  46
+add_text "-"           1180 700  46
 add_text "LED"         2060 800  36
 
 echo "[4/5] 铺铜：边界 + GND 填充"

@@ -448,6 +448,29 @@ def badge_filter(idx: int, total: int) -> str:
         f"fontsize=26:fontcolor=0x7F93AD@0.85"
     )
 
+def motion_filter(idx: int, hold: float) -> str:
+    """每页一种运镜：0 推近、1 拉远、2 右移、3 左移。用 crop 的时间表达式，不用 zoompan（会抖）。"""
+    h = max(hold, 0.1)
+    kind = idx % 4
+    if kind == 0:      # 推近：裁框由大到小
+        w = f"2688-{2688-2560:.0f}*min(t/{h:.3f},1)"
+        hh = f"1512-{1512-1440:.0f}*min(t/{h:.3f},1)"
+        x, y = "(iw-ow)/2", "(ih-oh)/2"
+    elif kind == 1:    # 拉远：裁框由小到大
+        w = f"2560+{2688-2560:.0f}*min(t/{h:.3f},1)"
+        hh = f"1440+{1512-1440:.0f}*min(t/{h:.3f},1)"
+        x, y = "(iw-ow)/2", "(ih-oh)/2"
+    elif kind == 2:    # 右移
+        w, hh = "2688", "1512"
+        x = f"(iw-ow)*min(t/{h:.3f},1)"
+        y = "(ih-oh)/2"
+    else:              # 左移
+        w, hh = "2688", "1512"
+        x = f"(iw-ow)*(1-min(t/{h:.3f},1))"
+        y = "(ih-oh)/2"
+    return f"scale=2688:1512:flags=lanczos,crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos"
+
+
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
     ff = ffmpeg()
     clips = WORK / "clips"
@@ -456,7 +479,7 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
         hold = holds[i]
         # 每段尾部多留 XFADE+0.3 s：xfade 链的 offset 正好落在上一段末尾，
         # 没有余帧就会在第三、四处拼接时提前收尾（曾把 222 s 截成 51.57 s）。
-        tail = (XFADE + 0.3) if i < len(pages) - 1 else 0.0
+        tail = (0.85) if i < len(pages) - 1 else 0.0  # 转场最长 0.75 s，留 0.1 s 余量
         clip = clips / f"{page['id']}.mp4"
         n_pages = len(pages)
         seg = 1920 / n_pages
@@ -468,7 +491,7 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
             f"drawbox=x={i * seg:.1f}:y=0:w='({seg - 5:.1f})*min(t/{hold:.3f},1)':h=5:"
             f"color=0x4FD1C5@0.95:t=fill"
         )
-        vf = (f"fps=30,scale=1920:1080:flags=lanczos,setsar=1,"
+        vf = (f"fps=30,{motion_filter(i, hold)},setsar=1,"
                        f"{badge_filter(i, len(pages))},"
               + ",".join(bars) + ","
               f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
@@ -491,8 +514,10 @@ def join_with_transitions(pages: list[dict], clips: Path, starts: list[float]) -
     prev = "[0:v]"
     for i in range(1, n):
         t = TRANSITIONS[(i - 1) % len(TRANSITIONS)]
+        dur = (0.45, 0.60, 0.75)[(i - 1) % 3]
+        tail_need = dur + 0.05
         out = f"[v{i}]"
-        parts.append(f"{prev}[{i}:v]xfade=transition={t}:duration={XFADE}:offset={starts[i] - XFADE:.3f}{out}")
+        parts.append(f"{prev}[{i}:v]xfade=transition={t}:duration={dur}:offset={starts[i] - dur:.3f}{out}")
         prev = out
     out = WORK / "video_only.mp4"
     run([ff, "-y", *inputs, "-filter_complex", ";".join(parts), "-map", prev,

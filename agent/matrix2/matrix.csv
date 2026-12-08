@@ -1,0 +1,7 @@
+﻿model,vendor,case,ok,errors,latency_s,tokens,blocks,sec
+MiniMax-M4 (2.00x),MiniMax,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091374408749157586340)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.2
+MiniMax-M3.1-Flash (1.84x),MiniMax,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091388135229602886149)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.1
+Mimo-V2.6-Flash (0.40x),小米 Mimo,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091399481690358290466)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.1
+GLM-5.4 (3.20x),智谱 GLM,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091412994819213548435)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.1
+Qwen4-Max (4.00x),阿里通义（DashScope 兼容口）,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091427040965924710848)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.1
+DeepSeek-V4.1-Flash 1017(1.20x),DeepSeek,A,False,"HTTP 401 Unauthorized: {""error"":{""message"":""该令牌额度已用尽 (request id: 2026120812091440648778793643473)"",""type"":""one_api_error"",""param"":"""",""code"":null}}",,,,0.1

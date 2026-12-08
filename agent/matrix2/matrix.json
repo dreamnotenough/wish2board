@@ -1,0 +1,68 @@
+[
+  {
+    "model": "MiniMax-M4 (2.00x)",
+    "vendor": "MiniMax",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091374408749157586340)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.2
+  },
+  {
+    "model": "MiniMax-M3.1-Flash (1.84x)",
+    "vendor": "MiniMax",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091388135229602886149)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.1
+  },
+  {
+    "model": "Mimo-V2.6-Flash (0.40x)",
+    "vendor": "小米 Mimo",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091399481690358290466)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.1
+  },
+  {
+    "model": "GLM-5.4 (3.20x)",
+    "vendor": "智谱 GLM",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091412994819213548435)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.1
+  },
+  {
+    "model": "Qwen4-Max (4.00x)",
+    "vendor": "阿里通义（DashScope 兼容口）",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091427040965924710848)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.1
+  },
+  {
+    "model": "DeepSeek-V4.1-Flash 1017(1.20x)",
+    "vendor": "DeepSeek",
+    "case": "A",
+    "ok": false,
+    "errors": "HTTP 401 Unauthorized: {\"error\":{\"message\":\"该令牌额度已用尽 (request id: 2026120812091440648778793643473)\",\"type\":\"one_api_error\",\"param\":\"\",\"code\":null}}",
+    "latency_s": null,
+    "tokens": null,
+    "blocks": "",
+    "sec": 0.1
+  }
+]

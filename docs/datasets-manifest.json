@@ -1,0 +1,91 @@
+{
+ "root": "F:\\嘉立创比赛\\datasets",
+ "items": [
+  {
+   "name": "pcb-defect-segmentation / test",
+   "url": "https://hf-mirror.com/datasets/keremberke/pcb-defect-segmentation/resolve/main/data/test.zip",
+   "path": "hf/pcb-defect-segmentation/test.zip",
+   "sha256": "fcbbfde72b63afe9883ea2240b23cd2a3eede24dab3ea150a28067c0c8bf653f",
+   "bytes": 1719625,
+   "license": "CC BY 4.0（HF 数据集卡片）",
+   "note": "36 张 PCB 缺陷图 + COCO 分割标注，4 类：dry_joint / incorrect_installation / pcb_damage / short_circuit"
+  },
+  {
+   "name": "pcb-defect-segmentation / valid",
+   "url": "https://hf-mirror.com/datasets/keremberke/pcb-defect-segmentation/resolve/main/data/valid.zip",
+   "path": "hf/pcb-defect-segmentation/valid.zip",
+   "sha256": "abd5cf5ff9e276f2362f34418b82c7c251dd655af70a9e1a6d8b2f5ab0c8461d",
+   "bytes": 1278204,
+   "license": "CC BY 4.0",
+   "note": "25 张 + 同格式标注"
+  },
+  {
+   "name": "PCB-Layout（预览与说明）",
+   "url": "https://hf-mirror.com/datasets/Warren-wzw/PCB-Layout/resolve/main/README.md",
+   "path": "hf/PCB-Layout/README.md",
+   "sha256": "0397aeed8f8a1d2cd861a354a650e771fe8d4c1809c286ebc8640be8aed3ba18",
+   "bytes": 4688,
+   "license": "见 HF 数据集卡片",
+   "note": "全量 zip 3.5 GB，本机只取说明与两张预览图，按需再下"
+  },
+  {
+   "name": "PCB-Layout / preview 10_0_0",
+   "url": "https://hf-mirror.com/datasets/Warren-wzw/PCB-Layout/resolve/main/assets/preview/PCB/10_0_0.png",
+   "path": "hf/PCB-Layout/10_0_0.png",
+   "sha256": "d66199307fa778dc4f7b9c8adb07c91f9dfb3dceabe31cf84745db9a9cb30033",
+   "bytes": 9115368,
+   "license": "见 HF 数据集卡片",
+   "note": "布局样例预览（1080p 级）"
+  },
+  {
+   "name": "OmniLayout-Benchmark（代码与清单）",
+   "url": "https://codeload.github.com/AAAAAiden/OmniLayout-Benchmark/zip/refs/heads/main",
+   "path": "github/OmniLayout-Benchmark.zip",
+   "sha256": "4fc68f4d3b0134a9acf0f6e2b876077bd8c70400527d29790a20fbb8c42f360f",
+   "bytes": 1556156,
+   "license": "MIT（代码）；数据已撤下待许可复核",
+   "note": "PCB 布局基准：1,681 个 EAGLE 板派生图（数据暂不公开），仓库里是预处理与几何评估代码"
+  },
+  {
+   "name": "DeepPCB（经典缺陷数据集）",
+   "url": "https://codeload.github.com/tangsanli5201/DeepPCB/zip/refs/heads/master",
+   "path": "github/DeepPCB.zip",
+   "sha256": "188ce2f58e0d53081ef8559263e34d745ac1d5e2f46e875002f5de68d8cc43dd",
+   "bytes": 91004517,
+   "license": "见仓库 LICENSE",
+   "note": "1,500 对模板/待检图 + 1,504 个标注 txt，6 类缺陷（open/short/mousebite/spur/copper/pinhole）"
+  }
+ ],
+ "results": [
+  {
+   "name": "pcb-defect-segmentation / test",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\hf\\pcb-defect-segmentation\\test.zip"
+  },
+  {
+   "name": "pcb-defect-segmentation / valid",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\hf\\pcb-defect-segmentation\\valid.zip"
+  },
+  {
+   "name": "PCB-Layout（预览与说明）",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\hf\\PCB-Layout\\README.md"
+  },
+  {
+   "name": "PCB-Layout / preview 10_0_0",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\hf\\PCB-Layout\\10_0_0.png"
+  },
+  {
+   "name": "OmniLayout-Benchmark（代码与清单）",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\github\\OmniLayout-Benchmark.zip"
+  },
+  {
+   "name": "DeepPCB（经典缺陷数据集）",
+   "status": "ok",
+   "path": "F:\\嘉立创比赛\\datasets\\github\\DeepPCB.zip"
+  }
+ ]
+}

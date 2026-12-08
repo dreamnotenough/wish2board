@@ -1,0 +1,140 @@
+{
+ "J1": {
+  "lcsc": "C165948",
+  "mpn": "TYPE-C-31-M-12",
+  "package": "USB-C 16P SMD",
+  "fp_expected": "USB-C_SMD-TYPE-C-31-M-12_1_PWR",
+  "note": "官方料的电源焊盘子集（VBUS×2/GND×2/CC1/CC2 共 6 pad），数据脚未引出"
+ },
+ "J2": {
+  "lcsc": "C9900004348",
+  "mpn": "XH2.54-2P",
+  "package": "XH2.54 2P",
+  "fp_expected": "HDR-2.54-2P",
+  "note": "XH2.54-2P 的 2 焊盘简化封装（库件封装含定位脚，与本板 2-pin 符号不一致，故自建；料号仍按官方件记）"
+ },
+ "U2": {
+  "lcsc": "C9900002169",
+  "mpn": "TP4056",
+  "package": "ESOP-8",
+  "fp_expected": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
+ },
+ "U3": {
+  "lcsc": "C504549",
+  "mpn": "NE555",
+  "package": "SOP-8",
+  "fp_expected": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL"
+ },
+ "Q1": {
+  "lcsc": "C727149",
+  "mpn": "2N7002",
+  "package": "SOT-23",
+  "fp_expected": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+ },
+ "D3": {
+  "lcsc": "C9900005314",
+  "mpn": "红色 LED",
+  "package": "0603",
+  "fp_expected": "LED0603"
+ },
+ "R1": {
+  "lcsc": "C269716",
+  "mpn": "RMC06035.1K1%N",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "5.1k"
+ },
+ "R2": {
+  "lcsc": "C269716",
+  "mpn": "RMC06035.1K1%N",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "5.1k"
+ },
+ "R3": {
+  "lcsc": "C269421",
+  "mpn": "RMC06032K1%N",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "2k"
+ },
+ "R5": {
+  "lcsc": "C269699",
+  "mpn": "RMC0603100K1%N",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "100k"
+ },
+ "R6": {
+  "lcsc": "C269699",
+  "mpn": "RMC0603100K1%N",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "100k"
+ },
+ "R7": {
+  "lcsc": "C176123",
+  "mpn": "QR0603B47K0P05Z",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "47k"
+ },
+ "R8": {
+  "lcsc": "C881327",
+  "mpn": "CR0603F220RP05Z",
+  "package": "0603",
+  "fp_expected": "R0603",
+  "value": "220R"
+ },
+ "C1": {
+  "lcsc": "C15415",
+  "mpn": "10uF 16V X5R",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "10uF"
+ },
+ "C2": {
+  "lcsc": "C15415",
+  "mpn": "10uF 16V X5R",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "10uF"
+ },
+ "C6": {
+  "lcsc": "C15415",
+  "mpn": "10uF 16V X5R",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "10uF"
+ },
+ "C4": {
+  "lcsc": "C9900013340",
+  "mpn": "100nF 50V X7R",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "100nF"
+ },
+ "C5": {
+  "lcsc": "C9900024825",
+  "mpn": "4.7uF 50V",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "4.7uF"
+ },
+ "B:C5": {
+  "lcsc": "C15415",
+  "mpn": "10uF 16V X5R",
+  "package": "0603",
+  "fp_expected": "C0603",
+  "value": "10uF",
+  "note": "案例 B 把 C5 从 4.7uF 改成 10uF"
+ },
+ "TP1": {
+  "lcsc": "-",
+  "mpn": "测试点焊盘",
+  "package": "pad",
+  "fp_expected": "TP",
+  "bom": false,
+  "note": "只为夹表笔，不贴片、不进 BOM"
+ }
+}

@@ -30,6 +30,12 @@ VENDORS = {
     "Kimi-K2.7 (2.60x)": "月之暗面 Kimi",
     "Deepseek-V4-Pro (3.60x)": "DeepSeek",
     "MiniMax-M3 (1.84x)": "MiniMax",
+    "MiniMax-M4 (2.00x)": "MiniMax",
+    "MiniMax-M3.1-Flash (1.84x)": "MiniMax",
+    "Mimo-V2.6-Flash (0.40x)": "小米 Mimo",
+    "GLM-5.4 (3.20x)": "智谱 GLM",
+    "Qwen4-Max (4.00x)": "阿里通义（DashScope 兼容口）",
+    "DeepSeek-V4.1-Flash 1017(1.20x)": "DeepSeek",
     "Mimo-V2.6-Pro (1.20x)": "小米 Mimo",
     "Prime-Sol (2.00x)": "Prime",
 }

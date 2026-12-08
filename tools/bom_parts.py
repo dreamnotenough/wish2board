@@ -14,8 +14,25 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
+# 料号的唯一来源：datasheets/lcsc-map.json（每条都用 lib_Device.search 在客户端库里查过）
+_MAP = pathlib.Path(__file__).resolve().parents[1] / "datasheets" / "lcsc-map.json"
+
+
+def _load_map() -> dict[str, tuple[str, str]]:
+    if not _MAP.exists():
+        return {}
+    raw = json.loads(_MAP.read_text(encoding="utf-8"))
+    out = {}
+    for ref, row in raw.items():
+        if ":" in ref:          # 案级覆盖，如 B:C5
+            continue
+        desc = " · ".join(x for x in (row.get("mpn", ""), row.get("package", "")) if x)
+        out[ref] = (row.get("lcsc", ""), desc)
+    return out
+
+
 # ref -> (lcsc, 说明)。空字符串表示「没查到，不要编」。
-VERIFIED = {
+VERIFIED = _load_map() or {
     "R1": ("C269716",  "RMC06035.1K1%N · 0603 5.1K 1%"),
     "R2": ("C269716",  "RMC06035.1K1%N · 0603 5.1K 1%"),
     "R3": ("C269421",  "RMC06032K1%N · 0603 2K 1%"),
