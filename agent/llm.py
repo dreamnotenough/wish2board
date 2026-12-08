@@ -25,7 +25,12 @@ def chat(model, messages, temperature=0.0, timeout=180, max_tokens=2000):
         body = e.read().decode("utf-8", "replace")[:400]
         raise RuntimeError(f"HTTP {e.code} {e.reason}: {body}") from None
     dt = time.time() - t0
-    msg = data["choices"][0]["message"]["content"]
+    msg = data["choices"][0]["message"]
+    msg = msg.get("content") if isinstance(msg, dict) else msg
+    if not msg and isinstance(data["choices"][0]["message"], dict):
+        msg = data["choices"][0]["message"].get("reasoning_content") or ""
+    if not msg:
+        raise RuntimeError("empty content: " + json.dumps(data, ensure_ascii=False)[:300])
     usage = data.get("usage") or {}
     return {"text": msg, "latency_s": round(dt, 2), "model": data.get("model", model),
             "usage": usage}

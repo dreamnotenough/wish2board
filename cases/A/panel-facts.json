@@ -1,0 +1,101 @@
+{
+ "case": "A",
+ "status": "ok",
+ "model": "Qwen3.8-Flash (0.52x)",
+ "contract": {
+  "blocks": [
+   "usb-c-sink",
+   "li-charger",
+   "timer-555",
+   "led-driver"
+  ],
+  "rails": null,
+  "io": null,
+  "max_size_mm": [
+   60,
+   40
+  ],
+  "budget_cny": 15,
+  "layers": 2
+ },
+ "build": {
+  "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+  "lint": "52",
+  "validate": "0 errors, 0 warnings",
+  "sec": 85.2
+ },
+ "drc_local": {
+  "errors": 0,
+  "warnings": 2,
+  "score": 94,
+  "sec": 0.2
+ },
+ "drc_client": {
+  "passed": true,
+  "cfg": "JLCPCB Capability(Two Layers Board)"
+ },
+ "power": {
+  "summary": "全部在规格内",
+  "rows": [
+   {
+    "item": null,
+    "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "limit": "3–15 mA",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "7.1 mW",
+    "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+    "limit": "契约 1 Hz，偏差 ≤8%",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "600 mA（R3=2kΩ）",
+    "limit": "100–1000 mA",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "0.72 mW",
+    "limit": "≤50 mW",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "100 nF",
+    "limit": "至少 100 nF",
+    "ok": true
+   },
+   {
+    "item": null,
+    "value": "11.5 mA（LED+555+充电芯片静态）",
+    "limit": "参考：500 mAh 电池约 43 h",
+    "ok": true
+   }
+  ]
+ },
+ "manufacture": {
+  "wishboard-A_gerber.zip": 23032,
+  "wishboard-A_bom.xlsx": 7228
+ },
+ "design": {}
+}

@@ -94,6 +94,70 @@ def plan(design: dict, ref: str, to: dict) -> dict:
     }
 
 
+def render_pins(result: dict, out_png: pathlib.Path) -> None:
+    """引脚对照图：左「换前」右「换后」，变化的脚高亮（不依赖任何外网服务）。"""
+    from PIL import Image, ImageDraw, ImageFont
+
+    def font(size: int, mono: bool = False):
+        names = (["consola.ttf", "msyh.ttc"] if mono else ["msyhbd.ttc", "msyh.ttc"])
+        for n in names:
+            for root in ("C:/Windows/Fonts/", "F:/Windows/Fonts/"):
+                try:
+                    return ImageFont.truetype(root + n, size)
+                except Exception:
+                    continue
+        return ImageFont.load_default()
+
+    rows = result["pins"]
+    row_h, head_h, foot_h = 44, 176, 86
+    W = 1280
+    H = head_h + row_h * max(len(rows), 1) + foot_h
+    img = Image.new("RGB", (W, H), (10, 16, 26))
+    d = ImageDraw.Draw(img)
+    allowed = result["verdict"] == "allowed"
+    accent = (58, 200, 130) if allowed else (240, 96, 96)
+
+    d.rectangle([0, 0, W, 6], fill=accent)
+    d.text((56, 34), f"换件计划 · {result['ref']}", font=font(34), fill=(235, 240, 248))
+    src_name = result["from"]["name"]
+    d.text((56, 84), f"{src_name}  →  {result['to']['name']}", font=font(20), fill=(150, 165, 185))
+    badge = "可换" if allowed else "拒单"
+    d.rectangle([W - 220, 44, W - 56, 96], outline=accent, width=2)
+    d.text((W - 196, 56), badge, font=font(28), fill=accent)
+    note = f"引脚 {result['summary']['pads']} 个 · 变化 {result['summary']['changed']} 个"
+    d.text((W - 300, 108), note, font=font(18), fill=(150, 165, 185))
+
+    col_w = (W - 3 * 40) // 2
+    left_x, right_x = 40, 40 * 2 + col_w
+    for label, x in (("换前（当前工程）", left_x), ("换后（目标料）", right_x)):
+        d.rectangle([x, head_h - 44, x + col_w, head_h - 10], fill=(20, 30, 45))
+        d.text((x + 16, head_h - 40), label, font=font(18), fill=(140, 200, 220))
+
+    y = head_h
+    for r in rows:
+        if r["changed"]:
+            d.rectangle([0, y, W, y + row_h - 1], fill=(26, 24, 18))
+        for x, key in ((left_x, "net_before"), (right_x, "net_after")):
+            d.line([(x, y + row_h - 1), (x + col_w, y + row_h - 1)], fill=(24, 34, 50))
+            d.text((x + 16, y + 12), f"pad {r['pad']}", font=font(16, mono=True), fill=(120, 136, 158))
+            color = (242, 179, 60) if r["changed"] else (206, 216, 230)
+            d.text((x + 120, y + 10), str(r[key]), font=font(18, mono=True), fill=color)
+        if r["changed"]:
+            d.text((W - 96, y + 12), "变化", font=font(14), fill=(242, 179, 60))
+        y += row_h
+
+    tail = []
+    if result["blockers"]:
+        tail.append("拒单：" + result["blockers"][0])
+    elif result["warnings"]:
+        tail.append("提醒：" + result["warnings"][0])
+    else:
+        tail.append("网络一个不用动，可直接换料")
+    d.text((56, y + 22), tail[0][:70], font=font(18), fill=accent if not allowed else (150, 165, 185))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--design", required=True)
@@ -103,6 +167,7 @@ def main() -> int:
     ap.add_argument("--to-package", default="")
     ap.add_argument("--to-pins", help="JSON：{焊盘: 网络}，不给则按同封装同名焊盘继承")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--png", action="store_true", help="同时渲染引脚对照图")
     args = ap.parse_args()
 
     design = load(pathlib.Path(args.design))
@@ -128,6 +193,8 @@ def main() -> int:
     lines += ["", "## 引脚对照", "", "| 焊盘 | 换前网络 | 换后网络 | 变化 |", "|---|---|---|---|"]
     lines += [f"| {r['pad']} | {r['net_before']} | {r['net_after']} | {'是' if r['changed'] else '否'} |" for r in result["pins"]]
     out.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if args.png:
+        render_pins(result, out.with_suffix(".png"))
     print(json.dumps({"out": str(out), "verdict": result["verdict"], "changed": result["summary"]["changed"]}, ensure_ascii=False))
     return 0
 

@@ -1,0 +1,231 @@
+{
+ "case": "A",
+ "facts": {
+  "case": "A",
+  "status": "ok",
+  "model": "Qwen3.8-Flash (0.52x)",
+  "contract": {
+   "blocks": [
+    "usb-c-sink",
+    "li-charger",
+    "timer-555",
+    "led-driver"
+   ],
+   "rails": null,
+   "io": null,
+   "max_size_mm": [
+    60,
+    40
+   ],
+   "budget_cny": 15,
+   "layers": 2
+  },
+  "build": {
+   "netcheck": "OK — schematic ↔ PCB netlists match (52 pins)",
+   "lint": "52",
+   "validate": "0 errors, 0 warnings",
+   "sec": 85.2
+  },
+  "drc_local": {
+   "errors": 0,
+   "warnings": 2,
+   "score": 94,
+   "sec": 0.2
+  },
+  "drc_client": {
+   "passed": true,
+   "cfg": "JLCPCB Capability(Two Layers Board)"
+  },
+  "power": {
+   "summary": "全部在规格内",
+   "rows": [
+    {
+     "item": null,
+     "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+     "limit": "3–15 mA",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "7.1 mW",
+     "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+     "limit": "契约 1 Hz，偏差 ≤8%",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "600 mA（R3=2kΩ）",
+     "limit": "100–1000 mA",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "0.72 mW",
+     "limit": "≤50 mW",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "10.0 µF",
+     "limit": "至少 1 µF",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "10.0 µF",
+     "limit": "至少 1 µF",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "100 nF",
+     "limit": "至少 100 nF",
+     "ok": true
+    },
+    {
+     "item": null,
+     "value": "11.5 mA（LED+555+充电芯片静态）",
+     "limit": "参考：500 mAh 电池约 43 h",
+     "ok": true
+    }
+   ]
+  },
+  "manufacture": {
+   "wishboard-A_gerber.zip": 23032,
+   "wishboard-A_bom.xlsx": 7228
+  },
+  "design": {}
+ },
+ "results": [
+  {
+   "model": "DeepSeek-V4.1-Flash（Trae CN）",
+   "ok": true,
+   "review": {
+    "ready_to_order": true,
+    "weakest": "R8",
+    "risks": [
+     {
+      "item": "LED 限流余量偏窄，最坏情况电流 5.7 mA 已贴近 3–15 mA 区间下限",
+      "severity": "medium",
+      "evidence": "power.rows.0.value、power.rows.0.limit",
+      "suggestion": "重算 R8 取值，把最坏情况电流挪到区间中部，再重跑电源核算"
+     },
+     {
+      "item": "本地 DRC 存在 2 条 warning，事实文件未给出明细，无法确认是否可接受",
+      "severity": "medium",
+      "evidence": "drc_local.warnings、drc_local.score",
+      "suggestion": "下单前补齐这 2 条 warning 的具体内容并逐条确认，结论回填报告"
+     },
+     {
+      "item": "契约中电源轨与 IO 字段均为 null，验收边界不完整",
+      "severity": "low",
+      "evidence": "contract.rails、contract.io",
+      "suggestion": "补全 rails 与 io 定义后重跑逐条检查，避免验收标准留空档"
+     }
+    ],
+    "one_change": "调整 R8 阻值，使 LED 电流落在 3–15 mA 区间中部，而不是以 5.7 mA 压线通过"
+   },
+   "latency_s": null,
+   "tokens": null,
+   "source": "cases\\A\\panel-trae.json"
+  },
+  {
+   "model": "GLM-5.3-Flash（Trae CN）",
+   "ok": true,
+   "review": {
+    "ready_to_order": true,
+    "weakest": "R8",
+    "risks": [
+     {
+      "item": "LED 限流余量偏窄，最坏情况电流 5.7 mA 已贴近 3–15 mA 区间下限",
+      "severity": "medium",
+      "evidence": "power.rows.0.value、power.rows.0.limit",
+      "suggestion": "重算 R8 取值，把最坏情况电流挪到区间中部，再重跑电源核算"
+     },
+     {
+      "item": "本地 DRC 存在 2 条 warning，事实文件未给出明细，无法确认是否可接受",
+      "severity": "medium",
+      "evidence": "drc_local.warnings、drc_local.score",
+      "suggestion": "下单前补齐这 2 条 warning 的具体内容并逐条确认，结论回填报告"
+     },
+     {
+      "item": "契约中电源轨与 IO 字段均为 null，验收边界不完整",
+      "severity": "low",
+      "evidence": "contract.rails、contract.io",
+      "suggestion": "补全 rails 与 io 定义后重跑逐条检查，避免验收标准留空档"
+     }
+    ],
+    "one_change": "调整 R8 阻值，使 LED 电流落在 3–15 mA 区间中部，而不是以 5.7 mA 压线通过"
+   },
+   "latency_s": null,
+   "tokens": null,
+   "source": "cases\\A\\panel-trae-glm.json"
+  }
+ ],
+ "merged": {
+  "models_ok": 2,
+  "models_total": 2,
+  "order_verdict": "true",
+  "order_conflict": false,
+  "order_votes": {
+   "true": 2,
+   "false": 0,
+   "null": 0
+  },
+  "weakest": [
+   [
+    "R8",
+    2
+   ]
+  ],
+  "risks": [
+   {
+    "item": "LED 限流余量偏窄，最坏情况电流 5.7 mA 已贴近 3–15 mA 区间下限",
+    "severity": "medium",
+    "evidence": "power.rows.0.value、power.rows.0.limit",
+    "evidence_value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "suggestion": "重算 R8 取值，把最坏情况电流挪到区间中部，再重跑电源核算",
+    "sources": [
+     "DeepSeek-V4.1-Flash（Trae CN）",
+     "GLM-5.3-Flash（Trae CN）"
+    ],
+    "supported": true,
+    "contradicted": false
+   },
+   {
+    "item": "本地 DRC 存在 2 条 warning，事实文件未给出明细，无法确认是否可接受",
+    "severity": "medium",
+    "evidence": "drc_local.warnings、drc_local.score",
+    "evidence_value": 2,
+    "suggestion": "下单前补齐这 2 条 warning 的具体内容并逐条确认，结论回填报告",
+    "sources": [
+     "DeepSeek-V4.1-Flash（Trae CN）",
+     "GLM-5.3-Flash（Trae CN）"
+    ],
+    "supported": true,
+    "contradicted": false
+   },
+   {
+    "item": "契约中电源轨与 IO 字段均为 null，验收边界不完整",
+    "severity": "low",
+    "evidence": "contract.rails、contract.io",
+    "evidence_value": null,
+    "suggestion": "补全 rails 与 io 定义后重跑逐条检查，避免验收标准留空档",
+    "sources": [
+     "DeepSeek-V4.1-Flash（Trae CN）",
+     "GLM-5.3-Flash（Trae CN）"
+    ],
+    "supported": true,
+    "contradicted": false
+   }
+  ],
+  "supported": 3,
+  "unsupported": 0,
+  "contradicted": 0
+ }
+}

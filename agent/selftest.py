@@ -206,6 +206,28 @@ def test_layers() -> None:
     check("2 层设计里没有内层平面字段", "power_planes" not in two["design"], "power_planes 应该被移除")
 
 
+
+def test_panel_merge():
+    import panel
+
+    facts = {"drc_local": {"errors": 0, "warnings": 2}, "power": {"rows": [{"item": "LED", "value": "5.7 mA", "limit": "3–15 mA", "ok": True}]}}
+    results = [
+        {"model": "m1", "ok": True, "review": {"ready_to_order": True, "weakest": "R8", "risks": [
+            {"item": "R8 余量偏窄", "severity": "medium", "evidence": "drc_local.warnings", "suggestion": "重算"}]}},
+        {"model": "m2", "ok": True, "review": {"ready_to_order": True, "weakest": "R8", "risks": [
+            {"item": "R8 余量偏窄", "severity": "medium", "evidence": "drc_local.warnings", "suggestion": "重算"},
+            {"item": "电源表为空", "severity": "low", "evidence": "power.rows.0.value", "suggestion": "补"}]}},
+        {"model": "m3", "ok": False, "review": {}},
+    ]
+    merged = panel.merge(results, facts)
+    assert merged["models_ok"] == 2, merged
+    assert merged["order_verdict"] == "true"
+    items = {r["item"]: r for r in merged["risks"]}
+    assert "R8 余量偏窄" in items and len(items["R8 余量偏窄"]["sources"]) == 2  # 同一风险合并且记两个来源
+    assert items["电源表为空"]["contradicted"] is True           # 说「空」但事实有值 → 判矛盾
+    assert merged["contradicted"] == 1 and merged["unsupported"] == 0
+
+
 def main() -> int:
     test_contract()
     test_feasible()
@@ -214,6 +236,7 @@ def main() -> int:
     test_power()
     test_layers()
     test_swap()
+    test_panel_merge()
     report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1
