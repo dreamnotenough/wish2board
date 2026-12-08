@@ -1,5 +1,14 @@
 # Trae CN 的站点与模型（本机实测）
 
+## 〇、已经上线了（2026-12-08 20:45 实测）
+
+- 站点根：**https://37ogpuyyp8kixvzb7ga.traesite.cn/**（200，内容就是参赛专题页）
+- 专题页：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/**（200，含五道闸门/三案例/2·4·6 层/多模型表）
+- 演示片：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/wish2board-demo.mp4**（206，可拖动播放）
+- 部署方式：把 `blog/contest/`（自包含 HTML + 视频）作为静态源交给 Trae CN 的「站点部署」，它自己复制到站点目录并发布。
+- 另有一个 Hexo 站点 `https://blackcore-blog.traesite.cn/`（根 200 但归档为空），那是之前部署的空骨架，不作为交付入口。
+
+
 ## 一、站点
 
 `https://blackcore-blog.traesite.cn/` **根路径返回 200**（Hexo 骨架：`/css/aze-spec.css`、`/archives/`、`/tags/`、`/atom.xml`），
