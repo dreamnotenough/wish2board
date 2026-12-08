@@ -78,3 +78,7 @@ API 到不了——这是实测结论，不是没试：
 填完之后告诉本项目，本项目重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
 
 在此之前，报告里一律写 `planes-unfilled`，Gerber 文件头 `Copper Areas: 0` 也说明没填——不谎报。
+
+## 公网展厅
+
+https://37ogpuyyp8kixvzb7ga.traesite.cn/（Trae「我的站点」部署，所有人可见，2026-12-08 15:47）

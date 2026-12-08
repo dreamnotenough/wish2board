@@ -1,5 +1,7 @@
 # DreamEDA 许愿台（WishBoard）
 
+在线展厅（公网，随时可看）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
+
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
 [![演示视频](https://img.shields.io/badge/演示视频-3:41_配音字幕_1080p_转场版-2C7AC0)](docs/demo/wish2board-demo.mp4)
 [![案例](https://img.shields.io/badge/案例-3_可复跑-5FD08A)](cases)
