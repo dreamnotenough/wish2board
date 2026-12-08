@@ -1,13 +1,13 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kJ2\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kJ2\\design.json",
   "name": "锂电呼吸灯-16P",
   "schematic": {
     "parts": 18,
     "blocks": [],
     "wiring": "ai-authored",
-    "segments": 63,
-    "flags": 38,
+    "segments": 59,
+    "flags": 37,
     "ports": 0,
     "layout": {
       "strategy": "ai-authored"
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 59956,
-  "generatedAt": "2026-12-08T15:07:27.805Z",
+  "elapsed_ms": 67589,
+  "generatedAt": "2026-12-08T13:34:09.746Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -174,8 +174,8 @@
           {
             "name": "$1N56",
             "designator": null,
-            "sheet": "fcc9e2dfbcaa4c66",
-            "id": "bb14fe6b18f51e4b"
+            "sheet": "ee0314d064e7e14f",
+            "id": "afbefcd761c4999f"
           }
         ]
       },
@@ -187,8 +187,8 @@
           {
             "name": "$1N50",
             "designator": null,
-            "sheet": "fcc9e2dfbcaa4c66",
-            "id": "9e451479140eeee9"
+            "sheet": "ee0314d064e7e14f",
+            "id": "21ea27aa70470fc3"
           }
         ]
       }
@@ -205,10 +205,10 @@
       "sheets": [
         {
           "sheet": "Schematic1/P1",
-          "components": 57,
-          "pins": 102,
+          "components": 56,
+          "pins": 101,
           "nets": 17,
-          "unconnected": 2
+          "unconnected": 6
         }
       ],
       "pcbs": [
@@ -224,7 +224,7 @@
     "match": true,
     "summary": {
       "schematic": {
-        "pins": 62,
+        "pins": 58,
         "nets": 17,
         "parts": 18
       },
@@ -245,7 +245,7 @@
       "match": true,
       "summary": {
         "schematic": {
-          "pins": 62,
+          "pins": 58,
           "nets": 17,
           "parts": 18
         },
@@ -289,7 +289,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kJ2\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
@@ -433,7 +433,7 @@
         "score": 54,
         "counts": {
           "parts": 18,
-          "wires": 63
+          "wires": 59
         }
       }
     ],
@@ -592,7 +592,7 @@
         "code": "D010",
         "level": "warn",
         "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
-        "net": "GND",
+        "net": "",
         "ref": "J1",
         "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
       },
@@ -600,7 +600,7 @@
         "code": "D010",
         "level": "warn",
         "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
-        "net": "GND",
+        "net": "",
         "ref": "J1",
         "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
       },
@@ -608,7 +608,7 @@
         "code": "D010",
         "level": "warn",
         "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
-        "net": "GND",
+        "net": "",
         "ref": "J1",
         "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
       },
@@ -616,7 +616,7 @@
         "code": "D010",
         "level": "warn",
         "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
-        "net": "GND",
+        "net": "",
         "ref": "J1",
         "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
       }
