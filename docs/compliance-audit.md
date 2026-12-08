@@ -5,7 +5,7 @@
 
 ## 一、作品提交要求
 
-| # | 官方要求（原意） | 我们的证据 | 状态 |
+| # | 官方要求（原意） | 本项目的证据 | 状态 |
 | --- | --- | --- | --- |
 | 1 | GitHub 公开仓库，公开源码与开发记录 | `https://github.com/dreamnotenough/wish2board`，`public:true`，默认分支 `main` | ✅ |
 | 2 | 中文 README + 目标验收表 | `README.md` 含「目标验收表」8 行；三案例结果表、已知限制、安装步骤 | ✅ 补齐于 2026-12-07 |
@@ -19,7 +19,7 @@
 
 ## 二、模型接入与兼容性（兼容性加分）
 
-| # | 官方要求（原意） | 我们的证据 | 状态 |
+| # | 官方要求（原意） | 本项目的证据 | 状态 |
 | --- | --- | --- | --- |
 | 1 | 至少验证一家厂商；每家注明模型名称及版本 | `agent/matrix/matrix.md`：9 模型 / 7 厂商，逐行含厂商、模型 id（带倍率后缀即版本标识）、时延、tokens | ✅ 超出要求 |
 | 2 | 附测试样例、预期结果及运行命令 | `cases/A/wish.md`（样例）+ `docs/models.md`（预期与判定）+ `python agent/matrix.py --case cases/A`（命令） | ✅ |
@@ -43,15 +43,15 @@
 ## 四、评审会盯的三处（本轮补强项）
 
 1. **「至少 3 个可运行案例」的「可运行」证据**：README 现在给了每案例的预期结果与命令，但**没有一条命令能让人在 2 分钟内自查**。补 `python agent/check_contract.py`——不调模型、不装客户端，只校验外部产出（也供 Trae 验证用）。
-2. **Agent 宿主接入**：官方明确列出 DSH / QoderWork / **Trae** / Codex / Claude Code / Antigravity / WorkBuddy。我们只有 DSH 侧记录，Trae 侧留一份「同一样例、同一校验、可复现」的记录，等于把「Agent 宿主」这条也补上。步骤见 `docs/trae-validation.md`。
+2. **Agent 宿主接入**：官方明确列出 DSH / QoderWork / **Trae** / Codex / Claude Code / Antigravity / WorkBuddy。本项目只有 DSH 侧记录，Trae 侧留一份「同一样例、同一校验、可复现」的记录，等于把「Agent 宿主」这条也补上。步骤见 `docs/trae-validation.md`。
 3. **视频里的「异常处理」**：赛规原文要求「演示条件变化或出现异常时如何处理」。脚本里已经安排案例 C 的拒单，但没演「没有 EDA 客户端会怎样」——`docs/video-script.md` 第 7 页念稿已含一句，录的时候补一个 `--skip-llm` 的 12 秒拒单画面即可。
 
 ## 五、待办清单（按性价比排序）
 
 | 优先级 | 事项 | 谁做 |
 | --- | --- | --- |
-| P0 | 上传 `docs/demo/wish2board-demo.mp4` 到 B 站/小红书，带话题；想更好就补画外音 | 你 |
-| P0 | 报名页提交仓库地址 + 视频链接 | 你 |
-| P1 | Trae 上跑两个模型的记录（见 `docs/trae-validation.md`） | 我先跑通脚本，你在 Trae 里点两下 |
-| P2 | 仓库 About 的 description / topics（文案已备） | 你 |
-| P3 | 若想冲更高名次：把视频里补一段「改版前后 Gerber 对比」 | 我出分镜 |
+| P0 | 上传 `docs/demo/wish2board-demo.mp4` 到 B 站/小红书，带话题；想更好就补画外音 | 待办（外部动作） |
+| P0 | 报名页提交仓库地址 + 视频链接 | 待办（外部动作） |
+| P1 | Trae 上跑两个模型的记录（见 `docs/trae-validation.md`） | 脚本已跑通，在 Trae 里点两下即可复现 |
+| P2 | 仓库 About 的 description / topics（文案已备） | 待办（外部动作） |
+| P3 | 若想冲更高名次：把视频里补一段「改版前后 Gerber 对比」 | 本项目出分镜 |

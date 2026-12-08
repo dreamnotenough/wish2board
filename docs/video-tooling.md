@@ -12,7 +12,7 @@
 | 字幕 | 按旁白原文切句 + 实测配音时长排轴（**不用语音识别**） | 已用，53 条 |
 | 合成 | `ffmpeg` 7.1（`imageio_ffmpeg` 自带）+ `loudnorm -16 LUFS` | 已用，QC 五项全过 |
 | 剪辑宿主 | **剪映专业版 11.6 + `jianying-tool` 0.5.0** 生成可编辑草稿 | 草稿已建，导出需人工点一次 |
-| 素材库 | Pexels / Pixabay API（免费 key） | 未用，需你申请 key |
+| 素材库 | Pexels / Pixabay API（免费 key） | 未用，需自行申请 key |
 
 ## 2. 剪映自动化：四条路，只有一条对得上 11.6
 
@@ -21,20 +21,20 @@
 | [pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) ★5.2k | 草稿生成 ≤5.9 模板模式；批量导出到 6 | **不能用**：剪映 6+ 起 `draft_content.json` 加密，11.6 打不开 |
 | **[jianying-tool](https://pypi.org/project/jianying-tool/) 0.5.0** | 宣称 11.x 原生封装草稿，基线 11.4.2 | **已用**：本机 11.6.0.14552 建草稿成功，主轨/字幕/音频都对 |
 | jy-draftc + [jianying-edit-mcp](https://lobehub.com/zh/mcp/g-ggbond-jianying-edit-mcp) | 版本锁 11.6.0.14552 | 未试：要先下 exe 并配 MCP，属于备选 |
-| [EastMG/dsh-jianying-mcp](https://github.com/EastMG/dsh-jianying-mcp) | 要求剪映 **11.9.1+** | 不能用：版本不够，升级要你同意 |
+| [EastMG/dsh-jianying-mcp](https://github.com/EastMG/dsh-jianying-mcp) | 要求剪映 **11.9.1+** | 不能用：版本不够，升级要读者同意 |
 
 `jianying-tool` 的两个坑：
 
-1. **会猜错安装目录**。默认找 `%LOCALAPPDATA%\JianyingPro\Apps`，本机实际在 `F:\JianyingPro`，必须给环境变量：
+1. **会猜错安装目录**。默认找 `%LOCALAPPDATA%\JianyingPro\Apps`，本机实际在 `$JIANYING_INSTALL_ROOT`，必须给环境变量：
 
    ```bash
-   export JIANYING_INSTALL_ROOT="F:/JianyingPro"
-   export JIANYING_DRAFT_ROOT="E:/剪映/JianyingPro Drafts"
-   export JY_INSTALL_DIR="F:/JianyingPro/11.6.0.14552"
+   export JIANYING_INSTALL_ROOT="$JIANYING_INSTALL_ROOT"
+   export JIANYING_DRAFT_ROOT="$JIANYING_DRAFT_ROOT"
+   export JY_INSTALL_DIR="$JY_INSTALL_DIR"
    jianying probe    # installed_version 11.6.0.2f57466b453 才算认到
    ```
 
-2. **`append-video` 不给 `--track` 会另起一条 `overlay` 轨**。第一版草稿就是这么废掉的：11 段画面被拆成 `main_video` 1 段 + `overlay` 10 段。加上 `--track main_video` 才是单轨顺序排。
+2. **`append-video` 不给 `--track` 会另起一条 `overlay` 轨**。第一版草稿就是这么废掉的：13 段画面被拆成 `main_video` 1 段 + `overlay` 10 段。加上 `--track main_video` 才是单轨顺序排。
 
 `jianying export` 是驱动剪映自己的导出对话框，要求剪映在**前台且可捕获**；当时前台是 WPS/浏览器，工具拒绝点：
 `export failed: ... the point (699, 809) belongs to hwnd=..., not the window we captured`。
@@ -98,12 +98,12 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 
 | 项目 | 是什么 | 与本机的关系 |
 | --- | --- | --- |
-| [isYangs/jianying-editor-skill](https://github.com/isYangs/jianying-editor-skill) ★577 | 剪映 AI 自动化 Skill：写文案→配音→字幕→选音乐→特效→导出全流程 | 思路一致，但它按 `%LOCALAPPDATA%` 路径找剪映；本机装在 `F:/JianyingPro`，需要改配置 |
+| [isYangs/jianying-editor-skill](https://github.com/isYangs/jianying-editor-skill) ★577 | 剪映 AI 自动化 Skill：写文案→配音→字幕→选音乐→特效→导出全流程 | 思路一致，但它按 `%LOCALAPPDATA%` 路径找剪映；本机装在 `$JIANYING_INSTALL_ROOT`，需要改配置 |
 | [GuanYixuan/pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) ★5,118 | 剪映草稿生成/导出库，451 个转场枚举 | 已装（`pyJianYingDraft`），`jianying-tool` 的转场名就来自它 |
 | [EastMG/dsh-jianying-mcp](https://github.com/EastMG/dsh-jianying-mcp) | 剪映 MCP 桥（27 工具），真开剪映、真改工程、真导出 | **要求剪映 11.9.1+**，本机 11.6.0.14552，升级需用户同意，本轮不动 |
 | [Xanthus-Sanslab/jianying-ai-mcp](https://github.com/Xanthus-Sanslab/jianying-ai-mcp) | 剪辑规划与草稿执行分离，`build_draft` 默认 dry-run | 基线是剪映 10.0.5，版本对不上 |
 | [qingpingwang/capcut-agent](https://github.com/qingpingwang/capcut-agent) ★58 | LangGraph + Flask 的对话式剪映助手，草稿同步路径按 macOS 写的 | 架构可借鉴，Windows 路径要改 |
-| [Takumi500/ffmpeg-skill](https://github.com/Takumi500/ffmpeg-skill) / [ffmpeg-skill (npm)](https://www.npmjs.com/package/ffmpeg-skill) | 给 agent 用的 ffmpeg skill：42 个工具 + MCP + 自检报告页 | 我这一版 `make_voiced_video.py` 就是同类思路的轻量实现，暂不引入第二套 |
+| [Takumi500/ffmpeg-skill](https://github.com/Takumi500/ffmpeg-skill) / [ffmpeg-skill (npm)](https://www.npmjs.com/package/ffmpeg-skill) | 给 agent 用的 ffmpeg skill：42 个工具 + MCP + 自检报告页 | 本项目这一版 `make_voiced_video.py` 就是同类思路的轻量实现，暂不引入第二套 |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | 把剪辑拆成 agent 可调用的工程步骤（转写→切分→调色→字幕→自评） | 依赖 ElevenLabs key，本项目不需要 |
 
 结论没变：**剪映 11.6 这条线，`jianying-tool` 是唯一能把「13 段 + 11 个原生转场 + 字幕 + 音轨」写进真实草稿的现成方案**；导出那一步本机自动化不稳，留人工点一次。等哪天剪映升到 11.9.1+，`dsh-jianying-mcp` 可以整条接进 DSH（含导出）。

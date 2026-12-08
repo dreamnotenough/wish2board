@@ -1,7 +1,7 @@
 # 已经下到本机的公开数据集
 
 > 数据不进仓库（体积大、许可各不相同），只把**下载器、校验和、来源与内容**留在这里。
-> 落盘目录：`F:\嘉立创比赛\datasets\`；清单：`F:\嘉立创比赛\datasets\manifest.json`。
+> 落盘目录：`$WORKSPACE\datasets\`；清单：`$WORKSPACE\datasets\manifest.json`。
 
 ## 一、总表
 
@@ -34,16 +34,16 @@
 **DeepPCB（`tangsanli5201/DeepPCB`）**
 - 4,593 个条目：3,017 张 `.jpg`（模板图 + 待检图）、1,504 个标注 `.txt`、4 个 `.png` 示意、`evaluation/` 与 `tools/` 代码。
 - 1,500 对图像，6 类缺陷：开路、短路、鼠咬、毛刺、余铜、针孔。
-- 用途：缺陷**定义**的权威参照（我们的 DRC 规则文案可以对齐这些术语）。
+- 用途：缺陷**定义**的权威参照（本项目的 DRC 规则文案可以对齐这些术语）。
 
 ## 三、怎么复现下载
 
 ```bash
 # 下载缺失的（已存在且哈希对得上就跳过）
-python tools/fetch_datasets.py --root "F:/嘉立创比赛/datasets"
+python tools/fetch_datasets.py --root "$WORKSPACE/datasets"
 
 # 只校验，不联网下载
-python tools/fetch_datasets.py --root "F:/嘉立创比赛/datasets" --verify-only
+python tools/fetch_datasets.py --root "$WORKSPACE/datasets" --verify-only
 ```
 
 - 脚本里每个条目都写了 `url / path / sha256 / bytes / license / note`，改地址只需改 `SOURCES`。

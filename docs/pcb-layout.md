@@ -81,7 +81,7 @@ U2 上方 GND↔PROG 一带与 Q1/U3 附近）——这一点如实写在报告�
 | `LED` | (2060, 800) | D3 左侧 80 mil |
 
 板子上没有 `J3`：位号只有 J1（USB-C）、J2（电池座），其余是 U/R/C/Q/D。若在界面里看到 J3，
-那是**旧工程缓存**（`C:/Users/ASUS/AppData/Local/Temp/final2` 这份临时副本），重新用
+那是**旧工程缓存**（`$TEMP/final2` 这份临时副本），重新用
 `cases/A/out/锂电呼吸灯-布局A.eprj3` 打开即可。
 
 ## 4. 铺铜：边界 + GND 填充矩形

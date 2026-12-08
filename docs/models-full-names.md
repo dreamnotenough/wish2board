@@ -35,7 +35,7 @@ python agent/matrix.py --case cases/A
 python agent/check_contract.py cases/A/out/report.json --case A
 ```
 
-注意：`Deepseek-V4-Pro` 的 `s` 是小写、`Prime-Sol` 带连字符——**这些就是请求体里真实发出去的字符串**，不是我改写过的显示名。
+注意：`Deepseek-V4-Pro` 的 `s` 是小写、`Prime-Sol` 带连字符——**这些就是请求体里真实发出去的字符串**，不是本项目改写过的显示名。
 
 ---
 
@@ -86,7 +86,7 @@ Trae CN 3.4.24（Electron 22.21.1 / Chromium 142），通过 CDP 在会话里下
 ## 4. Codex CLI：账号侧不支持，附原始报错
 
 - 安装形态：MSIX 包 `OpenAI.Codex 26.1117.3838.0_x64__2p2nqsd0c76g0`
-- CLI 路径：`C:/Users/ASUS/AppData/Local/OpenAI/Codex/bin/89cd6612adc9c8d8/codex.exe`
+- CLI 路径：`$HOME/AppData/Local/OpenAI/Codex/bin/89cd6612adc9c8d8/codex.exe`
 - 版本：`codex-cli 0.171.0-alpha.13`
 - 登录：`codex login status` → `Logged in using ChatGPT`
 - 自检：`codex doctor` → `19 ok · 1 idle · 6 notes · 5 warn · 0 fail degraded`
@@ -108,7 +108,7 @@ $ codex exec -m gpt-5.1 ...
 ERROR: The 'gpt-5.1' model is not supported when using Codex with a ChatGPT account.
 ```
 
-结论：**当前这台机器上的 ChatGPT 账号没有 Codex CLI 的模型权限**，换任何模型 id 都被同一句错误挡回。所以 Codex 这一行我记「不可用（账号权限）」，不写「已验证」。要补这一格，需要换成有 Codex CLI 权限的账号，或在 Codex 桌面端里手动跑一次再把输出贴回来。
+结论：**当前这台机器上的 ChatGPT 账号没有 Codex CLI 的模型权限**，换任何模型 id 都被同一句错误挡回。所以 Codex 这一行本项目记「不可用（账号权限）」，不写「已验证」。要补这一格，需要换成有 Codex CLI 权限的账号，或在 Codex 桌面端里手动跑一次再把输出贴回来。
 
 ---
 
@@ -124,7 +124,7 @@ ERROR: The 'gpt-5.1' model is not supported when using Codex with a ChatGPT acco
 
 ---
 
-## 6. 命名上的两个坑（写给以后的我）
+## 6. 命名上的两个坑（写给后来维护的人）
 
 1. **显示名 ≠ 请求名**。`DeepSeek-V4-Pro` 在 Trae 里的内部 id 是 `DeepSeek-V4-Pro-Official`；API 通道里写的是 `Deepseek-V4-Pro`（小写 s）。文档里一律以「请求时真实发出的字符串」为准，另附内部 id。
 2. **倍率不是价格**。表里的 `0.32x`、`3.60x` 是通道侧的倍率标记，不是人民币单价，别拿来算成本。

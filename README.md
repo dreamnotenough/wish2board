@@ -38,8 +38,8 @@
 
 ```bash
 # 依赖：嘉立创EDA 专业版 4.1.70+（实测 4.1.126）、Node 18+、Python 3.10+
-export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"     # 客户端 CLI 路径
-export EASYEDA_SKILL="D:/<你的 skill 目录>/easyeda-eprj3"
+export LCEDA_PRO_CLI="$LCEDA_PRO_CLI"     # 客户端 CLI 路径
+export EASYEDA_SKILL="D:/<本地 skill 目录>/easyeda-eprj3"
 
 python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"   # 许愿 → 出图（约 3 分钟）
 python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"   # 增量改版 + lock 校验
@@ -47,34 +47,34 @@ python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"   # 不�
 python agent/matrix.py  --case cases/A                                    # 多模型兼容矩阵
 ```
 
-模型 key 从环境变量 `BAOMIAO_API_KEY` 或 `D:/DeepSeekHarness/dsh-home/.credentials.yaml` 读取，**不进仓库**（仓库里只有 `.env.example`）。
+模型 key 从环境变量 `BAOMIAO_API_KEY` 或 `$DSH_HOME/.credentials.yaml` 读取，**不进仓库**（仓库里只有 `.env.example`）。
 
 ## 文档索引
 
 > 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 3 分 42 秒、12 种转场、配音+字幕，见 [docs/demo/](docs/demo/)。
 
-| 文档 | 给谁看 | 内容 |
+| 文档 | 读者 | 内容 |
 | --- | --- | --- |
 | [`docs/bom-parts.md`](docs/bom-parts.md) | 评审 / 采购 | **逐个器件的料号（LCSC）**、封装与「待确认」项及原因；同源 CSV 在 `datasets/parts.csv` |
 | [`docs/design-notes.md`](docs/design-notes.md) | 懂电路的评审 | 每个数值的来处：充电电流、555 频率、呼吸 RC、LED 限流、布局约束、刻意没做的事 |
-| [`docs/submission-copy.md`](docs/submission-copy.md) | 你（提交页） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
-| [`docs/submit-checklist.md`](docs/submit-checklist.md) | 你（交卷前） | 赛规逐条 → 证据 → 待办 |
-| [`docs/video-script.md`](docs/video-script.md) | 你（录屏） | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
-| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 你（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 42 秒 / 9.8 MB（转场版），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
+| [`docs/submission-copy.md`](docs/submission-copy.md) | 参赛者（填提交页时） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
+| [`docs/submit-checklist.md`](docs/submit-checklist.md) | 参赛者（交卷自查） | 赛规逐条 → 证据 → 待办 |
+| [`docs/video-script.md`](docs/video-script.md) | 录制者 | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
+| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 3 分 42 秒 / 9.8 MB（转场版），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
 | [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 9.8 MB，无配音无字幕，留作对照 |
-| [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 你（改词重录） | 11 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
-| [`docs/demo/jianying-project.md`](docs/demo/jianying-project.md) | 你（继续剪） | **剪映可编辑工程**：11 段画面 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
-| [`docs/video-tooling.md`](docs/video-tooling.md) | 评审 / 你（换工具） | 视频工具调研：剪映四条自动化路线哪条能用、喵影 skill、素材库与配音字幕选型 |
-| [`docs/demo-slides.html`](docs/demo-slides.html) | 你（录屏） | 11 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，11 页约 3 分钟）、F 全屏，直接录屏 |
+| [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 字幕维护者 | 13 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
+| [`docs/jianying-project.md`](docs/jianying-project.md) | 后期编辑者 | **剪映可编辑工程**：13 段画面 + 11 个原生转场 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
+| [`docs/video-tooling.md`](docs/video-tooling.md) | 评审 / 二次开发者 | 视频工具调研：剪映四条自动化路线哪条能用、喵影 skill、素材库与配音字幕选型 |
+| [`docs/demo-slides.html`](docs/demo-slides.html) | 录制者 | 13 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，13 页约 3.5 分钟）、F 全屏，直接录屏 |
 | [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
-| [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 你（交卷前） | 赛规逐条 → 证据 → 状态，含明确缺口 |
+| [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 参赛者（自查） | 赛规逐条 → 证据 → 状态，含明确缺口 |
 | [`docs/positioning.md`](docs/positioning.md) | 评审 | 与群友作品（easyboard / eprj3-lens）的对照、这轮补了什么、四层板验收门槛 |
-| [`docs/app.html`](docs/app.html) | 评审 / 你 | **静态控制台**：案例卡片、产物链接、愿望→命令生成器（双击即开，不起服务） |
-| [`docs/datasets.md`](docs/datasets.md) | 评审 | 多层板公开数据清单（PCBKit / PCB-Bench / pcb-layout-vlm / pcbworld）+ 我的证据链边界 |
-| [`docs/datasets-downloaded.md`](docs/datasets-downloaded.md) | 已下载到本机的公开数据集：来源、大小、SHA-256、内容与许可 |
-| [`docs/overseas-peers.md`](docs/overseas-peers.md) | 海外同类项目对照（KiCad/Altium/EasyEDA 的 Agent 方案）与结论 |
-| [`docs/submission-fields.md`](docs/submission-fields.md) | 你（提交页） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
+| [`docs/app.html`](docs/app.html) | 评审 / 参赛者 | **静态控制台**：案例卡片、产物链接、愿望→命令生成器（双击即开，不起服务） |
+| [`docs/datasets.md`](docs/datasets.md) | 评审 | 多层板公开数据清单（PCBKit / PCB-Bench / pcb-layout-vlm / pcbworld）+ 本项目的证据链边界 |
+| [`docs/datasets-downloaded.md`](docs/datasets-downloaded.md) | 评审 / 复现者 | 已下载到本机的公开数据集：来源、大小、SHA-256、内容与许可 |
+| [`docs/overseas-peers.md`](docs/overseas-peers.md) | 评审 | 海外同类项目对照（KiCad/Altium/EasyEDA 的 Agent 方案）与结论 |
+| [`docs/submission-fields.md`](docs/submission-fields.md) | 参赛者（填提交页时） | 逐字段可复制文案：仓库地址、目标完成情况、厂商写法、勾选前自检 |
 | [`docs/setup.md`](docs/setup.md) | 复现的人 | 环境、跑法、6 个易错点、上云的三条 GUI 路径 |
 
 ## 长什么样
@@ -209,7 +209,7 @@ cd wish2board
 python -c "import sys; print(sys.version)"
 
 # 3) 嘉立创EDA 专业版 4.1.70+（实测 4.1.126），确认 CLI 通
-"D:/lceda-pro/lceda-pro.exe" doctor          # 需要 connected:true、versionMatch:true
+"$LCEDA_PRO_CLI" doctor          # 需要 connected:true、versionMatch:true
 
 # 4) 四个官方 Skill（生成/校验 .eprj3 用；详见 docs/setup.md）
 git clone https://github.com/easyeda/easyeda-eprj3-skill        ~/.claude/skills/easyeda-eprj3
@@ -218,7 +218,7 @@ git clone https://github.com/easyeda/easyeda-format-skill       ~/.claude/skills
 git clone https://github.com/easyeda/easyeda-enhanced-schematic-skill ~/.claude/skills/easyeda-schematic-net-fanout
 
 # 5) 环境变量（CLI 路径与 skill 目录）
-export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"
+export LCEDA_PRO_CLI="$LCEDA_PRO_CLI"
 export EASYEDA_SKILL="$HOME/.claude/skills/easyeda-eprj3"
 
 # 6) 不碰客户端的自检（先确认判定逻辑没问题）

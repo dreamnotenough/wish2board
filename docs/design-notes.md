@@ -4,7 +4,7 @@
 
 ## 1. 电源与充电
 
-USB-C 只取电，不做 PD 协商：CC1/CC2 各接 5.1 kΩ 下拉到 GND，告诉充电器「我是 Sink，给 5 V」。
+USB-C 只取电，不做 PD 协商：CC1/CC2 各接 5.1 kΩ 下拉到 GND，告诉充电器「本项目是 Sink，给 5 V」。
 
 $$
 R_{\text{CC1}} = R_{\text{CC2}} = 5.1\ \text{k}\Omega \;\Rightarrow\; I_{\text{source}} = 500\ \text{mA}\ (\text{默认电流档})

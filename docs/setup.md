@@ -6,7 +6,7 @@
 - 确认可连通：
 
 ```bash
-"D:/lceda-pro/lceda-pro.exe" doctor
+"$LCEDA_PRO_CLI" doctor
 # {"ok":true,"value":{"endpoint":"...","connected":true,"bridgeVersion":"4.1.126...","versionMatch":true,"resultChannel":true}}
 ```
 
@@ -26,11 +26,11 @@ tools/install-skills.sh            # 默认装到 ~/.claude/skills
 # 生成工程
 node ~/.claude/skills/easyeda-eprj3/scripts/build.js --design design.json --dir out --report out/build.json
 # 打开（无窗口）
-"D:/lceda-pro/lceda-pro.exe" open --path out/xxx.eprj3 --headless true
+"$LCEDA_PRO_CLI" open --path out/xxx.eprj3 --headless true
 # 导出 Gerber + BOM（编辑器内算，shell 落盘）
 tools/export.sh <sessionId> out
 # 收尾一定要关掉自己建的会话
-"D:/lceda-pro/lceda-pro.exe" session close --session <sessionId> --destroy
+"$LCEDA_PRO_CLI" session close --session <sessionId> --destroy
 ```
 
 ## 4. 易错点
@@ -60,13 +60,13 @@ HTTPS_PROXY=http://127.0.0.1:7897 GIT_TERMINAL_PROMPT=0 git push -u origin main
 `git config` 写在 `.git/config`（仓库本地），换机器/换网络不受影响。不要用 `--global`，否则离开这个网络后所有仓库都会绕代理。
 
 
-## 6. 把工程放进你的嘉立创账号
+## 6. 把工程放进自己的嘉立创账号
 
 CLI 侧**没有**创建/上传「账号云工程」的接口（`SYS_Project`、`EDA_Project`、`SYS_Cloud` 查询均失败，`dmt_Project.getAllProjectsUuid()` 在 CLI 会话里返回 0），所以这一步必须靠 GUI。三条路按可行性排序：
 
 1. **客户端内另存（推荐）**：
    ```bash
-   "D:/lceda-pro/lceda-pro.exe" open --path F:/嘉立创比赛/wish2board/cases/A/out/wishboard-A.eprj3
+   "$LCEDA_PRO_CLI" open --path <repo>/cases/A/out/wishboard-A.eprj3
    ```
    客户端弹出工程后：文件 → 另存为 → 选择「云端/账号工程」→ 起名保存。之后在「所有工程」里就能看到，能继续手工改、也能直接下单。
 2. **网页端导入**：登录嘉立创EDA → 工作区 → 导入 → 选择本地 `.eprj3`，相当于在云端新建一份。
@@ -77,8 +77,8 @@ CLI 侧**没有**创建/上传「账号云工程」的接口（`SYS_Project`、`
 ## 7. 跑 Agent 需要的环境变量
 
 ```bash
-export LCEDA_PRO_CLI="D:/lceda-pro/lceda-pro.exe"      # 生成工程时解析系统库器件要用
-export EASYEDA_SKILL="D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
+export LCEDA_PRO_CLI="$LCEDA_PRO_CLI"      # 生成工程时解析系统库器件要用
+export EASYEDA_SKILL="$DSH_HOME/skills/easyeda-eprj3"
 export BAOMIAO_API_KEY="..."                            # 或写进 DSH 的 .credentials.yaml，仓库不存明文
 ```
 

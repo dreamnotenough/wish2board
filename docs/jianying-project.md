@@ -1,11 +1,11 @@
 # 剪映工程（v4，带真实转场）
 
-这一版不是「用程序拼出来的视频」，而是**在剪映里可继续编辑的工程**：13 段画面、11 个转场材质、53 条字幕、1 条旁白音轨。你打开剪映就能看到时间线上的转场标记，改字、换转场、调时长都在剪映里做。
+这一版不是「用程序拼出来的视频」，而是**在剪映里可继续编辑的工程**：13 段画面、11 个转场材质、53 条字幕、1 条旁白音轨。打开剪映就能看到时间线上的转场标记，改字、换转场、调时长都在剪映里做。
 
 ## 工程在哪
 
 ```
-E:\剪映\JianyingPro Drafts\WishBoard 演示 v4
+$JIANYING_DRAFT_ROOT\WishBoard 演示 v4
 ```
 
 剪映首页「本地草稿」里显示为 `WishBoard 演示 v4`（第一张卡）。双击打开 → 右上角「导出」。
@@ -22,11 +22,11 @@ E:\剪映\JianyingPro Drafts\WishBoard 演示 v4
 自检方式（不打开剪映也能核对）：
 
 ```bash
-export JIANYING_INSTALL_ROOT="F:/JianyingPro"
-export JIANYING_DRAFT_ROOT="E:/剪映/JianyingPro Drafts"
-export JY_INSTALL_DIR="F:/JianyingPro/11.6.0.14552"
+export JIANYING_INSTALL_ROOT="$JIANYING_INSTALL_ROOT"
+export JIANYING_DRAFT_ROOT="$JIANYING_DRAFT_ROOT"
+export JY_INSTALL_DIR="$JY_INSTALL_DIR"
 
-python -m jianying_tool.cli inspect "E:/剪映/JianyingPro Drafts/WishBoard 演示 v4" --json
+python -m jianying_tool.cli inspect "$JIANYING_DRAFT_ROOT/WishBoard 演示 v4" --json
 # 期望：videos 13 / transitions 11 / texts 53 / audios 1，track_types = audio,text,video
 ```
 
@@ -43,7 +43,7 @@ python tools/make_jianying_clips.py --frames "$TEMP/jyclips/frames" --out "$TEMP
 bash tools/make_jianying_draft.sh
 ```
 
-`tools/make_jianying_draft.sh` 里写死了环境变量（`JIANYING_INSTALL_ROOT` / `JIANYING_DRAFT_ROOT` / `JY_INSTALL_DIR`），因为本机剪映装在 `F:/JianyingPro/11.6.0.14552`，草稿根在 `E:/剪映/JianyingPro Drafts`，而 `jianying-tool` 默认找的是 `%LOCALAPPDATA%` 下的路径。
+`tools/make_jianying_draft.sh` 里写死了环境变量（`JIANYING_INSTALL_ROOT` / `JIANYING_DRAFT_ROOT` / `JY_INSTALL_DIR`），因为本机剪映装在 `$JY_INSTALL_DIR`，草稿根在 `$JIANYING_DRAFT_ROOT`，而 `jianying-tool` 默认找的是 `%LOCALAPPDATA%` 下的路径。
 
 ## 关于「自动导出」这件事
 
@@ -55,7 +55,7 @@ export failed: search field: the point (1215, 740) belongs to hwnd=266404,
                not the window we captured (hwnd=9376068)
 ```
 
-第二次之后剪映确实能开，但工程加载慢于工具的 30 s 等待；而前台抢占又被别的窗口干扰。所以导出这一步留给你点一次（右上角「导出」→ 1080p / 30 fps / 建议码率「推荐」）。
+第二次之后剪映确实能开，但工程加载慢于工具的 30 s 等待；而前台抢占又被别的窗口干扰。所以导出这一步留给人工点一次（右上角「导出」→ 1080p / 30 fps / 建议码率「推荐」）。
 
 导出的成片和 `docs/demo/wish2board-demo.mp4`（ffmpeg 版，3:42 / 9.8 MB）应当基本一致——差别只在转场是剪映原生材质，观感更接近「真剪的」。
 

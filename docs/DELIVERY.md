@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `docs/demo/wish2board-demo.mp4`（本地副本：`F:\嘉立创比赛\WishBoard_演示视频.mp4`） |
+| 文件 | `docs/demo/wish2board-demo.mp4`（本地副本：`$WORKSPACE\WishBoard_演示视频.mp4`） |
 | 规格 | 1920×1080 / 30 fps / **3 分 42 秒** / 9.8 MB / AAC 单声道 48 kHz |
 | 响度 | −17.3 LUFS（QC 判据 −16 ± 2 内） |
 | 内容 | 11 段控制台卡片 + 2 段补充（数据集、怎么看），页间 xfade 0.55 s，逐页旁白 + 烧字幕 |
@@ -45,8 +45,8 @@
 ## 4. 数据集与展厅
 
 - 登记表：`datasets/rules.csv`（38）、`cases.csv`（5）、`models.csv`（11）；由 `python tools/make_dataset.py` 从仓库产物重算。
-- 海外数据：`F:\嘉立创比赛\datasets\`（约 125 MB，6 个包，SHA-256 校验通过），说明见 `docs/datasets-downloaded.md`。
-- 展厅：仓库根 `index.html`（单文件、离线可开）；本地入口页 `F:\嘉立创比赛\打开看板.html`。
+- 海外数据：`$WORKSPACE\datasets\`（约 125 MB，6 个包，SHA-256 校验通过），说明见 `docs/datasets-downloaded.md`。
+- 展厅：仓库根 `index.html`（单文件、离线可开）；本地入口页 `$WORKSPACE\打开看板.html`。
 
 ## 5. 还差的那一步：重建覆铜
 
@@ -75,6 +75,6 @@ API 到不了——这是实测结论，不是没试：
 结论不变：填充那一下只能人在 GUI 里点。
 
 **人要做的一次点击**：打开 `cases/A/out/锂电呼吸灯-布局A.eprj3` → 右键任意覆铜 →「重建覆铜」（或菜单 工具 → 重建覆铜），保存。
-填完之后告诉我，我重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
+填完之后告诉本项目，本项目重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
 
 在此之前，报告里一律写 `planes-unfilled`，Gerber 文件头 `Copper Areas: 0` 也说明没填——不谎报。

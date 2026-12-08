@@ -4755,3 +4755,85 @@ DevTools listening on ws://127.0.0.1:9223/devtools/browser/dc92ad2b-a0d6-4b85-98
 [AbstractNetworkChecker] no change, not firing event
 [AbstractNetworkChecker] setValue: isFirstSet=false, isChange=false, suppressFirstEvent=true, value="none", cachedValue="none"
 [AbstractNetworkChecker] no change, not firing event
+[main 2026-12-08T02:21:33.394Z] [BootService] network recheck triggered
+[main 2026-12-08T02:21:33.411Z] ttnet fetch request https://api.trae.com.cn/icube/api/v1/notifications/count?version=3.4.24&packageType=stable_cn&platform=IDE&storeCountryCode=
+[main 2026-12-08T02:21:33.529Z] ttnet fetch response https://api.trae.com.cn/icube/api/v1/notifications/count?version=3.4.24&packageType=stable_cn&platform=IDE&storeCountryCode= 200 OK
+[main 2026-12-08T02:21:34.651Z] ttnet fetch request https://api.trae.com.cn/icube/api/v1/native/config/query?mid=ede2f993505a83b72c9f199defb0c2a0c47938c91a542c79ac24cfd97761f2c0&did=3868514405339484&uid=2596407258921050&userRegion=CN&packageType=stable_cn&productCode=TRAE&platform=Win&branch=release_desktop_yoma_win32_cn&arch=x64&tenant=marscode&appVersion=3.4.24&buildVersion=2.3.106768&traeVersionCode=20250325
+[main 2026-12-08T02:21:34.755Z] ttnet fetch response https://api.trae.com.cn/icube/api/v1/native/config/query?mid=ede2f993505a83b72c9f199defb0c2a0c47938c91a542c79ac24cfd97761f2c0&did=3868514405339484&uid=2596407258921050&userRegion=CN&packageType=stable_cn&productCode=TRAE&platform=Win&branch=release_desktop_yoma_win32_cn&arch=x64&tenant=marscode&appVersion=3.4.24&buildVersion=2.3.106768&traeVersionCode=20250325 304 Not Modified
+[main 2026-12-08T02:21:34.756Z] [AhaIpcServer] broadcast new event event:DynamicConfigService.onDidUpdateConfig
+[main 2026-12-08T02:21:34.760Z] [ICubeProcessManager] resolve CKG product policy from config { enabled: false, resolved: true }
+[main 2026-12-08T02:21:34.765Z] [MainICubeAuthWatchManagementService] reconcileCheckTimer shouldRunTimer: true , authCheckIntervalMs 600000
+[main 2026-12-08T02:21:34.766Z] [MainGtmService] Loaded 9 conditions from dynamic config
+[main 2026-12-08T02:21:34.766Z] [MainGtmService] Evaluating conditions (post-startup)
+[main 2026-12-08T02:21:34.769Z] [NetworkProxy] Using default system proxy mode without explicit proxy configuration
+[main 2026-12-08T02:21:34.769Z] ttnet fetch request https://api.trae.cn/trae/api/v2/ug/activity/info
+[NetworkProxy][WindowsRegistry] Enumerated Internet Settings {
+  totalValueCount: 14,
+  readableValueCount: 12,
+  unreadableOrUnsupportedValueCount: 2,
+  proxyValueMetadata: [
+    { name: 'ProxyEnable', type: 'REG_DWORD' },
+    { name: 'ProxyServer', type: 'REG_SZ' },
+    { name: 'ProxyOverride', type: 'REG_SZ' }
+  ],
+  proxyEnabled: true,
+  hasProxyServer: true,
+  hasProxyOverride: true,
+  hasAutoConfigUrl: false,
+  autoDetectEnabled: false
+}
+[main 2026-12-08T02:21:34.771Z] [NetworkProxy][SystemProxyDetection] Resolved system proxy status {
+  platform: 'win32',
+  source: 'registry',
+  queryStatus: 'success',
+  result: 'configured',
+  reason: undefined
+}
+[Logsdk] [trace] report appid with 711126
+[Logsdk] [trace] Composed event {
+  id: 'pu7ao8j7uu8',
+  originatedBy: 'logsdk',
+  createdAt: 1796696494771,
+  event: {
+    server_time: 1796696495,
+    caller: '',
+    user: {
+      user_unique_id: '3868514405339484',
+      user_id: '3233028643759741',
+      device_id: '3868514405339484',
+      user_is_login: true
+    },
+    header: {
+      custom: '{"icube_uid":"3233028643759741","user_id":"3233028643759741","biz_user_id":"3233028643759741","user_is_login":true,"user_unique_id":"3868514405339484","device_id":"3868514405339484","local_device_id":"aha-e54a9fc863b0813dc5c188a35ae051da","is_special_uuid":false,"machine_id":"ede2f993505a83b72c9f199defb0c2a0c47938c91a542c79ac24cfd97761f2c0","arch":"x64","system":"win32","scope":"marscode","organization":"","build_version":"2.3.106768","vscode_version":"1.107.1","tenant":"marscode","region":"CN","aiRegion":"CN","quality":"stable","build_time":"2026-11-20T15:13:27.560Z","icube_main_uid":"830f3489-569f-42ab-aef0-75549b712d63","window_type":"IDE","app_version":"3.4.24","os_name":"windows","os_version":"Windows 11 Home China","os_release":"10.0.22631","platform":"electron","device_model":"ASUS TUF Gaming F16 FX607JV_FX607JV","device_manufacturer":"ASUSTeK COMPUTER INC.","cpu":"Intel","cpu_brand":"13th Gen Intel(R) Core(TM) i7-13650HX","cpu_speed":2.803,"memory":33960280064,"language":"en","app_language":"en","identity":"0","identity_str":"Free","is_freshman":"0","channel_name":"common","process_type":0,"privacy_mode":"off","aha_version":"39.2.7-release.1.61.0","store_country_code":"","store_country_code_src":"","store_region":"CN","product_code":"TRAE","old_uid":"2596407258921050","new_uid":"3233028643759741"}',
+      app_id: 711126,
+      platform: 'electron',
+      os_name: 'windows',
+      tz_offset: -28800,
+      sdk_version: '3.0.12',
+      app_version: '3.4.24',
+      os_version: 'Windows 11 Home China',
+      device_model: 'ASUS TUF Gaming F16 FX607JV_FX607JV',
+      language: 'en',
+      app_language: 'en'
+    },
+    events: [
+      {
+        event: 'native_ide_network_proxy_resolved',
+        params: '{"proxy_mode":"system","proxy_endpoint":"127.0.0.1:7897","bypass_list":""}',
+        time: 1796696495,
+        _staging_flag: undefined
+      },
+      [length]: 1
+    ]
+  }
+}
+[Logsdk.http] [trace] with channel domain https://mcs.zijieapi.com
+[main 2026-12-08T02:21:34.772Z] getStoreRegion { countryCode: '', countryCodeSrc: '', region: 'CN' }
+[Logsdk.http] [trace] new sent events [ 'pu7ao8j7uu8', [length]: 1 ] result { e: 0, sc: 1, tc: 1 }
+[Logsdk.http] [trace] queue drained, last sent 1
+[main 2026-12-08T02:21:35.006Z] ttnet fetch response https://api.trae.cn/trae/api/v2/ug/activity/info 200 OK
+[main 2026-12-08T02:21:38.824Z] [MainICubeAuthManagementService] invoke getUserInfo from codeWindow %s 1
+[AbstractNetworkChecker] setValue: isFirstSet=false, isChange=false, suppressFirstEvent=true, value=false, cachedValue=false
+[AbstractNetworkChecker] no change, not firing event
+[AbstractNetworkChecker] setValue: isFirstSet=false, isChange=false, suppressFirstEvent=true, value="none", cachedValue="none"
+[AbstractNetworkChecker] no change, not firing event
