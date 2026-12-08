@@ -43,9 +43,9 @@ HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
 # 左右平滑推 / 横向切片。ffmpeg 的 xfade 有 50+ 种，这里只挑肉眼舒服、对静态
 # 图不糊的几种；整条片子里每种出现 1–2 次，避免重复感。
 TRANSITIONS = [
-    "smoothleft", "circleopen", "fade", "smoothup",
-    "wiperight", "pixelize", "slideup", "radial",
-    "smoothright", "hlslice", "circleclose", "fade",
+    "smoothleft", "circleopen", "fade", "smoothup", "wiperight", "pixelize",
+    "slideup", "radial", "smoothright", "hlslice", "circleclose", "fade",
+    "diagtl", "horzopen", "smoothleft", "vertopen", "wipetl", "fade",
 ]
 XFADE = 0.55
 LEAD = 0.28  # 每页配音相对画面起点延后一点
@@ -348,6 +348,22 @@ def ass_ts(t: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
+
+SECTIONS = [
+    "开场", "问题", "输入", "契约", "生成", "产物", "改版", "拒单",
+    "多模型", "仓库", "证据", "怎么看", "边界",
+]
+
+
+def badge_filter(idx: int, total: int) -> str:
+    name = SECTIONS[idx] if idx < len(SECTIONS) else ""
+    text = f"{idx + 1:02d}/{total:02d} · {name}"
+    font = "C\\:/Windows/Fonts/msyh.ttc"
+    return (
+        f"drawtext=fontfile='{font}':text='{text}':x=w-tw-26:y=16:"
+        f"fontsize=26:fontcolor=0x7F93AD@0.85"
+    )
+
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
     ff = ffmpeg()
     clips = WORK / "clips"
@@ -369,6 +385,7 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
             f"color=0x4FD1C5@0.95:t=fill"
         )
         vf = (f"fps=30,scale=1920:1080:flags=lanczos,setsar=1,"
+                       f"{badge_filter(i, len(pages))},"
               + ",".join(bars) + ","
               f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
               f"format=yuv420p")
