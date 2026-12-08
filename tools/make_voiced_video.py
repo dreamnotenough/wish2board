@@ -513,8 +513,10 @@ def motion_filter(idx: int, hold: float) -> str:
         w, hh = str(ZW), str(ZH)
         x = f"(iw-ow)/2-30*min(t/{h:.3f},1)+15"
         y = "(ih-oh)/2"
+    # 每次切入给一次 0.32 s 的轻微提亮（"落版"感），几何不动，零裁字风险
+    settle = "eq=brightness='0.030*max(0,1-t/0.32)':eval=frame,"
     return (f"scale=2880:1620:flags=lanczos,pad={PAD_W}:{PAD_H}:144:81:color=0x0A0F17,"
-            f"crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos")
+            f"crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos," + settle + "format=yuv420p")
 
 
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
