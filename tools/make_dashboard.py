@@ -49,6 +49,24 @@ def num(v: str, default: float = 0.0) -> float:
         return default
 
 
+def chapters_html() -> str:
+    import json
+    from pathlib import Path
+    sp = Path("docs/demo/vo/script.json")
+    if not sp.exists():
+        return ""
+    data = json.loads(sp.read_text(encoding="utf-8"))
+    pages = data.get("pages", data) if isinstance(data, dict) else data
+    t = 0.0
+    out = []
+    for i, pg in enumerate(pages, 1):
+        title = pg.get("title") or pg.get("name") or f"第 {i} 页"
+        out.append(f'<div class="ch" data-t="{t:.1f}"><b>{int(t//60):02d}:{int(t%60):02d}</b>'
+                   f'<span>{title}</span></div>')
+        t += float(pg.get("duration", 12)) + 0.55
+    return "".join(out)
+
+
 def build() -> str:
     cases = {r["case"]: r for r in read_csv("cases.csv")}
     models = read_csv("models.csv")
@@ -77,7 +95,12 @@ def build() -> str:
         if not shot.exists() and alt.exists():
             shot = alt
         if shot.exists():
-            img = f'<img src="cases/{cid}/out/shots/pcb/pcb.png" alt="案例 {cid} PCB" loading="lazy">'
+            for cand in (f"cases/{cid}/out/shots/pcb/pcb.png", f"cases/{cid}/out/pcb.png"):
+                if Path(cand).exists():
+                    img = f'<img src="{cand}" alt="案例 {cid} PCB" loading="lazy">'
+                    break
+            else:
+                img = '<div style="display:grid;place-items:center;height:100%;color:#5b6b82;font-size:12px">无截图</div>'
         elif cid == "C":
             img = ('<div class="noimg refuse"><b>拒 单</b>'
                    '<span>NOT_IMPLEMENTED · INCOMPLETE_CHAIN · LAYERS · BUDGET</span>'
@@ -87,8 +110,9 @@ def build() -> str:
         if cid == "C":
             stats = [("12.4 s", "出结论"), ("4 条", "拒单理由"), ("3 条", "替代方案")]
         else:
+            secs = num(row["seconds"])
             stats = [
-                (f'{num(row["seconds"]):.0f}s', "端到端"),
+                (f"{secs:.0f}s" if secs else "—", "端到端"),
                 (f'{row["drc_errors"]} / {row["drc_warnings"]}', "DRC 错误 / 警告"),
                 (f'{num(row["gerber_bytes"])/1024:.1f} KB', "Gerber 包"),
             ]
@@ -271,9 +295,32 @@ html.js .reveal:not(.in){{transform:translateY(10px)}}
   .pipe{{grid-template-columns:1fr 1fr}}
   .top nav{{display:none}}
 }}
+
+/* v2 视觉增强 */
+#progress{{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#4fd1c5,#7dd3fc,#f2b33c);z-index:60;transition:width .1s linear}}
+.hero{{position:relative;overflow:hidden}}
+.hero:before{{content:"";position:absolute;inset:-30% -10% auto -10%;height:520px;background:
+  radial-gradient(38% 55% at 18% 30%,rgba(79,209,197,.20),transparent 70%),
+  radial-gradient(42% 60% at 72% 18%,rgba(125,211,252,.16),transparent 72%),
+  radial-gradient(36% 52% at 46% 78%,rgba(242,179,60,.10),transparent 70%);
+  filter:blur(6px);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}}
+@keyframes drift{{from{{transform:translate3d(-12px,-6px,0) scale(1)}}to{{transform:translate3d(16px,10px,0) scale(1.06)}}}}
+h1 span{{background:linear-gradient(92deg,#f2b33c,#ffd98a 40%,#f2b33c);-webkit-background-clip:text;background-clip:text;color:transparent}}
+section h2:before{{counter-increment:sec;content:counter(sec,decimal-leading-zero) "  ";color:var(--amber,#f2b33c);font-family:var(--mono,monospace);font-size:.72em;opacity:.9}}
+main{{counter-reset:sec}}
+.card{{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s}}
+.card:hover{{transform:translateY(-3px);border-color:rgba(79,209,197,.45);box-shadow:0 14px 34px rgba(0,0,0,.35)}}
+.card:after{{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,rgba(79,209,197,.7),transparent);opacity:0;transition:opacity .28s}}
+.card:hover:after{{opacity:1}}
+.chapters{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 6px}}
+.ch{{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border:1px solid var(--line,#1f2b3d);border-radius:8px;background:#0b1420;cursor:pointer;transition:border-color .2s,background .2s}}
+.ch:hover{{border-color:rgba(79,209,197,.5);background:#0e1a2b}}
+.ch b{{color:#f2b33c;font-family:var(--mono,monospace);font-size:12px}}
+.ch span{{font-size:12.5px;color:#c7d2e2}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header class="top"><div class="wrap">
   <span class="brand">DREAMEDA<i>·</i>WISHBOARD</span>
   <nav>
@@ -338,6 +385,7 @@ html.js .reveal:not(.in){{transform:translateY(10px)}}
 <section id="video">
   <h2>演示视频 <small>3 分 0 秒 · 配音 + 字幕</small></h2>
   <p class="sec-lead">想快进看结论：00:00 问题，00:34 一句话输入，01:20 生成与四道闸门，02:00 改版，02:40 拒单，02:56 边界。</p>
+  <div class="chapters" id="chapters">{chapters_html()}</div>
   <div class="video"><video controls preload="metadata" poster="docs/images/demo-cover.png">
     <source src="docs/demo/wish2board-demo.mp4" type="video/mp4">
     浏览器不支持内嵌播放，<a href="docs/demo/wish2board-demo.mp4">点此下载</a>。
@@ -383,6 +431,21 @@ if(steps.length){{ let i=0;
   steps[0].classList.add('on');
   setInterval(()=>{{ steps[i].classList.remove('on'); i=(i+1)%steps.length; steps[i].classList.add('on'); }},1500);
 }}
+
+const v = document.querySelector('.video video');
+document.querySelectorAll('.ch').forEach(el => el.addEventListener('click', () => {{
+  if (!v) return;
+  v.currentTime = Number(el.dataset.t || 0);
+  v.scrollIntoView({{behavior: 'smooth', block: 'center'}});
+  v.play().catch(() => {{}});
+}}));
+const bar = document.getElementById('progress');
+const onScroll = () => {{
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+}};
+document.addEventListener('scroll', onScroll, {{passive: true}}); onScroll();
 </script>
 </body>
 </html>

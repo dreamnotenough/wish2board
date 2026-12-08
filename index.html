@@ -127,9 +127,32 @@ html.js .reveal:not(.in){transform:translateY(10px)}
   .pipe{grid-template-columns:1fr 1fr}
   .top nav{display:none}
 }
+
+/* v2 视觉增强 */
+#progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#4fd1c5,#7dd3fc,#f2b33c);z-index:60;transition:width .1s linear}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto -10%;height:520px;background:
+  radial-gradient(38% 55% at 18% 30%,rgba(79,209,197,.20),transparent 70%),
+  radial-gradient(42% 60% at 72% 18%,rgba(125,211,252,.16),transparent 72%),
+  radial-gradient(36% 52% at 46% 78%,rgba(242,179,60,.10),transparent 70%);
+  filter:blur(6px);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translate3d(-12px,-6px,0) scale(1)}to{transform:translate3d(16px,10px,0) scale(1.06)}}
+h1 span{background:linear-gradient(92deg,#f2b33c,#ffd98a 40%,#f2b33c);-webkit-background-clip:text;background-clip:text;color:transparent}
+section h2:before{counter-increment:sec;content:counter(sec,decimal-leading-zero) "  ";color:var(--amber,#f2b33c);font-family:var(--mono,monospace);font-size:.72em;opacity:.9}
+main{counter-reset:sec}
+.card{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-3px);border-color:rgba(79,209,197,.45);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card:after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,rgba(79,209,197,.7),transparent);opacity:0;transition:opacity .28s}
+.card:hover:after{opacity:1}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 6px}
+.ch{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border:1px solid var(--line,#1f2b3d);border-radius:8px;background:#0b1420;cursor:pointer;transition:border-color .2s,background .2s}
+.ch:hover{border-color:rgba(79,209,197,.5);background:#0e1a2b}
+.ch b{color:#f2b33c;font-family:var(--mono,monospace);font-size:12px}
+.ch span{font-size:12.5px;color:#c7d2e2}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header class="top"><div class="wrap">
   <span class="brand">DREAMEDA<i>·</i>WISHBOARD</span>
   <nav>
@@ -214,11 +237,11 @@ html.js .reveal:not(.in){transform:translateY(10px)}
     </div>
   </div>
 </article><article class="card reveal ok">
-  <div class="thumb"><img src="cases/E/out/shots/pcb/pcb.png" alt="案例 E PCB" loading="lazy"><span class="chip ok">已跑通</span></div>
+  <div class="thumb"><img src="cases/E/out/pcb.png" alt="案例 E PCB" loading="lazy"><span class="chip ok">已跑通</span></div>
   <div class="card-body">
     <h3>六层愿望 <span class="cid">E</span></h3>
     <p class="sub">同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计</p>
-    <div class="stats"><div><b>0s</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>33.7 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>33.7 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
       <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/E/contract.json" target="_blank" rel="noopener">契约</a>
@@ -254,6 +277,7 @@ html.js .reveal:not(.in){transform:translateY(10px)}
 <section id="video">
   <h2>演示视频 <small>3 分 0 秒 · 配音 + 字幕</small></h2>
   <p class="sec-lead">想快进看结论：00:00 问题，00:34 一句话输入，01:20 生成与四道闸门，02:00 改版，02:40 拒单，02:56 边界。</p>
+  <div class="chapters" id="chapters"><div class="ch" data-t="0.0"><b>00:00</b><span>封面</span></div><div class="ch" data-t="12.6"><b>00:12</b><span>问题</span></div><div class="ch" data-t="25.1"><b>00:25</b><span>输入</span></div><div class="ch" data-t="37.7"><b>00:37</b><span>契约</span></div><div class="ch" data-t="50.2"><b>00:50</b><span>生成</span></div><div class="ch" data-t="62.8"><b>01:02</b><span>产物</span></div><div class="ch" data-t="75.3"><b>01:15</b><span>改版</span></div><div class="ch" data-t="87.8"><b>01:27</b><span>拒单</span></div><div class="ch" data-t="100.4"><b>01:40</b><span>多模型</span></div><div class="ch" data-t="112.9"><b>01:52</b><span>仓库</span></div><div class="ch" data-t="125.5"><b>02:05</b><span>第 11 页</span></div><div class="ch" data-t="138.0"><b>02:18</b><span>第 12 页</span></div><div class="ch" data-t="150.6"><b>02:30</b><span>边界</span></div></div>
   <div class="video"><video controls preload="metadata" poster="docs/images/demo-cover.png">
     <source src="docs/demo/wish2board-demo.mp4" type="video/mp4">
     浏览器不支持内嵌播放，<a href="docs/demo/wish2board-demo.mp4">点此下载</a>。
@@ -299,6 +323,21 @@ if(steps.length){ let i=0;
   steps[0].classList.add('on');
   setInterval(()=>{ steps[i].classList.remove('on'); i=(i+1)%steps.length; steps[i].classList.add('on'); },1500);
 }
+
+const v = document.querySelector('.video video');
+document.querySelectorAll('.ch').forEach(el => el.addEventListener('click', () => {
+  if (!v) return;
+  v.currentTime = Number(el.dataset.t || 0);
+  v.scrollIntoView({behavior: 'smooth', block: 'center'});
+  v.play().catch(() => {});
+}));
+const bar = document.getElementById('progress');
+const onScroll = () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+};
+document.addEventListener('scroll', onScroll, {passive: true}); onScroll();
 </script>
 </body>
 </html>
