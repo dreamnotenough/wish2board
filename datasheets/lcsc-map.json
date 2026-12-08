@@ -1,10 +1,8 @@
 {
  "J1": {
   "lcsc": "C165948",
-  "mpn": "TYPE-C-31-M-12",
-  "package": "USB-C 16P SMD",
-  "fp_expected": "USB-C_SMD-TYPE-C-31-M-12_1_PWR",
-  "note": "官方料的电源焊盘子集（VBUS×2/GND×2/CC1/CC2 共 6 pad），数据脚未引出"
+  "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+  "desc": "USB-C 16P 母座 卧贴 5A（韩国韩荣 TYPE-C-31-M-12）"
  },
  "J2": {
   "lcsc": "C9900004348",

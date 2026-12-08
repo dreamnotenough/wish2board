@@ -46,10 +46,38 @@ HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
 TRANSITIONS = [
     "smoothleft", "circleopen", "fade", "smoothup", "wiperight", "pixelize",
     "slideup", "radial", "smoothright", "hlslice", "circleclose", "slideleft",
-    "diagtl", "horzopen", "smoothleft", "vertopen", "wipetl", "slideleft",
-    "wipedown", "hbl", "diagbr", "vertclose", "wipeup", "fadeblack",
-    "slideright", "horzclose", "vbl", "wipetr", "fade",
+    "diagtl", "horzopen", "vertopen", "wipetl", "wipedown", "hbl",
+    "diagbr", "vertclose", "wipeup", "fadeblack", "slideright", "horzclose",
+    "vbl", "wipetr", "fadewhite", "distance", "rectcrop",
+    "squeezev", "squeezeh", "zoomin", "fadegrays", "dissolve",
 ]
+
+# 大章节卡：第 1/3/5/7/9/12 页在开头 2.4 s 叠一张滑入的章节条
+CHAPTERS = {
+    0: ("01", "问题"),
+    2: ("02", "输入"),
+    4: ("03", "生成"),
+    6: ("04", "改版"),
+    8: ("05", "多模型"),
+    11: ("06", "怎么看"),
+}
+
+
+def chapter_filter(idx: int) -> str:
+    if idx not in CHAPTERS:
+        return ""
+    num, name = CHAPTERS[idx]
+    font = "C\:/Windows/Fonts/msyhbd.ttc"
+    alpha = "if(lt(t,0.35),t/0.35,if(lt(t,1.95),1,if(lt(t,2.4),(2.4-t)/0.45,0)))"
+    x = f"(w*0.10)-40*(1-min(t/0.45,1))"
+    return (
+        f",drawtext=fontfile='{font}':text='{num}':x={x}:y=h*0.20:fontsize=120:"
+        f"fontcolor=0xF2B33C@0.92:alpha='{alpha}'"
+        f",drawtext=fontfile='{font}':text='{name}':x={x}+150:y=h*0.235:fontsize=54:"
+        f"fontcolor=0xE6EDF5@0.92:alpha='{alpha}'"
+        f",drawbox=x={x}:y=h*0.30:w=260:h=3:color=0x4FD1C5@0.9:t=fill:"
+        f"enable='lt(t,2.4)'"
+    )
 XFADE = 0.55
 LEAD = 0.28  # 每页配音相对画面起点延后一点
 
@@ -71,6 +99,8 @@ def edge() -> str:
 
 
 def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
+    kw.setdefault("encoding", "utf-8")
+    kw.setdefault("errors", "replace")
     return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **kw)
 
 
@@ -492,7 +522,8 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
             f"color=0x4FD1C5@0.95:t=fill"
         )
         vf = (f"fps=30,{motion_filter(i, hold)},setsar=1,"
-                       f"{badge_filter(i, len(pages))},"
+                       f"{badge_filter(i, len(pages))}"
+                       + chapter_filter(i) + ","
               + ",".join(bars) + ","
               f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
               f"format=yuv420p")
