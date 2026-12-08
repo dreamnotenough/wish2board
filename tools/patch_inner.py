@@ -20,24 +20,59 @@ WIDTH = 10.0
 
 
 def _route(g, js: list[str], net: str, a, b) -> None:
+    """在两层网格上找路；端点用焊盘精确坐标，压缩后丢掉碎段。"""
     start = g.to_cell(a[0], a[1])
     goal = g.to_cell(b[0], b[1])
     path = R.astar(g, start, goal, net, WIDTH)
     if not path:
         js.append(f'out.failed.push({json.dumps(net + " " + str(a) + "->" + str(b))});')
         return
-    path[0] = (start[0], start[1], path[0][2])
-    for seg in R.compress(path, g):
-        lay = int(seg[0][2]) + 1
-        q = [[round(p[0], 2), round(p[1], 2)] for p in seg]
-        for k in range(len(q) - 1):
-            x1, y1 = q[k]
-            x2, y2 = q[k + 1]
-            js.append(f'await eda.pcb_PrimitiveLine.create({json.dumps(net)}, {lay}, {x1}, {y1}, {x2}, {y2}, {WIDTH}); out.lines++;')
-            g.block_seg((x1, y1), (x2, y2), WIDTH, lay - 1, net)
-    for k in range(1, len(path) - 1):
-        if path[k][2] != path[k - 1][2]:
-            vx, vy = round(g.cx(path[k][0]), 2), round(g.cy(path[k][1]), 2)
+
+    pts = [(round(g.cx(i), 2), round(g.cy(j), 2), int(lay)) for i, j, lay in path]
+    pts[0] = (float(a[0]), float(a[1]), pts[0][2])
+    pts[-1] = (float(b[0]), float(b[1]), pts[-1][2])
+
+    # 去重：同层且几乎同点
+    dedup = [pts[0]]
+    for q in pts[1:]:
+        prev = dedup[-1]
+        if q[2] == prev[2] and abs(q[0] - prev[0]) < 2 and abs(q[1] - prev[1]) < 2:
+            continue
+        dedup.append(q)
+
+    # 合并共线点
+    merged = [dedup[0]]
+    for q in dedup[1:]:
+        if len(merged) >= 2:
+            r2, r1 = merged[-2], merged[-1]
+            if r2[2] == r1[2] == q[2]:
+                cross = (r1[0] - r2[0]) * (q[1] - r1[1]) - (r1[1] - r2[1]) * (q[0] - r1[0])
+                if abs(cross) < 0.5:
+                    merged[-1] = q
+                    continue
+        merged.append(q)
+
+    # 丢掉 < 5 mil 的碎段（DRC 会把它们当独立铜，且易踩板边判定）
+    keep = [merged[0]]
+    for q in merged[1:]:
+        prev = keep[-1]
+        if q[2] == prev[2] and abs(q[0] - prev[0]) + abs(q[1] - prev[1]) < 5:
+            continue
+        keep.append(q)
+
+    for k in range(len(keep) - 1):
+        p1, p2 = keep[k], keep[k + 1]
+        if p1[2] != p2[2]:
+            vx, vy = round(p1[0], 2), round(p1[1], 2)
+            js.append(f'await eda.pcb_PrimitiveVia.create({json.dumps(net)}, {vx}, {vy}, {R.VIA_DRILL}, {R.VIA_DIA}); out.vias++;')
+            continue
+        lay = p1[2] + 1
+        js.append(f'await eda.pcb_PrimitiveLine.create({json.dumps(net)}, {lay}, {p1[0]}, {p1[1]}, {p2[0]}, {p2[1]}, {WIDTH}); out.lines++;')
+        g.block_seg((p1[0], p1[1]), (p2[0], p2[1]), WIDTH, p1[2], net)
+    # 跨层点补过孔（连续两个 jump 只补一次）
+    for k in range(1, len(keep) - 1):
+        if keep[k][2] != keep[k - 1][2] and keep[k][2] != keep[k + 1][2]:
+            vx, vy = round(keep[k][0], 2), round(keep[k][1], 2)
             js.append(f'await eda.pcb_PrimitiveVia.create({json.dumps(net)}, {vx}, {vy}, {R.VIA_DRILL}, {R.VIA_DIA}); out.vias++;')
 
 
@@ -93,10 +128,12 @@ def main() -> int:
     for p in pads:
         if not p["net"]:
             continue
-        half = 22.0
+        try:
+            x0, y0, x1, y1 = R.pad_rect(p)
+        except Exception:
+            x0, y0, x1, y1 = p["x"] - 22, p["y"] - 22, p["x"] + 22, p["y"] + 22
         for layer in (0, 1):
-            g.block_rect(p["x"] - half - CLEAR, p["y"] - half - CLEAR,
-                         p["x"] + half + CLEAR, p["y"] + half + CLEAR, layer, p["net"])
+            g.block_rect(x0 - CLEAR, y0 - CLEAR, x1 + CLEAR, y1 + CLEAR, layer, p["net"])
     # 外层既有走线：异网阻挡，同网可连
     for l in outer:
         lay = int(l["layer"]) - 1
