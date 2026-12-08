@@ -57,6 +57,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | --- | --- | --- |
 | [`docs/bom-parts.md`](docs/bom-parts.md) | 评审 / 采购 | **逐个器件的料号（LCSC）**、封装与「待确认」项及原因；同源 CSV 在 `datasets/parts.csv` |
 | [`docs/board-audit.md`](docs/board-audit.md) | 评审 | 板级一致性审计：design 与板上位号双向对齐、丝印是否贴器件、料号覆盖 |
+| [`docs/library-check.md`](docs/library-check.md) | 评审 | 每个器件的符号/封装来源：系统库器件、库封装、自画件；含换库件的实测结论 |
 | [`docs/design-notes.md`](docs/design-notes.md) | 懂电路的评审 | 每个数值的来处：充电电流、555 频率、呼吸 RC、LED 限流、布局约束、刻意没做的事 |
 | [`docs/submission-copy.md`](docs/submission-copy.md) | 参赛者（填提交页时） | 项目名、一句话介绍、280 字简介、5 条亮点，直接复制 |
 | [`docs/submit-checklist.md`](docs/submit-checklist.md) | 参赛者（交卷自查） | 赛规逐条 → 证据 → 待办 |
