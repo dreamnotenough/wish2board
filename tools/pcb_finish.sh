@@ -23,8 +23,10 @@ echo "[2/5] 客户端自动布线"
 # 一处 <4 mil 的近失（例如 U3.3 压到 VBAT 过孔）。所以按「布线 → 本地 DRC →
 # 不过就重来」循环，最多 4 次，并在 finish-note 里记录实际用了几次。
 ATTEMPTS=0
-for ATTEMPTS in 1 2 3 4; do
-  LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" route --dir out > "route-$ATTEMPTS.json"
+ROUTE_MS="${ROUTE_TIMEOUT_MS:-900000}"
+MAX_ATTEMPTS="${MAX_ROUTE_ATTEMPTS:-4}"
+for ATTEMPTS in $(seq 1 "$MAX_ATTEMPTS"); do
+  LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" route --dir out --timeout "$ROUTE_MS" > "route-$ATTEMPTS.json"
   ERRS=$(node "$SKILL/scripts/drc.js" --dir out --clearance 4 --json 2>/dev/null \
     | python -c "import json,sys; d=json.load(sys.stdin); print(d.get('value',d).get('errors',0))" 2>/dev/null || echo 9)
   if [ "$ERRS" = "0" ]; then break; fi

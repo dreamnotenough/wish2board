@@ -1,9 +1,9 @@
 {
  "layers": 2,
  "run": "2026-12-08",
- "tool": "tools/pcb_finish.sh",
- "tracks": 136,
- "vias": 6,
+ "tool": "pcb_finish.sh",
+ "tracks": 142,
+ "vias": 3,
  "pours": 2,
  "drc_local": {
   "clearance_mil": 4,
@@ -11,16 +11,16 @@
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 27711,
- "bom_bytes": 7229,
- "note": "布局按焊盘外框重排；客户端布线器 13/13 网连通；丝印 5 条；铺铜建边界（填充需 GUI 一次点击）",
+ "gerber_bytes": 33175,
+ "bom_bytes": 7248,
+ "note": "J2 已换成系统库器件 XH2.54-2PIN-直针（2026-12-08 重建）",
  "fills": 184,
  "fills_layer": {
   "1": 184,
   "2": 0
  },
  "fill_note": "外层 GND 用 Fill 矩形填充（10 mil 栅格，净空 15 mil，仅保留与 GND 相连的连通块）；内层平面仍为边界，需 GUI 重建",
- "fills_outer": 184,
+ "fills_outer": 211,
  "fills_inner": 0,
  "route_attempts": 1,
  "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印"
