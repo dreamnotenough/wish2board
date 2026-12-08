@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "blog" / "contest"
 TAG = "#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛"
 REPO = "https://github.com/dreamnotenough/wish2board"
-VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@main/docs/demo/wish2board-demo.mp4"
+VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@7bf64ff/docs/demo/wish2board-demo.mp4"
 
 
 def b64(rel: str) -> str:
