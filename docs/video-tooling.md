@@ -107,3 +107,15 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 | [browser-use/video-use](https://github.com/browser-use/video-use) | 把剪辑拆成 agent 可调用的工程步骤（转写→切分→调色→字幕→自评） | 依赖 ElevenLabs key，本项目不需要 |
 
 结论没变：**剪映 11.6 这条线，`jianying-tool` 是唯一能把「13 段 + 11 个原生转场 + 字幕 + 音轨」写进真实草稿的现成方案**；导出那一步本机自动化不稳，留人工点一次。等哪天剪映升到 11.9.1+，`dsh-jianying-mcp` 可以整条接进 DSH（含导出）。
+
+## 拼接事故与修法（2026-12）
+
+成片从 222 s 被截成 51.57 s，只留下前三页。原因是 `xfade` 链的 `offset` 正好落在上一段
+的最后一帧：没有余帧可混合，第三处拼接后图就停了。
+
+修法在 `tools/make_voiced_video.py:render_clips()` —— 给除最后一段外的每段尾部用
+`tpad=stop_mode=clone:stop_duration=XFADE+0.3` 克隆 0.85 s 静止帧，再把 `-frames:v`
+按 `hold+tail` 重算。改完后 `video_only.mp4` 与成片都是 3:41.80，QC 五项仍全过。
+
+> 排查顺序（下次照这个走）：先 `ffmpeg -i` 看每段 clip 时长 → 再单独跑拼接命令看
+> `video_only.mp4` 的时长 → 最后才怀疑字幕/混音。

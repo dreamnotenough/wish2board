@@ -305,12 +305,17 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
     clips.mkdir(parents=True, exist_ok=True)
     for i, page in enumerate(pages):
         hold = holds[i]
+        # 每段尾部多留 XFADE+0.3 s：xfade 链的 offset 正好落在上一段末尾，
+        # 没有余帧就会在第三、四处拼接时提前收尾（曾把 222 s 截成 51.57 s）。
+        tail = (XFADE + 0.3) if i < len(pages) - 1 else 0.0
         clip = clips / f"{page['id']}.mp4"
         vf = (f"fps=30,scale=1920:1080:flags=lanczos,setsar=1,"
               f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
               f"format=yuv420p")
+        if tail:
+            vf += f",tpad=stop_mode=clone:stop_duration={tail:.2f}"
         run([ff, "-y", "-loop", "1", "-i", str(shots[page["id"]]), "-vf", vf,
-             "-frames:v", str(int(round(hold * 30))), "-c:v", "libx264", "-preset", "veryfast",
+             "-frames:v", str(int(round((hold + tail) * 30))), "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "17", str(clip)])
     return clips
 
