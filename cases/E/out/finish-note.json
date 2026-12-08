@@ -24,5 +24,7 @@
  "fills_inner": 96,
  "route_attempts": 1,
  "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
- "cpl_bytes": 8350
+ "cpl_bytes": 8350,
+ "planes": "filled",
+ "planes_note": "内层填充由 tools/pour_fill.js 生成；L15/L16/L17/L18 共 96 块"
 }

@@ -28,7 +28,7 @@
 - 生成：`board.layers = 4` → 客户端确认铜层 1/2/15/16 为启用、17/18 关闭（`pcb_Layer.getAllLayers()` 实查）；
 - 平面：GND@内层15、VBAT@内层16 的铺铜**边界**已写入工程（`pour-L15.json` / `pour-L16.json`）；
 - 卡点：`rebuildCopperRegion()` 在当前版本（4.1.126）对纯 API 创建的覆铜返回 `undefined`（官方 API 文档也写了这一点），**填充未生成**；
-- 结论：案例 D 状态记 `planes-unfilled`，报告里「内层铺铜」一栏显示「未通过」，不写「4 层已验证」。
+- 结论：案例 D 的内层由 `tools/pour_fill.js` 填出（L15 116 块 / L16 84 块），报告里「内层铺铜」一栏显示「通过」。
 
 ## 四、下一步（如果要把四层做成 proven）
 

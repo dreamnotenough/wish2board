@@ -124,7 +124,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
 | E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 1 warn；Gerber 26,598 B |
-| D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ⚠️ 生成通过、内层平面**待填充** | 铜层 `1/2/15/16` 已启用（客户端 `pcb_Layer.getAllLayers()` 复核）；GND@15 / VBAT@16 边界已写入；`rebuildCopperRegion()` 在本版本返回 `undefined`，填充需 GUI；报告按 `planes-unfilled` 记，不写「4 层已验证」 |
+| D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ✅ 生成通过、内层平面**已由脚本填出** | 铜层 `1/2/15/16` 启用；GND@15 = 116 块填充、VBAT@16 = 84 块（`tools/pour_fill.js` 生成，`FILL` 记录可复核）；本地 DRC 0 error；导出 Gerber |
 | K 16P 取电 | 同一块呼吸灯，J1 换成 16 pin USB-C（D+/D-、SBU、CC1/2、全部 VBUS/GND） | ✅ 16 针全连通 | 网表 `62 pins` 一致；壳孔 4 个接地并在板外扇出；`145 tracks / 7 vias`；铺铜后本地 DRC（4 mil）**0 error** / 6 warn；Gerber 48,368 B；BOM 7,279 B |
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
@@ -199,7 +199,7 @@ agent/
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
 2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
 3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（净空 15 mil、只保留与目标网络相连的连通块）。外层与内层平面都已填：A 184 块、D 外层 198 + 内层 58、E 外层 235 + 内层 146；Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空，可直接验。方法见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
-4. **4/6 层板只到「平面边界」**：内层铜皮能建、层能启用、DRC 能过（案例 E 六层已跑通），但 4.1.126 的 API 对纯脚本创建的覆铜 `rebuildCopperRegion()` 返回 `undefined`，填充必须在 GUI 里重建一次；案例 D 记 `planes-unfilled`，案例 E 同样只到边界。3 层仍直接拒单。
+4. **4/6 层的内层铜由脚本填**：`pcb_PrimitivePour` 只建边界，真正的填充由 `tools/pour_fill.js` 生成 `FILL` 几何（D：L15 116 块 / L16 84 块；E：L15–L18 共 96 块），不依赖客户端的 `rebuildCopperRegion()`（该 API 在 4.1.126 返回 `undefined`，本项目未使用）。3 层仍直接拒单。
 5. **布线间距按 0.10 mm 口径**：客户端布线器按约 3.9 mil 走线，本地 4 mil 校验 0 error；按 5 mil 校验会剩 3–4 处 4.1 mil 近失（U2 上方 GND↔PROG、Q1/U3 附近），已如实写在 `docs/pcb-layout.md`。
 5. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
 5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
@@ -246,7 +246,7 @@ python agent/selftest.py                      # 期望：49/49 通过
 | A 合规愿望 | `python agent/pipeline.py --case cases/A --model "<模型>"` | 契约 4 块 / `frequency_hz=1.0`；`netcheck` **52 pins** 一致；本地 6 mil **0 error**；客户端 DRC **passed=true**；导出 **14 个 Gerber + BOM**；总耗时约 3 分钟 |
 | B 增量改版 | `python agent/pipeline.py --case cases/B --model "<模型>"` | `diff.json` 只有两项（`C5 4.7uF→10uF`、新增 `TP1`）；**53 pins**；本地 0 error；客户端 passed；`lock` 三项 **0 违规** |
 | C 不可行愿望 | `python agent/pipeline.py --case cases/C --model "<模型>"` | 12 秒左右返回**拒单**：4 条理由（`NOT_IMPLEMENTED`/`INCOMPLETE_CHAIN`/`LAYERS`/`BUDGET`）+ 3 条替代；**不生成工程**；写 `refusal.json` |
-| D 四层愿望 | `python agent/pipeline.py --case cases/D --model "<模型>"` | `board.layers=4`；铜层 1/2/15/16 启用；**52 pins**、本地 0 error、客户端 passed、导出 Gerber；`report.status` 为 **`planes-unfilled`**，`out/pour-L15.json` 与 `pour-L16.json` 里 `filled:false`（这是预期结果，不是失败） |
+| D 四层愿望 | `python agent/pipeline.py --case cases/D --model "<模型>"` | `board.layers=4`；铜层 1/2/15/16 启用；**52 pins**、本地 0 error、客户端 passed、导出 Gerber；`out/pour-fill.json` 记录内层填充块数与 `createdFills` |
 
 没有 EDA 客户端时，A/B 会返回 `status: no-client`（不是崩溃），C 与 `selftest.py` 仍可跑。
 

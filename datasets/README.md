@@ -27,7 +27,7 @@
 | 列 | 含义 |
 | --- | --- |
 | `case` | A / B / C / D |
-| `status` | `ok` 生成通过、`refused` 拒单、`planes-unfilled` 四层内层未填充 |
+| `status` | `ok` 生成通过（含内层已填）、`refused` 拒单；历史值 `planes-unfilled` 已不再产生 |
 | `seconds` | 端到端秒数（模型解析 + 生成 + 检查 + 导出） |
 | `netcheck` | 原理图 ↔ PCB 网表一致性结论 |
 | `drc_errors` / `drc_warnings` / `drc_score` | 本地 6 mil 规则引擎结果 |

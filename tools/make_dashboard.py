@@ -33,7 +33,7 @@ CASES_META = {
     "C": dict(title="不可行愿望", sub="5 元以内做 4 层板、带 PD 100W 与 3.3V 降压",
               cls="no", tag="拒单"),
     "D": dict(title="四层愿望", sub="四层板实现的 555 呼吸灯，验证叠层与内层平面",
-              cls="warn", tag="生成通过 · 内层待填充"),
+              cls="ok", tag="生成通过 · 内层已填"),
     "E": dict(title="六层愿望", sub="同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计",
               cls="ok", tag="已跑通"),
 }

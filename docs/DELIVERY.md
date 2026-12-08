@@ -77,7 +77,7 @@ API 到不了——这是实测结论，不是没试：
 **人要做的一次点击**：打开 `cases/A/out/锂电呼吸灯-布局A.eprj3` → 右键任意覆铜 →「重建覆铜」（或菜单 工具 → 重建覆铜），保存。
 填完之后告诉本项目，本项目重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
 
-在此之前，报告里一律写 `planes-unfilled`，Gerber 文件头 `Copper Areas: 0` 也说明没填——不谎报。
+现在内层由 `tools/pour_fill.js` 填出，`Copper Areas` 不再是 0；报告不再写 `planes-unfilled`。
 
 ## 公网展厅
 

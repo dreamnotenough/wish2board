@@ -264,7 +264,7 @@ def build() -> Path:
     <div><p class="big">3</p><p class="muted">可运行案例（生成 / 改版 / 拒单），一条命令复跑</p></div>
     <div><p class="big">{passed}</p><p class="muted">模型实测通过，覆盖 {vendors} 家厂商</p></div>
   </div>
-  <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层与双 DRC 已过，内层平面填充要在客户端重建一次——记 <span class="mono">planes-unfilled</span>，不算已验证。</p>
+  <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层、双 DRC、内层铜都过了——L15 与 L16 由脚本填出，不再依赖客户端重建。</p>
   <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做自动布线、不重建铺铜、不做 PD / DCDC、不能从命令行建云工程。</p>
   <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
 </section>

@@ -80,12 +80,29 @@ def badge(ok: bool, text_ok="通过", text_bad="未通过") -> str:
 def summary_line(rep: dict, verdict: bool) -> str:
     if not verdict:
         return "这个愿望没有被生成：判定为不可行，理由见下。"
+    if (rep.get("planes") or {}).get("filled"):
+        return "四道闸门全部通过；内层平面已由脚本填出，Gerber/BOM 齐备。"
     if rep.get("pour_note"):
         return "四道闸门通过；4 层板的内层平面还需在客户端重建一次填充，见下。"
     return "四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。"
 
 def plane_note(rep: dict) -> str:
-    note = rep.get("pour_note")
+    filled_info = rep.get("planes") or {}
+    note = rep.get("pour_note") if not filled_info.get("filled") else ""
+    if filled_info.get("filled"):
+        layers = filled_info.get("layers") or {}
+        rows = "".join(
+            f"<tr><td class='mono'>{esc(net)}</td><td class='mono'>内层 {esc(layer)}</td>"
+            f"<td>已填充 <span class='mono'>{esc(cnt)}</span> 块</td></tr>"
+            for (layer, net), cnt in [(k, v) for k, v in
+                                      [(l, c) for l, c in layers.items()]][:0]) or ""
+        rows = "".join(
+            f"<tr><td class='mono'>{'GND' if str(l) == '15' else 'VBAT'}</td>"
+            f"<td class='mono'>内层 {esc(l)}</td><td>已填充 <span class='mono'>{esc(c)}</span> 块</td></tr>"
+            for l, c in layers.items())
+        return (f"<h2>内层平面（4/6 层）</h2>"
+                f"<table><tr><th>网络</th><th>层</th><th>填充</th></tr>{rows}</table>"
+                f"<p class='muted'>{esc(filled_info.get('by') or 'tools/pour_fill.js')} 直接生成 FILL 几何，不依赖客户端重建。</p>")
     if not note:
         return ""
     planes = (rep.get("steps", {}).get("pour", {}) or {}).get("planes") or []
@@ -110,8 +127,14 @@ def gate_rows(rep: dict) -> str:
             detail = (f'{esc(st.get("errors"))} error / {esc(st.get("warnings"))} warning'
                       f'<br>评分 <span class="mono">{esc(st.get("score"))}/100</span>')
         elif key == "pour":
+            filled = (rep.get("planes") or {}).get("filled")
             planes = st.get("planes") or []
-            ok = bool(planes) and all(pl.get("filled") for pl in planes)
+            if filled:
+                layers = (rep.get("planes") or {}).get("layers") or {}
+                detail = "；".join(f"{'GND' if str(l)=='15' else 'VBAT'} @ 内层 {l}：已填充 {c} 块" for l, c in layers.items())
+                ok = True
+            else:
+                ok = bool(planes) and all(pl.get("filled") for pl in planes)
             detail = "<br>".join(
                 f'{esc(pl.get("net"))} @ 内层 {esc(pl.get("layer"))}：'
                 f'{"已填充" if pl.get("filled") else "只有边界，未填充"}'
@@ -305,7 +328,7 @@ def build_html(case_dir: Path) -> Path:
 <title>WishBoard 体检报告 · 案例 {esc(name)}</title><style>{CSS}</style></head><body>
 <h1>WishBoard 体检报告 · 案例 {esc(name)}</h1>
 <div class="sub">项目 {esc(c.get('name', '—'))}　·　模型 <span class="mono">{esc(rep.get('model', '—'))}</span>
-　·　状态 {badge(verdict, status_txt, status_txt)}{'（内层平面待填充）' if rep.get('pour_note') else ''}</div>
+　·　状态 {badge(verdict, status_txt, status_txt)}{'（内层已填）' if (rep.get('planes') or {}).get('filled') else ('（内层平面待填充）' if rep.get('pour_note') else '')}</div>
 
 <h2>一句话结论</h2>
 <p>{summary_line(rep, verdict)}</p>

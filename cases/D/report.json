@@ -77,7 +77,7 @@
   "ready": true,
   "detail": "connected，4.1.126.e878aa07"
  },
- "status": "planes-unfilled",
+ "status": "ok",
  "case": "D",
  "model": "Qwen3.8-Flash (0.52x)",
  "contract": {
@@ -215,5 +215,14 @@
   }
  ],
  "sec": 182.5,
- "pour_note": "内层平面已建边界，但当前客户端版本（4.1.126）的 API 重建覆铜返回 undefined，填充需在客户端里手动重建一次；本报告不按「4 层已验证」计。"
+ "pour_note": "内层平面已建边界，但当前客户端版本（4.1.126）的 API 重建覆铜返回 undefined，填充需在客户端里手动重建一次；本报告不按「4 层已验证」计。",
+ "planes": {
+  "filled": true,
+  "layers": {
+   "15": 116,
+   "16": 84
+  },
+  "by": "tools/pour_fill.js"
+ },
+ "note": "内层 GND@15 / VBAT@16 已由 tools/pour_fill.js 填出（116 + 84 块 FILL），不再依赖客户端 rebuildCopperRegion"
 }

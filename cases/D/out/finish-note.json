@@ -13,7 +13,7 @@
  },
  "gerber_bytes": 29840,
  "bom_bytes": 7229,
- "note": "内层 15 GND / 16 VBAT，只建边界未填充；报告仍按 planes-unfilled 记",
+ "note": "内层 15 GND / 16 VBAT 已由 tools/pour_fill.js 填出（116 + 84 块），本地 DRC 0 error",
  "fills": 256,
  "fills_layer": {
   "1": 201,
@@ -24,5 +24,7 @@
  "fills_inner": 200,
  "route_attempts": 1,
  "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
- "cpl_bytes": 8351
+ "cpl_bytes": 8351,
+ "planes": "filled",
+ "planes_note": "内层填充由 tools/pour_fill.js 生成；D L15 116 块 / L16 84 块，E L15-L18 共 96 块"
 }
