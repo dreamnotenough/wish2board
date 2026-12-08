@@ -61,3 +61,12 @@ PoE 是否要做，也请一并确认；不做我会写进「已知限制」，�
 - 不做：PoE 供电、DCDC 大功率、射频前端、DDR 布线；
 - 不承诺：任意 MCU/任意拓扑全自动；只承诺**上述模块 + 2/4/6 层**能一条命令复跑到 Gerber/BOM/CPL；
 - 不伪造：所有数字来自 `cases/<id>/report.json` 与客户端 DRC 原始输出。
+
+## 7. 接入库件的两条路径（实测）
+
+| 路径 | 做法 | 实测结果 |
+|---|---|---|
+| A. build 时直接按名字导入 | `parts[].ic = "SP3485EN-L/TR-YJLTY"`，让 `build.js` 从系统库取符号/封装 | **不稳**：`client import did not create 2 part(s): U1 U2`（2026-12-08，`%TEMP%\probeP`） |
+| B. 先自建封装，会话内换库件 | build 出自建封装 → `libswap` 把封装换成库件 → 重连原理图导线/网络旗标 → `netcheck` 校验 | **可行**：案例 A 的 J2（XH2.54-2Pin）就是这样换成库件的，`netcheck OK 52 pins`、客户端 DRC `passed` |
+
+结论：新模块（RS485 / CAN / 雷达座 / MCU）统一走 B 路径；`docs/pcb-layout.md` 2.2 节已记录该流程与踩坑。
