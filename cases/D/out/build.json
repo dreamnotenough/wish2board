@@ -1,13 +1,13 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkD\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkD\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD5\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD5\\design.json",
   "name": "锂电呼吸灯-4层",
   "schematic": {
     "parts": 18,
     "blocks": [],
     "wiring": "ai-authored",
-    "segments": 52,
-    "flags": 28,
+    "segments": 53,
+    "flags": 29,
     "ports": 0,
     "layout": {
       "strategy": "ai-authored"
@@ -78,9 +78,9 @@
     },
     {
       "ref": "J2",
-      "device": "BAT",
-      "value": "BAT 2P",
-      "footprint": "FP_HDR-2.54-2P",
+      "device": "XH2.54-2PIN-直针",
+      "value": "XH2.54-2P",
+      "footprint": "CONN-TH_XH2.54-2P",
       "lcsc": null
     },
     {
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 82092,
-  "generatedAt": "2026-12-08T01:52:45.977Z",
+  "elapsed_ms": 74295,
+  "generatedAt": "2026-12-08T10:10:45.823Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -178,8 +178,8 @@
       "sheets": [
         {
           "sheet": "Schematic1/P1",
-          "components": 47,
-          "pins": 82,
+          "components": 48,
+          "pins": 83,
           "nets": 13,
           "unconnected": 2
         }
@@ -262,7 +262,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\silkD\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finD5\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
@@ -407,12 +407,18 @@
             "level": "warn",
             "msg": "wire endpoint 1020,630 touches nothing",
             "at": "1020,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 680,230 touches nothing",
+            "at": "680,230"
           }
         ],
-        "score": 52,
+        "score": 50,
         "counts": {
           "parts": 18,
-          "wires": 52
+          "wires": 53
         }
       }
     ],
@@ -560,11 +566,17 @@
         "level": "warn",
         "msg": "wire endpoint 1020,630 touches nothing",
         "at": "1020,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 680,230 touches nothing",
+        "at": "680,230"
       }
     ],
     "errors": 0,
-    "warnings": 24,
-    "score": 52
+    "warnings": 25,
+    "score": 50
   },
   "drc": {
     "mode": "placed-only",

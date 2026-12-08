@@ -6,16 +6,16 @@
     "ny": 120,
     "layers": {
       "15:GND": {
-        "freeCells": 25154,
+        "freeCells": 24577,
         "totalCells": 25200,
-        "rects": 13
+        "rects": 116
       },
       "16:VBAT": {
-        "freeCells": 24474,
+        "freeCells": 24370,
         "totalCells": 25200,
-        "rects": 45
+        "rects": 84
       }
     },
-    "createdFills": 58
+    "createdFills": 200
   }
 }
