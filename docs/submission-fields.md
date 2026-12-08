@@ -104,3 +104,8 @@ GLM-5.3-Flash
 | 话题勾选与 README、视频简介三处一致 | 搜索 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛` |
 
 提交只有一次，**建议先「保存草稿」，刷新页面确认没丢，再点「提交作品」**。
+
+## 在线展厅（可直接填进「作品链接」）
+
+- https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/
+- 视频同目录：https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/wish2board-demo.mp4
