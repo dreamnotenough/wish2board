@@ -124,6 +124,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
 | E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 1 warn；Gerber 26,598 B |
 | D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ⚠️ 生成通过、内层平面**待填充** | 铜层 `1/2/15/16` 已启用（客户端 `pcb_Layer.getAllLayers()` 复核）；GND@15 / VBAT@16 边界已写入；`rebuildCopperRegion()` 在本版本返回 `undefined`，填充需 GUI；报告按 `planes-unfilled` 记，不写「4 层已验证」 |
+| K 16P 取电 | 同一块呼吸灯，J1 换成 16 pin USB-C（D+/D-、SBU、CC1/2、全部 VBUS/GND） | ✅ 16 针全连通 | 网表 `62 pins` 一致；壳孔 4 个接地并在板外扇出；`145 tracks / 7 vias`；铺铜后本地 DRC（4 mil）**0 error** / 6 warn；Gerber 48,368 B；BOM 7,279 B |
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
 

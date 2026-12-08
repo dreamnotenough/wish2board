@@ -1,0 +1,19 @@
+{
+ "case": "K",
+ "board": "锂电呼吸灯-16P",
+ "layers": 2,
+ "components": 18,
+ "tracks": 145,
+ "vias": 7,
+ "fills_outer": 211,
+ "fills_inner": 0,
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 6,
+  "score": 82
+ },
+ "gerber_bytes": 48368,
+ "bom_bytes": 7279,
+ "note": "16P USB-C 全 16 针连通（含 4 个壳孔接地），U3 旋转 90° 后 DRC 归零"
+}

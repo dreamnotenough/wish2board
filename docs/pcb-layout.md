@@ -210,4 +210,4 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
   这已经**不是 J1 的问题**，是 U3 输出脚与 VBAT 过孔的历史遗留；
 - 产物：`cases/K/out/manufacture/wishboard-K_gerber.zip`、`wishboard-K_bom.xlsx`，工程 `锂电呼吸灯-16P.eprj3`。
 
-下一轮把 U3 那个过孔挪开（或把 U3 顺时针 90° 重摆）即可归零；J1 这条线不再需要动。
+把 U3 顺时针 90° 重摆后：`drc score 82/100 (0 error(s), 6 warning(s))` —— **16P 这版归零**，6 个 warning 是 6 个 NC 焊盘（U2.6/2.7 与壳孔旁的测试点）与环形焊盘提示，不是间距问题。

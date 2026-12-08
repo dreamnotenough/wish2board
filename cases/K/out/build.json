@@ -1,6 +1,6 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kV\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kV\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\design.json",
   "name": "锂电呼吸灯-16P",
   "schematic": {
     "parts": 18,
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 58222,
-  "generatedAt": "2026-12-08T15:00:17.714Z",
+  "elapsed_ms": 59956,
+  "generatedAt": "2026-12-08T15:07:27.805Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -174,8 +174,8 @@
           {
             "name": "$1N56",
             "designator": null,
-            "sheet": "5a09de8a04545705",
-            "id": "df897df95cd0d435"
+            "sheet": "fcc9e2dfbcaa4c66",
+            "id": "bb14fe6b18f51e4b"
           }
         ]
       },
@@ -187,8 +187,8 @@
           {
             "name": "$1N50",
             "designator": null,
-            "sheet": "5a09de8a04545705",
-            "id": "02fbbcfe40a2e609"
+            "sheet": "fcc9e2dfbcaa4c66",
+            "id": "9e451479140eeee9"
           }
         ]
       }
@@ -289,7 +289,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kV\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\kX\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
