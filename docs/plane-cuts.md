@@ -98,3 +98,27 @@ DRC     17 error（D003 ×16 + D004/D007/D011）
 说明是某类 LINE 记录被解析成了 NaN（下一步：在 drc.js 副本里打印 offender 的原始 record 与 rect）。
 
 结论没变：**不并入案例**。`cases/E` 保持 0 error + 6 段内层线。
+
+## 试验六：真因是「墓碑记录」，不是几何
+
+用打了日志的 drc.js 副本抓到 offender：
+
+```
+OFFENDER {"net":"","rect":{"x1":null,...},"kind":"track","track":{"net":"","width":10}}
+BADLINE {}      ← LINE 记录的 body 是空对象
+```
+
+`.epcb2` 里出现了 **16 条 `LINE||`（body 为空）的记录**。它们是 `pcb_PrimitiveLine.delete()`
+之后客户端留下的**墓碑**：图元已删、记录还在。DRC 把它们解析成「没有坐标的 track」，
+`segRect()` 得到 NaN，`pointInPoly(NaN)` 判 false → 报 `D003 track crosses the board outline`，
+`at` 也随之变成 `[null,null]`。
+
+**去掉这 16 条空记录后，D003 全部消失**（17 error → 3 finding）。这条已经写进
+`docs/pcb-layout.md` 的坑位清单：`delete` 后必须清理 `LINE||` 墓碑，否则重建出来的文件
+在客户端 DRC 与本地 DRC 里都会「凭空长出一批越界走线」。
+
+剩下的是真问题：`D001×N`（我补的过孔/走线落在别的网上，过孔直径 24 > 网格 10，A* 没为过孔
+预留空间）与 `D004 net VBAT is not fully routed`（重连只连到 via 一侧，没真正接到 7 个焊盘）。
+
+结论：**工具仍是半成品，不入案例**。下一步要么给 A* 加「过孔占位」与「目标层=顶层」的完整约束，
+要么认清这是重写布线器的工作量，不再投入——项目已有 5 个 0-error 案例，内层线只是「更好」，不是「必须」。

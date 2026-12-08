@@ -23,7 +23,10 @@ def _route(g, js: list[str], net: str, a, b) -> None:
     """在两层网格上找路；端点用焊盘精确坐标，压缩后丢掉碎段。"""
     start = g.to_cell(a[0], a[1])
     goal = g.to_cell(b[0], b[1])
-    path = R.astar(g, start, goal, net, WIDTH)
+    # 终点优先落在顶层（SMD 焊盘只在顶层）；终点本身是通孔时允许任意层
+    path = R.astar(g, start, goal, net, WIDTH, goal_layer=0)
+    if not path:
+        path = R.astar(g, start, goal, net, WIDTH)
     if not path:
         js.append(f'out.failed.push({json.dumps(net + " " + str(a) + "->" + str(b))});')
         return
@@ -74,6 +77,23 @@ def _route(g, js: list[str], net: str, a, b) -> None:
         if keep[k][2] != keep[k - 1][2] and keep[k][2] != keep[k + 1][2]:
             vx, vy = round(keep[k][0], 2), round(keep[k][1], 2)
             js.append(f'await eda.pcb_PrimitiveVia.create({json.dumps(net)}, {vx}, {vy}, {R.VIA_DRILL}, {R.VIA_DIA}); out.vias++;')
+
+
+
+def clean_tombstones(pcb_dir: Path) -> int:
+    """客户端 delete 后会留下 `LINE||{}` 空记录；DRC 会把它当成无几何的 track 报 D003。"""
+    dropped = 0
+    for f in pcb_dir.glob("*.epcb2"):
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+        keep = []
+        for ln in lines:
+            if '"LINE"' in ln and ln.split("||", 1)[-1].strip("|\r\n ") == "":
+                dropped += 1
+                continue
+            keep.append(ln)
+        if dropped:
+            f.write_text("".join(keep), encoding="utf-8")
+    return dropped
 
 
 def main() -> int:
@@ -159,31 +179,10 @@ def main() -> int:
             a, b = pts[ia], pts[ib]
             _route(g, js, net, a, b)
         continue
-    for ch in []:
-        net, pts = ch["net"], ch["pts"]
-        a, b = pts[0], pts[-1]
-        start = g.to_cell(a[0], a[1])
-        goal = g.to_cell(b[0], b[1])
-        path = R.astar(g, start, goal, net, WIDTH)
-        if not path:
-            js.append(f'out.failed.push({json.dumps(net + " " + str(a) + "->" + str(b))});')
-            continue
-        path[0] = (start[0], start[1], path[0][2])
-        for seg in R.compress(path, g):
-            lay = int(seg[0][2]) + 1
-            q = [[round(p[0], 2), round(p[1], 2)] for p in seg]
-            for k in range(len(q) - 1):
-                x1, y1 = q[k]
-                x2, y2 = q[k + 1]
-                js.append(f'await eda.pcb_PrimitiveLine.create({json.dumps(net)}, {lay}, {x1}, {y1}, {x2}, {y2}, {WIDTH}); out.lines++;')
-                g.block_seg((x1, y1), (x2, y2), WIDTH, lay - 1, net)
-        for k in range(1, len(path) - 1):
-            if path[k][2] != path[k - 1][2]:
-                vx, vy = round(g.cx(path[k][0]), 2), round(g.cy(path[k][1]), 2)
-                js.append(f'await eda.pcb_PrimitiveVia.create({json.dumps(net)}, {vx}, {vy}, {R.VIA_DRILL}, {R.VIA_DIA}); out.vias++;')
     js.append("await eda.pcb_Document.save();")
     js.append("return out;")
     out_js.write_text("\n".join(js), encoding="utf-8")
+    print("提示：执行 patch.js 后调用 clean_tombstones(Path(out)/'pcb') 清空墓碑记录")
     print(json.dumps({"inner": len(inner), "chains": [{"net": c["net"], "a": c["pts"][0], "b": c["pts"][-1]} for c in chains]},
                      ensure_ascii=False, indent=1))
     return 0

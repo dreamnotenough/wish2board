@@ -224,3 +224,12 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 案例 K 的结果：`18 颗 / 缺料号 0 颗`，落盘 `cases/K/out/manufacture/wishboard-K_bom.xlsx`。
 注意：**给 `design.json` 加 `lcsc` 会改变库解析**（J2 的引脚位置从 640 变 645），
 所以只在无源件（C/R）上加，连接器与 IC 走 `lcsc_map.json`，避免重建时几何漂移。
+
+## 坑位补充：`delete` 之后会留墓碑
+
+用客户端 API `pcb_PrimitiveLine.delete(id)` 删线后，保存出来的 `.epcb2` 会留下 body 为空的
+`LINE||` 记录（墓碑）。DRC 把它当「没有几何的 track」，于是报
+`D003 track crosses the board outline`、`at` 为 `[null,null]`——看起来像走线越界，其实是解析失败。
+
+处理：删除后把文件里 `"LINE"` 且 `||` 之后为空的记录整行去掉，再跑 DRC。脚本里可用
+`tools/patch_inner.py::clean_tombstones()`。

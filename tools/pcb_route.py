@@ -87,7 +87,7 @@ class Grid:
 
 
 def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
-          width: float) -> list[tuple[float, float, int]] | None:
+          width: float, goal_layer: int | None = None) -> list[tuple[float, float, int]] | None:
     """返回 [(x, y, layer), ...]（含端点栅格坐标）。"""
     sx, sy = start
     gx, gy = goal
@@ -100,7 +100,7 @@ def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
     while openq:
         _, cost, node = heapq.heappop(openq)
         i, j, layer, d = node
-        if (i, j) == (gx, gy):
+        if (i, j) == (gx, gy) and (goal_layer is None or layer == goal_layer):
             path = [(i, j, layer)]
             cur = node
             while cur in came:
