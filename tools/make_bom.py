@@ -41,7 +41,7 @@ def main() -> int:
 
     missing = 0
     for i, part in enumerate(sorted(parts, key=lambda p: p["id"]), start=1):
-        fp = part.get("footprint")
+        fp = part.get("footprint") or part.get("ic") or part.get("symbol")
         if isinstance(fp, dict):
             fp = (fp.get("name") or "").replace("_PWR", "")
         ws.append([i, part["id"], 1, part.get("value") or part.get("name") or "",
