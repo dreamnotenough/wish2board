@@ -14,7 +14,7 @@
 | [LGAI-Research/PCBWorld](https://github.com/LGAI-Research/PCBWorld) | ★57 | 基于 KiCad 的 PCB 自动布线强化学习环境 | 「把布线当可评估环境」这个思路，用于以后做布线质量打分 | 训练 RL 不在本次范围 |
 | [VLab-Software/easyeda_mcp](https://github.com/VLab-Software/easyeda_mcp) | ★55 | 把嘉立创 EDA 专业版变成 AI 原生 EDA 的 MCP 桥 | 同样做嘉立创，说明这条赛道有人认 | 本项目坚持「CLI + 文件」可复现路径，不依赖人开着 GUI |
 
-**结论（写进定位文档的判断）**：海外这批的共性是「把 Agent 接到某个 EDA 的会话上」；本项目的差异点是**产物与判定都可离线复算**——`agent/` 46 项自检、三份 `report.json`、两套 DRC 原始输出，评审不装任何软件也能核对。这条差异在海外项目里没人做。
+**结论（写进定位文档的判断）**：海外这批的共性是「把 Agent 接到某个 EDA 的会话上」；本项目的差异点是**产物与判定都可离线复算**——`agent/` 49 项自检、三份 `report.json`、两套 DRC 原始输出，评审不装任何软件也能核对。这条差异在海外项目里没人做。
 
 ## 二、数据集（已下到本机）
 

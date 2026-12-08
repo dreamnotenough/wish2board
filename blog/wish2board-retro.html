@@ -77,7 +77,7 @@ a{color:var(--cyan)}
 <h2>七、边界：不做的事也写进 README</h2>
 <ul><li>不做自动布线（生成的是「放置完成 + 网络连接正确」的板，布线走客户端）；</li><li>不重建 API 创建的铜皮（4.1.126 限制）；</li><li>不做 PD / DCDC（库里只有登记、没有生成能力，遇到就拒单）；</li><li>不能从命令行建云工程（客户端没开放接口）；</li><li>3 层与 5 层不接（平台只支持偶数层）。</li></ul>
 <h2>八、复现</h2>
-<pre><code>python agent/selftest.py                      # 46/46，不联网、不开客户端
+<pre><code>python agent/selftest.py                      # 49 项，不联网、不开客户端
 python agent/pipeline.py --case cases/A --model &quot;Qwen3.8-Flash (0.52x)&quot;
 python agent/pipeline.py --case cases/C --model &quot;Qwen3.8-Flash (0.52x)&quot;   # 12.4 秒拒单
 python agent/audit_board.py --case cases/A    # 位号/丝印/料号一致性</code></pre>

@@ -52,7 +52,7 @@ python tools/fetch_datasets.py --root "$WORKSPACE/datasets" --verify-only
 
 ## 四、和本项目的关系（诚实说明）
 
-- **没有**把任何外部数据塞进判定链路：`agent/` 里的 46 项自检、14 条 DRC、9 项电源核算，都是本机对 `cases/*/design.json` 实算出来的。
+- **没有**把任何外部数据塞进判定链路：`agent/` 里的 49 项自检、14 条 DRC、9 项电源核算，都是本机对 `cases/*/design.json` 实算出来的。
 - 这些数据集目前的作用是**参照与对标**：缺陷术语对齐 DeepPCB、布局量化对齐 OmniLayout、外观缺陷边界对齐 pcb-defect-segmentation。
 - 如果后续要把「缺陷图像识别」接进来，正确做法是单独一个可选模块（输入 Gerber 渲染图 + 规则输出），不改变现有「确定性判定」的定位。
 

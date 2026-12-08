@@ -175,7 +175,7 @@ main{counter-reset:sec}
     <a class="btn" href="#data">数据集与规则</a>
   </div>
   <div class="kpis">
-    <div class="kpi reveal"><b>5</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 四层 / 六层，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>46</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
+    <div class="kpi reveal"><b>5</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 四层 / 六层，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
   </div>
 </div>
 
@@ -295,7 +295,7 @@ main{counter-reset:sec}
     <div class="g"><b>3 · 自己跑一遍</b><p>干净机器按 <a href="README.md" target="_blank" rel="noopener">README</a> 六步装；
       没装客户端也能跑离线部分：</p></div>
   </div>
-  <pre>python agent/selftest.py                       # 46/46，不联网不开客户端
+  <pre>python agent/selftest.py                       # 49/49，不联网不开客户端
 python agent/pipeline.py --case cases/C --skip-llm   # 12 秒看拒单
 python agent/pipeline.py --case cases/A              # 生成 + 四道闸门 + 导出</pre>
 </section>

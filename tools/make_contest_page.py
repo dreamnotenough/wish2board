@@ -117,7 +117,7 @@ def main() -> None:
     <div class="stat"><b>5</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 四层 / 六层</em></div>
     <div class="stat"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div>
     <div class="stat"><b>11</b><span>个模型实测</span><em>7 家厂商，全部通过</em></div>
-    <div class="stat"><b>46</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
+    <div class="stat"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
   </div>
 </div></header>
 

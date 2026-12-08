@@ -13,7 +13,7 @@ python agent/pipeline.py --case cases/C --skip-llm
 
 | 命令 | 输出 |
 |---|---|
-| `python agent/selftest.py` | **46/46 通过**（最后几条：`ok C 的 refusal.json 存在`） |
+| `python agent/selftest.py` | **49 项 通过**（最后几条：`ok C 的 refusal.json 存在`） |
 | `python agent/pipeline.py --case cases/C --skip-llm` | 生成 `refusal.json`：`status: refused`、4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）、3 条替代方案、`sec: 0.0` |
 
 说明：
