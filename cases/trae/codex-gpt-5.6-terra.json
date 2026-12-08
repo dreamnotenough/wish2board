@@ -1,0 +1,24 @@
+{
+  "name": "锂电池Type-C充电555呼吸灯板",
+  "summary": "一块采用锂电池供电、Type-C充电的555呼吸灯板，呼吸频率为1 Hz，2层板，板框不超过60×40 mm，预算不超过15元。",
+  "blocks": [
+    "usb-c-sink",
+    "li-charger",
+    "timer-555",
+    "led-driver",
+    "test-point"
+  ],
+  "outputs": [
+    {
+      "id": "D3",
+      "behavior": "breathing"
+    }
+  ],
+  "frequency_hz": 1,
+  "max_size_mm": [
+    60,
+    40
+  ],
+  "budget_cny": 15,
+  "layers": 2
+}

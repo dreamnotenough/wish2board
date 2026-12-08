@@ -128,3 +128,43 @@ ERROR: The 'gpt-5.1' model is not supported when using Codex with a ChatGPT acco
 
 1. **显示名 ≠ 请求名**。`DeepSeek-V4-Pro` 在 Trae 里的内部 id 是 `DeepSeek-V4-Pro-Official`；API 通道里写的是 `Deepseek-V4-Pro`（小写 s）。文档里一律以「请求时真实发出的字符串」为准，另附内部 id。
 2. **倍率不是价格**。表里的 `0.32x`、`3.60x` 是通道侧的倍率标记，不是人民币单价，别拿来算成本。
+
+## Codex（本机已装，实测可用性）
+
+先给版本清单，免得把「版本号」和「模型名」混在一起：
+
+| 组件 | 本机版本 | 来源 |
+| --- | --- | --- |
+| Codex CLI | `codex-cli 0.174.0-alpha.17` | `C:/Users/ASUS/AppData/Local/OpenAI/Codex/bin/79f2a96ec42073e9/codex.exe` |
+| Codex 桌面应用（MSIX） | `OpenAI.Codex 26.1201.5006.0` | `Get-AppxPackage *Codex*` |
+| VS Code 扩展 | `openai.chatgpt-26.1021.22027`、`openai.codex-audio-26.1021.22027` | `%USERPROFILE%\.vscode\extensions` |
+
+本机**没有**任何 `6.16.2` 的版本号：`~/.codex` 与 AppData 里搜不到这个字符串，只有 `webview.asar` 内部出现过一次（那是打包进去的第三方依赖版本，不是 Codex 自己的版本）。如果这个号是从某个下载页/更新说明里看到的，请把页面或截图发我，我按那个渠道核对。
+
+### 账号实际能用哪些模型（逐个跑过，不是猜的）
+
+`codex debug models` 列出 12 个 slug；用 `codex exec -m <slug>` 逐个发一句最小请求，结果：
+
+| 模型 slug | 显示名 | 结果 |
+| --- | --- | --- |
+| `gpt-6-luna` | GPT-6-Luna | ✅ 可用 |
+| `gpt-5.6-terra` | GPT-5.6-Terra | ✅ 可用 |
+| `gpt-6-sol` | GPT-6-Sol | ❌ `The 'gpt-6-sol' model is not supported when using Codex with a ChatGPT account.` |
+| `gpt-6-astra` | GPT-6-Astra | ❌ 同上 |
+| `gpt-5.6-sol` | GPT-5.6-Sol | ❌ 同上 |
+| `gpt-5.5` | GPT-5.5 | ❌ 同上 |
+
+所以「只能用 6、用不到别的高版本」这个现象，本质是**账号的模型权限**：同一个 CLI 里，`gpt-6-luna` 能跑、`gpt-6-sol` 不能跑，说明不是版本卡住，而是这个 ChatGPT 订阅只解锁了其中一部分。
+
+另外 `~/.codex/config.toml` 里还有一条会干扰排查的设置：`[shell_environment_policy.set]` 把 `OPENAI_BASE_URL` 指到了 `https://open.bigmodel.cn/api/paas/v4`（智谱兼容口）。这条只在 shell 工具环境里生效，但它会让「到底走的是哪家」变得含糊，建议需要跑官方模型时先注释掉。
+
+### 用 Codex 跑的那次真实任务
+
+`codex exec -m gpt-5.6-terra -s workspace-write` 读到需求后写出 `cases/trae/codex-gpt-5.6-terra.json`（497 B），再用同一把尺子校验：
+
+```
+PASS 白名单字段 / PASS 功能块覆盖 / PASS 只用已验证块 / PASS 频率 / PASS 预算 / PASS 层数
+结论：通过（可用于兼容性记录）
+```
+
+也就是说，加上 Codex 这一个，**模型兼容矩阵现在是 12 个模型、8 家厂商**（9 个 API 通道 + Trae 2 个 + Codex 1 个）。
