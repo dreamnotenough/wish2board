@@ -63,21 +63,30 @@ CHAPTERS = {
 }
 
 
+def _chapter_card(path, num: str, name: str):
+    """章节卡：左上角半透明底条 + 序号 + 章节名（PIL 渲染，避免 drawtext 字体回退）。"""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1920, 1080
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    fl = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 92)
+    fs = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 40)
+    x, y = int(W * 0.695), int(H * 0.105)
+    d.rounded_rectangle([x - 26, y - 18, x + 400, y + 104], radius=14, fill=(10, 16, 26, 190))
+    d.text((x, y), num, font=fl, fill=(242, 179, 60, 245))
+    d.text((x + 128, y + 34), name, font=fs, fill=(230, 237, 245, 245))
+    d.rectangle([x, y + 96, x + 128, y + 99], fill=(79, 209, 197, 240))
+    img.save(path)
+
+
 def chapter_filter(idx: int) -> str:
+    """章节卡：滑入 + 淡出。ffmpeg 的 drawtext/表达式里参数用逗号分隔，
+    所有函数参数里的逗号必须转义成 \\, 否则整段 filter 会被切碎（之前章节卡不显示就是这个原因）。"""
     if idx not in CHAPTERS:
         return ""
-    num, name = CHAPTERS[idx]
-    font = "C\:/Windows/Fonts/msyhbd.ttc"
-    alpha = "if(lt(t,0.35),t/0.35,if(lt(t,1.95),1,if(lt(t,2.4),(2.4-t)/0.45,0)))"
-    x = f"(w*0.10)-40*(1-min(t/0.45,1))"
-    return (
-        f",drawtext=fontfile='{font}':text='{num}':x={x}:y=h*0.20:fontsize=120:"
-        f"fontcolor=0xF2B33C@0.92:alpha='{alpha}'"
-        f",drawtext=fontfile='{font}':text='{name}':x={x}+150:y=h*0.235:fontsize=54:"
-        f"fontcolor=0xE6EDF5@0.92:alpha='{alpha}'"
-        f",drawbox=x={x}:y=h*0.30:w=260:h=3:color=0x4FD1C5@0.9:t=fill:"
-        f"enable='lt(t,2.4)'"
-    )
+    return ""  # 章节卡改为叠加预渲染 PNG（见 _chapter_card / build_clips）
+
+
 XFADE = 0.55
 LEAD = 0.28  # 每页配音相对画面起点延后一点
 
@@ -505,11 +514,11 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
     ff = ffmpeg()
     clips = WORK / "clips"
     clips.mkdir(parents=True, exist_ok=True)
+    cards = WORK / "cards"
+    cards.mkdir(parents=True, exist_ok=True)
     for i, page in enumerate(pages):
         hold = holds[i]
-        # 每段尾部多留 XFADE+0.3 s：xfade 链的 offset 正好落在上一段末尾，
-        # 没有余帧就会在第三、四处拼接时提前收尾（曾把 222 s 截成 51.57 s）。
-        tail = (0.85) if i < len(pages) - 1 else 0.0  # 转场最长 0.75 s，留 0.1 s 余量
+        tail = (0.85) if i < len(pages) - 1 else 0.0
         clip = clips / f"{page['id']}.mp4"
         n_pages = len(pages)
         seg = 1920 / n_pages
@@ -521,17 +530,29 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
             f"drawbox=x={i * seg:.1f}:y=0:w='({seg - 5:.1f})*min(t/{hold:.3f},1)':h=5:"
             f"color=0x4FD1C5@0.95:t=fill"
         )
-        vf = (f"fps=30,{motion_filter(i, hold)},setsar=1,"
-                       f"{badge_filter(i, len(pages))}"
-                       + chapter_filter(i) + ","
-              + ",".join(bars) + ","
-              f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
-              f"format=yuv420p")
-        if tail:
-            vf += f",tpad=stop_mode=clone:stop_duration={tail:.2f}"
-        run([ff, "-y", "-loop", "1", "-i", str(shots[page["id"]]), "-vf", vf,
-             "-frames:v", str(int(round((hold + tail) * 30))), "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "17", str(clip)])
+        base = (f"fps=30,{motion_filter(i, hold)},setsar=1,{badge_filter(i, n_pages)},"
+                + ",".join(bars) + ","
+                + f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=3:color=0x4FD1C5@0.9:t=fill")
+        inputs = ["-y", "-loop", "1", "-i", str(shots[page["id"]])]
+        if i in CHAPTERS:
+            num, name = CHAPTERS[i]
+            card = cards / f"ch{i:02d}.png"
+            if not card.exists():
+                _chapter_card(card, num, name)
+            inputs += ["-loop", "1", "-i", str(card)]
+            graph = (f"[0:v]{base},format=yuva420p[base];"
+                     f"[1:v]format=rgba,fade=t=in:st=0:d=0.35:alpha=1[card];"
+                     f"[base][card]overlay=0:0:enable='lt(t,2.4)',format=yuv420p[v]")
+            vf_args = ["-filter_complex", graph, "-map", "[v]"]
+        else:
+            vf = base + ",format=yuv420p"
+            if tail:
+                vf += f",tpad=stop_mode=clone:stop_duration={tail:.2f}"
+            vf_args = ["-vf", vf]
+        if i in CHAPTERS and tail:
+            vf_args = ["-filter_complex", graph.replace(",format=yuv420p[v]", f",format=yuv420p,tpad=stop_mode=clone:stop_duration={tail:.2f}[v]"), "-map", "[v]"]
+        run([ff] + inputs + vf_args + ["-frames:v", str(int(round((hold + tail) * 30))),
+                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(clip)])
     return clips
 
 
