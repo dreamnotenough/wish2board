@@ -139,3 +139,17 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 | 双版封面 | `docs/images/cover-16x9.png`（1920×1014，取自放映页首页并裁掉提示条）、`cover-9x16.png`（1080×1920，PIL 合成） | 同目录 |
 
 重建后：3:44.43 / 1920×1080 / 30 fps / 9.8 MB，QC 五项全过。
+
+## 30 秒动效样片（2026-12-08）
+
+`docs/demo/motion-30s.mp4` 是「每帧重画」的版本，不是幻灯片加转场：
+
+| 项 | 值 |
+|---|---|
+| 生成脚本 | `tools/make_motion_sample.py`（PIL 逐帧 900 帧，无 numpy） |
+| 规格 | 1920×1080 / 30 fps / 30.00 s / 1.98 MB / H.264 + AAC |
+| 场景 | 标题左入 → 契约六字段依次弹入 → 五道闸门点亮 + 进度条 → 板子滑入 + 标注线生长 → 三张数字卡 |
+| 动效 | ease-out 位移、背景网格缓慢滚动、顶栏页码与百分比、底部全宽进度条；**不做缩放抖动** |
+| 音轨 | Cipher2 片段，淡入 1.2 s / 淡出 2.5 s，音量 0.5 |
+
+为什么不用 drawai 的 `motion_render`：本机到它的 CDN 被限速（`motion_setup prepare` 明确报「下载 FFmpeg 超过 10 分钟仍未完成（已收到 17.8 MB）」），260 MB 的 Remotion 运行时下不来。等运行时装好（或换 `DRAWAI_RUNTIME_REGISTRY` 镜像）后，可以再用它的镜头卡重做真三维/Stripe 级动效。
