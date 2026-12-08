@@ -27,3 +27,11 @@
 ## 四、我没做的事
 
 没有改 `~/.codex/config.toml`（那是你的全局配置，属于「对电脑文件不好的操作」边界），也没有替你登录/切账号。
+
+## 五、2026-12-08 23:10 再试：自定义 provider
+
+- 用临时 `CODEX_HOME` 定义 `model_providers.zhipu`（`base_url=https://open.bigmodel.cn/api/paas/v4`，`env_key=OPENAI_API_KEY`）：
+  - `wire_api = "chat"` → 这版 CLI 不再支持（要求 `responses`）；
+  - 改 `wire_api = "responses"` → `unexpected status 404 Not Found: …/api/paas/v4/responses`，智谱端点没有 Responses 接口。
+- 结论：**本机 Codex CLI 无法接智谱跑非交互任务**；GUI（ChatGPT.exe）可用，但需要人工在界面里开会话。
+- 备注：操作 GUI 时我只做聚焦/点击，不再移动或缩放你的窗口。
