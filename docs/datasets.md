@@ -50,3 +50,19 @@
 
 复现：`python tools/fetch_datasets.py --root "$WORKSPACE/datasets"`（`--verify-only` 只校验）。
 细节与许可见 [`datasets-downloaded.md`](datasets-downloaded.md)。
+
+## 2026-12-08 补读（只读卡片与规模，不下载权重）
+
+HF 镜像 `hf-mirror.com` 上按 `pcb` 关键词检索 40 条，逐条看卡片后真正相关的只有三类：
+
+| 数据集 | 规模 | 字段 | 能用来做什么 | 许可 |
+|---|---|---|---|---|
+| `keremberke/pcb-defect-segmentation` | 189 张（train 128 / valid 25 / test 36） | YOLO 分割标签，4 类：`dry_joint`、`incorrect_installation`、`pcb_damage`、`short_circuit` | 给我「外观类检查」做对照集——现有 18 条规则里 D6xx 只查铺铜/无网络，缺虚焊与元件装错 | Roboflow 导出（CC BY 4.0 系） |
+| `ParsaVictor/pcb-component-detection` | 1K–10K 张 | YOLO 检测框，电阻/电容/IC/二极管等 | 训练「板上到底有没有这颗器件」的视觉复核，补位号对账之外的实物核对 | other（卡片标 other，需逐个确认） |
+| `SoccerNet/SN-PCBAS-2026` | 1k+ 下载 | 足球转播 PCB 事件（pass/clear/ball 之类） | **无关**：PCB 是 pitch-control-board 的缩写，不是电路板 | — |
+
+另外两条容易误命中的：`zpn/pcba_686978` 是 MoleculeNet 的 PubChem BioAssay 生物活性数据；`ALIENS232/PCBench` 是 LLM「前提批判」评测。
+两类都与电路板无关，已从候选里剔除，避免下次重复检索。
+
+**结论**：真正缺的不是更多图片集，而是**带网表的多层工程样本**。公开可下载的 PCB 图像数据集只覆盖「外观缺陷」，
+不覆盖「原理图↔PCB 一致性」，所以我的主线仍是自己造 IR + 双 DRC；图像集只在将来做「实物复核」时才有用。
