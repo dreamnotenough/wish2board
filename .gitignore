@@ -24,3 +24,6 @@ __pycache__/
 
 # 部署时由 tools/make_contest_page.py 复制，不入库
 blog/contest/wish2board-demo.mp4
+
+# 临时截图目录（每轮抽帧会重置）
+/shots*/
