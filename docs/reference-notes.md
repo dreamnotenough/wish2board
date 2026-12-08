@@ -36,3 +36,18 @@
 - 没有复用任何第三方代码、素材、图层或网表；
 - 没有把他们的截图放进我的 README；
 - 临时目录 `C:/Users/ASUS/AppData/Local/Temp/ref2` 已整目录删除。
+
+## 四、2026-12-08 追加：三块「故意做坏的板」
+
+来源：`c123178/jlc-forge-agent` 的 `examples/fixtures/`（MIT，4.0 MB，读完整份克隆已删）。
+这三块不是成品，而是**缺陷样本**，正好当我的审计反例：
+
+| 夹具 | 规模 | 坏在哪 | 对应我的检查 |
+|---|---|---|---|
+| `case-e1-defective-board` | 19 器件 / 68 pad / 27 via / 2 铺铜 | 丝印与器件不挂靠、覆铜不全 | 丝印挂靠（`STRING` 与器件最近距离） |
+| `case-e2-collision-board` | 11 器件 / 34 pad / 19 via | 器件**碰撞**（footprint 重叠） | `D013 footprints overlap` |
+| `case-e3-placeholder-board` | 10 器件 / 34 pad / 19 via | 占位器件（`ELE_PLACEHOLDER` 44 条） | 位号对账 + 「占位/未布线」判定 |
+
+顺带确认了 `.epcb2` 的记录类型：走线是 **`LINE`**（不是 `TRACK`），填充是 `FILL`/`POLY`，
+位号/参数是 `ATTR`，网络是 `NET`/`PAD_NET`，占位是 `ELE_PLACEHOLDER`，层定义 `LAYER`（386 条）。
+这也解释了我早先按 `TRACK` 找走线找不到的原因。
