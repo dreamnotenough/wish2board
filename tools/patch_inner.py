@@ -105,8 +105,9 @@ def main() -> int:
         g.block_seg((l["x1"], l["y1"]), (l["x2"], l["y2"]), float(l["w"]), lay, l["net"])
     for vv in vias:
         for layer in (0, 1):
-            g.block_rect(vv["x"] - vv["d"] / 2 - CLEAR, vv["y"] - vv["d"] / 2 - CLEAR,
-                         vv["x"] + vv["d"] / 2 + CLEAR, vv["y"] + vv["d"] / 2 + CLEAR, layer, vv["net"])
+            vd = float(vv.get("d") or 24)
+            g.block_rect(vv["x"] - vd / 2 - CLEAR, vv["y"] - vd / 2 - CLEAR,
+                         vv["x"] + vd / 2 + CLEAR, vv["y"] + vd / 2 + CLEAR, layer, vv["net"])
 
     js = ["// 自动生成：tools/patch_inner.py —— 删内层段 + 外层补线",
           "const out = {deleted: 0, lines: 0, vias: 0, failed: []};"]
