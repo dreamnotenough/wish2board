@@ -15,7 +15,7 @@
 | 6 | README 写明运行命令 | 「一句话跑一个案例」4 条命令 + 每个案例一条完整命令 | ✅ |
 | 7 | README 写明各案例预期结果 | 新增「三个案例的预期结果」表：A 52 pins/0 error/passed/14 Gerber；B diff 两项/53 pins/lock 0 违规；C 4 理由+3 替代且不生成工程 | ✅ 补齐于 2026-12-07 |
 | 8 | 项目演示视频，评审期间可看，展示真实输入、操作、异常处理、完成情况 | **已渲染** `docs/demo/wish2board-demo.mp4`（1920×1080、2:56、9.8 MB，`bash tools/make-demo-video.sh` 一条命令重建），画面数字全部取自 `cases/*/report.json`；仍缺「上传到平台拿链接」这一步 | ✅ 文件已就绪 / ⬜ 待上传 |
-| 9 | README 与视频话题保留 `#嘉立创EDA AI生态热身赛` | README 首屏第 8 行有；视频简介模板在 `docs/submission-copy.md` | ✅（视频侧录完要带上） |
+| 9 | README 与视频话题保留 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛` | README 首屏第 8 行有；视频简介模板在 `docs/submission-copy.md` | ✅（视频侧录完要带上） |
 
 ## 二、模型接入与兼容性（兼容性加分）
 

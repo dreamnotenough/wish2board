@@ -20,4 +20,4 @@
 若站点只接受静态产物，把 `wish2board-retro.html` 改名为 `2026/12/08/wish2board-retro.html`
 并同步 `index.html` 的文章列表；图片不必单独传（已内嵌）。
 
-> 发布后建议在文末补一句参赛话题：`#嘉立创EDA AI生态热身赛`。
+> 发布后建议在文末补一句参赛话题：`#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`。

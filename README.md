@@ -7,7 +7,7 @@
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
 > 报名项目名：**DreamEDA 许愿台：把愿望变成工程**；仓库名 `wish2board`，代码里的产品名是 WishBoard。
-> 话题：#嘉立创EDA AI生态热身赛
+> 话题：#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛
 
 许愿板把「需求 → 契约 → 电路 → 工程 → 检查 → 制造文件」整条链路交给 Agent；人只做两件事：说出愿望、判断结果对不对。
 
@@ -302,5 +302,5 @@ MIT，见 [LICENSE](LICENSE)。
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
 - 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，3 分 42 秒，9.8 MB，配音 + 硬字幕；画面为控制台 HUD 风格，页间 xfade 转场、底部实时进度条），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
-- 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛`**，把链接填回提交页即可
+- 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`**，把链接填回提交页即可
 | `docs/official-checklist.md` | 评审 | 对照官方四层板教程的验收清单：DRC/叠层/外形/BOM/导出三件套逐项打勾 |

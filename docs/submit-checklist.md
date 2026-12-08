@@ -12,7 +12,7 @@
 | ≥3 个可运行测试案例 | `cases/A`、`cases/B`、`cases/C`，各自 `python agent/pipeline.py --case X` 可复跑 | 已完成 |
 | 从启动起连续 commit | 从 `3898f45` 起持续提交，最新见 `git log`（评审可核对日期分布） | 已完成 |
 | 项目演示视频（3–5 分钟） | 已渲染 `docs/demo/wish2board-demo.mp4`（2:56）；上传步骤见 `docs/video-script.md` 开头 | 文件已就绪，**待上传拿链接** |
-| README 与视频话题 `#嘉立创EDA AI生态热身赛` | README 首屏已带话题 | 已完成；视频发布时别忘了 |
+| README 与视频话题 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛` | README 首屏已带话题 | 已完成；视频发布时别忘了 |
 
 ## 二、评审关心的四件事
 
@@ -43,7 +43,7 @@
 
 ## 四、提交前还要做的三件事
 
-1. **上传视频**（约 5 分钟）：把 `docs/demo/wish2board-demo.mp4` 传到 B 站/小红书，简介带 `#嘉立创EDA AI生态热身赛`，把链接填进提交页；想更有说服力就按 `docs/video-script.md` 补一遍带画外音的录屏。
+1. **上传视频**（约 5 分钟）：把 `docs/demo/wish2board-demo.mp4` 传到 B 站/小红书，简介带 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`，把链接填进提交页；想更有说服力就按 `docs/video-script.md` 补一遍带画外音的录屏。
 2. **提交作品**：在报名页的作品提交入口填仓库地址 + 视频链接；提交前确认仓库是 Public、话题正确。
 3. **（可选）上云**：想让工程出现在自己的嘉立创账号里，照 `docs/setup.md` 第 6 节的三条 GUI 路径操作；CLI 建不了云工程，这不是没做，是客户端没开放这个接口。
 

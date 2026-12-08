@@ -411,7 +411,7 @@ python agent/pipeline.py --case cases/A              # 生成 + 四道闸门 + �
 
 <footer><div class="wrap row">
   <span>仓库：<a href="https://github.com/dreamnotenough/wish2board" target="_blank" rel="noopener">github.com/dreamnotenough/wish2board</a> · MIT</span>
-  <span>话题：#嘉立创EDA AI生态热身赛</span>
+  <span>话题：#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</span>
   <span>页面数字与 <code>cases/*/report.json</code> 一致，可逐条复核。</span>
 </div></footer>
 

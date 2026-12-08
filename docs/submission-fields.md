@@ -36,7 +36,7 @@ https://github.com/dreamnotenough/wish2board
 - **片子已经渲染好了，带配音和字幕**：仓库里 `docs/demo/wish2board-demo.mp4`（1920×1080、3 分 42 秒、9.8 MB，旁白 11 段 + 硬字幕，QC 五项全过）。直接下载上传，不用再录。
 - 静音版留作对照：`docs/demo/wish2board-demo-silent.mp4`（2 分 56 秒）。
 - 想改词重录：只改 `docs/demo/vo/script.json` 里对应页的 `text`，再跑 `python tools/make_voiced_video.py`；质检跑 `python tools/qc_video.py`。
-- 视频简介第一行必须带话题：`#嘉立创EDA AI生态热身赛`。
+- 视频简介第一行必须带话题：`#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`。
 - 上传后自己用手机流量点开一次，确认能播、不是私密。
 
 ## 5. 立项目标完成情况简述（≤ 2000 字，下面这段 1180 字可直接粘）
@@ -85,7 +85,7 @@ GLM-5.3-Flash
 ## 7. 底部勾选框
 
 ```
-☑ 本项目确认已在 GitHub 仓库 README.md 和项目介绍视频的发布信息中原样加入参赛话题：#嘉立创EDA AI生态热身赛
+☑ 本项目确认已在 GitHub 仓库 README.md 和项目介绍视频的发布信息中原样加入参赛话题：#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛
 ```
 
 - README 首屏第 8 行已有话题，可以直接勾。
@@ -101,6 +101,6 @@ GLM-5.3-Flash
 | 项目名与报名表一字不差 | 复制粘贴，别手打 |
 | 视频链接点开能播、没设私密 | 手机流量再开一次 |
 | 两个厂商名写全、拼写规范 | 对照 `docs/models.md` 的写法 |
-| 话题勾选与 README、视频简介三处一致 | 搜索 `#嘉立创EDA AI生态热身赛` |
+| 话题勾选与 README、视频简介三处一致 | 搜索 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛` |
 
 提交只有一次，**建议先「保存草稿」，刷新页面确认没丢，再点「提交作品」**。

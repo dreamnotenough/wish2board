@@ -159,7 +159,7 @@ def main() -> int:
 <h1>{html.escape(title)}</h1>
 <div class="meta">2026-12-08 · 嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
 {body}
-<div class="foot">作者：沈成泽（阿泽）｜仓库 github.com/dreamnotenough/wish2board｜话题 #嘉立创EDA AI生态热身赛</div>
+<div class="foot">作者：沈成泽（阿泽）｜仓库 github.com/dreamnotenough/wish2board｜话题 #嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</div>
 </div></body></html>"""
     dst.write_text(page, encoding="utf-8")
     print(f"{dst} {dst.stat().st_size} bytes")

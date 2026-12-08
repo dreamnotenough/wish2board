@@ -46,7 +46,7 @@ Python 3（契约/组合/判定/报告）、Node.js 18+（调用嘉立创EDA CLI
 ```
 仓库：https://github.com/dreamnotenough/wish2board
 视频：（录完填链接）
-话题：#嘉立创EDA AI生态热身赛
+话题：#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛
 ```
 
 ## 提交前 5 条自检
@@ -84,6 +84,6 @@ DreamEDA 许愿台：一句话生成可打样 PCB｜嘉立创EDA AI生态热身�
 简介首行（话题必带）：
 
 ```
-用嘉立创EDA CLI 做一个许愿式硬件生成 Agent，含三个可运行案例与 9 模型实测。#嘉立创EDA AI生态热身赛
+用嘉立创EDA CLI 做一个许愿式硬件生成 Agent，含三个可运行案例与 9 模型实测。#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛
 ```
 
