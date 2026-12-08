@@ -1,0 +1,34 @@
+# Trae CN 的站点与模型（本机实测）
+
+## 一、站点
+
+`https://blackcore-blog.traesite.cn/` **根路径返回 200**（Hexo 骨架：`/css/aze-spec.css`、`/archives/`、`/tags/`、`/atom.xml`），
+但 `/archives/index.html` 里 **一篇文章都没有**，`/2026/12/08/wish2board-retro.html` 返回 404。
+
+结论：Trae CN 里那个「Deploy site / as wish2board」任务部署的是**空站点**，我的复盘文章还没发上去。
+下一步二选一：
+
+1. 在 Trae CN 里把 `blog/wish2board-retro.html` 交给它，让它按 Hexo 的 `source/_posts/<slug>.md` 结构写进站点仓库再部署；
+2. 直接把 `blog/contest/index.html`（自包含单页，图片内嵌）作为静态站点根部署——不依赖 Hexo 的 front-matter，最省事。
+
+## 二、模型切换
+
+- Trae CN 3.4.24 的模型入口是左下角 `GLM-5.3-Flash ⌄`；点开后右侧出现「模型 / 模型管理」面板。
+- 面板里能看到：`Kuka-T`、`Seed-2.1-Turbo/Pro-0915/Evolving/Code`、`GLM-5.4 / 5.3-Flash / 5.3-FlashX / 5.3`、
+  `MiniMax-M4 / M3.1-Flash / M3`、`DeepSeek-V4.1-Flash / V4-Pro`、`Kimi-K3.1-Pro / K3`、`MiMo-V2.6-Flash / Pro`、`Step-5`。
+- **点行没有切换**（实测点了 `MiniMax-M4` 那行，footer 仍显示 `GLM-5.3-Flash`）。要么在面板里还有确认按钮，
+  要么得用 footer 的下拉。我没有继续盲点，避免把会话弄乱。
+- 因此这轮**没有**产出 MiniMax / MiMo 的适配 JSON。两份适配的现成做法是：
+  - 在 Trae CN 里切到该模型，把 `cases/A/wish.md` 那段话发过去，让它把结果写成 `cases/trae/minimax-m4.json`（字段与 `glm-5.3-flash.json` 一致）；
+  - 或等网关额度恢复后 `python agent/matrix.py --models "MiniMax-M4 (2.00x)" "Mimo-V2.6-Flash (0.40x)"`。
+
+## 三、本机到底有哪些 Agent 应用
+
+| 应用 | 路径 | 状态 |
+|---|---|---|
+| Trae CN（SOLO） | `F:\Trae CN\Trae CN.exe`（CDP 9223） | 已登录，可跑任务、可写仓库文件 |
+| WorkBuddy AI | `E:\WorkBuddyAI\WorkBuddyAI.exe` | 已安装，未登录 |
+| Codex CLI | `%LOCALAPPDATA%\OpenAI\Codex\bin\...\codex.exe` 0.171.0-alpha.13 | ChatGPT 账号登录；`gpt-5-codex/gpt-5.1` 报 not supported，`gpt-5.6-sol` 可试 |
+| 浏览器版 Trae Work | `https://work.trae.cn/` | 未登录（本机无桌面版） |
+
+没有「TraeWork」桌面安装包；本机能直接打开的是上表前三个。
