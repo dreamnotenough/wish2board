@@ -2,7 +2,7 @@
  "layers": 2,
  "run": "2026-12-08",
  "tool": "tools/pcb_finish.sh",
- "tracks": 155,
+ "tracks": 136,
  "vias": 6,
  "pours": 2,
  "drc_local": {
@@ -21,5 +21,7 @@
  },
  "fill_note": "外层 GND 用 Fill 矩形填充（10 mil 栅格，净空 15 mil，仅保留与 GND 相连的连通块）；内层平面仍为边界，需 GUI 重建",
  "fills_outer": 184,
- "fills_inner": 0
+ "fills_inner": 0,
+ "route_attempts": 1,
+ "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印"
 }

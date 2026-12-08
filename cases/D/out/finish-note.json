@@ -2,8 +2,8 @@
  "layers": 4,
  "run": "2026-12-08",
  "tool": "tools/pcb_finish.sh",
- "tracks": 129,
- "vias": 8,
+ "tracks": 139,
+ "vias": 4,
  "pours": 6,
  "drc_local": {
   "clearance_mil": 4,
@@ -21,5 +21,7 @@
  },
  "fill_note": "外层 GND 与内层电源平面都用 Fill 矩形填充（10 mil 栅格 / 净空 15 mil / 只留连通块）；客户端 DRC 通过",
  "fills_outer": 198,
- "fills_inner": 58
+ "fills_inner": 58,
+ "route_attempts": 1,
+ "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印"
 }
