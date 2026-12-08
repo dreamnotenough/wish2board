@@ -488,35 +488,26 @@ def badge_filter(idx: int, total: int) -> str:
     )
 
 def motion_filter(idx: int, hold: float) -> str:
-    """每页一种运镜：0 推近、1 拉远、2 右移、3 左移（裁剪式，不用 zoompan）。
+    """漂浮运镜：整页缩到 94% 放进更大的画布，再平移裁回来。
 
-    先 pad 一圈 5% 底色再裁，保证 9% 的推拉不会切到画面边缘的文字。
+    关键约束：页面（2714x1526）永远小于裁框（2880x1620），所以不管怎么移，
+    页面四边都在画面内——只用位移制造运动，**不做缩放**，从根上避免裁字。
     """
     h = max(hold, 0.1)
+    DX, DY = 60, 18
     kind = idx % 4
-    PAD_W, PAD_H = 3168, 1782   # 2880x1620 + 144/81 边
-    ZW, ZH = 2880, 1620         # 最大裁框（即不推近）
-    SW, SH = 3024, 1701         # 最小裁框（推近 9%）
-    if kind == 0:      # 推近
-        w = f"{PAD_W}-{PAD_W - SW}*min(t/{h:.3f},1)"
-        hh = f"{PAD_H}-{PAD_H - SH}*min(t/{h:.3f},1)"
-        x, y = "(iw-ow)/2", "(ih-oh)/2"
-    elif kind == 1:    # 拉远
-        w = f"{SW}+{PAD_W - SW}*min(t/{h:.3f},1)"
-        hh = f"{SH}+{PAD_H - SH}*min(t/{h:.3f},1)"
-        x, y = "(iw-ow)/2", "(ih-oh)/2"
-    elif kind == 2:    # 右移（60 px 小幅）
-        w, hh = str(ZW), str(ZH)
-        x = f"(iw-ow)/2+30*min(t/{h:.3f},1)-15"
-        y = "(ih-oh)/2"
-    else:              # 左移（60 px 小幅）
-        w, hh = str(ZW), str(ZH)
-        x = f"(iw-ow)/2-30*min(t/{h:.3f},1)+15"
-        y = "(ih-oh)/2"
-    # 每次切入给一次 0.32 s 的轻微提亮（"落版"感），几何不动，零裁字风险
+    if kind == 0:      # 上浮
+        dx, dy = 0, f"{DY}*(1-2*min(t/{h:.3f},1))"
+    elif kind == 1:    # 下沉
+        dx, dy = 0, f"{DY}*(2*min(t/{h:.3f},1)-1)"
+    elif kind == 2:    # 右漂
+        dx, dy = f"{DX}*(1-2*min(t/{h:.3f},1))", 0
+    else:              # 左漂
+        dx, dy = f"{DX}*(2*min(t/{h:.3f},1)-1)", 0
     settle = "eq=brightness='0.030*max(0,1-t/0.32)':eval=frame,"
-    return (f"scale=2880:1620:flags=lanczos,pad={PAD_W}:{PAD_H}:144:81:color=0x0A0F17,"
-            f"crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos," + settle + "format=yuv420p")
+    return ("scale=2714:1526:flags=lanczos,pad=3200:1800:243:137:color=0x0A0F17,"
+            f"crop=w=2880:h=1620:x='(iw-ow)/2+({dx})':y='(ih-oh)/2+({dy})',"
+            "scale=1920:1080:flags=lanczos," + settle + "format=yuv420p")
 
 
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
