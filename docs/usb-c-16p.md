@@ -43,3 +43,25 @@ Error: P1: wire VBUS touches J1.A5 at 80,220 — supply or correct the AI layout
 - `cases/K/design.json`：J1 已换成库器件，16 pin 全部显式给了网络；TP2/TP3 两个测试点已加、坐标已给。
 - 料号表 `datasheets/lcsc-map.json` 里 J1 同步为 C165948（`tools/lcsc_check.py` 通过）。
 - 其余 17 个位号的料号/封装已在上一轮核对完（`docs/components.md`）。
+
+## 五、2026-12-08 22:30 实况（WIP，未算完成）
+
+已跑通的部分：
+
+| 项 | 结果 |
+|---|---|
+| 原理图 | J1 用库器件 `TYPE-C-31-M-12`，16 pin 全接线（DP/DM 各 2 脚并到 DP/DM 网络，CC1/CC2 各接 5.1k，SBU1/SBU2 留 NC flag，屏蔽 4 脚先标 NC） |
+| 网表 | `netcheck: OK — schematic ↔ PCB netlists match (58 pins)`（原 52 pin） |
+| 布线 | 157 条走线 / 7 个过孔 / 270 块铺铜 |
+| 导出 | Gerber 47.5 KB（原 33 KB，多了 USB-C 的 16 个焊盘与开孔） |
+| 本地 DRC | **2 error / 6 warning**（`CC1/CC2` 与 J1 邻近 GND 焊盘 3.8 mil；`U3.4 VBAT` 与 OUT 过孔 1.6 mil） |
+
+还没达标的两处（下一轮）：
+
+1. **J1 摆放**：16P 卧贴座比原来 6 pad 大一圈，按 `[130,230]` 摆在板左缘会压出板框（截图里能看到本体溢出）；
+   要把它右移 + 旋转 90°，并让开口朝板外；
+2. **屏蔽脚**：现在标了 NC。真板应接 GND，但库封装的屏蔽孔是 59 mil 大孔（`D010` 负环宽），
+   直接连会在细间距区挤走线——先铺铜连地、再补 4 个 GND 过孔，是更稳的做法；
+3. 丝印 `555 BLINKER` 被裁成 `555`：J1 移动后需要把标题右移。
+
+`cases/K/` 保留全部产物（工程、Gerber、截图、DRC 原始输出），状态=**WIP**，不进「已验证」统计。
