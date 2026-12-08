@@ -15,6 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "blog" / "contest"
 TAG = "#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛"
 REPO = "https://github.com/dreamnotenough/wish2board"
+VIDEO_SRC = "https://raw.githack.com/dreamnotenough/wish2board/main/docs/demo/wish2board-demo.mp4"
 
 
 def b64(rel: str) -> str:
@@ -172,7 +173,7 @@ def main() -> None:
 <section id="video"><div class="wrap">
   <h2><i>05</i>3 分 42 秒演示</h2>
   <p class="sub">配音 + 字幕，含一次拒单与一次改版；片尾是复现命令。</p>
-  <video controls preload="metadata" src="wish2board-demo.mp4"></video>
+  <video controls preload="metadata" src="{VIDEO_SRC}"></video>
   <figcaption style="color:var(--dim);font-size:13px;margin-top:10px">
     若视频未加载，可直接看仓库里的 <a href="{REPO}/blob/main/docs/demo/wish2board-demo.mp4">docs/demo/wish2board-demo.mp4</a>。
   </figcaption>
