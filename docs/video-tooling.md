@@ -119,3 +119,12 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 
 > 排查顺序（下次照这个走）：先 `ffmpeg -i` 看每段 clip 时长 → 再单独跑拼接命令看
 > `video_only.mp4` 的时长 → 最后才怀疑字幕/混音。
+
+## 本地自建 skill：`video-ai-edit`
+
+四条抖音参考片（dsh-drawai 演示、WorkRally 插件、必装 skill、AI 剪视频）看完后，把可复用的做法沉淀成本机 skill：
+
+- 位置：`D:/DeepSeekHarness/dsh-home/skills/video-ai-edit/`
+- 内容：`SKILL.md`（六步流水线 + 踩过坑的参数默认值 + 自检清单）、`scripts/check_env.py`（ffmpeg / PIL / edge-tts / faster-whisper 自检）
+- 参考实现：本仓库 `tools/make_voiced_video.py`、`tools/qc_video.py`
+- 学到并写进 skill 的四条：顶部章节进度条、重点高亮字幕（不是整句同色）、卡点音效只放开场/转折/结论、双版封面（16:9 + 9:16）
