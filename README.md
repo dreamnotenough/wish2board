@@ -65,6 +65,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/review/index.html`](docs/review/index.html) | 评审 | **评审台**：四工程指标、多模型评审、三份换件判定、对照图与审计，一页看完 |
 | [`docs/review/README.md`](docs/review/README.md) | 评审 | PCB 评审两件工具（版本 diff + 规则自检）与三块板的全项结果 |
 | [`docs/reference-notes.md`](docs/reference-notes.md) | 评审 | 参考过的第三方板子、学到什么、读完即删的处置；含「空 epcb2 = 312 B」的对照 |
+| [`docs/acceptance.md`](docs/acceptance.md) | 评审 | 干净克隆验收：自检 49/49、产物校验、内层走线 FAIL 说明与复现命令 |
 | [`docs/validation-report.md`](docs/validation-report.md) | 评审 | 逐案例核对「产物可用」：层数↔Gerber 内层、钻孔、DRC、BOM 料号、铺铜（`python tools/validate_artifacts.py` 可复算） |
 | [`docs/routing-quality.md`](docs/routing-quality.md) | 评审 | 布线质量四条量化指标（段数/过孔/总长/顶层占比）+ 内层平面被走线切碎的真问题 |
 | [`docs/library-check.md`](docs/library-check.md) | 评审 | 每个器件的符号/封装来源：系统库器件、库封装、自画件；含换库件的实测结论 |
