@@ -291,17 +291,17 @@ python tools/make_dashboard.py</pre>
 <section class="slide">
   <h2>边界与下一步</h2>
   <div class="grid3">
-    <div><p class="big">4</p><p class="muted">已验证功能块（USB-C 取电 / 充电 / 555 定时 / LED 驱动）</p></div>
-    <div><p class="big">3</p><p class="muted">可运行案例（生成 / 改版 / 拒单），一条命令复跑</p></div>
-    <div><p class="big">9</p><p class="muted">模型实测通过，覆盖 7 家厂商</p></div>
+    <div><p class="big">5</p><p class="muted">可跑案例：生成 / 改版 / 拒单 / 四层 / 六层，一条命令复跑</p></div>
+    <div><p class="big">11</p><p class="muted">模型实测通过，覆盖 7 家厂商 + 2 个 Agent 宿主</p></div>
+    <div><p class="big">2·4·6</p><p class="muted">三种层数都跑通，内外层铺铜都由脚本落下</p></div>
   </div>
-  <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层与双 DRC 已过，内层平面填充要在客户端重建一次——记 <span class="mono">planes-unfilled</span>，不算已验证。</p>
-  <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做自动布线、不重建铺铜、不做 PD / DCDC、不能从命令行建云工程。</p>
+  <p class="lead" style="margin-top:18px">板子的每一步都留痕：<span class="mono">cases/&lt;id&gt;/out/</span> 里是工程、Gerber、BOM、坐标、DRC 原始输出与体检报告。</p>
+  <p class="lead" style="margin-top:10px">做不了的写在 README「已知限制」：不做 PD / DCDC、不从命令行建云工程、J1 仍为自建 6 pad 充电座（料号 17/18）。</p>
   <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
 </section>
 <div class="bar" id="bar"></div>
 <div class="foot">← / → / 空格翻页　·　A 自动播放</div>
-<div class="hint" id="hint">1 / 11</div>
+<div class="hint" id="hint">1 / 13</div>
 </div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let i=0,timer=null;
@@ -335,7 +335,9 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/^#([0-9]+)$/);if
     '$ python agent/matrix.py --case cases/A',
     '$ ls cases/A/out/manufacture/',
     '$ python agent/selftest.py',
-    '$ git push origin main  # CI: selftest 46/46'
+    '$ git push origin main  # CI: selftest 46/46',
+    '$ ls datasets/ && head -3 datasets/rules.csv',
+    '$ open docs/demo/jianying-project.md  # 可编辑工程怎么重建'
   ];
   var tails=['<b>netcheck</b> OK(52 pins) · <span class="st">0 error</span> · Gerber 14 files',
              '<b>DRC</b> JLCPCB Capability(Two Layers Board) passed',
@@ -347,7 +349,9 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/^#([0-9]+)$/);if
              '<b>matrix</b> 7 厂商 / 9 模型 · <span class="st">9/9 PASS</span>',
              '<b>count</b> 14 Gerber · 1 BOM · 1 report.html',
              '<b>selftest</b> <span class="st">46/46</span>',
-             '<b>ci</b> <span class="st">success</span>']
+             '<b>ci</b> <span class="st">success</span>',
+             '<b>datasets</b> rules 38 · cases 5 · models 11',
+             '<b>剪映</b> 13 段 / 11 转场 / 53 字幕 · 可继续剪']
   document.querySelectorAll('.slide').forEach(function(sec,idx){
     var h2=sec.querySelector('h2');
     if(h2 && !h2.getAttribute('data-n')) h2.setAttribute('data-n','0'+(idx+1)+'_');
@@ -356,7 +360,7 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/^#([0-9]+)$/);if
     var grp=idx<2?0:idx<5?1:idx<8?2:3;
     bar.innerHTML='<span class="brand">'+brand+'</span><span class="cmeta">'+meta[Math.min(grp,4)]+'</span>'
       +'<span class="tabs">'+tabs.map(function(t,k){return '<span class="'+(k===grp?'on':'')+'">'+t+'</span>'}).join('')+'</span>'
-      +'<span class="ccount"><b>'+String(idx).padStart(2,'0')+'.'+(idx*3%10)+'s</b> | <b>'+Math.round((idx+1)/11*100)+'%</b></span>';
+      +'<span class="ccount"><b>'+String(idx).padStart(2,'0')+'.'+(idx*3%10)+'s</b> | <b>'+Math.round((idx+1)/document.querySelectorAll('.slide').length*100)+'%</b></span>';
     var body=document.createElement('div'); body.className='cbody';
     while(sec.firstChild){ body.appendChild(sec.firstChild); }
     var log=document.createElement('div'); log.className='clog';
