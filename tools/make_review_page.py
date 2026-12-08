@@ -49,7 +49,7 @@ def main() -> int:
 
     body = []
     body.append("""<header><div class="brand">DREAMEDA · WISHBOARD</div>
-    <nav><a href="#cases">工程</a><a href="#panel">多模型评审</a><a href="#swap">换件判定</a><a href="#art">图与审计</a></nav></header>""")
+    <nav><a href="#cases">工程</a><a href="#panel">多模型评审</a><a href="#swap">换件判定</a><a href="#ir">语义差分</a><a href="#art">图与审计</a></nav></header>""")
     body.append("<h1>评审台：四个工程、两份评审、三份换件判定</h1>")
     body.append("<p class='sub'>本页只读：数字全部来自 <code>cases/&lt;id&gt;/</code> 下的 JSON 与 PNG，可逐条点开核对。"
                 "判定权在 DRC 与规则层，模型只负责提意见，且意见必须带可解析的证据路径。</p>")
@@ -81,6 +81,34 @@ def main() -> int:
         body.append(f"<tr><td>{esc(x.get('item'))}</td><td>{esc(x.get('severity'))}</td><td><code>{esc(x.get('evidence'))}</code></td>"
                     f"<td class='{cls}'>{mark}</td><td>{esc(x.get('suggestion'))}</td></tr>")
     body.append("</table>")
+
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "agent"))
+    import ir as _ir
+
+    d = _ir.diff_ir(_ir.build_ir("A"), _ir.build_ir("B"))
+    body.append("<h2 id='ir'>二·五、语义差分（A→B 到底改了什么）</h2>")
+    body.append("<p class='mut'>不看像素、不看 raw diff：按位号与网络名对齐后，只有这些变化。</p>")
+    body.append("<table class='t'><tr><th>类型</th><th>对象</th><th>变化</th></tr>")
+    for ref in d["added"]:
+        body.append(f"<tr><td>新增</td><td class='mono'>{esc(ref)}</td><td>—</td></tr>")
+    for ref in d["removed"]:
+        body.append(f"<tr><td>删除</td><td class='mono'>{esc(ref)}</td><td>—</td></tr>")
+    for c in d["changed"]:
+        bits = []
+        if "value" in c:
+            bits.append(f"值 {esc(c['value'][0])} → {esc(c['value'][1])}")
+        if "moved_mil" in c:
+            bits.append(f"挪动 {esc(c['moved_mil'])}")
+        if "pins" in c:
+            bits.append("引脚网络变了")
+        body.append(f"<tr><td>修改</td><td class='mono'>{esc(c['ref'])}</td><td>{'；'.join(bits)}</td></tr>")
+    for net, ch in d["nets"]["changed"].items():
+        body.append(f"<tr><td>网络</td><td class='mono'>{esc(net)}</td>"
+                    f"<td class='mono'>{esc(ch['was'])} → {esc(ch['now'])}</td></tr>")
+    body.append("</table>")
+    body.append(f"<p>板框未变：<b>{'是' if d['same_board_size'] else '否'}</b>"
+                f"（锁项 board_outline / part_placement 的判定依据）。复现：<code>python agent/ir.py --diff A B</code></p>")
 
     body.append("<h2 id='swap'>三、换件判定（引脚级）</h2><div class='grid'>")
     for s in sw:
