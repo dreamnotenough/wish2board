@@ -36,6 +36,7 @@ EDGE_CANDIDATES = [
     r"C:/Program Files/Microsoft/Edge/Application/msedge.exe",
 ]
 
+BGM = Path(os.environ.get("WISHBOARD_BGM", r"C:/Users/ASUS/AppData/Local/Temp/bgm/Cipher2.mp3"))
 HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
 
 # 转场：按顺序循环，0.55s；只用不会让文字抖动的类型（无缩放）
@@ -135,6 +136,29 @@ def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
     return tracks
 
 
+
+def normalize_voice(tracks: dict[str, Path]) -> dict[str, Path]:
+    """把每页配音统一到 -18 LUFS（静态增益），并转成 48k wav。
+
+    TTS 每页的原始电平差得很远（实测 -24 ~ -18 dB），直接混音会出现
+    「这一页很响、下一页很轻」。这里逐页测一次再补固定增益。
+    """
+    ff = ffmpeg()
+    out: dict[str, Path] = {}
+    for pid, mp3 in tracks.items():
+        wav = WORK / "vo" / f"{pid}.wav"
+        meas = run([ff, "-hide_banner", "-i", str(mp3), "-af",
+                    "loudnorm=I=-18:TP=-2:print_format=json", "-f", "null", "-"]).stdout
+        m = re.search(r'"input_i"\s*:\s*"(-?[0-9.]+)"', meas)
+        gain = (-18.0 - float(m.group(1))) if m else 6.0
+        gain = max(-6.0, min(18.0, gain))
+        run([ff, "-y", "-i", str(mp3), "-af",
+             f"volume={gain:.2f}dB,alimiter=limit=0.9", "-ar", "48000", "-ac", "1",
+             "-c:a", "pcm_s16le", str(wav)])
+        out[pid] = wav
+    return out
+
+
 def layout(durs: list[float], gap: float) -> tuple[list[float], list[float], float]:
     """返回每页起点、每页画面长度、总时长。页与页之间重叠 XFADE。"""
     starts, holds = [], []
@@ -159,20 +183,52 @@ def write_wav(path: Path, samples, rate: int = 48000) -> None:
         f.writeframes(data.tobytes())
 
 
-def make_bed(total: float, rate: int = 48000) -> Path:
-    """低频垫底：三音叠加 + 慢速呼吸，音量很低，只在人声空隙里托一层。"""
+def wav_read(path: Path, rate: int):
     import numpy as np
 
-    n = int(total * rate)
-    t = np.arange(n) / rate
-    lfo = 0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t)
-    sig = (0.55 * np.sin(2 * np.pi * 110.0 * t)
-           + 0.32 * np.sin(2 * np.pi * 164.81 * t)
-           + 0.22 * np.sin(2 * np.pi * 220.0 * t))
-    sig = sig * (0.55 + 0.45 * lfo) * 0.05
-    fade = np.minimum(1.0, np.minimum(t / 1.5, (total - t) / 2.0).clip(0))
-    write_wav(WORK / "bed.wav", sig * fade, rate)
-    return WORK / "bed.wav"
+    # 二进制输出必须单独跑，不能走 run()（它会按文本解码）
+    import subprocess
+
+    proc = subprocess.run([ffmpeg(), "-v", "quiet", "-i", str(path), "-f", "f32le",
+                           "-acodec", "pcm_f32le", "-ac", "1", "-ar", str(rate), "-"],
+                          stdout=subprocess.PIPE, check=True)
+    return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+
+
+def make_bgm(total: float, rate: int = 48000) -> Path:
+    """背景音乐：CC BY 的曲子循环铺底，循环点做 2 s 交叉淡化，首尾淡入淡出。
+
+    旧版是三个正弦叠出来的「嗡鸣」，被用户点名要换掉。这里改成真实音乐，
+    并在 loop 处 overlap-add，避免接缝处出现咔哒声。
+    """
+    import numpy as np
+
+    ff = ffmpeg()
+    src = WORK / "bgm_src.wav"
+    if not src.exists():
+        run([ff, "-y", "-i", str(BGM), "-ac", "1", "-ar", str(rate),
+             "-c:a", "pcm_s16le", str(src)])
+    raw = wav_read(src, rate)
+    n = raw.size
+    xf = int(2.0 * rate)
+    # 首尾交叉：把尾巴 fade-out 后叠到开头，得到可无缝循环的一段
+    if n > 2 * xf:
+        head = raw[:xf] * np.linspace(0, 1, xf, dtype=np.float32)
+        loop = raw[: n - xf].copy()
+        loop[:xf] += raw[n - xf:] * np.linspace(1, 0, xf, dtype=np.float32)
+    else:
+        loop = raw
+    reps = int(np.ceil(total / (loop.size / rate))) + 1
+    sig = np.tile(loop, reps)[: int(total * rate)].astype(np.float32)
+    fade_in = int(2.0 * rate)
+    fade_out = int(3.0 * rate)
+    sig[:fade_in] *= np.linspace(0, 1, fade_in, dtype=np.float32)
+    sig[-fade_out:] *= np.linspace(1, 0, fade_out, dtype=np.float32)
+    peak = float(np.max(np.abs(sig))) or 1.0
+    sig = sig / peak * 0.30
+    out = WORK / "bgm.wav"
+    write_wav(out, sig, rate)
+    return out
 
 
 def make_whoosh(total: float, at: list[float], rate: int = 48000) -> Path:
@@ -222,7 +278,11 @@ def make_impact(total: float, at: list[float], rate: int = 48000) -> Path:
 def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
                 durs: list[float], total: float) -> Path:
     ff = ffmpeg()
-    bed = make_bed(total)
+    if BGM.exists():
+        bgm = make_bgm(total)
+    else:
+        print(f"      [warn] 没找到背景音乐 {BGM}，本次只出人声（设 WISHBOARD_BGM 可指定）")
+        bgm = None
     whoosh = make_whoosh(total, [s - 0.12 for s in starts[1:]])
     refusal_at = next((starts[i] for i, pg in enumerate(pages) if "拒单" in pg.get("title", "")), None)
     # 卡点只放三处：开场、拒单页、结论页（用户反馈「特效太少」但不滥用）
@@ -240,20 +300,42 @@ def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
         filters.append(f"[{i}:a]adelay={ms}|{ms},volume=1.0[a{i}]")
         labels.append(f"[a{i}]")
     k = len(pages)
-    inputs += ["-i", str(bed)]
-    filters.append(f"[{k}:a]volume=1.0[bed]")
+    if bgm is not None:
+        inputs += ["-i", str(bgm)]
     inputs += ["-i", str(whoosh)]
-    filters.append(f"[{k + 1}:a]volume=1.0[wh]")
+    filters.append(f"[{k + 1}:a]volume=0.55[wh]")
     inputs += ["-i", str(impact)]
-    filters.append(f"[{k + 2}:a]volume=1.0[im]")
-    mix_in = "".join(labels) + "[bed][wh][im]"
-    filters.append(f"{mix_in}amix=inputs={k + 3}:normalize=0:dropout_transition=0[mixed]")
+    filters.append(f"[{k + 2}:a]volume=0.9[im]")
+    # 人声先过一遍高通 + 轻压缩，去掉 TTS 的干硬感
+    filters.append("".join(labels) + f"amix=inputs={k}:normalize=0,"
+                   "highpass=f=95,acompressor=threshold=0.06:ratio=3:attack=8:release=180,"
+                   "volume=1.25[voice]")
+    # BGM 用 voice 做 sidechain：说话时自动压 6 dB，句间回弹
+    filters.append(f"[voice]asplit=2[vmain][vkey]")
+    if bgm is not None:
+        filters.append(f"[{k}:a]volume=0.20[bgmin]")
+        filters.append("[bgmin][vkey]sidechaincompress=threshold=0.015:ratio=6:attack=20:release=380[bgmd]")
+        filters.append("[bgmd][vmain][wh][im]amix=inputs=4:normalize=0:dropout_transition=0[mixed]")
+    else:
+        filters.append("[vmain][wh][im]amix=inputs=3:normalize=0:dropout_transition=0[mixed]")
     filters.append("[mixed]alimiter=limit=0.95[out]")
     out = WORK / "narration_mix.wav"
     run([ff, "-y", *inputs, "-filter_complex", ";".join(filters),
          "-map", "[out]", "-t", f"{total:.3f}", "-ar", "48000", "-ac", "1",
          "-c:a", "pcm_s16le", str(out)])
-    return out
+    # 整段做一次「静态增益」到 -16 LUFS：不用单遍 loudnorm，
+    # 它是动态压缩，会把句间空档里的 BGM 也抬起来，人声与底噪就分不开了。
+    meas = run([ff, "-hide_banner", "-i", str(out), "-af",
+                "loudnorm=I=-16:TP=-1.5:print_format=json", "-f", "null", "-"]).stdout
+    m = re.search(r'"input_i"\s*:\s*"(-?[0-9.]+)"', meas)
+    gain = -16.0 - float(m.group(1)) if m else 0.0
+    gain = max(-12.0, min(12.0, gain))
+    fixed = WORK / "narration_mix_g.wav"
+    run([ff, "-y", "-i", str(out), "-af",
+         f"volume={gain:.2f}dB,alimiter=limit=0.94", "-ar", "48000", "-ac", "1",
+         "-c:a", "pcm_s16le", str(fixed)])
+    print(f"      响度对齐：{m.group(1) if m else '?'} LUFS → 静态增益 {gain:+.1f} dB")
+    return fixed
 
 
 def split_text(text: str, max_len: int = 22) -> list[str]:
@@ -446,7 +528,7 @@ def main() -> int:
     print(f"[1/6] 渲染 {len(pages)} 页画面（2x 超采样）")
     shots = render_frames(pages)
     print("[2/6] 逐页配音", cfg["voice"], cfg["rate"])
-    tracks = synth(pages, cfg["voice"], cfg["rate"])
+    tracks = normalize_voice(synth(pages, cfg["voice"], cfg["rate"]))
     durs = [duration(tracks[p["id"]]) for p in pages]
     starts, holds, total = layout(durs, gap)
     print(f"      时间轴 {total:.1f}s，转场 {XFADE}s × {len(pages) - 1}，最短页 {min(holds):.1f}s")

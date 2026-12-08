@@ -1,6 +1,6 @@
 {
-  "voice": "zh-CN-YunxiNeural",
-  "rate": "+6%",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+2%",
   "gap_s": 0.45,
   "pages": [
     {
@@ -66,5 +66,13 @@
       "title": "边界",
       "text": "边界也写进文档：不做 PD 电源、不能从命令行建云工程、输入连接器还是自建封装。但能做的都做了——两个、四个、六个层数的板子都跑通，内外层铺铜都由脚本落下，三块板各自零错误。仓库里每个数字都能点开核对，也能一条命令重跑。"
     }
-  ]
+  ],
+  "voice_note": "zh-CN-YunjianNeural：微软 Edge 的男声解说音色，比 Yunxi 更接近真人播报；语速 +2%，避免赶。",
+  "bgm": {
+    "title": "Cipher 2",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 4.0",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher2.mp3",
+    "mix": "-19 dB 垫底，说话时用 sidechain 再压 6 dB，转场处留 1.2 s 空档让 whoosh 透出来"
+  }
 }
