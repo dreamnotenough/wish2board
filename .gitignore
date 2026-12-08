@@ -17,3 +17,7 @@ cases/*/replay/
 
 # Windows 本地快捷方式（只在桌面用，不进仓库）
 *.url
+nohup.out
+*.mp4.tmp
+__pycache__/
+*.pyc
