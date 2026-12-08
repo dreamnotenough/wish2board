@@ -5,7 +5,7 @@
 在线展厅（公网，随时可看）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
 
 参赛专题页（单页、无需登录，直接打开）：
-https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@main/blog/contest/index.html
+https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@7ccd2df/blog/contest/index.html
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
 [![演示视频](https://img.shields.io/badge/演示视频-3:41_配音字幕_1080p_转场版-2C7AC0)](docs/demo/wish2board-demo.mp4)
