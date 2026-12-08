@@ -128,3 +128,14 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 - 内容：`SKILL.md`（六步流水线 + 踩过坑的参数默认值 + 自检清单）、`scripts/check_env.py`（ffmpeg / PIL / edge-tts / faster-whisper 自检）
 - 参考实现：本仓库 `tools/make_voiced_video.py`、`tools/qc_video.py`
 - 学到并写进 skill 的四条：顶部章节进度条、重点高亮字幕（不是整句同色）、卡点音效只放开场/转折/结论、双版封面（16:9 + 9:16）
+
+## 2026-12-08 第三轮：按「AI 剪视频」那套结构升级
+
+| 改动 | 做法 | 位置 |
+|---|---|---|
+| 顶部章节条 | 13 段（页数）横条，当前段琥珀、段内青色进度随时间填充 | `tools/make_voiced_video.py:render_clips` 的 `drawbox` 链 |
+| 字幕高亮 | 改烧 `.ass`，用正则把数字/英文/单位染成琥珀 `#F2B33C`，其余白色；字号 20→62 | `build_ass()` |
+| 卡点音效 | 只放三处：开场 0.05 s、拒单页起点、结论页起点 | `build_audio()` 的 `beat` |
+| 双版封面 | `docs/images/cover-16x9.png`（1920×1014，取自放映页首页并裁掉提示条）、`cover-9x16.png`（1080×1920，PIL 合成） | 同目录 |
+
+重建后：3:44.43 / 1920×1080 / 30 fps / 9.8 MB，QC 五项全过。

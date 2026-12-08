@@ -225,7 +225,12 @@ def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
     bed = make_bed(total)
     whoosh = make_whoosh(total, [s - 0.12 for s in starts[1:]])
     refusal_at = next((starts[i] for i, pg in enumerate(pages) if "拒单" in pg.get("title", "")), None)
-    impact = make_impact(total, [0.05] + ([refusal_at] if refusal_at else []))
+    # 卡点只放三处：开场、拒单页、结论页（用户反馈「特效太少」但不滥用）
+    beat = [0.05]
+    if refusal_at:
+        beat.append(refusal_at)
+    beat.append(round(starts[-1] + 0.3, 2))
+    impact = make_impact(total, beat)
     inputs: list[str] = []
     filters: list[str] = []
     labels: list[str] = []
@@ -299,6 +304,50 @@ def build_srt(pages: list[dict], starts: list[float], durs: list[float]) -> Path
     return srt
 
 
+
+HIGHLIGHT_RE = re.compile(r"([0-9]+(?:\.[0-9]+)?(?:\s?(?:s|ms|Hz|KB|B|MB|mil|mm|元|层|条|针|段|个|套))?|[A-Za-z][A-Za-z0-9\-_.]{1,})")
+
+
+def build_ass(pages: list[dict], starts: list[float], durs: list[float]) -> Path:
+    """生成 .ass：把数字与英文词染成琥珀色，其余保持白色。"""
+    head = (
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n"
+        "WrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: Def,Microsoft YaHei,62,&H00FFFFFF,&H00FFFFFF,&H00201810,&H64000000,"
+        "-1,0,0,0,100,100,0,0,1,2,0,2,80,80,36,1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    rows, n = [], 0
+    for i, page in enumerate(pages):
+        lines = split_text(page["text"])
+        weights = [len(r) for r in lines]
+        total_w = sum(weights) or 1
+        cursor = starts[i] + LEAD + 0.15
+        span = max(0.6, durs[i] - 0.15)
+        for line, w in zip(lines, weights):
+            dur = span * w / total_w
+            hi = HIGHLIGHT_RE.sub(lambda m: r"{\c&H3CB3F2&}" + m.group(1) + r"{\c&HFFFFFF&}", line)
+            rows.append(
+                f"Dialogue: 0,{ass_ts(cursor)},{ass_ts(cursor + dur - 0.05)},Def,,0,0,0,,{hi}"
+            )
+            cursor += dur
+            n += 1
+    out = WORK / "narration.ass"
+    out.write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+    return out
+
+
+def ass_ts(t: float) -> str:
+    h = int(t // 3600)
+    m = int(t % 3600 // 60)
+    s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
     ff = ffmpeg()
     clips = WORK / "clips"
@@ -309,7 +358,18 @@ def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) 
         # 没有余帧就会在第三、四处拼接时提前收尾（曾把 222 s 截成 51.57 s）。
         tail = (XFADE + 0.3) if i < len(pages) - 1 else 0.0
         clip = clips / f"{page['id']}.mp4"
+        n_pages = len(pages)
+        seg = 1920 / n_pages
+        bars = []
+        for k in range(n_pages):
+            color = "0xF2B33C" if k == i else "0x1B2A3E"
+            bars.append(f"drawbox=x={k * seg:.1f}:y=0:w={seg - 5:.1f}:h=5:color={color}@0.95:t=fill")
+        bars.append(
+            f"drawbox=x={i * seg:.1f}:y=0:w='({seg - 5:.1f})*min(t/{hold:.3f},1)':h=5:"
+            f"color=0x4FD1C5@0.95:t=fill"
+        )
         vf = (f"fps=30,scale=1920:1080:flags=lanczos,setsar=1,"
+              + ",".join(bars) + ","
               f"drawbox=x=0:y=ih-6:w='iw*t/{hold}':h=6:color=0x4FD1C5@0.9:t=fill,"
               f"format=yuv420p")
         if tail:
@@ -343,9 +403,7 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
     ff = ffmpeg()
     total = duration(silent)
     sub = srt.as_posix().replace(":", r"\:")
-    style = ("FontName=Microsoft YaHei,FontSize=20,PrimaryColour=&H00FFFFFF,"
-             "OutlineColour=&H80000000,BorderStyle=1,Outline=1,Shadow=0,MarginV=34")
-    vf = (f"subtitles='{sub}':force_style='{style}',"
+    vf = (f"subtitles='{sub}',"
           f"fade=t=in:st=0:d=0.6,fade=t=out:st={max(0.0, total - 0.9):.3f}:d=0.9")
     af = ("highpass=f=85,lowpass=f=11500,"
           "acompressor=threshold=-19dB:ratio=2.6:attack=6:release=160:makeup=2,"
@@ -379,11 +437,12 @@ def main() -> int:
     audio = build_audio(pages, tracks, starts, durs, total)
     print("[4/6] 排字幕")
     srt = build_srt(pages, starts, durs)
+    ass = build_ass(pages, starts, durs)
     print("[5/6] 编码画面并加转场")
     clips = render_clips(pages, shots, holds)
     silent = join_with_transitions(pages, clips, starts)
     print("[6/6] 烧字幕 + 导出")
-    out = mux(silent, audio, srt, Path(args.out))
+    out = mux(silent, audio, ass, Path(args.out))
     print(json.dumps({
         "out": str(out),
         "bytes": out.stat().st_size,
