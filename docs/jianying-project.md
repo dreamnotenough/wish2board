@@ -69,3 +69,18 @@ export failed: search field: the point (1215, 740) belongs to hwnd=266404,
 | 缺点 | 转场是 ffmpeg 实现的近似 | 需要人工点一次导出 |
 
 两份都在，评审想看哪个都行；提交页填的是上传到视频平台的那一条。
+
+## 本轮追加（v4 的动效层）
+
+在已经建好的 `WishBoard 演示 v4` 上又叠了两层真实剪辑动作，全部用 `jianying-tool` 写进草稿，不是渲染后拼接：
+
+| 动作 | 命令 | 结果 |
+| --- | --- | --- |
+| 逐段缓慢推拉（Ken Burns） | `jianying keyframe --property scale --time 0/尾帧 --value 1.0/1.05` | 13 段各两个关键帧，奇偶段方向相反，避免同向单调 |
+| 统一调色滤镜 | `jianying filter --name 清晰 --intensity 35` | 13 段全部挂上「清晰」滤镜（`materials.effects = 13`），保证整体质感一致 |
+| 转场 | `jianying transition`（11 处） | 叠化 / 左移 / 上移 / 闪白 / 右移 / 下移 / 模糊 / 翻页 循环 |
+
+`draft_content.json` 实测：`videos 13 · transitions 11 · texts 53 · audios 1 · effects 13`，13 段均带 `common_keyframes`。
+
+改动前把草稿备份到 `WishBoard 演示 v4-bak`（同目录），若这版动效不合口味，直接删 v4、把备份改名回来即可。
+
