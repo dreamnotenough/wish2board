@@ -488,30 +488,33 @@ def badge_filter(idx: int, total: int) -> str:
     )
 
 def motion_filter(idx: int, hold: float) -> str:
-    """每页一种运镜：0 推近、1 拉远、2 右移、3 左移。用 crop 的时间表达式，不用 zoompan（会抖）。
+    """每页一种运镜：0 推近、1 拉远、2 右移、3 左移（裁剪式，不用 zoompan）。
 
-    2026-12-08：幅度从 5% 提到 13%，不然 1080p 上几乎看不出在动。
+    先 pad 一圈 5% 底色再裁，保证 9% 的推拉不会切到画面边缘的文字。
     """
     h = max(hold, 0.1)
     kind = idx % 4
-    W, H = 2880, 1620
-    if kind == 0:      # 推近：裁框由大到小
-        w = f"{W}-{W - 2496}*min(t/{h:.3f},1)"
-        hh = f"{H}-{H - 1404}*min(t/{h:.3f},1)"
+    PAD_W, PAD_H = 3168, 1782   # 2880x1620 + 144/81 边
+    ZW, ZH = 2880, 1620         # 最大裁框（即不推近）
+    SW, SH = 3024, 1701         # 最小裁框（推近 9%）
+    if kind == 0:      # 推近
+        w = f"{PAD_W}-{PAD_W - SW}*min(t/{h:.3f},1)"
+        hh = f"{PAD_H}-{PAD_H - SH}*min(t/{h:.3f},1)"
         x, y = "(iw-ow)/2", "(ih-oh)/2"
-    elif kind == 1:    # 拉远：裁框由小到大
-        w = f"2496+{W - 2496}*min(t/{h:.3f},1)"
-        hh = f"1404+{H - 1404}*min(t/{h:.3f},1)"
+    elif kind == 1:    # 拉远
+        w = f"{SW}+{PAD_W - SW}*min(t/{h:.3f},1)"
+        hh = f"{SH}+{PAD_H - SH}*min(t/{h:.3f},1)"
         x, y = "(iw-ow)/2", "(ih-oh)/2"
-    elif kind == 2:    # 右移
-        w, hh = "2496", "1404"
-        x = f"(iw-ow)*min(t/{h:.3f},1)"
+    elif kind == 2:    # 右移（60 px 小幅）
+        w, hh = str(ZW), str(ZH)
+        x = f"(iw-ow)/2+30*min(t/{h:.3f},1)-15"
         y = "(ih-oh)/2"
-    else:              # 左移
-        w, hh = "2496", "1404"
-        x = f"(iw-ow)*(1-min(t/{h:.3f},1))"
+    else:              # 左移（60 px 小幅）
+        w, hh = str(ZW), str(ZH)
+        x = f"(iw-ow)/2-30*min(t/{h:.3f},1)+15"
         y = "(ih-oh)/2"
-    return f"scale={W}:{H}:flags=lanczos,crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos"
+    return (f"scale=2880:1620:flags=lanczos,pad={PAD_W}:{PAD_H}:144:81:color=0x0A0F17,"
+            f"crop=w='{w}':h='{hh}':x='{x}':y='{y}',scale=1920:1080:flags=lanczos")
 
 
 def render_clips(pages: list[dict], shots: dict[str, Path], holds: list[float]) -> Path:
