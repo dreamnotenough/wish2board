@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "value": {
+    "innerSegments": 14,
+    "innerLengthMil": 3338,
+    "byLayer": {
+      "15": {
+        "segments": 5,
+        "lengthMil": 904.2786305808638,
+        "nets": {
+          "OUT": 2,
+          "PROG": 3
+        }
+      },
+      "16": {
+        "segments": 9,
+        "lengthMil": 2433.9272845675214,
+        "nets": {
+          "GND": 2,
+          "VBAT": 5,
+          "CC1": 2
+        }
+      }
+    }
+  }
+}

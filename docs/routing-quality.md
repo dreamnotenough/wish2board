@@ -31,3 +31,33 @@ D 有 **14 段、合计 85 mm** 落在 L15(GND)/L16(VBAT)，E 有 **6 段、44 m
 
 - 给 `tools/pcb_finish.sh` 的自动布线加层约束（若 `pcb_autorouting` 支持 layer mask），或布线后自动把内层线段重导到 L1/L2 再重跑 DRC；
 - 若客户端不支持层约束，就在报告里加一条「内层走线 N 段」的告警规则，让评审看得见。
+
+## 已脚本化：`tools/inner_lines.js` + `agent/check_inner_routing.py`
+
+```
+python agent/check_inner_routing.py --json cases/D/out/inner-routing.json
+→ FAIL 内层有 14 段走线、合计 3338 mil（85 mm）：L15:5 段, L16:9 段
+python agent/check_inner_routing.py --json cases/E/out/inner-routing.json
+→ FAIL 内层有 6 段走线、合计 1746 mil（44 mm）：L15:2 段, L16:4 段
+A / K → PASS（无内层）
+```
+
+D 内层承载的网络：L15 = `OUT/PROG`，L16 = `GND/VBAT/CC1`；E 内层只有 `GND/VBAT`。
+
+## 试过事后删，失败并回退
+
+先猜「E 的内层只有 GND/VBAT，属于和平面同网的冗余线，删掉即可」，于是删了 6 段并保存。结果：
+
+```
+drc 54 pads, 124 tracks, 3 vias, 6 pours
+drc score 36/100 (7 error(s), 2 warning(s))
+```
+
+**7 个 error**——那些线其实是路由器为「平面上被焊盘隔开的同网焊盘」做的连接，不是冗余；删了就断网。
+已用 `git stash` 回退到删除前状态，重跑 DRC 恢复 `0 error`。结论：**只能从布线约束层解决，不能事后删线**。
+
+## 真正的修法（待做）
+
+1. 布线前把 L15–L18 设为「不可布线层」（需客户端 stackup 层属性支持，当前 `pcb_Layer` 只读）；
+2. 或布线后用「拆线重布」把内层线段改到 L1/L2：删该网全部线段 → 临时禁用内层 → 只对该网 `autoRouting`；
+3. 若两者都不可行，就把这条作为**已知限制**写进 README，并在审计里保持 FAIL 可见（已经这么做了）。
