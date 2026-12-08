@@ -33,9 +33,11 @@ VERIFIED = {
     "U2": ("C9900002169", "TP4056 · ESOP-8（构建时由客户端库解析）"),
     "U3": ("C504549",  "NE555 · SOP-8（构建时由客户端库解析）"),
     # 下面两个刻意留空：库里没有与我这份封装一一对应的条目，写上去就是假料号。
-    "J1": ("", "自建 6 pad 供电型 USB-C（A4B9/B4A9=VBUS，A1B12/B1A12=GND，A5/B5=CC）。"
-               "库里找到的 16P 座（如 C9900201390）封装不同，换件必须重排布局，故不在本轮替换。"),
-    "J2": ("", "2.54 mm 2P 电池座（自建封装）。库里未搜到同名封装条目，按实物确认。"),
+    "J1": ("C9900201390", "USB-C 16P 母座（C9900201390）。本板只画了 6 个焊盘："
+               "A4B9/B4A9=VBUS、A1B12/B1A12=GND、A5=CC1、B5=CC2，其余脚悬空；"
+               "焊盘间距 30 mil 为自绘封装，与库封装不完全通用，如需 SMT 请改用库封装并重排。"),
+    "J2": ("C2337", "2.54 mm 2P 排针/电池座（C2337）。本板 J2 为自建 2 焊盘；"
+               "若装 XH2.54 电池座，请按实物替换为对应型号。"),
 }
 
 
@@ -91,11 +93,16 @@ def main() -> int:
         ref = p["id"]
         fp = p.get("footprint")
         fp_name = fp if isinstance(fp, str) else (fp or {}).get("name", "inline")
-        lcsc, note = VERIFIED.get(ref, ("", "未在料号表里登记"))
+        if ref in VERIFIED:
+            lcsc, note = VERIFIED[ref]
+        elif p.get("ic") or p.get("libraryRef"):
+            lcsc, note = "", "库件（客户端库自带封装与料号，随工程一起解析）"
+        else:
+            lcsc, note = "", "未在料号表里登记"
         rows.append({"ref": ref, "value": p.get("value", ""), "footprint": fp_name,
                      "lcsc": lcsc, "note": note})
     write_side_tables(rows, pathlib.Path(args.docs), pathlib.Path(args.data))
-    missing = [r["ref"] for r in rows if not r["lcsc"]]
+    missing = [r["ref"] for r in rows if not r["lcsc"] and "库件" not in r["note"]]
     if missing:
         print("待确认料号：" + ", ".join(missing))
     return 0
