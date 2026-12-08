@@ -6,9 +6,9 @@
     "ny": 120,
     "layers": {
       "1:GND": {
-        "freeCells": 19720,
+        "freeCells": 19682,
         "totalCells": 25200,
-        "rects": 198
+        "rects": 195
       },
       "2:GND": {
         "freeCells": 24718,
@@ -16,6 +16,6 @@
         "rects": 13
       }
     },
-    "createdFills": 211
+    "createdFills": 208
   }
 }

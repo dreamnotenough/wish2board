@@ -164,7 +164,7 @@
   {
    "id": "J2",
    "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P 直针",
+   "value": "XH2.54-2P",
    "pins": {
     "1": "VBAT",
     "2": "GND"

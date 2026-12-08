@@ -45,8 +45,10 @@ HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
 # 图不糊的几种；整条片子里每种出现 1–2 次，避免重复感。
 TRANSITIONS = [
     "smoothleft", "circleopen", "fade", "smoothup", "wiperight", "pixelize",
-    "slideup", "radial", "smoothright", "hlslice", "circleclose", "fade",
-    "diagtl", "horzopen", "smoothleft", "vertopen", "wipetl", "fade",
+    "slideup", "radial", "smoothright", "hlslice", "circleclose", "slideleft",
+    "diagtl", "horzopen", "smoothleft", "vertopen", "wipetl", "slideleft",
+    "wipedown", "hbl", "diagbr", "vertclose", "wipeup", "fadeblack",
+    "slideright", "horzclose", "vbl", "wipetr", "fade",
 ]
 XFADE = 0.55
 LEAD = 0.28  # 每页配音相对画面起点延后一点
@@ -414,7 +416,7 @@ def build_ass(pages: list[dict], starts: list[float], durs: list[float]) -> Path
             dur = span * w / total_w
             hi = HIGHLIGHT_RE.sub(lambda m: r"{\c&H3CB3F2&}" + m.group(1) + r"{\c&HFFFFFF&}", line)
             rows.append(
-                f"Dialogue: 0,{ass_ts(cursor)},{ass_ts(cursor + dur - 0.05)},Def,,0,0,0,,{hi}"
+                f"Dialogue: 0,{ass_ts(cursor)},{ass_ts(cursor + dur - 0.05)},Def,,0,0,0,,{{\\fad(140,140)}}{hi}"
             )
             cursor += dur
             n += 1

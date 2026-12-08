@@ -1,6 +1,6 @@
 {
-  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\libA\\out",
-  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\libA\\design.json",
+  "dir": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA4\\out",
+  "design": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA4\\design.json",
   "name": "锂电呼吸灯-布局A",
   "schematic": {
     "parts": 18,
@@ -79,7 +79,7 @@
     {
       "ref": "J2",
       "device": "XH2.54-2PIN-直针",
-      "value": "XH2.54-2P 直针",
+      "value": "XH2.54-2P",
       "footprint": "CONN-TH_XH2.54-2P",
       "lcsc": null
     },
@@ -154,8 +154,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 97582,
-  "generatedAt": "2026-12-08T03:24:41.194Z",
+  "elapsed_ms": 66133,
+  "generatedAt": "2026-12-08T09:38:04.232Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -262,7 +262,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\libA\\out\\sch\\Schematic1\\P1.esch2",
+        "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\finA4\\out\\sch\\Schematic1\\P1.esch2",
         "findings": [
           {
             "code": "L010",
