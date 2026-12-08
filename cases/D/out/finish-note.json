@@ -11,7 +11,7 @@
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 30677,
+ "gerber_bytes": 29840,
  "bom_bytes": 7229,
  "note": "内层 15 GND / 16 VBAT，只建边界未填充；报告仍按 planes-unfilled 记",
  "fills": 256,
@@ -23,5 +23,6 @@
  "fills_outer": 198,
  "fills_inner": 58,
  "route_attempts": 1,
- "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印"
+ "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
+ "cpl_bytes": 8351
 }

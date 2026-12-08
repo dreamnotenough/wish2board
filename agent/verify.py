@@ -153,12 +153,17 @@ def verify(design_path: Path, out_dir: Path, name: str = "wishboard") -> dict:
     man = out_dir / "manufacture"
     man.mkdir(exist_ok=True)
     made = {}
-    for key, fn in (("gerber", f"{name}_gerber.zip"), ("bom", f"{name}_bom.xlsx")):
+    # 嘉立创下单三件套：Gerber + BOM + 坐标文件（CPL）
+    for key, fn in (("gerber", f"{name}_gerber.zip"),
+                    ("bom", f"{name}_bom.xlsx"),
+                    ("cpl", f"{name}_cpl.xlsx")):
         blob = (ev.get(key) or {}).get("b64")
         if blob:
             (man / fn).write_bytes(base64.b64decode(blob))
             made[fn] = (man / fn).stat().st_size
     report["steps"]["export"] = {"code": exp["code"], "sec": exp["sec"], "files": made}
+    if f"{name}_cpl.xlsx" not in made:
+        report["steps"]["export"]["missing"] = "cpl"
 
     # 5) 截图（原理图逐页 + PCB 整板）
     shots = out_dir / "shots"

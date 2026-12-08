@@ -1,0 +1,27 @@
+# 对照官方四层板教程的验收清单
+
+来源：[《【教程】用 AI 调用嘉立创EDA专业版 CLI 设计 PCB》](https://oshwhub.com/article/article_lbarnkya)（2026-12-04）。
+教程给的验收项是官方口径，逐条对照本项目。
+
+| 官方验收项 | 官方要求 | 本项目 | 证据 |
+| --- | --- | --- | --- |
+| DRC | 打开 PCB 跑设计规则检查，0 个错误 | ✅ 2/4/6 层均 0 error / 1 warning（TP4056 的 STDBY、CHRG 开漏脚未接，属设计性 NC） | `cases/*/out/drc-local.json`、`drc-client.json` |
+| 叠层 | L1 信号 / In1 GND / In2 5V / L4 信号 | ✅ 4 层为 L1、L4 信号，In1 GND，In2 VBAT（同一思路：内层两块平面） | `cases/D/design.json` 的 `power_planes` |
+| 外形 | 96.5 × 49.5 mm（3800 × 1950 mil） | ✅ 本项目 54.61 × 31.75 mm（2150 × 1250 mil），与契约 `max_size_mm` 一致 | `cases/A/out/manufacture/*_gerber.zip` 的 `Gerber_BoardOutlineLayer.GKO` |
+| BOM | 每颗料都有立创编号且贴片库有货 | ⚠️ 17/18：J1（USB-C）仍为自建 6 pad 充电座，料号待确认；其余 16 颗已核到 LCSC 编号 | `docs/bom-parts.md`、`datasets/parts.csv` |
+| 导出 | Gerber、BOM、**坐标文件**都要存在且非空 | ✅ 三件套齐全（Gerber 33,147 B / BOM 7,249 B / CPL 8,378 B，案例 A） | `cases/A/out/manufacture/` |
+| 原理图 | 器件与连接可核对 | ✅ netcheck 一致（52 pins / 13 nets / 54 pads），并提供逐页截图 | `cases/A/out/shots/sch/` |
+| 网表 | 人工核对，AI 生成的原理图可能有连接错误 | ✅ 提供 netcheck + 原理图截图 + `cases/A/wish.md` 愿望原文，可逐网核对 | `report.json` 的 `netcheck.summary` |
+| 工程结构 | 文件夹工程（`.eprj3` + `sch/` + `pcb/`） | ✅ 完全一致 | `cases/A/out/锂电呼吸灯-布局A.eprj3` |
+| 路径 | 纯英文短路径，无中文无空格 | ⚠️ 构建时必须如此：带库件的工程在中文路径会 `importChanges returned false`，本项目在 `%TEMP%` 构建后同步回仓库 | `docs/pcb-layout.md` 2.2 |
+
+## 本轮据此补的东西
+
+1. **坐标文件（CPL）**：`agent/tools/export.js` 增加 `getPickAndPlaceFile`，`agent/verify.py` 落 `*_cpl.xlsx` 并在缺失时记 `export.missing = "cpl"`。
+2. 官方教程的「已知限制」与我们的 README「能力边界」一致：CLI 不做 SPICE 仿真、不做电磁/热仿真、3D 光追要手动开。这三条本项目也如实写在 README。
+3. 教程推荐的模型档位（Claude Opus 5.5 / Fable 5.2 / GPT 6.2 sol）与本项目实测矩阵（`docs/models-full-names.md`）互补：我们用的是可用范围内的 9 个 API 模型 + 2 个宿主模型，全部通过同一套契约校验。
+
+## 还没对齐的两项
+
+- **J1 料号**：需要确认实物是「充电专用 6 脚」还是「标准 16P 全功能座」。换 16P 要重排布局，等确认。
+- **坐标文件的行数核对**：CPL 导出成功，但还没逐行比对器件数与旋转角度；下一步用 `audit_board.py` 的位号表做交叉校验。

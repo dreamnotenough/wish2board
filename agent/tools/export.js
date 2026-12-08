@@ -1,8 +1,14 @@
-// 在编辑器里执行：导出 Gerber 与 BOM，返回 base64（由 Python 侧落盘）
-// 传参：__CLI__.args = { gerberName?: string, bomName?: string, bomType?: 'xlsx'|'csv' }
-const args = (typeof __CLI__ !== 'undefined' && __CLI__.args) || {};
+// 在编辑器里执行：导出 Gerber、BOM 与坐标文件（CPL），返回 base64（由 Python 侧落盘）
+// 传参（eda.js run --args）：{ gerberName?, bomName?, bomType?, cplName? }
+// 说明：坐标文件（PickAndPlace）是嘉立创下单的必需项之一，和 Gerber、BOM 一起才算
+// 「可直接下单」。字段名沿用 __args（eda.js 注入的对象），同时兼容旧写法 __CLI__.args。
+const args =
+  (typeof __args !== 'undefined' && __args) ||
+  (typeof __CLI__ !== 'undefined' && __CLI__.args) ||
+  {};
 const gerberName = args.gerberName || 'wishboard_gerber';
 const bomName = args.bomName || 'wishboard_bom';
+const cplName = args.cplName || 'wishboard_cpl';
 const bomType = args.bomType || 'xlsx';
 
 const steps = [];
@@ -33,8 +39,20 @@ if (!bom) throw new Error('BOM 导出失败：返回空');
 const bomB64 = await toBase64(bom);
 steps.push({ step: 'bom', name: bom.name, size: bom.size });
 
+// 坐标文件：嘉立创下单要 CPL（贴片坐标），缺失时不是「可直接下单」的产物
+let cpl = null;
+try {
+  cpl = await eda.pcb_ManufactureData.getPickAndPlaceFile(cplName);
+} catch (e) {
+  steps.push({ step: 'cpl', error: String((e && e.message) || e) });
+}
+if (!cpl) throw new Error('坐标文件（PickAndPlace）导出失败：返回空');
+const cplB64 = await toBase64(cpl);
+steps.push({ step: 'cpl', name: cpl.name, size: cpl.size });
+
 return {
   steps,
   gerber: { name: gerber.name, size: gerber.size, b64: gerberB64 },
-  bom: { name: bom.name, size: bom.size, b64: bomB64 }
+  bom: { name: bom.name, size: bom.size, b64: bomB64 },
+  cpl: { name: cpl.name, size: cpl.size, b64: cplB64 },
 };
