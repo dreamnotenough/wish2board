@@ -61,6 +61,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | --- | --- | --- |
 | [`docs/bom-parts.md`](docs/bom-parts.md) | 评审 / 采购 | **逐个器件的料号（LCSC）**、封装与「待确认」项及原因；同源 CSV 在 `datasets/parts.csv` |
 | [`docs/board-audit.md`](docs/board-audit.md) | 评审 | 板级一致性审计：design 与板上位号双向对齐、丝印是否贴器件、料号覆盖 |
+| [`docs/ir.md`](docs/ir.md) | 评审 | 设计意图 IR 与语义差分：A→B 到底改了什么（器件/网络/锁项） |
 | [`docs/review/index.html`](docs/review/index.html) | 评审 | **评审台**：四工程指标、多模型评审、三份换件判定、对照图与审计，一页看完 |
 | [`docs/review/README.md`](docs/review/README.md) | 评审 | PCB 评审两件工具（版本 diff + 规则自检）与三块板的全项结果 |
 | [`docs/reference-notes.md`](docs/reference-notes.md) | 评审 | 参考过的第三方板子、学到什么、读完即删的处置；含「空 epcb2 = 312 B」的对照 |

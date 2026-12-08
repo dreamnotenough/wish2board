@@ -228,6 +228,21 @@ def test_panel_merge():
     assert merged["contradicted"] == 1 and merged["unsupported"] == 0
 
 
+def test_ir_diff():
+    import ir
+
+    a = ir.build_ir("A")
+    b = ir.build_ir("B")
+    assert a["case"] == "A" and len(a["components"]) >= 17, len(a["components"])
+    d = ir.diff_ir(a, b)
+    assert "TP1" in d["added"], d["added"]                     # 案例 B 只多一个测试点
+    assert not d["removed"], d["removed"]
+    c5 = next(c for c in d["changed"] if c["ref"] == "C5")
+    assert c5["value"] == ["4.7uF", "10uF"], c5                # 电容从 4.7 改 10
+    assert "TP1.1" in d["nets"]["changed"]["OUT"]["now"]        # OUT 网络多了测试点
+    assert d["same_board_size"] is True                         # 板框没动，锁项成立
+
+
 def main() -> int:
     test_contract()
     test_feasible()
@@ -237,6 +252,7 @@ def main() -> int:
     test_layers()
     test_swap()
     test_panel_merge()
+    test_ir_diff()
     report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1
