@@ -1,0 +1,102 @@
+{
+ "ref": "U3",
+ "from": {
+  "name": "NE555",
+  "package": null
+ },
+ "to": {
+  "name": "ICM7555",
+  "lcsc": "C18548",
+  "package": "SOP-8",
+  "pins": {
+   "2": "THRS",
+   "6": "THRS",
+   "7": "DISCH",
+   "5": "CTRL",
+   "3": "OUT",
+   "1": "GND",
+   "4": "VBAT",
+   "8": "VBAT"
+  }
+ },
+ "verdict": "allowed",
+ "checks": [
+  {
+   "rule": "引脚数一致",
+   "pass": true,
+   "detail": "8 → 8"
+  },
+  {
+   "rule": "焊盘名一一对应",
+   "pass": true,
+   "detail": "完全一致"
+  },
+  {
+   "rule": "网络保持",
+   "pass": true,
+   "detail": "0 个网络需要重映射"
+  },
+  {
+   "rule": "目标料号",
+   "pass": true,
+   "detail": "C18548"
+  }
+ ],
+ "blockers": [],
+ "warnings": [],
+ "remap": [],
+ "pins": [
+  {
+   "pad": "1",
+   "net_before": "GND",
+   "net_after": "GND",
+   "changed": false
+  },
+  {
+   "pad": "2",
+   "net_before": "THRS",
+   "net_after": "THRS",
+   "changed": false
+  },
+  {
+   "pad": "3",
+   "net_before": "OUT",
+   "net_after": "OUT",
+   "changed": false
+  },
+  {
+   "pad": "4",
+   "net_before": "VBAT",
+   "net_after": "VBAT",
+   "changed": false
+  },
+  {
+   "pad": "5",
+   "net_before": "CTRL",
+   "net_after": "CTRL",
+   "changed": false
+  },
+  {
+   "pad": "6",
+   "net_before": "THRS",
+   "net_after": "THRS",
+   "changed": false
+  },
+  {
+   "pad": "7",
+   "net_before": "DISCH",
+   "net_after": "DISCH",
+   "changed": false
+  },
+  {
+   "pad": "8",
+   "net_before": "VBAT",
+   "net_after": "VBAT",
+   "changed": false
+  }
+ ],
+ "summary": {
+  "pads": 8,
+  "changed": 0
+ }
+}

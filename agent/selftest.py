@@ -14,6 +14,7 @@ from pathlib import Path
 import compose
 import contract
 import power
+import swap
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -168,6 +169,21 @@ def test_power() -> None:
     check("契约频率与 RC 对不上会拒", not r3["ok"], r3["summary"])
 
 
+def test_swap() -> None:
+    """换件：同封装同引脚可换、焊盘名不一致必须拒、网络变化要报出来。"""
+    design = json.loads((ROOT / "cases" / "A" / "design.json").read_text(encoding="utf-8"))
+    same = swap.plan(design, "U3", {"name": "ICM7555", "lcsc": "C18548", "package": "SOP-8",
+                                    "pins": dict(next(p for p in design["parts"] if p["id"] == "U3")["pins"])})
+    check("同封装同引脚判为可换", same["verdict"] == "allowed" and same["summary"]["changed"] == 0, str(same["blockers"]))
+    diff = swap.plan(design, "U2", {"name": "X", "lcsc": "", "package": "ESOP-8",
+                                    "pins": {"1": "GND", "2": "PROG", "3": "GND", "4": "VBUS",
+                                             "5": "BAT", "6": "NC", "7": "NC", "8": "VBUS"}})
+    check("焊盘名/引脚数对不上会拒", diff["verdict"] == "refused", str(diff["checks"]))
+    remap = swap.plan(design, "U3", {"name": "ICM7555", "lcsc": "C18548", "package": "SOP-8",
+                                     "pins": {**dict(next(p for p in design["parts"] if p["id"] == "U3")["pins"]), "3": "OUT2"}})
+    check("换件导致网络变化会列出来", remap["verdict"] == "allowed" and remap["summary"]["changed"] == 1, str(remap["remap"]))
+
+
 def test_layers() -> None:
     """四层板：判定放行、设计里带层数与内层平面；三层仍是拒单。"""
     four = good_contract(layers=4)
@@ -197,6 +213,7 @@ def main() -> int:
     test_lock()
     test_power()
     test_layers()
+    test_swap()
     report_files_ok()
     print(f"\n{CASES - len(FAILS)}/{CASES} 通过")
     return 0 if not FAILS else 1

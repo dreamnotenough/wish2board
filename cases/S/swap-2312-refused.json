@@ -1,0 +1,111 @@
+{
+ "ref": "U2",
+ "from": {
+  "name": "TP4056",
+  "package": null
+ },
+ "to": {
+  "name": "IP2312",
+  "lcsc": "C3000000",
+  "package": "ESOP-8",
+  "pins": {
+   "1": "GND",
+   "2": "PROG",
+   "3": "GND",
+   "4": "VBUS",
+   "5": "BAT",
+   "6": "NC",
+   "7": "NC",
+   "8": "VBUS"
+  }
+ },
+ "verdict": "refused",
+ "checks": [
+  {
+   "rule": "引脚数一致",
+   "pass": false,
+   "detail": "9 → 8"
+  },
+  {
+   "rule": "焊盘名一一对应",
+   "pass": false,
+   "detail": "源缺 []，目标缺 ['9']"
+  },
+  {
+   "rule": "网络保持",
+   "pass": true,
+   "detail": "0 个网络需要重映射"
+  },
+  {
+   "rule": "目标料号",
+   "pass": true,
+   "detail": "C3000000"
+  }
+ ],
+ "blockers": [
+  "引脚数不同（9 vs 8），不能只是换料",
+  "焊盘名不一致，需要先给人工映射表（本工具不猜）"
+ ],
+ "warnings": [],
+ "remap": [],
+ "pins": [
+  {
+   "pad": "1",
+   "net_before": "GND",
+   "net_after": "GND",
+   "changed": false
+  },
+  {
+   "pad": "2",
+   "net_before": "PROG",
+   "net_after": "PROG",
+   "changed": false
+  },
+  {
+   "pad": "3",
+   "net_before": "GND",
+   "net_after": "GND",
+   "changed": false
+  },
+  {
+   "pad": "4",
+   "net_before": "VBUS",
+   "net_after": "VBUS",
+   "changed": false
+  },
+  {
+   "pad": "5",
+   "net_before": "VBAT",
+   "net_after": "BAT",
+   "changed": true
+  },
+  {
+   "pad": "6",
+   "net_before": "NC",
+   "net_after": "NC",
+   "changed": false
+  },
+  {
+   "pad": "7",
+   "net_before": "NC",
+   "net_after": "NC",
+   "changed": false
+  },
+  {
+   "pad": "8",
+   "net_before": "VBUS",
+   "net_after": "VBUS",
+   "changed": false
+  },
+  {
+   "pad": "9",
+   "net_before": "GND",
+   "net_after": "—",
+   "changed": true
+  }
+ ],
+ "summary": {
+  "pads": 9,
+  "changed": 2
+ }
+}

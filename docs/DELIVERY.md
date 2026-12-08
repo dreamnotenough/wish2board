@@ -40,7 +40,7 @@
 | D | 四层愿望：内层 15 GND / 16 VBAT | `bash tools/pcb_finish.sh cases/D PCB1` |
 | E | 六层愿望：Inner1–4 全启用 | `bash tools/pcb_finish.sh cases/E PCB1` |
 
-离线也能跑：`python agent/selftest.py` → **46/46**。
+离线也能跑：`python agent/selftest.py` → **49/49**。
 
 ## 4. 数据集与展厅
 

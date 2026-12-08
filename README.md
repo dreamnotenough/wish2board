@@ -32,7 +32,7 @@
 不想读整篇的话，按这四步看，每步都能点开核对：
 
 1. **数字** → 下面「三个案例的真实结果」表，每个数字对应 `cases/<id>/report.json` 与 `out/` 里的原始输出。
-2. **能跑吗** → `python agent/selftest.py`（46 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
+2. **能跑吗** → `python agent/selftest.py`（49 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
 3. **模型兼容** → `docs/models.md`（9 模型 / 7 厂商）+ `docs/trae-validation.md`（Trae 宿主内 2 个模型实测）。
 4. **赛规逐条** → `docs/compliance-audit.md`（提交要求 / 兼容性 / 硬规则 → 证据 → 状态）。
 
@@ -204,7 +204,7 @@ agent/
 
 生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126）。没有客户端或没启动时，`pipeline` 会在开跑前探一次 `doctor`，直接返回 `status: no-client` 并写一份对应报告，不会跑到一半抛栈。
 
-这种机器上仍然能跑的是：`python agent/selftest.py`（46 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
+这种机器上仍然能跑的是：`python agent/selftest.py`（49 项判定逻辑）、`python agent/pipeline.py --case cases/C --skip-llm`（拒单判定，不碰客户端）、以及阅读已有的 `cases/*/out/`（工程、Gerber、BOM、截图、DRC 原始输出）。
 
 ## 安装步骤（干净机器照这个走）
 
@@ -230,7 +230,7 @@ export LCEDA_PRO_CLI="$LCEDA_PRO_CLI"
 export EASYEDA_SKILL="$HOME/.claude/skills/easyeda-eprj3"
 
 # 6) 不碰客户端的自检（先确认判定逻辑没问题）
-python agent/selftest.py                      # 期望：46/46 通过
+python agent/selftest.py                      # 期望：49/49 通过
 ```
 
 模型 key 只在跑真实解析时需要：`BAOMIAO_API_KEY`（或 `DSH_CREDENTIALS` 指向 `.credentials.yaml`），也可换任意 OpenAI 兼容端点（`WISHBOARD_BASE_URL`）。仓库里只有 `.env.example`，不含任何密钥。
@@ -295,7 +295,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 | 动作 | 结果 |
 | --- | --- |
-| `python agent/selftest.py` | 46/46 通过（不需要客户端、不联网） |
+| `python agent/selftest.py` | 49/49 通过（不需要客户端、不联网） |
 | `python agent/pipeline.py --case cases/C --skip-llm` | 12.4 s 返回 4 条拒单理由，写 `cases/C/replay/` |
 | `python tools/make_slides.py` | 重新生成 `docs/demo-slides.html`，与仓库里的字节数一致 |
 | `cases/A/out/manufacture/` | Gerber 23,032 B、BOM 7,228 B 都在仓库里，可直接下载 |
@@ -304,7 +304,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 自检与提交
 
-- 判定逻辑回归：`python agent/selftest.py` → **46/46 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条）
+- 判定逻辑回归：`python agent/selftest.py` → **49/49 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条、换件判定 3 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
 - 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，3 分 42 秒，9.8 MB，配音 + 硬字幕；画面为控制台 HUD 风格，页间 xfade 转场、底部实时进度条），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
