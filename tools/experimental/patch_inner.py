@@ -166,7 +166,7 @@ def main() -> int:
             g.block_rect(vv["x"] - vd / 2 - CLEAR, vv["y"] - vd / 2 - CLEAR,
                          vv["x"] + vd / 2 + CLEAR, vv["y"] + vd / 2 + CLEAR, layer, vv["net"])
 
-    js = ["// 自动生成：tools/patch_inner.py —— 删内层段 + 外层补线",
+    js = ["// 自动生成：tools/experimental/patch_inner.py —— 删内层段 + 外层补线",
           "const out = {deleted: 0, lines: 0, vias: 0, failed: []};"]
     for l in inner:
         js.append(f'await eda.pcb_PrimitiveLine.delete({json.dumps(l["id"])}); out.deleted++;')

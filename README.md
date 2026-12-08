@@ -203,12 +203,13 @@ agent/
 ## 已知限制（不吹）
 
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
-2. **不做自动布线**：铜箔来自已通过 DRC 的参考布局，改版时只动受影响部分；需要全新布局时仍要人在客户端布线或用 `eda.pcb_Document.autoRouting`（实测引擎参数不保证本地 6 mil 口径）。
-3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（净空 15 mil、只保留与目标网络相连的连通块）。外层与内层平面都已填：A 184 块、D 外层 198 + 内层 58、E 外层 235 + 内层 146；Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空，可直接验。方法见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
-4. **4/6 层的内层铜由脚本填**：`pcb_PrimitivePour` 只建边界，真正的填充由 `tools/pour_fill.js` 生成 `FILL` 几何（D：L15 116 块 / L16 84 块；E：L15–L18 共 96 块），不依赖客户端的 `rebuildCopperRegion()`（该 API 在 4.1.126 返回 `undefined`，本项目未使用）。3 层仍直接拒单。
-5. **布线间距按 0.10 mm 口径**：客户端布线器按约 3.9 mil 走线，本地 4 mil 校验 0 error；按 5 mil 校验会剩 3–4 处 4.1 mil 近失（U2 上方 GND↔PROG、Q1/U3 附近），已如实写在 `docs/pcb-layout.md`。
-5. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里都查不到，且 CLI 会话是半离线；要传到嘉立创账号，得在客户端里「文件 → 另存为/保存到云端」或网页端导入本地工程。步骤见 `docs/setup.md`。
-5. **原理图 lint 只有 50–52/100**：用的是「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响；换成真实走线可以满分，但生成的图会难读。
+2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。客户端布线器按约 3.9–4.2 mil 走线，本地 4 mil 校验 0 error，按 5 mil 校验会剩 3–4 处近失，已写在 [docs/pcb-layout.md](docs/pcb-layout.md)。
+3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（净空 15 mil、只保留连通块）。外层与内层都已填：A 184 块、D 外层 198 + 内层 58、E 外层 235 + 内层 146；Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
+4. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
+5. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
+6. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
+7. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
+8. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
 
 ## 没有装 EDA 客户端时能跑到哪一步
 

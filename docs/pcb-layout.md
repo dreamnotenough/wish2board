@@ -232,4 +232,4 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 `D003 track crosses the board outline`、`at` 为 `[null,null]`——看起来像走线越界，其实是解析失败。
 
 处理：删除后把文件里 `"LINE"` 且 `||` 之后为空的记录整行去掉，再跑 DRC。脚本里可用
-`tools/patch_inner.py::clean_tombstones()`。
+`tools/experimental/patch_inner.py::clean_tombstones()`。
