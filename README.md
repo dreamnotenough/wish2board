@@ -1,5 +1,7 @@
 # DreamEDA 许愿台（WishBoard）
 
+四个可直接打开的嘉立创 EDA 工程（含打开方式与逐项欠账）：`F:\嘉立创比赛\PCB工程\`
+
 在线展厅（公网，随时可看）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
