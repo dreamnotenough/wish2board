@@ -17,7 +17,7 @@
  "parts": [
   {
    "id": "J1",
-   "name": "USB_C",
+   "name": null,
    "value": "USB-C 16P",
    "pins": {
     "A1B12": "GND",
@@ -37,7 +37,8 @@
     "3": "GND",
     "4": "GND"
    },
-   "ic": "TYPE-C-31-M-12"
+   "ic": "TYPE-C-31-M-12",
+   "lcsc": null
   },
   {
    "id": "C1",
@@ -47,7 +48,9 @@
    "pins": {
     "2": "GND",
     "1": "VBUS"
-   }
+   },
+   "name": null,
+   "lcsc": "C15415"
   },
   {
    "id": "R1",
@@ -57,7 +60,9 @@
    "pins": {
     "1": "CC1",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C269716"
   },
   {
    "id": "R2",
@@ -67,7 +72,9 @@
    "pins": {
     "1": "CC2",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C269716"
   },
   {
    "id": "U2",
@@ -83,7 +90,9 @@
     "5": "VBAT",
     "6": "NC",
     "7": "NC"
-   }
+   },
+   "name": null,
+   "lcsc": null
   },
   {
    "id": "R3",
@@ -93,7 +102,9 @@
    "pins": {
     "1": "PROG",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C269421"
   },
   {
    "id": "C2",
@@ -103,7 +114,9 @@
    "pins": {
     "2": "GND",
     "1": "VBAT"
-   }
+   },
+   "name": null,
+   "lcsc": "C15415"
   },
   {
    "id": "J2",
@@ -113,7 +126,9 @@
     "1": "VBAT",
     "2": "GND"
    },
-   "autoNC": true
+   "autoNC": true,
+   "name": null,
+   "lcsc": null
   },
   {
    "id": "U3",
@@ -128,7 +143,9 @@
     "1": "GND",
     "4": "VBAT",
     "8": "VBAT"
-   }
+   },
+   "name": null,
+   "lcsc": null
   },
   {
    "id": "R5",
@@ -138,7 +155,9 @@
    "pins": {
     "2": "DISCH",
     "1": "VBAT"
-   }
+   },
+   "name": null,
+   "lcsc": "C269699"
   },
   {
    "id": "R6",
@@ -148,7 +167,9 @@
    "pins": {
     "2": "THRS",
     "1": "DISCH"
-   }
+   },
+   "name": null,
+   "lcsc": "C269699"
   },
   {
    "id": "C5",
@@ -158,7 +179,9 @@
    "pins": {
     "1": "THRS",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C9900024825"
   },
   {
    "id": "C4",
@@ -168,7 +191,9 @@
    "pins": {
     "1": "CTRL",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C9900013340"
   },
   {
    "id": "R7",
@@ -178,7 +203,9 @@
    "pins": {
     "1": "OUT",
     "2": "RC"
-   }
+   },
+   "name": null,
+   "lcsc": "C176123"
   },
   {
    "id": "C6",
@@ -188,7 +215,9 @@
    "pins": {
     "1": "RC",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": "C15415"
   },
   {
    "id": "Q1",
@@ -198,7 +227,9 @@
     "1": "RC",
     "3": "LED_K",
     "2": "GND"
-   }
+   },
+   "name": null,
+   "lcsc": null
   },
   {
    "id": "R8",
@@ -208,7 +239,9 @@
    "pins": {
     "2": "LED_A",
     "1": "VBAT"
-   }
+   },
+   "name": null,
+   "lcsc": "C881327"
   },
   {
    "id": "D3",
@@ -222,7 +255,9 @@
    "pins": {
     "1": "LED_A",
     "2": "LED_K"
-   }
+   },
+   "name": null,
+   "lcsc": null
   }
  ],
  "sch": {

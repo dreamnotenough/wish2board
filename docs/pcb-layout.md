@@ -211,3 +211,16 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 - 产物：`cases/K/out/manufacture/wishboard-K_gerber.zip`、`wishboard-K_bom.xlsx`，工程 `锂电呼吸灯-16P.eprj3`。
 
 把 U3 顺时针 90° 重摆后：`drc score 82/100 (0 error(s), 6 warning(s))` —— **16P 这版归零**，6 个 warning 是 6 个 NC 焊盘（U2.6/2.7 与壳孔旁的测试点）与环形焊盘提示，不是间距问题。
+
+### BOM 为什么另做一张
+
+客户端导出的 BOM 按 `(Comment, Footprint)` 合并，实测把 5 个电容并成一行 `CAP C0603`、
+7 个电阻并成一行 `RES R0603`，`Value` 与 `Supplier Part` 都空着——这张表不能下单。
+
+所以加了 `tools/make_bom.py`：**按位号逐行**，输出 位号 / 值 / 封装 / 立创编号，
+缺失会标红并以退出码 1 报警。编号来源优先级：`design.json` 的 `lcsc` >
+`tools/lcsc_map.json`（18 颗器件的兜底表）。
+
+案例 K 的结果：`18 颗 / 缺料号 0 颗`，落盘 `cases/K/out/manufacture/wishboard-K_bom.xlsx`。
+注意：**给 `design.json` 加 `lcsc` 会改变库解析**（J2 的引脚位置从 640 变 645），
+所以只在无源件（C/R）上加，连接器与 IC 走 `lcsc_map.json`，避免重建时几何漂移。
