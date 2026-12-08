@@ -30,3 +30,28 @@ node "$EASYEDA_SKILL/scripts/eda.js" run --dir cases/A/out \
 所以现状是：**换库件的通路已打通（网表能对上），但会牵动整块板的布局，需要一次性重排**。J1 换成标准 16P 座同理，而且引脚从 6 个变成 16 个，原理图要重画。
 
 候选与代价表在 `docs/bom-parts.md` 的「J1 / J2 选型核对」一节。
+
+## J2 换成系统库器件：已落地（本轮结果）
+
+最后换的是**直针版**而不是贴片版：
+
+```json
+{"id": "J2", "ic": "XH2.54-2PIN-直针", "value": "XH2.54-2P 直针",
+ "pins": {"1": "VBAT", "2": "GND"}, "autoNC": true}
+```
+
+- 库里给的是官方符号 + 官方封装（`CONN-TH_XH2.54-2P`），两个固定脚在 `autoNC` 下自动标 NC。
+- 位置保持原坐标 `(1090, 620)`，不需要重排：贴片卧式版（`XH2.54-2PSMD`）比自建封装宽 350 mil，试过 `(1120,780)`、`(1150,1010)`、`(1700,1050)` 三个位置都会压到 U2 或 R5/R6/R7；直针版尺寸与原来相当，一次过。
+- 原理图必须同步改：库符号的引脚在 10 mil 间距上，原来按 50 mil 画的线接不上。改法是 `sch.wires` 里 VBAT 段改成 `[[640,235],[620,235]]`、补一段 GND `[[640,225],[620,225]]`，两个电源旗标移动到 `[620,235]` 与 `[620,225]`。
+- 构建结果（案例 A）：`drc 100/100 · findings 0`、`netcheck match: true（52 pins / 13 nets / 18 parts / 54 pads / unconnected 0）`、BOM 18 行。
+
+### 一个必须记住的坑：中文路径
+
+同一份 design.json：
+
+- 在 `%TEMP%\libA`（纯 ASCII）构建 → 正常；
+- 在 `F:\嘉立创比赛\wish2board\cases\A` 构建 → `client PCB import failed — importChanges returned false (schematic 0/18 part(s) ...)`。
+
+原因是用库件时 `importChanges` 要把工程路径交给客户端进程，中文路径在这一步断了。**所以带库件的板子一律先在 `%TEMP%` 里构建、再同步回仓库**，这也是 `tools/pcb_finish.sh` 现在的推荐用法。
+
+J1（USB-C）仍是自建六焊盘供电型：库里 16P 母座要多接 D+/D-/SBU 且封装大一圈，换它等于重排整块板，留待确认实物接口后再做。

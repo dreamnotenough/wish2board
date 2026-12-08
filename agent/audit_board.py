@@ -111,7 +111,13 @@ def audit_case(case_id: str) -> dict:
             return (v[0] or "").strip()
         return (v or "").strip()
 
-    pending = sorted(pid for pid in parts if not _lcsc(pid))
+    # 用系统库器件的（有 ic / libraryRef）符号与封装由客户端负责，算已覆盖；
+    # 只有「自建封装 + 没填 LCSC」才算待确认。
+    def _from_library(pid: str) -> bool:
+        p = parts[pid]
+        return bool(p.get("ic") or p.get("libraryRef"))
+
+    pending = sorted(pid for pid in parts if not _lcsc(pid) and not _from_library(pid))
     no_lcsc = pending
 
     result.update(
