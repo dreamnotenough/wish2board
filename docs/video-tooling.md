@@ -89,3 +89,21 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 没有照搬的部分：参考片全程是「成功流水账」，本片保留一条**拒单**主线（做不了就说做不了），
 以及「模型只负责听、判定交给规则」的立场——这是评分里更难被替代的点。
 
+
+---
+
+## 附：2026-12 这轮全网再扫一遍（skill / 插件）
+
+目标是把「视频要真剪」这件事尽量自动化。下面这些是这轮新查到、并且和本机条件相关的。**没有一条是照抄的，列在这里是为了说明为什么最后选 jianying-tool。**
+
+| 项目 | 是什么 | 与本机的关系 |
+| --- | --- | --- |
+| [isYangs/jianying-editor-skill](https://github.com/isYangs/jianying-editor-skill) ★577 | 剪映 AI 自动化 Skill：写文案→配音→字幕→选音乐→特效→导出全流程 | 思路一致，但它按 `%LOCALAPPDATA%` 路径找剪映；本机装在 `F:/JianyingPro`，需要改配置 |
+| [GuanYixuan/pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) ★5,118 | 剪映草稿生成/导出库，451 个转场枚举 | 已装（`pyJianYingDraft`），`jianying-tool` 的转场名就来自它 |
+| [EastMG/dsh-jianying-mcp](https://github.com/EastMG/dsh-jianying-mcp) | 剪映 MCP 桥（27 工具），真开剪映、真改工程、真导出 | **要求剪映 11.9.1+**，本机 11.6.0.14552，升级需用户同意，本轮不动 |
+| [Xanthus-Sanslab/jianying-ai-mcp](https://github.com/Xanthus-Sanslab/jianying-ai-mcp) | 剪辑规划与草稿执行分离，`build_draft` 默认 dry-run | 基线是剪映 10.0.5，版本对不上 |
+| [qingpingwang/capcut-agent](https://github.com/qingpingwang/capcut-agent) ★58 | LangGraph + Flask 的对话式剪映助手，草稿同步路径按 macOS 写的 | 架构可借鉴，Windows 路径要改 |
+| [Takumi500/ffmpeg-skill](https://github.com/Takumi500/ffmpeg-skill) / [ffmpeg-skill (npm)](https://www.npmjs.com/package/ffmpeg-skill) | 给 agent 用的 ffmpeg skill：42 个工具 + MCP + 自检报告页 | 我这一版 `make_voiced_video.py` 就是同类思路的轻量实现，暂不引入第二套 |
+| [browser-use/video-use](https://github.com/browser-use/video-use) | 把剪辑拆成 agent 可调用的工程步骤（转写→切分→调色→字幕→自评） | 依赖 ElevenLabs key，本项目不需要 |
+
+结论没变：**剪映 11.6 这条线，`jianying-tool` 是唯一能把「13 段 + 11 个原生转场 + 字幕 + 音轨」写进真实草稿的现成方案**；导出那一步本机自动化不稳，留人工点一次。等哪天剪映升到 11.9.1+，`dsh-jianying-mcp` 可以整条接进 DSH（含导出）。
