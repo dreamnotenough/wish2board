@@ -1,0 +1,13 @@
+{
+ "case": "A",
+ "variant": "sch-v19",
+ "status": "proposal",
+ "layout": "3 功能块按 2×2 摆（输入/充电左中、555 右上、输出右上角）",
+ "evidence": [
+  "netcheck OK 52 pins",
+  "placed-only 100/100",
+  "58 线 / 52 标签 / 0 旗标",
+  "fanout_connector 右侧（壳脚）桩长 30 mil + 干线错开 8 mil，修掉之前横穿 R1 的 GND"
+ ],
+ "not_adopted": "中部仍有大片空白（块高不一致），下一版按 3 行网格把块高对齐"
+}

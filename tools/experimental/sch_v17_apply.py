@@ -117,7 +117,7 @@ def fanout_connector(ref, pins, place):
         for k, (net, ps) in enumerate(sorted(groups.items())):
             ps.sort(key=lambda q: q["y"])
             base = ps[0]["x"]
-            off = 25 + k * 22
+            off = (25 + k * 22) if side == "L" else (18 + k * 8)
             x_trunk = base - off if side == "L" else base + off
             if len(ps) > 1:
                 for p in ps:
@@ -127,7 +127,7 @@ def fanout_connector(ref, pins, place):
             else:
                 mid = ps[0]["y"]
                 wires.append({"net": net, "points": [[ps[0]["x"], mid], [x_trunk, mid]]})
-            x_lab = max(25, x_trunk - 80) if side == "L" else x_trunk + 80
+            x_lab = max(25, x_trunk - 80) if side == "L" else x_trunk + 30
             wires.append({"net": net, "points": [[x_trunk, mid], [x_lab, mid]], "label": True})
     return wires
 
