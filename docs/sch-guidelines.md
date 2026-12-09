@@ -82,3 +82,12 @@
 4. **铺铜**：网格跟板框（`repour_all.sh` 读 design.json）；缝合 200 mil；丝印区（标题/位号条）用 `keepout` 挖空；内层平面单独填。
 5. **DRC**：本地 4 mil 口径 0 error；客户端 `pcb_Drc.check` 也必须 true；两边都报。
 6. **产物**：`.eprj3` + Gerber zip + BOM xlsx + 坐标 + 体检报告 HTML，全部在 `cases/<id>/out/`。
+
+
+## 八、把三团块套到别的板（B/E/K/L/M/N）——本轮失败记录
+
+新工具 `tools/experimental/sch_blocks_apply.py`：≤25 件走三团（in/tim/out 锚点 120,300 / 740,300 / 740,740），>25 件按位号数字分通道（列距 760、行距 520）。
+
+- **B（19 件）**：套用后 `build` 报 `P1: GND contacts PROG at 335,400`；把 U2 组右移 130 后变成 `wire VBUS touches U2.1 at 550,410`。原因是 B 的 J1↔U2 原始间距比 A 小，`regrid` 保相对坐标把两块挤在一起；加 `GAP`/`STAIR=30` 都不解决。B 已回滚到 `HEAD` 版本，交付未变。
+- **E（18 件）**：套用后 `build` 报 `REQUEST_TIMEOUT`（invoke 180 s 超时）——连续多轮 build/route 后 EDA 客户端积压，需重启客户端再试。
+- **结论**：三团块对 A/D 有效（A 38 件以内、D 同拓扑），但 B 这种「引脚间距更密」的板不能只挪团，要连团内行距一起放大；跨板批量套用暂不划算，逐板调更好。
