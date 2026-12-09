@@ -132,3 +132,8 @@ v17 的做法（`tools/experimental/sch_layout_v17.py`）：
 - 原理图：继续 v17 的标签流，按「功能块分区 + 每块 2~3 列」排，线/标签比压到 2:1 附近；
 - 铺铜：缝合网格从 200 mil 收到 120~150 mil，A 板孔数从 43 提到 100+，仍要 0 error；
 - 库：把 `agent/library.py` 里内联的符号/封装抽成 `agent/lib/*.json`（先抽 555、TP4056、USB-C-16P、XH2.54-2P），命名照参考的「型号-封装」。
+
+## 九、缝合的两个坑（实测）
+
+1. **丝印会被缝合孔打穿**：A 板标题 `555 BLINKER` 第一版缝合后压在孔上。修法：`pour_fill.js` 的 `stitch` 增加 `keepout`（矩形数组，mil），`repour_all.sh` 透传 `STITCH_KEEPOUT='[[x0,y0,x1,y1],...]'`。A 板用 `[[380,1050,1120,1240],[0,420,330,760]]` 跳掉 9 个候选孔，标题与左下 `J1 USB-C 5V` 都不再压孔。
+2. **不要在「已清过铜」的板上重跑缝合**：`clear_fills` 之后 `keeps[1]/keeps[2]` 会取不到区域，stitch 进得了分支但一个孔都不放（`vias` 为 null，且不报错）。正确顺序是 `pcb_finish.sh`（重建区域 + 初铺）→ `repour_all.sh`（清铜重铺 + 缝合），A24 就是按这个顺序拿到 82 孔的。
