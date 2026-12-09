@@ -13,6 +13,7 @@ CLI = r"D:/lceda-pro/lceda-pro.exe"
 ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
 STUB = 25
 STAIR = 18
+STAIR_BY_REF = {"U2": 30, "J1": 24}  # 个别器件左侧留白更大，阶梯可放长
 
 
 def build(design_path, out_dir):
@@ -60,7 +61,7 @@ def fanout(place, pins, per_pin=True):
             ps.sort(key=lambda q: q["y"])
             for i, p in enumerate(ps):
                 side = p["side"]
-                step = STUB + i * STAIR
+                step = STUB + i * STAIR_BY_REF.get(p["ref"], STAIR)
                 if side in ("L", "R"):
                     ex = p["x"] - step if side == "L" else p["x"] + step
                     wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
