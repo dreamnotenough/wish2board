@@ -44,3 +44,26 @@ python $TEMP/schC/tidy.py $TEMP/schC/design.json $TEMP/schC/design.json
 node <skill>/scripts/build.js --design $TEMP/schC/design.json --dir $TEMP/schC/out --report $TEMP/schC/build.json
 node <skill>/scripts/eda.js screenshot --dir $TEMP/schC/out --out shot --doc sch
 ```
+
+## 五、v5：写了个布局生成器（已能过构建，但观感太散）
+
+脚本 `tools/sch_layout.py`：用 `build.js --geometry` 拿到每个器件的 `bbox` 与引脚 `at/sheetAt`，
+按「USB → 充电 → 555 → 驱动 → 电池」分 5 列、每列按 420 mil 行距摆放，然后**每个引脚朝符号外侧**拉
+`pin → 直通通道 → 竖直段 → 标签` 四段折线，标签直接带网络名（同名即连）。
+
+构建结果（案例 A，`pcb.mode=placed-only`）：
+
+```
+18 components，124 wire segments，lint 100/100，drc 100/100
+netcheck: OK — schematic ↔ PCB netlists match (52 pins)
+```
+
+但截图看**太空**：两块芯片缩在左上/中上，其余全是「一电阻 + 两个标签」的长条，
+只是把「挤」换成了「散」，不像真实原理图。原因是我给每个引脚都拉标签，没有优先做「同网络引脚直连」。
+
+下一版（v6）要改的三点：
+1. **同网络优先直连**：两个引脚在同一列或相邻列、且间距 ≤ 300 mil，就直接折线连；只有跨列/跨区才用标签；
+2. **按网络分组摆放**：不是按器件类型排，而是按「充电链路」「定时链路」两个信号流排，减少跨区连线；
+3. **电源/地不逐脚拉标签**：同一列共用一条竖直地母线（stub 到母线），减少 50+ 个 GND 标签。
+
+复现：`python tools/sch_layout.py design.json geo.json out_design.json`（`geo.json` 由 `build.js --geometry` 产出）。
