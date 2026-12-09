@@ -70,10 +70,11 @@ def render(page, out_png):
 if __name__ == "__main__":
     pages = load_epru(sys.argv[1])
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+    prefix = sys.argv[3] if len(sys.argv) > 3 else "user-sch"
     n = 0
     for k, v in pages.items():
         if k != "SCH_PAGE":
             continue
         n += 1
-        r = render(v, out / f"user-sch-p{n}.png")
+        r = render(v, out / f"{prefix}-p{n}.png")
         print("page", n, r)
