@@ -100,6 +100,7 @@ function onNetCopper(cx, cy, layer, NET) {
 }
 
 const report = { grid: GRID, nx, ny, layers: {}, createdFills: 0 };
+const keeps = {};
 const created = [];
 
 for (const { layer, net } of targets) {
@@ -171,6 +172,7 @@ for (const { layer, net } of targets) {
     }
   }
 
+  keeps[layer] = keep;
   report.layers[`${layer}:${net}`] = {
     freeCells: keep.flat().filter(Boolean).length,
     totalCells: nx * ny,
@@ -182,6 +184,51 @@ for (const { layer, net } of targets) {
     const poly = eda.pcb_MathPolygon.createPolygon(['R', r.x - 1, r.y + r.h + 1, r.w + 2, r.h + 2, 0, 0]);
     const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
     if (f) created.push(f.getState_PrimitiveId());
+  }
+}
+// 缝合前用「中立网络」重算各层自由格：任何网络（含同名网络）的铜都算障碍
+{
+  const LS = Array.from(new Set([1, 2, ...targets.map(t => t.layer)])).sort((a, b) => a - b);
+  for (const L of LS) {
+    const obs2 = buildObstacles('__VIA__', L);
+    const keep = [];
+    for (let i = 0; i < nx; i++) {
+      const row = [];
+      for (let j = 0; j < ny; j++) {
+        const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+        let b = false;
+        for (const o of obs2.boxes) if (!b && cx >= o.x1 && cx <= o.x2 && cy >= o.y1 && cy <= o.y2) b = true;
+        if (!b) for (const sg of obs2.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) <= sg.r) { b = true; break; }
+        if (!b) for (const c of obs2.circles) if (Math.hypot(cx - c.x, cy - c.y) <= c.r) { b = true; break; }
+        row.push(!b);
+      }
+      keep.push(row);
+    }
+    keeps[L] = keep;
+  }
+}
+
+// 缝合过孔：两层都必须安全（通孔影响 1/2 层）
+if (A.stitch && !DRY && keeps[1] && keeps[2]) {
+  const SP = A.stitch.spacing || 260;
+  const DR = A.stitch.drill || 12;
+  const DIA = A.stitch.diameter || 26;
+  const step = Math.max(1, Math.round(SP / GRID));
+  const net = (targets[0] && targets[0].net) || 'GND';
+  for (let j = 3; j < ny - 3; j += step) {
+    for (let i = 3; i < nx - 3; i += step) {
+      let safe = true;
+      const LS = Object.keys(keeps).map(Number);
+      for (let a = -2; a <= 2 && safe; a++)
+        for (let b = -2; b <= 2 && safe; b++)
+          for (const L of LS) if (!keeps[L][i + a][j + b]) { safe = false; break; }
+      if (!safe) continue;
+      const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+      try {
+        const v = await eda.pcb_PrimitiveVia.create(net, cx, cy, DR, DIA);
+        if (v) report.vias = (report.vias || 0) + 1;
+      } catch (e) {}
+    }
   }
 }
 if (!DRY) await eda.pcb_Document.save();

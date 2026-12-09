@@ -1,18 +1,22 @@
 {
   "ok": true,
   "value": {
-    "pours": [
-      {
-        "layer": 1,
-        "id": "b96bd411ef54e8d4",
-        "filled": false
+    "grid": 10,
+    "nx": 210,
+    "ny": 120,
+    "layers": {
+      "1:GND": {
+        "freeCells": 20015,
+        "totalCells": 25200,
+        "rects": 201
       },
-      {
-        "layer": 2,
-        "id": "9d27a4599627211c",
-        "filled": false
+      "2:GND": {
+        "freeCells": 24805,
+        "totalCells": 25200,
+        "rects": 12
       }
-    ],
-    "saved": true
+    },
+    "createdFills": 213,
+    "vias": 28
   }
 }

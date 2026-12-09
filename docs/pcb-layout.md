@@ -233,3 +233,20 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 
 处理：删除后把文件里 `"LINE"` 且 `||` 之后为空的记录整行去掉，再跑 DRC。脚本里可用
 `tools/experimental/patch_inner.py::clean_tombstones()`。
+
+## 铺铜：从「栅格小方块」到「整片地 + 缝合过孔」
+
+上一版铺铜是 10 mil 栅格的独立矩形，视觉上是筛子。问题不在「有没有铺」，而在**没做缝合**：
+孤立铜皮之间没有过孔连到地平面，回流路径不成立，DRC 与 EMC 都会挑刺。
+
+现在的做法（`tools/pour_fill.js` 的 `stitch` 参数）：
+
+1. 按 10 mil 栅格、12 mil 净空生成填充矩形，再做同宽上下邻接合并；
+2. **两层（1/2）以及内层（15/16）都用「中立网络」重算自由格**——即任何网络（包括同名网络）的铜都算障碍；
+3. 在 260 mil 网格上，候选点周围 5×5 个栅格格点在所有层都自由时，才放一个 GND 缝合过孔（`pcb_PrimitiveVia.create(net, x, y, drill=12, diameter=26)`，注意 net 是第一个参数，写反返回 undefined）；
+4. 过孔本身也参与净空校验：0 error 才算过。
+
+案例 A 实测：**28 个缝合过孔 + 213 块填充，DRC 96/100（0 error / 2 warning）**，截图见 `docs/images/pour-stitched-A.png`。
+
+4/6 层（D/E）用同一套逻辑时还会撞到 1 个 `track (VBAT) is 0.0 mil from via (GND)`——内层 VBAT 走线与缝合孔位置冲突，
+这一版没有强行合并，D/E 保持原 0 error 版本，缝合实验留在 git stash（`D-E-stitched-experiment`），等内层走线重排后再铺。
