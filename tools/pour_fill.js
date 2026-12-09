@@ -157,6 +157,20 @@ for (const { layer, net } of targets) {
     rects.push({ x: x0 + i * GRID, y: y0 + j * GRID, w: w * GRID, h: h * GRID });
   }
 
+  // 二次合并：把上下相邻、x 范围完全一致的两个矩形并成一个，减少碎片
+  let mergedPass = true;
+  while (mergedPass) {
+    mergedPass = false;
+    for (let a = 0; a < rects.length && !mergedPass; a++) {
+      for (let b = a + 1; b < rects.length; b++) {
+        const A1 = rects[a], B1 = rects[b];
+        if (A1.x !== B1.x || A1.w !== B1.w) continue;
+        if (A1.y + A1.h === B1.y) { A1.h += B1.h; rects.splice(b, 1); mergedPass = true; break; }
+        if (B1.y + B1.h === A1.y) { B1.h += A1.h; rects.splice(a, 1); mergedPass = true; break; }
+      }
+    }
+  }
+
   report.layers[`${layer}:${net}`] = {
     freeCells: keep.flat().filter(Boolean).length,
     totalCells: nx * ny,
