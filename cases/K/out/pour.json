@@ -2,21 +2,21 @@
   "ok": true,
   "value": {
     "grid": 10,
-    "nx": 210,
+    "nx": 215,
     "ny": 120,
     "layers": {
       "1:GND": {
-        "freeCells": 20096,
-        "totalCells": 25200,
-        "rects": 212
+        "freeCells": 20111,
+        "totalCells": 25800,
+        "rects": 282
       },
       "2:GND": {
-        "freeCells": 24427,
-        "totalCells": 25200,
-        "rects": 111
+        "freeCells": 25073,
+        "totalCells": 25800,
+        "rects": 80
       }
     },
-    "createdFills": 323,
-    "vias": 28
+    "createdFills": 362,
+    "vias": 44
   }
 }

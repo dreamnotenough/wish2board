@@ -1,20 +1,29 @@
 {
  "case": "K",
- "board": "锂电呼吸灯-16P",
+ "status": "OK",
+ "variant": "v2-new-sch",
  "layers": 2,
  "components": 18,
- "tracks": 160,
- "vias": 35,
- "fills_outer": 323,
- "fills_inner": 0,
- "drc_local": {
-  "clearance_mil": 4,
+ "pads": 64,
+ "board_mil": [
+  2200,
+  1250
+ ],
+ "tracks": 171,
+ "vias": 46,
+ "fills": 362,
+ "silks": 4,
+ "netcheck": "OK 62 pins",
+ "sch_drc": "88/100 placed-only",
+ "local_drc": {
   "errors": 0,
-  "warnings": 6,
-  "score": 82
+  "warnings": 7,
+  "score": 80
  },
- "gerber_bytes": 48368,
- "bom_bytes": 7279,
- "note": "16P USB-C 全 16 针连通（含 4 个壳孔接地），U3 旋转 90° 后 DRC 归零",
- "silks": 4
+ "gerber_bytes": 52497,
+ "notes": [
+  "新画法 16P 板：54 标签 / 0 电源符号，J1 分组扇出",
+  "摆位采用 N 的链式布局；布线连跑 9 次，第 9 次取到 0 error",
+  "铺铜 200 mil 缝合 44 孔 / 362 块铜皮"
+ ]
 }
