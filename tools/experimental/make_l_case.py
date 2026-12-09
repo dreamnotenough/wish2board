@@ -58,21 +58,22 @@ def main():
                   "pins": {"1": "VBUS", "2": "VBAT"}})
     # 自动布局：J1/C0 在左上；每个通道一组 4 列 × 3 行，横向排开
     sch_place, pcb_place = {}, {}
-    sch_place["J1"] = [130, 230, 0]; pcb_place["J1"] = [400, 800, 0]
-    sch_place["C0"] = [130, 120, 0]; pcb_place["C0"] = [400, 300, 0]
-    sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [400, 1300, 0]
+    sch_place["J1"] = [130, 230, 0]; pcb_place["J1"] = [420, 1620, 0]
+    sch_place["C0"] = [130, 120, 0]; pcb_place["C0"] = [420, 1400, 0]
+    sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [420, 1800, 0]
     for i in range(1, a.channels + 1):
         base_x = 700 + (i - 1) * 1000
+        pcb_x = 600 + (i - 1) * 1860
         ids = [f"U{i}", f"R{i}a", f"R{i}b", f"C{i}a", f"C{i}b",
                f"R{i}c", f"C{i}c", f"Q{i}", f"R{i}d", f"D{i}", f"J{i+1}"]
         for k, pid in enumerate(ids):
             col, row = k % 4, k // 4
             sch_place[pid] = [base_x + col * 270, 640 + row * 210, 0]
-            pcb_place[pid] = [base_x + col * 430, 420 + row * 430, 0]
-    width = 640 + a.channels * 1150
+            pcb_place[pid] = [pcb_x + col * 420, 460 + row * 430, 0]
+    width = 600 + a.channels * 1860 + 500
     d = {"name": f"L-{a.channels}ch-555", "sheet": {"schematic": "Schematic1", "name": "P1"},
          "powers": {"VBUS": "up", "VBAT": "up", "GND": "down"},
-         "board": {"width": 6200, "height": 3200, "layers": 2},
+         "board": {"width": width, "height": 2100, "layers": 2},
          "parts": parts,
          "sch": {"place": sch_place, "wires": [], "flags": []},
          "pcb": {"mode": "placed-only", "place": pcb_place},

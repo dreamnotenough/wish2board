@@ -137,3 +137,8 @@ v17 的做法（`tools/experimental/sch_layout_v17.py`）：
 
 1. **丝印会被缝合孔打穿**：A 板标题 `555 BLINKER` 第一版缝合后压在孔上。修法：`pour_fill.js` 的 `stitch` 增加 `keepout`（矩形数组，mil），`repour_all.sh` 透传 `STITCH_KEEPOUT='[[x0,y0,x1,y1],...]'`。A 板用 `[[380,1050,1120,1240],[0,420,330,760]]` 跳掉 9 个候选孔，标题与左下 `J1 USB-C 5V` 都不再压孔。
 2. **不要在「已清过铜」的板上重跑缝合**：`clear_fills` 之后 `keeps[1]/keeps[2]` 会取不到区域，stitch 进得了分支但一个孔都不放（`vias` 为 null，且不报错）。正确顺序是 `pcb_finish.sh`（重建区域 + 初铺）→ `repour_all.sh`（清铜重铺 + 缝合），A24 就是按这个顺序拿到 82 孔的。
+
+## 十、铺铜网格必须跟板框走（大板踩坑）
+
+`tools/pour_fill.js` 的网格默认按 `w:2150,h:1250` 算（`nx=210, ny=120`）。案例 L 板框 6680×2100，第一版只铺到了左上角 2100×1200，右边整片空白。
+修法：`tools/repour_all.sh` 从 `cases/<id>/design.json` 的 `board.width/height` 读板框并注入 `w/h`；L 修完后 `nx,ny=663,205`、`659` 块铜皮、`206` 个缝合孔。

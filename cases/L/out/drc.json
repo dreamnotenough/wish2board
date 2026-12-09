@@ -1,12 +1,12 @@
-error D001: track (TH2) is 2.1 mil from pad U3.5 (CT3) at [2786,456] — min 4
+error D001: track (TH1) is 1.6 mil from pad U1.8 (VBAT) at [509,613] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (TH2) is 1.9 mil from pad U3.6 (TH3) at [2741,574] — min 4
+error D001: pad U2.7 (DI2) is 3.4 mil from via (VBAT) at [2435,569] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (TH2) is 2.4 mil from pad U3.8 (VBAT) at [2603,569] — min 4
+error D001: pad U2.5 (CT2) is 1.8 mil from via (DI2) at [2535,569] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
 warn D006: no copper pour on the board (expected a ground plane)
   fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
 warn D007: 2 pad(s) have no net: J1.A5 J1.B5
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
-drc 97 pads, 278 tracks, 54 vias, 0 pours
+drc 97 pads, 219 tracks, 266 vias, 0 pours
 drc score 58/100 (3 error(s), 2 warning(s))

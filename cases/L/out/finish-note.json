@@ -4,9 +4,13 @@
  "layers": 2,
  "components": 36,
  "pads": 97,
- "tracks": 278,
- "vias": 22,
- "fills": 112,
+ "board_mil": [
+  6680,
+  2100
+ ],
+ "tracks": 219,
+ "vias": 206,
+ "fills": 659,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
@@ -15,12 +19,10 @@
   "score": 58
  },
  "known_issues": [
-  "布线器在 SOIC-8 引脚附近还剩 3 处 D001 近失（2~3 mil）",
-  "J1.A5/B5 标 NC（本板不做 PD），DRC 仍提示 2 个无网络焊盘"
+  "SOIC-8 引脚旁 3 处 D001 近失（2~3 mil），需给 30 mil 通道后重布",
+  "板框偏大（6680×2100），器件集中在左侧带；下一轮按内容收框"
  ],
- "next": [
-  "给 SOIC 留 30 mil 通道后重布",
-  "补丝印与 200 mil 缝合",
-  "按 P21/P23 的模块分区重排"
+ "fixed": [
+  "铺铜网格按板框自适应（之前固定 2150×1250，大板只铺到左上角）"
  ]
 }
