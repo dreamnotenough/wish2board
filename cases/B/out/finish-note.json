@@ -12,5 +12,12 @@
   "warnings": 2,
   "score": 94
  },
- "image_note": "pcb.png 为 260 mil 版示意；200 mil 版以 PCB1.epcb2 + Gerber 为准"
+ "image_note": "pcb.png 为 260 mil 版示意；200 mil 版以 PCB1.epcb2 + Gerber 为准",
+ "variant": "v2-chain",
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 2,
+  "score": 94
+ }
 }
