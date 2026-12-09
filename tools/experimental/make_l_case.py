@@ -63,17 +63,23 @@ def main():
     sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [420, 1800, 0]
     for i in range(1, a.channels + 1):
         base_x = 700 + (i - 1) * 1000
-        pcb_x = 600 + (i - 1) * 1860
+        pcb_x = 640 + (i - 1) * 1860
         ids = [f"U{i}", f"R{i}a", f"R{i}b", f"C{i}a", f"C{i}b",
                f"R{i}c", f"C{i}c", f"Q{i}", f"R{i}d", f"D{i}", f"J{i+1}"]
         for k, pid in enumerate(ids):
             col, row = k % 4, k // 4
             sch_place[pid] = [base_x + col * 270, 640 + row * 210, 0]
             pcb_place[pid] = [pcb_x + col * 420, 460 + row * 430, 0]
-    width = 600 + a.channels * 1860 + 500
+    # 收框：按器件包围盒 + 300 mil 边距，并把所有件平移到左下角对齐
+    xs = [v[0] for v in pcb_place.values()]; ys = [v[1] for v in pcb_place.values()]
+    dx, dy = 300 - min(xs), 300 - min(ys)
+    for k in pcb_place:
+        pcb_place[k][0] += dx; pcb_place[k][1] += dy
+    width = max(xs) - min(xs) + 600
+    height = max(ys) - min(ys) + 600
     d = {"name": f"L-{a.channels}ch-555", "sheet": {"schematic": "Schematic1", "name": "P1"},
          "powers": {"VBUS": "up", "VBAT": "up", "GND": "down"},
-         "board": {"width": width, "height": 2100, "layers": 2},
+         "board": {"width": width, "height": height, "layers": 2},
          "parts": parts,
          "sch": {"place": sch_place, "wires": [], "flags": []},
          "pcb": {"mode": "placed-only", "place": pcb_place},

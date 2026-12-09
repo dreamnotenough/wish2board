@@ -5,24 +5,24 @@
  "components": 36,
  "pads": 97,
  "board_mil": [
-  6680,
-  2100
+  5760,
+  1940
  ],
- "tracks": 219,
- "vias": 206,
- "fills": 659,
+ "tracks": 228,
+ "vias": 245,
+ "fills": 298,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
-  "errors": 3,
+  "errors": 1,
   "warnings": 2,
-  "score": 58
+  "score": 82
  },
  "known_issues": [
-  "SOIC-8 引脚旁 3 处 D001 近失（2~3 mil），需给 30 mil 通道后重布",
-  "板框偏大（6680×2100），器件集中在左侧带；下一轮按内容收框"
+  "U1.8(VBAT) 旁 1 处 D001 近失 1.6 mil（通道 1 起始区域太挤）"
  ],
  "fixed": [
-  "铺铜网格按板框自适应（之前固定 2150×1250，大板只铺到左上角）"
+  "板框按器件包围盒收窄到 5760×1940",
+  "铺铜按板框自适应并缝合 236 孔"
  ]
 }
