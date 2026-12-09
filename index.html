@@ -175,7 +175,7 @@ main{counter-reset:sec}
     <a class="btn" href="#data">数据集与规则</a>
   </div>
   <div class="kpis">
-    <div class="kpi reveal"><b>5</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 四层 / 六层，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
+    <div class="kpi reveal"><b>8</b><span>个可跑板</span><em>2/4/6 层、16 针、3·4 通道，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
   </div>
 </div>
 
@@ -241,7 +241,7 @@ main{counter-reset:sec}
   <div class="card-body">
     <h3>六层愿望 <span class="cid">E</span></h3>
     <p class="sub">同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计</p>
-    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>33.7 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b> / </b><span>DRC 错误 / 警告</span></div><div><b>57.1 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
       <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/E/contract.json" target="_blank" rel="noopener">契约</a>
@@ -267,7 +267,7 @@ main{counter-reset:sec}
   <p class="sec-lead">规则、案例、模型三张表，字段能对上仓库里的原始产物；改代码后重跑 <code>python tools/make_dataset.py</code> 即可复算。</p>
   <div class="ds">
     <a href="datasets/rules.csv" target="_blank" rel="noopener"><b>38</b>条判定规则<span>5 闸门 + 6 契约字段 + 14 DRC + 9 电源核算 · rules.csv</span></a>
-    <a href="datasets/cases.csv" target="_blank" rel="noopener"><b>5</b>个案例结果<span>状态 / 耗时 / DRC / 产物字节 · cases.csv</span></a>
+    <a href="datasets/cases.csv" target="_blank" rel="noopener"><b>9</b>个案例结果<span>状态 / 耗时 / DRC / 产物字节 · cases.csv</span></a>
     <a href="datasets/models.csv" target="_blank" rel="noopener"><b>11</b>条模型记录<span>7 家厂商 + 宿主侧 · models.csv</span></a>
   </div>
   <p class="dim" style="margin-top:14px;font-size:13px">公开多层数据集（PCBKit、PCB-Bench、pcb-layout-vlm…）清单与对比见

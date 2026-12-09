@@ -83,7 +83,7 @@ def write_rules() -> int:
 
 def write_cases() -> int:
     rows = []
-    for cid in ("A", "B", "C", "D", "E"):
+    for cid in ("A", "B", "C", "D", "E", "K", "L", "M", "N"):
         rp = ROOT / "cases" / cid / "report.json"
         ref = ROOT / "cases" / cid / "refusal.json"
         if ref.exists() and not rp.exists():

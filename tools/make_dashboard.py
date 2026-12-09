@@ -84,7 +84,7 @@ def build() -> str:
     passes = sum(1 for m in models if m["verdict"] == "PASS")
 
     kpi = [
-        (str(len(cases)), "个可跑案例", "生成 / 改版 / 拒单 / 四层 / 六层，一条命令复现"),
+        (str(len([c for c in cases if c != "C"])), "个可跑板", "2/4/6 层、16 针、3·4 通道，一条命令复现"),
         (str(len({r['code'] for r in rules})), "条判定规则", "5 闸门 + 6 契约字段 + 14 DRC + 9 电源"),
         (str(len(models)), "个模型实测", f"{len(vendors)} 家厂商，全过 {passes} 条"),
         ("49", "项确定性自检", "不联网、不开客户端也能跑"),
