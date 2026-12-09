@@ -1,54 +1,23 @@
 {
   "ok": true,
   "value": {
-    "pours": [
-      {
-        "layer": 1,
-        "id": "628de99ff354fc22",
-        "filled": false
+    "grid": 10,
+    "nx": 215,
+    "ny": 120,
+    "layers": {
+      "1:GND": {
+        "freeCells": 20563,
+        "totalCells": 25800,
+        "rects": 231
       },
-      {
-        "layer": 2,
-        "id": "bc4a48c90e5ca627",
-        "filled": false
+      "2:GND": {
+        "freeCells": 25550,
+        "totalCells": 25800,
+        "rects": 50
       }
-    ],
-    "saved": true
-  }
-}
-{
-  "ok": true,
-  "value": {
-    "pours": [
-      {
-        "layer": 15,
-        "id": "b350d97cc49935ef",
-        "filled": false
-      },
-      {
-        "layer": 17,
-        "id": "fb1b970ea1a65b86",
-        "filled": false
-      }
-    ],
-    "saved": true
-  }
-}
-{
-  "ok": true,
-  "value": {
-    "pours": [
-      {
-        "layer": 16,
-        "id": "2d0ed0bf0563763d",
-        "filled": false
-      },
-      {
-        "layer": 18,
-        "id": "4fbd50a342ce9483",
-        "filled": false
-      }
-    ],
-    "saved": true
+    },
+    "createdFills": 281,
+    "vias": 44,
+    "skippedVias": 1
   }
 }

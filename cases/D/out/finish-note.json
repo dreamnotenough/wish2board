@@ -1,31 +1,30 @@
 {
+ "case": "D",
+ "status": "OK",
+ "variant": "v2-new-sch",
  "layers": 4,
- "run": "2026-12-08",
- "tool": "tools/pcb_finish.sh",
- "tracks": 139,
- "vias": 34,
- "pours": 6,
- "drc_local": {
-  "clearance_mil": 4,
+ "components": 18,
+ "pads": 52,
+ "board_mil": [
+  2200,
+  1250
+ ],
+ "tracks": 171,
+ "vias": 46,
+ "fills_outer": 281,
+ "fills_inner": 335,
+ "silks": 4,
+ "netcheck": "OK 52 pins",
+ "sch_drc": "100/100 placed-only",
+ "local_drc": {
   "errors": 0,
-  "warnings": 1,
-  "score": 98
+  "warnings": 3,
+  "score": 92
  },
- "gerber_bytes": 29840,
- "bom_bytes": 7229,
- "note": "内层 15 GND / 16 VBAT 已由 tools/pour_fill.js 填出（116 + 84 块），本地 DRC 0 error",
- "fills": 256,
- "fills_layer": {
-  "1": 201,
-  "2": 33
- },
- "fill_note": "外层 GND 与内层电源平面都用 Fill 矩形填充（10 mil 栅格 / 净空 15 mil / 只留连通块）；客户端 DRC 通过",
- "fills_outer": 200,
- "fills_inner": 200,
- "route_attempts": 1,
- "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
- "cpl_bytes": 8351,
- "planes": "filled",
- "planes_note": "内层填充由 tools/pour_fill.js 生成；D L15 116 块 / L16 84 块，E L15-L18 共 96 块",
- "stitch_vias": 24
+ "gerber_bytes": 51380,
+ "notes": [
+  "原理图换成 A 的 v18 每脚标签版（52 标签/0 电源符号）",
+  "PCB 用 N 的链式摆位；布线连跑 12 次，第 12 次取到 0 error",
+  "外层 200 mil 缝合 44 孔 / 281 块铜皮；内层 GND(15)/VBAT(16) 共 335 块"
+ ]
 }
