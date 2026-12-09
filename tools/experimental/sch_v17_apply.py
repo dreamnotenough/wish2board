@@ -132,6 +132,34 @@ def fanout_connector(ref, pins, place):
     return wires
 
 
+
+def spread_clusters(place, factor=1.8):
+    """按 x 方向把器件切成 3 个功能团，团内相对坐标保留、团间空隙放大。"""
+    ids = sorted(place, key=lambda k: place[k][0])
+    if len(ids) < 6:
+        return place
+    gaps = []
+    for a, b in zip(ids, ids[1:]):
+        gaps.append((place[b][0] - place[a][0], a, b))
+    gaps.sort(reverse=True)
+    cuts = {g[1] for g in gaps[:2]}
+    groups, cur = [], []
+    for i in ids:
+        cur.append(i)
+        if i in cuts:
+            groups.append(cur); cur = []
+    if cur:
+        groups.append(cur)
+    out = {}
+    x_cursor = 100
+    for g in groups:
+        xs = min(place[i][0] for i in g)
+        gx = max(place[i][0] for i in g)
+        for i in g:
+            out[i] = [x_cursor + (place[i][0] - xs), place[i][1], place[i][2]]
+        x_cursor += (gx - xs) + int(140 * factor)
+    return out
+
 def main(cases):
     for case in cases:
         dp = ROOT / f"cases/{case}/design.json"
@@ -143,6 +171,9 @@ def main(cases):
             print(f"[{case}] pass1 没取到引脚，跳过")
             continue
         per_pin = os.environ.get("SCH_PER_PIN", "1") != "0"
+        if os.environ.get("SCH_SPREAD"):
+            design["sch"]["place"] = spread_clusters(design["sch"]["place"], float(os.environ["SCH_SPREAD"]))
+            print(f"[{case}] 团块放大 x{os.environ['SCH_SPREAD']}")
         conn = {"J1"}
         rest = [p for p in pins if p["ref"] not in conn]
         wires = fanout(design["sch"]["place"], rest, per_pin=per_pin)
