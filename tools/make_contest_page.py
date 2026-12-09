@@ -15,6 +15,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "blog" / "contest"
 TAG = "#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛"
 REPO = "https://github.com/dreamnotenough/wish2board"
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from video_meta import video_meta
+
+VDUR = video_meta()["duration_text"]
 VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@7bf64ff/docs/demo/wish2board-demo.mp4"
 
 
@@ -110,7 +116,7 @@ def main() -> None:
   合格与否由确定性规则判定，不由模型自称。</p>
   <div class="btns">
     <a class="btn primary" href="{REPO}" target="_blank" rel="noreferrer">GitHub 仓库</a>
-    <a class="btn" href="#video">看 3 分钟演示</a>
+    <a class="btn" href="#video">看 {VDUR}演示</a>
     <a class="btn" href="#cases">三个案例的真实数字</a>
   </div>
   <div class="stats">
@@ -171,7 +177,7 @@ def main() -> None:
 </div></section>
 
 <section id="video"><div class="wrap">
-  <h2><i>05</i>3 分 42 秒演示</h2>
+  <h2><i>05</i>{VDUR}演示</h2>
   <p class="sub">配音 + 字幕，含一次拒单与一次改版；片尾是复现命令。</p>
   <video controls preload="metadata" src="{VIDEO_SRC}"></video>
   <figcaption style="color:var(--dim);font-size:13px;margin-top:10px">

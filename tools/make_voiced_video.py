@@ -54,12 +54,12 @@ TRANSITIONS = [
 
 # 大章节卡：第 1/3/5/7/9/12 页在开头 2.4 s 叠一张滑入的章节条
 CHAPTERS = {
-    0: ("01", "问题"),
-    2: ("02", "输入"),
-    4: ("03", "生成"),
-    6: ("04", "改版"),
-    8: ("05", "多模型"),
-    11: ("06", "怎么看"),
+    1: ("01", "问题"),
+    3: ("02", "输入"),
+    5: ("03", "生成"),
+    7: ("04", "改版"),
+    9: ("05", "多模型"),
+    12: ("06", "怎么看"),
 }
 
 
@@ -150,6 +150,34 @@ def render_frames(pages: list[dict]) -> dict[str, Path]:
     return shots
 
 
+
+# 朗读用替换：画面/字幕保留原样，只改送进 TTS 的文本
+# 规则来自实际听感问题：数字连读、英文缩写、带连字符的型号
+TTS_FIX = [
+    ("Type-C", "泰普 C"),
+    ("USB-C", "USB C"),
+    ("NE555", "N E 五五五"),
+    ("555", "五五五"),
+    ("DRC", "D R C"),
+    ("BOM", "B O M"),
+    ("CPL", "C P L"),
+    ("LCSC", "L C S C"),
+    ("eprj3", "E P R J 三"),
+    ("PCB", "P C B"),
+    ("datasets", "数据集"),
+    ("Gerber", "哥伯"),
+    ("EDA", "E D A"),
+    ("PD", "P D"),
+    ("GitHub", "GitHub"),
+    ("Agent", "Agent"),
+]
+
+
+def tts_text(text: str) -> str:
+    for a, b in TTS_FIX:
+        text = text.replace(a, b)
+    return text
+
 def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
     import asyncio
 
@@ -161,9 +189,11 @@ def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
     tracks: dict[str, Path] = {}
 
     async def one(page: dict) -> None:
-        mp3 = vo / f"{page['id']}.mp3"
+        import hashlib
+        tag = hashlib.md5(tts_text(page["text"]).encode("utf-8")).hexdigest()[:8]
+        mp3 = vo / f"{page['id']}-{tag}.mp3"
         if not (mp3.exists() and mp3.stat().st_mtime >= st and mp3.stat().st_size > 1000):
-            await edge_tts.Communicate(page["text"], voice, rate=rate).save(str(mp3))
+            await edge_tts.Communicate(tts_text(page["text"]), voice, rate=rate).save(str(mp3))
         tracks[page["id"]] = mp3
 
     async def all_pages() -> None:

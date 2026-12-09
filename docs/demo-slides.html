@@ -42,69 +42,27 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
   tr:nth-child(even) td{background:#F4F7FB!important}
   .foot,.hint,.bar{display:none!important}
 }
-</style>
-<style id="chrome-css">
-:root{--bg:#05080E;--card:#0B1420;--bar:#0E1A2B;--line:#1B2A3E;--ink:#E6EDF7;
---dim:#8698AF;--amber:#F2B33C;--teal:#4FD1C5;--green:#5FD08A;--red:#F06A6A}
-html,body{background:var(--bg)}
-.deck{padding:14px 0 104px;align-items:flex-start;justify-content:center}
-.slide{position:relative;width:min(1240px,94vw);padding:0;background:var(--card);
-  border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.chrome{display:flex;flex-direction:column;height:100%}
-.slide{height:580px}
-.cbody{flex:1;overflow:hidden}
-.cbar{display:flex;align-items:center;gap:16px;padding:11px 16px;background:var(--bar);
-  border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;
-  font-family:Consolas,"JetBrains Mono","Courier New",monospace;font-size:12.5px;letter-spacing:.3px}
-.brand{color:#DFE9F6;font-weight:700;letter-spacing:1.5px}
-.brand i{color:var(--amber);font-style:normal}
-.cmeta{color:var(--dim)}
-.tabs{display:flex;gap:6px;margin-left:auto}
-.tabs span{padding:2px 9px;border:1px solid var(--line);border-radius:5px;color:var(--dim)}
-.tabs span.on{background:#173252;border-color:#2C5C8A;color:#CFE6FF}
-.ccount{margin-left:12px;color:var(--amber);font-variant-numeric:tabular-nums}
-.ccount b{font-weight:600}
-.cbody{padding:26px 34px 20px}
-.clog{display:flex;gap:8px;align-items:baseline;padding:9px 16px;background:#070E18;
-  border-top:1px solid var(--line);border-radius:0 0 9px 9px;
-  font-family:Consolas,"JetBrains Mono","Courier New",monospace;font-size:12.5px;color:#8FA6C0;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clog b{color:var(--teal);font-weight:500}
-.clog .st{color:var(--green)}
-.clog .wn{color:var(--amber)}
-h1{font-size:44px;letter-spacing:.5px;margin:4px 0 8px}
-h2{font-size:25px;margin:0 0 16px;color:#fff;letter-spacing:.3px}
-h2:before{content:attr(data-n) " ";color:var(--amber);font-family:Consolas,monospace;font-size:19px}
-.kicker{color:var(--teal);letter-spacing:2.4px;font-size:11.5px}
-p.lead{color:#C6D3E4}
-.muted,.dim{color:var(--dim)}
-th{background:#10203A;color:#A9C4E0;font-family:Consolas,monospace;font-size:12px;letter-spacing:.4px}
-td{border-bottom:1px solid #17273C}
-tr:nth-child(even) td{background:#0D1926}
-pre{background:#070E18;border:1px solid var(--line);color:#CFE2F5}
-.mono,code{font-family:Consolas,"JetBrains Mono",monospace}
-.ok{color:var(--green)}.bad{color:var(--red)}
-.tag{background:#122A44;color:#8FC4F0;border:1px solid #1E3B5C}
-.grid3>div{background:#0D1926;border:1px solid var(--line)}
-.big{color:var(--amber);font-family:Consolas,monospace}
-img{border-color:#1E3049}
-.bar{background:linear-gradient(90deg,#2C7AC0,#4FD1C5);height:2px}
-.hint,.foot{color:#3F5064}
-@media print{.cbar,.clog{display:none}}
-</style>
-</head>
+</style></head>
 <body><div class="deck">
 <section class="slide on">
+  <div class="kicker">嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
+  <h1 style="font-size:46px;margin-top:14px">把一句愿望，<span style="color:#F2B33C">变成能打样的工程</span></h1>
+  <p class="lead">DreamEDA 许愿台　·　4 分 22 秒全流程实录：愿望 → 契约 → .eprj3 → 双道 DRC → Gerber / BOM</p>
+  <div class="grid3" style="margin-top:26px">
+    <div><p class="big">5</p><p class="muted">可跑案例：生成 / 改版 / 拒单 / 四层 / 十六针</p></div>
+    <div><p class="big">11</p><p class="muted">模型实测，覆盖 7 家厂商</p></div>
+    <div><p class="big">49</p><p class="muted">项确定性自检，不联网也能跑</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px">画面里的每个数字，都能在仓库里点开核对。</p>
+</section>
+
+
+<section class="slide">
   <div class="kicker">嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
   <h1>DreamEDA 许愿台</h1>
   <p class="lead">把一句愿望变成能打样的工程：愿望 → 契约 → .eprj3 → 双道 DRC → Gerber / BOM</p>
   <p class="muted">演示里的每个数字都来自本机真实运行，仓库里能找到对应的 report.json 与原始输出。</p>
   <p><span class="tag">generate</span><span class="tag">check</span><span class="tag">revise</span><span class="tag">refuse</span></p>
-  <div class="grid3" style="margin-top:34px">
-    <div><p class="big" style="font-size:34px">52</p><p class="muted" style="margin:2px 0 0">引脚 · netcheck 一致</p></div>
-    <div><p class="big" style="font-size:34px">4</p><p class="muted" style="margin:2px 0 0">道闸门 · 全过才出图</p></div>
-    <div><p class="big" style="font-size:34px">9</p><p class="muted" style="margin:2px 0 0">模型 · 7 家厂商实测</p></div>
-  </div>
 </section>
 
 <section class="slide">
@@ -125,24 +83,6 @@ img{border-color:#1E3049}
 
 要求：5V 输入、呼吸节奏大概 1 秒一次、板子别太大、成本控制在 15 元以内。</pre>
   <p class="muted">案例 A 的 wish.md 原文，未经改写。</p>
-  <div class="two" style="margin-top:16px">
-    <div>
-      <table>
-        <tr><th style="width:36%">契约字段</th><th>这段愿望里的取值</th></tr>
-        <tr><td><code>blocks</code></td><td class="mono">usb-c-sink · li-charger · timer-555 · led-driver</td></tr>
-        <tr><td><code>rails</code></td><td class="mono">VIN 5V · VBAT 4.2V · 3.3V</td></tr>
-        <tr><td><code>frequency_hz</code></td><td class="mono">1.0</td></tr>
-        <tr><td><code>max_size_mm</code></td><td class="mono">[60, 40]</td></tr>
-        <tr><td><code>budget_cny</code></td><td class="mono">15</td></tr>
-        <tr><td><code>layers</code></td><td class="mono">2</td></tr>
-      </table>
-    </div>
-    <div>
-      <p><b>模型只做一件事：把这句话翻译成左边这六个字段。</b></p>
-      <p class="muted">字段有限、取值有范围；解析不出来就追问，字段冲突就澄清——这一步不允许它「自由发挥」。</p>
-      <p class="muted">原文落在 <code>cases/A/wish.md</code>，解析结果落在 <code>contract.json</code>，两者都在仓库里。</p>
-    </div>
-  </div>
 </section>
 
 <section class="slide">
@@ -248,13 +188,14 @@ img{border-color:#1E3049}
   <table>
     <tr><th style="width:32%">位置</th><th>里面是什么</th></tr>
     <tr><td><code>agent/</code></td><td>契约校验 · 愿望解析 · 功能块库 · 组合与拒单 · 双 DRC · 导出 · 模型矩阵 · 自检 46 项</td></tr>
-    <tr><td><code>cases/A B C D</code></td><td>wish.md → contract.json → design.json → report.json → out/（.eprj3 + Gerber + BOM + 截图 + 体检报告）</td></tr>
+    <tr><td><code>cases/A B C</code></td><td>wish.md → contract.json → design.json → report.json → out/（.eprj3 + Gerber + BOM + 截图 + 体检报告）</td></tr>
     <tr><td><code>examples/01-blink555</code></td><td>官方练习提示词的真实执行记录，只当工具链证据，不是作品</td></tr>
     <tr><td><code>docs/</code></td><td>设计依据 · 模型矩阵 · 提交清单 · 视频脚本 · 本放映页</td></tr>
     <tr><td><code>.github/workflows</code></td><td>CI：自检 46 项 + 案例 C 离线拒单，每次 push 都跑</td></tr>
   </table>
   <p class="muted" style="margin-top:14px">复现：<code>python agent/selftest.py</code> → 46/46；<code>python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"</code> → 12.4 秒拒单。</p>
 </section>
+
 
 <section class="slide">
   <h2>证据：数据与展厅，不靠口头</h2>
@@ -286,23 +227,33 @@ python tools/make_dashboard.py</pre>
     <tr><td><b>代码</b></td><td><code>python agent/selftest.py</code>（46/46）<br><code>python agent/pipeline.py --case cases/C --skip-llm</code></td><td>12 秒一次拒单，不联网</td></tr>
   </table>
   <p class="muted" style="margin-top:14px">仓库：<code>github.com/dreamnotenough/wish2board</code>　·　话题：<code>#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</code></p>
+</section><section class="slide">
+  <h2>边界与下一步</h2>
+  <div class="grid3">
+    <div><p class="big">5</p><p class="muted">已验证功能块（USB-C 取电 / 充电 / 555 定时 / LED 驱动 / 测试点）</p></div>
+    <div><p class="big">6</p><p class="muted">可运行案例（生成 / 改版 / 拒单 / 四层 / 六层 / 十六针），一条命令复跑</p></div>
+    <div><p class="big">9</p><p class="muted">模型实测通过，覆盖 7 家厂商</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层、双 DRC、内层铜都过了——L15 与 L16 由脚本填出，不再依赖客户端重建。</p>
+  <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做 PD / DCDC、不能从命令行建云工程、4/6 层内层还有十几段线没清到 0。</p>
+  <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
 </section>
 
 <section class="slide">
-  <h2>边界与下一步</h2>
-  <div class="grid3">
-    <div><p class="big">5</p><p class="muted">可跑案例：生成 / 改版 / 拒单 / 四层 / 六层，一条命令复跑</p></div>
-    <div><p class="big">11</p><p class="muted">模型实测通过，覆盖 7 家厂商 + 2 个 Agent 宿主</p></div>
-    <div><p class="big">2·4·6</p><p class="muted">三种层数都跑通，内外层铺铜都由脚本落下</p></div>
-  </div>
-  <p class="lead" style="margin-top:18px">板子的每一步都留痕：<span class="mono">cases/&lt;id&gt;/out/</span> 里是工程、Gerber、BOM、坐标、DRC 原始输出与体检报告。</p>
-  <p class="lead" style="margin-top:10px">做不了的写在 README「已知限制」：不做 PD / DCDC、不从命令行建云工程、J1 是自绘 6 焊盘充电座（料号已填 C9900201390，封装与库件不同）。</p>
-  <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
-  <p class="mono muted" style="margin-top:6px">在线展厅：37ogpuyyp8kixvzb7ga.traesite.cn　·　46 项自检 · 5 个案例 · 2/4/6 层</p>
+  <h2 style="font-size:34px;margin-top:10px">谢谢观看</h2>
+  <p class="lead">仓库、在线展厅、复现命令都在下面，照着点就能把整条链路跑一遍。</p>
+  <table style="margin-top:14px">
+    <tr><th style="width:24%">入口</th><th>地址 / 命令</th></tr>
+    <tr><td>GitHub 仓库</td><td class="mono">github.com/dreamnotenough/wish2board</td></tr>
+    <tr><td>在线展厅</td><td class="mono">37ogpuyyp8kixvzb7ga.traesite.cn/contest/</td></tr>
+    <tr><td>一条命令复跑</td><td class="mono">python agent/selftest.py → 49/49</td></tr>
+  </table>
+  <p class="mono muted" style="margin-top:16px">#嘉立创EDA AI生态热身赛　#嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
 </section>
+
 <div class="bar" id="bar"></div>
 <div class="foot">← / → / 空格翻页　·　A 自动播放</div>
-<div class="hint" id="hint">1 / 13</div>
+<div class="hint" id="hint">1 / 15</div>
 </div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let i=0,timer=null;
@@ -318,57 +269,4 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].incl
 addEventListener('click',()=>show(i+1));
 const m=location.hash.match(/^#([0-9]+)$/);show(m?Number(m[1])-1:0);
 addEventListener('hashchange',()=>{const h=location.hash.match(/^#([0-9]+)$/);if(h)show(Number(h[1])-1);});
-</script>
-<script>
-(function(){
-  var brand='DREAMEDA<i>·</i>WISHBOARD';
-  var tabs=['1 契约','2 生成','3 体检','4 交付','5 边界'];
-  var meta=['CLI 4.1.126 | 555 呼吸灯 · 2 层','CLI 4.1.126 | 555 呼吸灯 · 2 层',
-            'CLI 4.1.126 | 52 pins · netcheck OK','CLI 4.1.126 | 四道闸门','CLI 4.1.126 | 3 案例 · 46 自检'];
-  var logs=[
-    '$ python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"',
-    '$ lceda-pro open --path out/board.eprj3 --headless true',
-    '$ echo "做一块锂电池供电、Type-C 充电的 555 呼吸灯板" > cases/A/wish.md',
-    '$ jq .materials.contract cases/A/report.json',
-    '$ lceda-pro invoke --session <id> --code-file tools/export.js',
-    '$ python agent/verify.py --design cases/A/design.json --out cases/A',
-    '$ python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"',
-    '$ python agent/matrix.py --case cases/A',
-    '$ ls cases/A/out/manufacture/',
-    '$ python agent/selftest.py',
-    '$ git push origin main  # CI: selftest 46/46',
-    '$ ls datasets/ && head -3 datasets/rules.csv',
-    '$ open docs/demo/jianying-project.md  # 可编辑工程怎么重建'
-  ];
-  var tails=['<b>netcheck</b> OK(52 pins) · <span class="st">0 error</span> · Gerber 14 files',
-             '<b>DRC</b> JLCPCB Capability(Two Layers Board) passed',
-             '<b>parse</b> 3.54 s · 1582 tokens · <span class="st">schema ok</span>',
-             '<b>契约</b> usb-c-sink li-charger timer-555 led-driver',
-             '<b>export</b> gerber.zip 23,032 B · bom.xlsx 7,228 B',
-             '<b>verify</b> <span class="st">4/4 gates</span> · power 9/9 in spec',
-             '<b>diff</b> C5 4.7uF→10uF · TP1 新增 · lock <span class="st">0 违规</span>',
-             '<b>matrix</b> 7 厂商 / 9 模型 · <span class="st">9/9 PASS</span>',
-             '<b>count</b> 14 Gerber · 1 BOM · 1 report.html',
-             '<b>selftest</b> <span class="st">46/46</span>',
-             '<b>ci</b> <span class="st">success</span>',
-             '<b>datasets</b> rules 38 · cases 5 · models 11',
-             '<b>剪映</b> 13 段 / 11 转场 / 53 字幕 · 可继续剪']
-  document.querySelectorAll('.slide').forEach(function(sec,idx){
-    var h2=sec.querySelector('h2');
-    if(h2 && !h2.getAttribute('data-n')) h2.setAttribute('data-n','0'+(idx+1)+'_');
-    var wrap=document.createElement('div'); wrap.className='chrome';
-    var bar=document.createElement('div'); bar.className='cbar';
-    var grp=idx<2?0:idx<5?1:idx<8?2:3;
-    bar.innerHTML='<span class="brand">'+brand+'</span><span class="cmeta">'+meta[Math.min(grp,4)]+'</span>'
-      +'<span class="tabs">'+tabs.map(function(t,k){return '<span class="'+(k===grp?'on':'')+'">'+t+'</span>'}).join('')+'</span>'
-      +'<span class="ccount"><b>'+String(idx).padStart(2,'0')+'.'+(idx*3%10)+'s</b> | <b>'+Math.round((idx+1)/document.querySelectorAll('.slide').length*100)+'%</b></span>';
-    var body=document.createElement('div'); body.className='cbody';
-    while(sec.firstChild){ body.appendChild(sec.firstChild); }
-    var log=document.createElement('div'); log.className='clog';
-    log.innerHTML='<span>'+logs[idx]+'</span><span style="margin-left:auto">'+tails[idx]+'</span>';
-    wrap.appendChild(bar); wrap.appendChild(body); wrap.appendChild(log);
-    sec.appendChild(wrap);
-  });
-})();
-</script>
-</body></html>
+</script></body></html>

@@ -13,6 +13,10 @@ import html
 import json
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from video_meta import video_meta
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "demo-slides.html"
 
@@ -86,6 +90,71 @@ pre{background:#0B1522;border:1px solid #22324A;border-radius:8px;padding:14px 1
 }
 """
 
+
+
+INTRO_HTML = """
+<section class="slide on">
+  <div class="kicker">嘉立创 EDA AI 生态热身赛 · AI Agent 赛道</div>
+  <h1 style="font-size:46px;margin-top:14px">把一句愿望，<span style="color:#F2B33C">变成能打样的工程</span></h1>
+  <p class="lead">DreamEDA 许愿台　·　__VDUR__全流程实录：愿望 → 契约 → .eprj3 → 双道 DRC → Gerber / BOM</p>
+  <div class="grid3" style="margin-top:26px">
+    <div><p class="big">5</p><p class="muted">可跑案例：生成 / 改版 / 拒单 / 四层 / 十六针</p></div>
+    <div><p class="big">11</p><p class="muted">模型实测，覆盖 7 家厂商</p></div>
+    <div><p class="big">49</p><p class="muted">项确定性自检，不联网也能跑</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px">画面里的每个数字，都能在仓库里点开核对。</p>
+</section>
+
+"""
+
+OUTRO_HTML = """
+<section class="slide">
+  <h2 style="font-size:34px;margin-top:10px">谢谢观看</h2>
+  <p class="lead">仓库、在线展厅、复现命令都在下面，照着点就能把整条链路跑一遍。</p>
+  <table style="margin-top:14px">
+    <tr><th style="width:24%">入口</th><th>地址 / 命令</th></tr>
+    <tr><td>GitHub 仓库</td><td class="mono">github.com/dreamnotenough/wish2board</td></tr>
+    <tr><td>在线展厅</td><td class="mono">37ogpuyyp8kixvzb7ga.traesite.cn/contest/</td></tr>
+    <tr><td>一条命令复跑</td><td class="mono">python agent/selftest.py → 49/49</td></tr>
+  </table>
+  <p class="mono muted" style="margin-top:16px">#嘉立创EDA AI生态热身赛　#嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
+</section>
+
+"""
+
+
+EXTRA_HTML = r"""
+<section class="slide">
+  <h2>证据：数据与展厅，不靠口头</h2>
+  <p class="lead">规则、案例、模型三张表都能重算；展厅里的每个数字都由 report.json 生成。</p>
+  <div class="two">
+    <div>
+      <table><tr><th style="width:44%">产物</th><th>内容</th></tr>
+        <tr><td><code>datasets/rules.csv</code></td><td>38 条判定：5 闸门 + 6 契约字段 + 14 DRC + 9 电源 + 4 拒单</td></tr>
+        <tr><td><code>datasets/cases.csv</code></td><td>4 个案例：状态 / 耗时 / 引脚 / DRC 错警 / Gerber 与 BOM 字节</td></tr>
+        <tr><td><code>datasets/models.csv</code></td><td>11 条模型记录，7 家厂商</td></tr>
+      </table>
+    </div>
+    <div>
+      <p><b>两条命令重算：</b></p>
+      <pre class="mono" style="font-size:13px;line-height:1.8">python tools/make_dataset.py
+python tools/make_dashboard.py</pre>
+      <p class="muted">展厅是单文件 <code>index.html</code>，离线可开；评审可以点开任意案例卡，直接落到对应的体检报告。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>怎么看：三条路线，按你的时间挑</h2>
+  <p class="lead">3 分钟看视频，2 分钟看展厅，30 秒看代码。</p>
+  <table>
+    <tr><th style="width:22%">路线</th><th>做什么</th><th style="width:30%">你会看到</th></tr>
+    <tr><td><b>视频</b></td><td>看这一条：问题 → 一句话输入 → 生成 → 改版 → 拒单 → 边界</td><td>每个数字背后对应的产物</td></tr>
+    <tr><td><b>展厅</b></td><td>打开 <code>index.html</code>，从 KPI 读到五道闸门，再点案例卡</td><td>四份体检报告与 Gerber/BOM</td></tr>
+    <tr><td><b>代码</b></td><td><code>python agent/selftest.py</code>（46/46）<br><code>python agent/pipeline.py --case cases/C --skip-llm</code></td><td>12 秒一次拒单，不联网</td></tr>
+  </table>
+  <p class="muted" style="margin-top:14px">仓库：<code>github.com/dreamnotenough/wish2board</code>　·　话题：<code>#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</code></p>
+</section>"""
 
 def build() -> Path:
     a, b, c, matrix, wish = case_blocks()
@@ -260,12 +329,12 @@ def build() -> Path:
 <section class="slide">
   <h2>边界与下一步</h2>
   <div class="grid3">
-    <div><p class="big">4</p><p class="muted">已验证功能块（USB-C 取电 / 充电 / 555 定时 / LED 驱动）</p></div>
-    <div><p class="big">3</p><p class="muted">可运行案例（生成 / 改版 / 拒单），一条命令复跑</p></div>
+    <div><p class="big">5</p><p class="muted">已验证功能块（USB-C 取电 / 充电 / 555 定时 / LED 驱动 / 测试点）</p></div>
+    <div><p class="big">6</p><p class="muted">可运行案例（生成 / 改版 / 拒单 / 四层 / 六层 / 十六针），一条命令复跑</p></div>
     <div><p class="big">{passed}</p><p class="muted">模型实测通过，覆盖 {vendors} 家厂商</p></div>
   </div>
   <p class="lead" style="margin-top:18px">4 层板（案例 D）：叠层、双 DRC、内层铜都过了——L15 与 L16 由脚本填出，不再依赖客户端重建。</p>
-  <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做自动布线、不重建铺铜、不做 PD / DCDC、不能从命令行建云工程。</p>
+  <p class="lead" style="margin-top:10px">做不了的都写在 README 的「已知限制」里：不做 PD / DCDC、不能从命令行建云工程、4/6 层内层还有十几段线没清到 0。</p>
   <p class="mono muted" style="margin-top:18px">github.com/dreamnotenough/wish2board　#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛</p>
 </section>
 <div class="bar" id="bar"></div>
@@ -273,6 +342,12 @@ def build() -> Path:
 <div class="hint" id="hint">1 / __N__</div>
 """
 
+    slides = slides.replace('<section class="slide on">', '<section class="slide">', 1)
+    vdur = video_meta(ROOT / 'docs' / 'demo' / 'wish2board-demo.mp4')['duration_text']
+    slides = INTRO_HTML.replace('__VDUR__', vdur) + slides
+    boundary = '<section class="slide">\n  <h2>边界与下一步</h2>'
+    slides = slides.replace(boundary, EXTRA_HTML + boundary, 1)
+    slides = slides.replace('<div class="bar" id="bar"></div>', OUTRO_HTML + '<div class="bar" id="bar"></div>', 1)
     n_slides = slides.count("<section")
     slides = slides.replace("__N__", str(n_slides))
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">

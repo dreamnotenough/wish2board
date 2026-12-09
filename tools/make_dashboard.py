@@ -16,6 +16,12 @@ import json
 import sys
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from video_meta import video_meta
+
+VDUR = video_meta()["duration_text"]
+
 ROOT = Path(__file__).resolve().parent.parent
 DS = ROOT / "datasets"
 
@@ -338,7 +344,7 @@ main{{counter-reset:sec}}
   外加 Gerber、BOM 和一份逐条写清检查项的体检报告。合格与否由确定性规则判定，不由模型自称。</p>
   <div class="cmd"><span>$</span><b>python agent/pipeline.py --case cases/A</b><span class="cursor"></span></div>
   <div class="cta">
-    <a class="btn primary" href="#video">▶ 看 3 分钟演示</a>
+    <a class="btn primary" href="#video">▶ 看 {VDUR}演示</a>
     <a class="btn" href="cases/A/out/report.html" target="_blank" rel="noopener">看一份体检报告</a>
     <a class="btn" href="#data">数据集与规则</a>
   </div>
@@ -383,7 +389,7 @@ main{{counter-reset:sec}}
 </section>
 
 <section id="video">
-  <h2>演示视频 <small>3 分 0 秒 · 配音 + 字幕</small></h2>
+  <h2>演示视频 <small>{VDUR} · 配音 + 字幕</small></h2>
   <p class="sec-lead">想快进看结论：00:00 问题，00:34 一句话输入，01:20 生成与四道闸门，02:00 改版，02:40 拒单，02:56 边界。</p>
   <div class="chapters" id="chapters">{chapters_html()}</div>
   <div class="video"><video controls preload="metadata" poster="docs/images/demo-cover.png">
@@ -395,7 +401,7 @@ main{{counter-reset:sec}}
 <section id="how">
   <h2>怎么看这个作品 <small>三条路径</small></h2>
   <div class="guide">
-    <div class="g"><b>1 · 先看结论</b><p>视频 3 分钟；或直接打开
+    <div class="g"><b>1 · 先看结论</b><p>视频 {VDUR}；或直接打开
       <a href="cases/A/out/report.html" target="_blank" rel="noopener">案例 A 的体检报告</a>，
       从上往下就是「闸门 → 契约解析 → 电源核算 → 逐条检查 → 产物」。</p></div>
     <div class="g"><b>2 · 再核数字</b><p>每个数字都能回仓库找：<code>cases/&lt;id&gt;/report.json</code>、
