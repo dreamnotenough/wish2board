@@ -12,6 +12,7 @@ SKILL = r"D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
 CLI = r"D:/lceda-pro/lceda-pro.exe"
 ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
 STUB = 25
+STAIR = 18
 
 
 def build(design_path, out_dir):
@@ -50,14 +51,22 @@ def fanout(place, pins, per_pin=True):
         groups.setdefault((p["ref"], p["side"], p["net"]), []).append(p)
     wires = []
     if per_pin:
+        # 同一器件同一侧的引脚按 y 排序后做「阶梯桩」：第 i 个脚桩长 STUB + i*STEP，
+        # 让标签的起点在 x 上错开，避免 10 mil 间距下同侧标签互相压字。
+        by_side = {}
         for p in pins:
-            side = p["side"]
-            if side in ("L", "R"):
-                ex = p["x"] - STUB if side == "L" else p["x"] + STUB
-                wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
-            else:
-                ey = p["y"] + STUB if side == "T" else p["y"] - STUB
-                wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
+            by_side.setdefault((p["ref"], p["side"]), []).append(p)
+        for key, ps in by_side.items():
+            ps.sort(key=lambda q: q["y"])
+            for i, p in enumerate(ps):
+                side = p["side"]
+                step = STUB + i * STAIR
+                if side in ("L", "R"):
+                    ex = p["x"] - step if side == "L" else p["x"] + step
+                    wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
+                else:
+                    ey = p["y"] + step if side == "T" else p["y"] - step
+                    wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
         return wires
     for (ref, side, net), ps in groups.items():
         ps.sort(key=lambda q: (q["y"], q["x"]))
