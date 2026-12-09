@@ -118,3 +118,18 @@ netcheck: OK — schematic ↔ PCB netlists match (52 pins)
 - 关键事实修正：**预设 `RES`/`CAP` 本来就是竖直的**（局部引脚 `(0,±60)`，来自 `geo12.json` 实测），不需要自绘或旋转 90°。v10 当年的冲突是「横线恰好扫过另一个脚」，不是符号方向。
 - `tools/experimental/sch_layout_v13.py`：读 18 颗件的真实引脚几何 → 每脚生成一根 60 mil 桩 + 同网旗标（旗标 kind 只允许 `up`/`down`）→ 跑 `build.js` → 解析 `wire X touches Y at x,y` → 把撞点所在脚的桩方向 h/v 翻转重试，最多 8 轮。
 - 当前进度：37 根桩全部生成，收敛器连过几轮后停在 `P1: VBUS contacts GND at 620,900`（C1 的 GND 脚位置）。下一步需要按「每颗件独占一个扇出方向」分配桩（左/右/上/下），而不是逐脚翻转——翻转只能救局部，救不了相邻两脚同侧。
+
+## v17 批量应用（2026-12-09，进行中）
+
+工具：`tools/experimental/sch_v17_apply.py <case...>`（两遍法取坐标 → 同侧同网并干线 → 清空电源符号；改前备份到 `%TEMP%/sch-v17/<case>.bak.json`）。
+
+| 案例 | 结果 | 卡在哪 |
+|---|---|---|
+| A | ✅ 已交付（53 线 / 51 标签 / 0 符号，netcheck OK） | — |
+| B | ⚠️ 已回滚到交付版 | 应用后 netcheck 报 3 处不一致：`U2.6/U2.7` 在 PCB 上是无网络焊盘（TP4056 的 NC），生成器仍给它们画了标签；另有 TP1 这只测试点的引脚处理差异 |
+| K | ❌ pass1 没取到引脚 | K 的构建报错文本与 A/B 不同（未逐条列出 `pin REF.PIN (net) at x,y`），harvest 返回 0 条 |
+
+下一步（下一轮）：
+1. 生成器识别 `parts[].pins` 里标 `NC` / 空网络的引脚，直接跳过（不画桩、不挂标签），修 B 的 3 处不一致；
+2. K 的 harvest 加兜底：解析不到时按 `--geometry` 或从 `agent/library.py` 的 pin 表 + place 计算绝对坐标；
+3. B/K 通过后，D/E 用同一流程跑一遍（D/E 有内层，铺铜参数要带 planes）。

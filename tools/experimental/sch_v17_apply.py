@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""应用 v17「标签流」原理图到指定案例：两遍法取引脚坐标，同侧同网并干线，0 电源符号。
+
+用法: python tools/experimental/sch_v17_apply.py <case> [<case> ...]
+结果: 直接改写 cases/<case>/design.json 的 sch 段，并把备份写到 $TEMP/sch-v17/<case>.bak.json
+"""
+import json, os, re, subprocess, sys, pathlib, shutil
+
+ROOT = pathlib.Path(r"F:/嘉立创比赛/wish2board")
+TMP = pathlib.Path(os.environ.get("TEMP", r"C:/Users/ASUS/AppData/Local/Temp")) / "sch-v17"
+SKILL = r"D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
+CLI = r"D:/lceda-pro/lceda-pro.exe"
+ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
+STUB = 25
+
+
+def build(design_path, out_dir):
+    return subprocess.run(
+        ["node", f"{SKILL}/scripts/build.js", "--design", str(design_path),
+         "--dir", str(out_dir), "--report", str(out_dir.parent / "build.json"), "--force"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=ENV)
+
+
+def harvest(case, design):
+    TMP.mkdir(parents=True, exist_ok=True)
+    p1 = json.loads(json.dumps(design))
+    p1["sch"]["wires"] = []
+    p1["sch"]["flags"] = []
+    dp = TMP / f"{case}-pass1.json"
+    dp.write_text(json.dumps(p1, ensure_ascii=False, indent=1), encoding="utf-8")
+    proc = build(dp, TMP / f"{case}-p1out")
+    text = (proc.stdout or "") + (proc.stderr or "")
+    pins = []
+    for m in re.finditer(r'pin (\w+)\.(\S+) \(net "([^"]+)"\) at (\d+),(\d+)', text):
+        pins.append({"ref": m.group(1), "pin": m.group(2), "net": m.group(3),
+                     "x": int(m.group(4)), "y": int(m.group(5))})
+    return pins
+
+
+def fanout(place, pins):
+    for p in pins:
+        cx, cy, _ = place[p["ref"]]
+        dx, dy = p["x"] - cx, p["y"] - cy
+        p["side"] = "R" if dx > 6 else "L" if dx < -6 else ("T" if dy > 6 else "B")
+    groups = {}
+    for p in pins:
+        groups.setdefault((p["ref"], p["side"], p["net"]), []).append(p)
+    wires = []
+    for (ref, side, net), ps in groups.items():
+        ps.sort(key=lambda q: (q["y"], q["x"]))
+        if len(ps) == 1:
+            p = ps[0]
+            if side in ("L", "R"):
+                ex = p["x"] - STUB if side == "L" else p["x"] + STUB
+                wires.append({"net": net, "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
+            else:
+                ey = p["y"] + STUB if side == "T" else p["y"] - STUB
+                wires.append({"net": net, "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
+            continue
+        if side in ("L", "R"):
+            tx = ps[0]["x"] - STUB * 2 if side == "L" else ps[0]["x"] + STUB * 2
+            for p in ps:
+                wires.append({"net": net, "points": [[p["x"], p["y"]], [tx, p["y"]]], "label": False})
+            ys = [p["y"] for p in ps]
+            wires.append({"net": net, "points": [[tx, min(ys)], [tx, max(ys)]], "label": True})
+        else:
+            ty = ps[0]["y"] + STUB * 2 if side == "T" else ps[0]["y"] - STUB * 2
+            for p in ps:
+                wires.append({"net": net, "points": [[p["x"], p["y"]], [p["x"], ty]], "label": False})
+            xs = [p["x"] for p in ps]
+            wires.append({"net": net, "points": [[min(xs), ty], [max(xs), ty]], "label": True})
+    return wires
+
+
+def main(cases):
+    for case in cases:
+        dp = ROOT / f"cases/{case}/design.json"
+        design = json.loads(dp.read_text(encoding="utf-8"))
+        TMP.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(dp, TMP / f"{case}.bak.json")
+        pins = harvest(case, design)
+        if not pins:
+            print(f"[{case}] pass1 没取到引脚，跳过")
+            continue
+        wires = fanout(design["sch"]["place"], pins)
+        design["sch"]["wires"] = wires
+        design["sch"]["flags"] = []
+        dp.write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[{case}] pins={len(pins)} wires={len(wires)} labels={sum(1 for w in wires if w.get('label'))} flags=0")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or ["A"])
