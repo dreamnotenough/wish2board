@@ -32,12 +32,15 @@ def harvest(case, design):
     text = (proc.stdout or "") + (proc.stderr or "")
     pins = []
     for m in re.finditer(r'pin (\w+)\.(\S+) \(net "([^"]+)"\) at (\d+),(\d+)', text):
-        pins.append({"ref": m.group(1), "pin": m.group(2), "net": m.group(3),
+        net = m.group(3)
+        if not net or net.upper() in ("NC", "N/A"):
+            continue
+        pins.append({"ref": m.group(1), "pin": m.group(2), "net": net,
                      "x": int(m.group(4)), "y": int(m.group(5))})
     return pins
 
 
-def fanout(place, pins):
+def fanout(place, pins, per_pin=True):
     for p in pins:
         cx, cy, _ = place[p["ref"]]
         dx, dy = p["x"] - cx, p["y"] - cy
@@ -46,6 +49,16 @@ def fanout(place, pins):
     for p in pins:
         groups.setdefault((p["ref"], p["side"], p["net"]), []).append(p)
     wires = []
+    if per_pin:
+        for p in pins:
+            side = p["side"]
+            if side in ("L", "R"):
+                ex = p["x"] - STUB if side == "L" else p["x"] + STUB
+                wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
+            else:
+                ey = p["y"] + STUB if side == "T" else p["y"] - STUB
+                wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
+        return wires
     for (ref, side, net), ps in groups.items():
         ps.sort(key=lambda q: (q["y"], q["x"]))
         if len(ps) == 1:

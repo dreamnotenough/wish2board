@@ -2,21 +2,21 @@
  "case": "A",
  "layers": 2,
  "components": 18,
- "tracks": 138,
- "vias": 43,
- "fills_outer": 218,
+ "tracks": 143,
+ "vias": 89,
+ "fills_outer": 215,
  "fills_inner": 0,
  "silks": 4,
- "gerber_bytes": 34210,
- "bom_bytes": 7249,
+ "gerber_bytes": 33388,
+ "bom_bytes": 7248,
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 1,
-  "score": 98
+  "warnings": 2,
+  "score": 94
  },
  "notes": [
-  "原理图 v17：53 线 / 51 标签 / 0 电源符号（同名网络合并到干线）",
-  "铺铜 200 mil 缝合，41 个新过孔"
+  "原理图 v18：52 线 / 52 标签 / 0 电源符号（每脚一标签，NC 跳过）",
+  "铺铜 140 mil 缝合，86 个新过孔（合计 89），215 块铜皮"
  ]
 }
