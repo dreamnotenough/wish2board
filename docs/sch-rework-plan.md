@@ -99,3 +99,16 @@ netcheck: OK — schematic ↔ PCB netlists match (52 pins)
 不会碰脚。这需要先跑一次带 rotation 的 `build --geometry` 再生成走线——下一轮继续。
 
 对比图：`docs/images/sch-compare.png`（左 v5 标签远近不一，右 v6c 标签对齐 128 mil、列距 260/500）。
+
+## v12/v13 转折点：预设符号 + 实例旋转 90°
+
+- `parts.js` 的 `parseSymbolEntry` 有一条硬规则：**`pin.length === 0` 会把该脚的 x/y 归零**（当成电源旗标处理）。所以自绘 raw 符号里想用「零长度粗桩」造竖直器件，引脚会全部塌到原点——v12 的引脚重叠就是这么来的。
+- raw 模式（`spec.raw:true`）能原样带 graphics 与引脚几何（bbox 由 graphics 算出，RECT 10×80 实测 bbox 正确），但 `build --geometry` 输出的是**符号局部坐标**，不含实例旋转。
+- 结论：竖直两脚器件不要自绘，直接用预设 `RES`/`CAP`，在 `sch.place` 里写 `[x, y, 90]`。局部引脚在 `(±20, 0)`，旋转到实例上就是 `(0, ∓20)`；生成器按 `(20,0)→(0,20)` 自己换算线端即可。
+- 已试的探针：`build --geometry` 对单件 R1(rot 90) 只回读局部 `(±20,0)`，需要下一轮用 `eda.dmt_Sch_PrimitiveComponent` 读实际实例脚位来确认旋转方向（`--geometry` 参数名/落盘位置也要先确认，`--geometry rot/geo.json` 没有产出文件）。
+
+## 下一步（v13）
+
+1. 把 R1/R2/R3/R5/R6/R7/R8、C1–C6 全部改成 `rotation:90`（竖直）；
+2. 每颗器件的上脚接信号/电源、下脚接 GND 旗标，器件之间只连同网络的短竖线，横线从两脚之间的空隙穿过；
+3. 生成后跑 `build` 自检（构建器会把「线与线交叉」也算触碰，等于自带碰撞检测），再截图与 v5/v6c 并排比较。
