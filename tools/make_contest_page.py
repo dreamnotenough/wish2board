@@ -120,7 +120,7 @@ def main() -> None:
     <a class="btn" href="#cases">三个案例的真实数字</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>5</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 四层 / 六层</em></div>
+    <div class="stat"><b>8</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 4·6 层 / 16 针 / 3·4 通道</em></div>
     <div class="stat"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div>
     <div class="stat"><b>11</b><span>个模型实测</span><em>7 家厂商，全部通过</em></div>
     <div class="stat"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
