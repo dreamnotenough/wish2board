@@ -1,54 +1,22 @@
 {
   "ok": true,
   "value": {
-    "pours": [
-      {
-        "layer": 1,
-        "id": "83c4b7f5df7fba3b",
-        "filled": false
+    "grid": 10,
+    "nx": 210,
+    "ny": 120,
+    "layers": {
+      "1:GND": {
+        "freeCells": 20028,
+        "totalCells": 25200,
+        "rects": 219
       },
-      {
-        "layer": 2,
-        "id": "57ab843a86d5152a",
-        "filled": false
+      "2:GND": {
+        "freeCells": 24911,
+        "totalCells": 25200,
+        "rects": 66
       }
-    ],
-    "saved": true
-  }
-}
-{
-  "ok": true,
-  "value": {
-    "pours": [
-      {
-        "layer": 15,
-        "id": "ad56ef8e618505c9",
-        "filled": false
-      },
-      {
-        "layer": 17,
-        "id": "4cd7855ffeb4a7f4",
-        "filled": false
-      }
-    ],
-    "saved": true
-  }
-}
-{
-  "ok": true,
-  "value": {
-    "pours": [
-      {
-        "layer": 16,
-        "id": "62c6dcd297256e4f",
-        "filled": false
-      },
-      {
-        "layer": 18,
-        "id": "abafce814f3ad49e",
-        "filled": false
-      }
-    ],
-    "saved": true
+    },
+    "createdFills": 285,
+    "vias": 43
   }
 }

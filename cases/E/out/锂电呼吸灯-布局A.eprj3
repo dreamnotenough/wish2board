@@ -1,0 +1,72 @@
+{
+  "name": "锂电呼吸灯-布局A",
+  "owner_uuid": "54d39e90fdb9e3c24f58fce5d418ab3e",
+  "creator_uuid": "54d39e90fdb9e3c24f58fce5d418ab3e",
+  "created_at": "2026-12-10 05:01:13",
+  "updated_at": "2026-12-10 05:05:10",
+  "modifier_uuid": "54d39e90fdb9e3c24f58fce5d418ab3e",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "606ebed3add80f5d": {
+        "uuid": "606ebed3add80f5d",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4fef923e1a01f8f0": {
+        "uuid": "4fef923e1a01f8f0",
+        "name": "Schematic1",
+        "board": "606ebed3add80f5d",
+        "source": "",
+        "version": "1796850113780",
+        "updateTime": 1796850113780
+      }
+    },
+    "sheets": {
+      "9c6a1f6e0625ec41": {
+        "uuid": "9c6a1f6e0625ec41",
+        "title": "P1",
+        "schematic_uuid": "4fef923e1a01f8f0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796850113780",
+        "updateTime": 1796850113780
+      }
+    },
+    "pcbs": {
+      "126a90a8c73489ce": {
+        "uuid": "126a90a8c73489ce",
+        "title": "PCB1",
+        "board": "606ebed3add80f5d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796850296823",
+        "updateTime": 1796850296823
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "54d39e90fdb9e3c24f58fce5d418ab3e"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
