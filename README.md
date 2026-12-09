@@ -69,6 +69,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/review/README.md`](docs/review/README.md) | 评审 | PCB 评审两件工具（版本 diff + 规则自检）与三块板的全项结果 |
 | [`docs/reference-notes.md`](docs/reference-notes.md) | 评审 | 参考过的第三方板子、学到什么、读完即删的处置；含「空 epcb2 = 312 B」的对照 |
 | [`docs/plane-cuts.md`](docs/plane-cuts.md) | 评审 | 内层平面被信号线切开的面积占比；D 1.24%、E 0.65%，含「不能简单删线」的实测 |
+| [`docs/router-v2.md`](docs/router-v2.md) | 评审 | 布线器 v2 的规则模型、与 v1 的差异表、6 层实测结果与未完成项 |
 | [`docs/acceptance.md`](docs/acceptance.md) | 评审 | 干净克隆验收：自检 49/49、产物校验、内层走线 FAIL 说明与复现命令 |
 | [`docs/validation-report.md`](docs/validation-report.md) | 评审 | 逐案例核对「产物可用」：层数↔Gerber 内层、钻孔、DRC、BOM 料号、铺铜（`python tools/validate_artifacts.py` 可复算） |
 | [`docs/routing-quality.md`](docs/routing-quality.md) | 评审 | 布线质量四条量化指标（段数/过孔/总长/顶层占比）+ 内层平面被走线切碎的真问题 |

@@ -272,6 +272,7 @@ def main() -> int:
     for vv in vias:
         x, y = vv["at"]
         js.append(f"await eda.pcb_PrimitiveVia.create({json.dumps(vv['net'])}, {x}, {y}, {vv['drill']}, {vv['diameter']}); created.vias++;")
+    js.append("await eda.pcb_Document.save();")
     js.append("return created;")
     (outdir / "route.js").write_text("\n".join(js), encoding="utf-8")
     print(json.dumps({"tracks": len(tracks), "vias": len(vias), "failed": fail}, ensure_ascii=False, indent=1))
