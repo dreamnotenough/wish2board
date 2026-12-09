@@ -1,30 +1,30 @@
 {
  "case": "D",
  "status": "OK",
- "variant": "v2-new-sch",
+ "variant": "v20-blocks",
  "layers": 4,
  "components": 18,
- "pads": 52,
+ "pads": 54,
  "board_mil": [
   2200,
   1250
  ],
  "tracks": 171,
- "vias": 46,
- "fills_outer": 281,
- "fills_inner": 335,
- "silks": 4,
+ "vias": 43,
+ "fills_outer": 257,
+ "fills_inner": 274,
+ "silks": 5,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
   "errors": 0,
-  "warnings": 3,
-  "score": 92
+  "warnings": 4,
+  "score": 90
  },
- "gerber_bytes": 51380,
+ "gerber_bytes": 42949,
  "notes": [
-  "原理图换成 A 的 v18 每脚标签版（52 标签/0 电源符号）",
-  "PCB 用 N 的链式摆位；布线连跑 12 次，第 12 次取到 0 error",
-  "外层 200 mil 缝合 44 孔 / 281 块铜皮；内层 GND(15)/VBAT(16) 共 335 块"
+  "原理图与 A 同版（三团块：输入+充电 / 555 / 输出）",
+  "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
+  "布线 try1 即 0 error；丝印 5 条"
  ]
 }
