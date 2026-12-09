@@ -67,3 +67,12 @@ netcheck: OK — schematic ↔ PCB netlists match (52 pins)
 3. **电源/地不逐脚拉标签**：同一列共用一条竖直地母线（stub 到母线），减少 50+ 个 GND 标签。
 
 复现：`python tools/sch_layout.py design.json geo.json out_design.json`（`geo.json` 由 `build.js --geometry` 产出）。
+
+## v6 / v7 试错记录（2026-12-09）
+
+- **v6（按列 + 直连 + 电源母线）**：母线放在列左 `colx-300`，不同网络共线 → `wire GND touches VBAT`；改成每网单独 x 后被 `wire RC touches DISCH` 卡住；改成「就近短 stub」后能过构建（52 线 / 52 标签，lint 100、drc 100），但**画面仍散**：每个无源件是一个「器件 + 两个标签」的小岛。
+- **v7（功能簇手工坐标 + 全标签模式）**：把 U2/U3/Q1 各自和周边阻容编成簇（`CLUSTERS` 表），簇间放大 1.35×。构建器连续报**共线触碰**：`wire GND touches PROG`、`wire OUT touches RC` —— 同侧引脚水平 stub 共线、不同簇恰好同 y。
+  - 试过的规避：候选 `midx` 偏移、stub 长度错开、**车道法**（横出 30 → 纵向走到 lane y → 放标签）。仍在 `OUT / RC` 撞。
+  - 结论：**基于 flag 的连通方式在 18 器件、50+ 引脚规模上很难做到零碰撞**。真正像人画的做法是「引脚之间直接画线 + 少量电源符号」，需要重写为 pin-to-pin 曼哈顿布线并处理 T 形节点，属于独立课题（见下）。
+- 代码保留：v5 在 `tools/sch_layout.py`（可过构建的基线），v7 实验在 `tools/experimental/sch_layout_v7_wip.py`（未接入交付）。
+- 下一步（v8）建议：① 先在符号层把 `usb-c-power` 的 `pitch` 从 30 提到 100，引脚名不压；② 连通改成「同网络引脚直接连线」，只给跨簇的电源/地画电源符号；③ 用 `drc` 的 `OBJECTOUTSIDESHEET` 与 `touches` 作为迭代信号，逐轮跑构建。
