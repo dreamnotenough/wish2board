@@ -12,7 +12,8 @@ for D in ${DIRS:-$ROOT/cases/A/out $ROOT/cases/B/out $ROOT/cases/D/out $ROOT/cas
   echo "== $(basename "$(dirname "$D")") (spacing=$SP)"
   run "$D" "$ROOT/tools/clear_fills.js" > "$D/clear-fills.json" 2>&1
 
-  ARGS="{\"grid\":10,\"clear\":12,\"stitch\":{\"spacing\":$SP,\"drill\":12,\"diameter\":24}}"
+  KO="${STITCH_KEEPOUT:-[]}"
+  ARGS="{\"grid\":10,\"clear\":12,\"stitch\":{\"spacing\":$SP,\"drill\":12,\"diameter\":24,\"keepout\":$KO}}"
   cat > "$D/run_pour.js" <<JS
 const __ARGS = $ARGS;
 JS

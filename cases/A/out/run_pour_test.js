@@ -1,0 +1,256 @@
+const __ARGS = {"grid": 10, "clear": 12, "stitch": {"spacing": 140, "drill": 12, "diameter": 24, "keepout": [[380, 1050, 1120, 1240], [0, 420, 330, 760]]}};
+// 在客户端里用填充矩形拼出铺铜（API 无「重建覆铜」，用它替代）
+// 运行：node <skill>/scripts/eda.js run --dir <project> --file tools/pour_fill.js --pcb
+//
+// 参数（可由外部注入 const __ARGS = {...} 覆盖）：
+//   { w:2150, h:1250, inset:25, grid:10, clear:15, layers:[1,2], net:'GND',
+//     planes:[{layer:15,net:'GND'},...], dryRun:false }
+//   给了 planes 就按平面逐层铺（内层电源平面），否则按 layers 全铺 net。
+
+const A = (typeof args !== 'undefined' && args) ? args
+  : (typeof __ARGS !== 'undefined' ? __ARGS : {});
+const BW = A.w || 2150, BH = A.h || 1250;
+const INSET = A.inset != null ? A.inset : 25;
+const GRID = A.grid || 10;
+const CLEAR = A.clear != null ? A.clear : 15; // 15 − 半格对角 7.07 ≈ 8 mil 净空，稳过 6 mil 规则
+const DRY = !!A.dryRun;
+
+const targets = A.planes
+  ? A.planes.map(p => ({ layer: p.layer, net: p.net || 'GND' }))
+  : (A.layers || [1, 2]).map(l => ({ layer: l, net: A.net || 'GND' }));
+
+const nx = Math.floor((BW - 2 * INSET) / GRID);
+const ny = Math.floor((BH - 2 * INSET) / GRID);
+const x0 = INSET, y0 = INSET;
+
+function segDist(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L2 = dx * dx + dy * dy;
+  let t = L2 > 0 ? ((px - x1) * dx + (py - y1) * dy) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+const pads = await eda.pcb_PrimitivePad.getAll();
+const lines = await eda.pcb_PrimitiveLine.getAll();
+const vias = await eda.pcb_PrimitiveVia.getAll();
+
+function padBox(p) {
+  let w = 0, h = 0;
+  const arr = (() => { try { return JSON.parse(p.getState_Pad()); } catch (e) { return null; } })();
+  if (Array.isArray(arr)) {
+    const kind = String(arr[0] || '').toUpperCase();
+    if (kind === 'RECT' || kind === 'CIRCLE' || kind === 'ELLIPSE' || kind === 'OVAL') {
+      w = Number(arr[1]) || 0; h = Number(arr[2]) || 0;
+    } else {
+      const nums = arr.slice(1).filter(v => typeof v === 'number');
+      for (let k = 0; k + 1 < nums.length; k += 2) {
+        w = Math.max(w, Math.abs(nums[k]) * 2); h = Math.max(h, Math.abs(nums[k + 1]) * 2);
+      }
+    }
+  }
+  if (!w || !h) { w = 80; h = 80; } // 异形焊盘兜底，宁可多留
+  return { w, h };
+}
+
+function buildObstacles(NET, layer) {
+  const boxes = [], segs = [], circles = [];
+  for (const p of pads) {
+    if ((p.getState_Net ? p.getState_Net() : '') === NET) continue;
+    const hole = p.getState_Hole ? p.getState_Hole() : null;
+    const lay = p.getState_Layer();
+    if (!hole && lay !== layer) continue;
+    const { w, h } = padBox(p);
+    const half = Math.max(w, h) / 2 + CLEAR;
+    const x = p.getState_X(), y = p.getState_Y();
+    boxes.push({ x1: x - half, x2: x + half, y1: y - half, y2: y + half });
+  }
+  for (const l of lines) {
+    if ((l.getState_Net ? l.getState_Net() : '') === NET) continue;
+    if (l.getState_Layer() !== layer) continue;
+    segs.push({ x1: l.getState_StartX(), y1: l.getState_StartY(),
+                x2: l.getState_EndX(), y2: l.getState_EndY(),
+                r: (l.getState_LineWidth() || 10) / 2 + CLEAR });
+  }
+  for (const v of vias) {
+    if ((v.getState_Net ? v.getState_Net() : '') === NET) continue;
+    circles.push({ x: v.getState_X(), y: v.getState_Y(),
+                   r: (v.getState_Diameter() || 24) / 2 + CLEAR });
+  }
+  return { boxes, segs, circles };
+}
+
+function onNetCopper(cx, cy, layer, NET) {
+  for (const p of pads) {
+    if ((p.getState_Net ? p.getState_Net() : '') !== NET) continue;
+    const hole = p.getState_Hole ? p.getState_Hole() : null;
+    if (p.getState_Layer() !== layer && !hole) continue;
+    const { w, h } = padBox(p);
+    const half = Math.max(w, h) / 2;
+    if (Math.abs(cx - p.getState_X()) <= half && Math.abs(cy - p.getState_Y()) <= half) return true;
+  }
+  for (const l of lines) {
+    if ((l.getState_Net ? l.getState_Net() : '') !== NET || l.getState_Layer() !== layer) continue;
+    if (segDist(cx, cy, l.getState_StartX(), l.getState_StartY(), l.getState_EndX(), l.getState_EndY()) <= (l.getState_LineWidth() || 10) / 2) return true;
+  }
+  for (const v of vias) {
+    if ((v.getState_Net ? v.getState_Net() : '') !== NET) continue;
+    if (Math.hypot(cx - v.getState_X(), cy - v.getState_Y()) <= (v.getState_Diameter() || 24) / 2) return true;
+  }
+  return false;
+}
+
+const report = { grid: GRID, nx, ny, layers: {}, createdFills: 0 };
+const keeps = {};
+const created = [];
+
+for (const { layer, net } of targets) {
+  const obs = buildObstacles(net, layer);
+  const blocked = (cx, cy) => {
+    for (const o of obs.boxes) if (cx >= o.x1 && cx <= o.x2 && cy >= o.y1 && cy <= o.y2) return true;
+    for (const s of obs.segs) if (segDist(cx, cy, s.x1, s.y1, s.x2, s.y2) <= s.r) return true;
+    for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) <= c.r) return true;
+    return false;
+  };
+
+  const free = [], gnd = [];
+  for (let i = 0; i < nx; i++) {
+    const rowF = [], rowG = [];
+    for (let j = 0; j < ny; j++) {
+      const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+      rowF.push(!blocked(cx, cy));
+      rowG.push(onNetCopper(cx, cy, layer, net));
+    }
+    free.push(rowF); gnd.push(rowG);
+  }
+
+  // 只保留与目标网络铜相连的连通块，避免悬空孤岛（否则客户端报 Connection Error）
+  const seen = free.map(r => r.map(() => false));
+  const keep = free.map(r => r.map(() => false));
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    if (!free[i][j] || seen[i][j]) continue;
+    const comp = [], queue = [[i, j]]; seen[i][j] = true; let touch = false;
+    while (queue.length) {
+      const [a, b] = queue.pop(); comp.push([a, b]);
+      for (let d = 0; d < 8; d++) {
+        const na = a + dirs[d][0], nb = b + dirs[d][1];
+        if (na < 0 || nb < 0 || na >= nx || nb >= ny) continue;
+        if (gnd[na][nb]) touch = true;
+        if (free[na][nb] && !seen[na][nb]) { seen[na][nb] = true; queue.push([na, nb]); }
+      }
+    }
+    if (touch) for (const [a, b] of comp) keep[a][b] = true;
+  }
+
+  // 贪心矩形合并
+  const used = keep.map(r => r.map(() => false));
+  const rects = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    if (!keep[i][j] || used[i][j]) continue;
+    let w = 1;
+    while (i + w < nx && keep[i + w][j] && !used[i + w][j]) w++;
+    let h = 1;
+    outer: while (j + h < ny) {
+      for (let k = 0; k < w; k++) if (!keep[i + k][j + h] || used[i + k][j + h]) break outer;
+      h++;
+    }
+    for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) used[i + a][j + b] = true;
+    rects.push({ x: x0 + i * GRID, y: y0 + j * GRID, w: w * GRID, h: h * GRID });
+  }
+
+  // 二次合并：把上下相邻、x 范围完全一致的两个矩形并成一个，减少碎片
+  let mergedPass = true;
+  while (mergedPass) {
+    mergedPass = false;
+    for (let a = 0; a < rects.length && !mergedPass; a++) {
+      for (let b = a + 1; b < rects.length; b++) {
+        const A1 = rects[a], B1 = rects[b];
+        if (A1.x !== B1.x || A1.w !== B1.w) continue;
+        if (A1.y + A1.h === B1.y) { A1.h += B1.h; rects.splice(b, 1); mergedPass = true; break; }
+        if (B1.y + B1.h === A1.y) { B1.h += A1.h; rects.splice(a, 1); mergedPass = true; break; }
+      }
+    }
+  }
+
+  keeps[layer] = keep;
+  report.layers[`${layer}:${net}`] = {
+    freeCells: keep.flat().filter(Boolean).length,
+    totalCells: nx * ny,
+    rects: rects.length,
+  };
+  if (DRY) continue;
+  for (const r of rects) {
+    // 外扩 1 mil：相邻矩形互相搭接，避免孤岛（同网铜重叠合规）
+    const poly = eda.pcb_MathPolygon.createPolygon(['R', r.x - 1, r.y + r.h + 1, r.w + 2, r.h + 2, 0, 0]);
+    const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
+    if (f) created.push(f.getState_PrimitiveId());
+  }
+}
+// 缝合前用「中立网络」重算各层自由格：任何网络（含同名网络）的铜都算障碍
+{
+  const LS = Array.from(new Set([1, 2, ...targets.map(t => t.layer)])).sort((a, b) => a - b);
+  for (const L of LS) {
+    const obs2 = buildObstacles('__VIA__', L);
+    const keep = [];
+    for (let i = 0; i < nx; i++) {
+      const row = [];
+      for (let j = 0; j < ny; j++) {
+        const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+        let b = false;
+        for (const o of obs2.boxes) if (!b && cx >= o.x1 && cx <= o.x2 && cy >= o.y1 && cy <= o.y2) b = true;
+        if (!b) for (const sg of obs2.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) <= sg.r) { b = true; break; }
+        if (!b) for (const c of obs2.circles) if (Math.hypot(cx - c.x, cy - c.y) <= c.r) { b = true; break; }
+        row.push(!b);
+      }
+      keep.push(row);
+    }
+    keeps[L] = keep;
+  }
+}
+
+report.debugKeeps = Object.keys(keeps||{});
+report.debugTargets = (targets||[]).map(t=>t.net);
+// 缝合过孔：两层都必须安全（通孔影响 1/2 层）
+if (A.stitch && !DRY && keeps[1] && keeps[2]) {
+  report.stitchEntered = true;
+  const SP = A.stitch.spacing || 260;
+  const DR = A.stitch.drill || 12;
+  const DIA = A.stitch.diameter || 26;
+  const step = Math.max(1, Math.round(SP / GRID));
+  // 丝印禁布区：A.stitch.keepout = [[x0,y0,x1,y1], ...]（单位 mil），落在其中的候选孔位跳过，
+  // 避免缝合孔压在 "555 BLINKER" / "J1 USB-C 5V" 这类丝印文字上。
+  const KO = (A.stitch && A.stitch.keepout) || [];
+  const inKeep = (x, y) => KO.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+  const net = (targets[0] && targets[0].net) || 'GND';
+  for (let j = 3; j < ny - 3; j += step) {
+    for (let i = 3; i < nx - 3; i += step) {
+      let safe = true;
+      const LS = Object.keys(keeps).map(Number);
+      for (let a = -2; a <= 2 && safe; a++)
+        for (let b = -2; b <= 2 && safe; b++)
+          for (const L of LS) if (!keeps[L][i + a][j + b]) { safe = false; break; }
+      if (!safe) continue;
+      const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+      // 内层/外层所有非本网铜皮都要避让：内层长线跨过缝合孔会变成 0 mil 违例
+      let blocked = false;
+      for (const L of [1, 2, 15, 16, 17, 18]) {
+        const obs = buildObstacles(net, L);
+        const rad = DIA / 2;
+        for (const b of obs.boxes) if (cx > b.x1 - rad && cx < b.x2 + rad && cy > b.y1 - rad && cy < b.y2 + rad) { blocked = true; break; }
+        if (!blocked) for (const sg of obs.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) < sg.r + rad) { blocked = true; break; }
+        if (!blocked) for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) < c.r + rad) { blocked = true; break; }
+        if (blocked) break;
+      }
+      if (!blocked && inKeep(cx, cy)) { blocked = true; report.keepoutVias = (report.keepoutVias || 0) + 1; }
+      if (blocked) { report.skippedVias = (report.skippedVias || 0) + 1; continue; }
+      try {
+        const v = await eda.pcb_PrimitiveVia.create(net, cx, cy, DR, DIA);
+        if (v) report.vias = (report.vias || 0) + 1;
+      } catch (e) {}
+    }
+  }
+}
+if (!DRY) await eda.pcb_Document.save();
+report.createdFills = created.length;
+return report;

@@ -214,6 +214,10 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
   const DR = A.stitch.drill || 12;
   const DIA = A.stitch.diameter || 26;
   const step = Math.max(1, Math.round(SP / GRID));
+  // 丝印禁布区：A.stitch.keepout = [[x0,y0,x1,y1], ...]（单位 mil），落在其中的候选孔位跳过，
+  // 避免缝合孔压在 "555 BLINKER" / "J1 USB-C 5V" 这类丝印文字上。
+  const KO = (A.stitch && A.stitch.keepout) || [];
+  const inKeep = (x, y) => KO.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
   const net = (targets[0] && targets[0].net) || 'GND';
   for (let j = 3; j < ny - 3; j += step) {
     for (let i = 3; i < nx - 3; i += step) {
@@ -234,6 +238,7 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
         if (!blocked) for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) < c.r + rad) { blocked = true; break; }
         if (blocked) break;
       }
+      if (!blocked && inKeep(cx, cy)) { blocked = true; report.keepoutVias = (report.keepoutVias || 0) + 1; }
       if (blocked) { report.skippedVias = (report.skippedVias || 0) + 1; continue; }
       try {
         const v = await eda.pcb_PrimitiveVia.create(net, cx, cy, DR, DIA);

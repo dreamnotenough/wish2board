@@ -3,11 +3,11 @@
  "layers": 2,
  "components": 18,
  "tracks": 139,
- "vias": 91,
- "fills_outer": 232,
+ "vias": 82,
+ "fills_outer": 287,
  "fills_inner": 0,
  "silks": 4,
- "gerber_bytes": 35429,
+ "gerber_bytes": 36700,
  "bom_bytes": 7249,
  "drc_local": {
   "clearance_mil": 4,
@@ -16,7 +16,7 @@
   "score": 98
  },
  "notes": [
-  "原理图 v18b：52 线 / 52 标签 / 0 电源符号，同侧引脚阶梯错开 18 mil",
-  "铺铜 140 mil 缝合：91 孔 / 232 块铜皮"
+  "原理图 v18b：52 线 / 52 标签 / 0 电源符号",
+  "铺铜 140 mil 缝合 + 丝印禁布区（跳过 9 个候选孔）：82 孔 / 287 块铜皮"
  ]
 }
