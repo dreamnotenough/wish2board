@@ -1,0 +1,28 @@
+{
+ "case": "N",
+ "status": "WIP",
+ "layers": 2,
+ "components": 18,
+ "pads": 64,
+ "board_mil": [
+  2200,
+  1250
+ ],
+ "tracks": 171,
+ "vias": 44,
+ "fills": 314,
+ "silks": 4,
+ "netcheck": "OK 62 pins",
+ "sch_drc": "88/100 placed-only（3 ERC 警告）",
+ "local_drc": {
+  "errors": 1,
+  "warnings": 7,
+  "score": 68
+ },
+ "known_issues": [
+  "剩 1 处 D001：track(DISCH) 3.1 mil from U3.6(THRS)",
+  "右端 R8/D3 贴近板边，需收进 100 mil",
+  "布线结果对摆位敏感：同一设计连跑 4 次分别得 3/3/1/1 error"
+ ],
+ "purpose": "用新画法从零布的 16P 板（对比 K：K 的新图在旧摆位下始终 1~4 error）"
+}

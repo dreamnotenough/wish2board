@@ -1,0 +1,16 @@
+error D001: track (DISCH) is 3.1 mil from pad U3.6 (THRS) at [1499,634] — min 4
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+warn D006: no copper pour on the board (expected a ground plane)
+  fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+warn D007: 2 pad(s) have no net: U2.6 U2.7
+  fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+warn D010: pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+drc 64 pads, 150 tracks, 49 vias, 0 pours
+drc score 70/100 (1 error(s), 6 warning(s))
