@@ -224,6 +224,17 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
           for (const L of LS) if (!keeps[L][i + a][j + b]) { safe = false; break; }
       if (!safe) continue;
       const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
+      // 内层/外层所有非本网铜皮都要避让：内层长线跨过缝合孔会变成 0 mil 违例
+      let blocked = false;
+      for (const L of [1, 2, 15, 16, 17, 18]) {
+        const obs = buildObstacles(net, L);
+        const rad = DIA / 2;
+        for (const b of obs.boxes) if (cx > b.x1 - rad && cx < b.x2 + rad && cy > b.y1 - rad && cy < b.y2 + rad) { blocked = true; break; }
+        if (!blocked) for (const sg of obs.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) < sg.r + rad) { blocked = true; break; }
+        if (!blocked) for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) < c.r + rad) { blocked = true; break; }
+        if (blocked) break;
+      }
+      if (blocked) { report.skippedVias = (report.skippedVias || 0) + 1; continue; }
       try {
         const v = await eda.pcb_PrimitiveVia.create(net, cx, cy, DR, DIA);
         if (v) report.vias = (report.vias || 0) + 1;

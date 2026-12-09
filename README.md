@@ -130,8 +130,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（6 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
 | B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
-| E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 1 warn；Gerber 26,598 B |
-| D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ✅ 生成通过、内层平面**已由脚本填出** | 铜层 `1/2/15/16` 启用；GND@15 = 116 块填充、VBAT@16 = 84 块（`tools/pour_fill.js` 生成，`FILL` 记录可复核）；本地 DRC 0 error；导出 Gerber |
+| E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 2 warn；24 个缝合孔、6 块铺铜；Gerber 40,068 B |
+| D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ✅ 生成通过、内层平面**已由脚本填出** | 铜层 `1/2/15/16` 启用；GND@15 = 116 块填充、VBAT@16 = 84 块（`tools/pour_fill.js` 生成，`FILL` 记录可复核）；本地 DRC 0 error / 2 warn；24 个缝合孔（异网避让后落位）、200 块铺铜；Gerber 42,580 B |
 | K 16P 取电 | 同一块呼吸灯，J1 换成 16 pin USB-C（D+/D-、SBU、CC1/2、全部 VBUS/GND） | ✅ 16 针全连通 | 网表 `62 pins` 一致；壳孔 4 个接地并在板外扇出；`145 tracks / 7 vias`；铺铜后本地 DRC（4 mil）**0 error** / 6 warn；Gerber 48,368 B；BOM 7,279 B |
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
@@ -207,7 +207,7 @@ agent/
 2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。客户端布线器按约 3.9–4.2 mil 走线，本地 4 mil 校验 0 error，按 5 mil 校验会剩 3–4 处近失，已写在 [docs/pcb-layout.md](docs/pcb-layout.md)。
 3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（净空 15 mil、只保留连通块）。外层与内层都已填：A 184 块、D 外层 198 + 内层 58、E 外层 235 + 内层 146；Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
 4. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
-5. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
+5. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。内层线不影响缝合：`pour_fill.js` 的缝合孔会逐层避让异网铜皮，D/E 均已 0 error。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
 6. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
 7. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
 8. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。

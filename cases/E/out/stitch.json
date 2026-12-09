@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "value": {
+    "grid": 10,
+    "nx": 210,
+    "ny": 120,
+    "layers": {
+      "15:GND": {
+        "freeCells": 25056,
+        "totalCells": 25200,
+        "rects": 15
+      },
+      "16:VBAT": {
+        "freeCells": 24756,
+        "totalCells": 25200,
+        "rects": 43
+      },
+      "17:VBAT": {
+        "freeCells": 25032,
+        "totalCells": 25200,
+        "rects": 23
+      },
+      "18:GND": {
+        "freeCells": 25056,
+        "totalCells": 25200,
+        "rects": 15
+      }
+    },
+    "createdFills": 96,
+    "vias": 24
+  }
+}

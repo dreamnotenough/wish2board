@@ -3,7 +3,7 @@
  "run": "2026-12-08",
  "tool": "tools/pcb_finish.sh",
  "tracks": 139,
- "vias": 10,
+ "vias": 34,
  "pours": 6,
  "drc_local": {
   "clearance_mil": 4,
@@ -26,5 +26,6 @@
  "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
  "cpl_bytes": 8351,
  "planes": "filled",
- "planes_note": "内层填充由 tools/pour_fill.js 生成；D L15 116 块 / L16 84 块，E L15-L18 共 96 块"
+ "planes_note": "内层填充由 tools/pour_fill.js 生成；D L15 116 块 / L16 84 块，E L15-L18 共 96 块",
+ "stitch_vias": 24
 }
