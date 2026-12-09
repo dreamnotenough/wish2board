@@ -6,13 +6,13 @@ CLI="D:/lceda-pro/lceda-pro.exe"
 ROOT="F:/嘉立创比赛/wish2board"
 run() { LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir "$1" --file "$2" --pcb; }
 
-for C in A B D E K; do
-  D="$ROOT/cases/$C/out"
+SP="${STITCH_SPACING:-260}"
+for D in ${DIRS:-$ROOT/cases/A/out $ROOT/cases/B/out $ROOT/cases/D/out $ROOT/cases/E/out $ROOT/cases/K/out}; do
   [ -d "$D" ] || continue
-  echo "== 案例 $C"
+  echo "== $(basename "$(dirname "$D")") (spacing=$SP)"
   run "$D" "$ROOT/tools/clear_fills.js" > "$D/clear-fills.json" 2>&1
 
-  ARGS='{"grid":10,"clear":12,"stitch":{"spacing":260,"drill":12,"diameter":26}}'
+  ARGS="{\"grid\":10,\"clear\":12,\"stitch\":{\"spacing\":$SP,\"drill\":12,\"diameter\":24}}"
   cat > "$D/run_pour.js" <<JS
 const __ARGS = $ARGS;
 JS

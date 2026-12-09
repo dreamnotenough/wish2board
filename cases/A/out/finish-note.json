@@ -1,30 +1,22 @@
 {
+ "case": "A",
  "layers": 2,
- "run": "2026-12-08",
- "tool": "pcb_finish.sh",
- "tracks": 142,
- "vias": 65,
- "pours": 2,
+ "components": 18,
+ "tracks": 139,
+ "vias": 45,
+ "fills_outer": 220,
+ "fills_inner": 12,
+ "silks": 4,
+ "gerber_bytes": 34530,
+ "bom_bytes": 7249,
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
   "warnings": 1,
   "score": 98
  },
- "gerber_bytes": 33147,
- "bom_bytes": 7249,
- "note": "J2 已换成系统库器件 XH2.54-2PIN-直针（2026-12-08 重建）",
- "fills": 184,
- "fills_layer": {
-  "1": 184,
-  "2": 0
- },
- "fill_note": "外层 GND 用 Fill 矩形填充（10 mil 栅格，净空 15 mil，仅保留与 GND 相连的连通块）；内层平面仍为边界，需 GUI 重建",
- "fills_outer": 208,
- "fills_inner": 0,
- "route_attempts": 1,
- "silk_note": "USB-C/BAT 标注贴到连接器正上方，J2 增 +/- 极性，无悬空丝印",
- "cpl_bytes": 8378,
- "stitch_vias": 34,
- "image_note": "pcb.png 仍是 260 mil 版示意，65 孔版见 PCB1.epcb2 与 Gerber"
+ "notes": [
+  "原理图 v16 两遍法：52 根 30 mil 短桩 + 52 面旗标",
+  "铺铜 200 mil 缝合，43 个新过孔"
+ ]
 }
