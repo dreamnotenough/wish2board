@@ -27,7 +27,8 @@ def case_row(cid: str) -> dict:
         "tracks": note.get("tracks") or pcb.get("tracks"),
         "vias": note.get("vias") or pcb.get("vias"),
         "fills": ((note.get("fills_outer") or 0) + (note.get("fills_inner") or 0)) or note.get("fills"),
-        "drc": (note.get("drc_local") or {}).get("errors") if note else ((steps.get("drc_local") or {}).get("errors")),
+        "drc": ((note.get("drc_local") or note.get("local_drc") or {}).get("errors")
+                if note else (steps.get("drc_local") or {}).get("errors")),
         "status": rep.get("status") or note.get("status"),
         "refused": cid == "C",
     }
@@ -50,8 +51,8 @@ def main() -> int:
     body = []
     body.append("""<header><div class="brand">DREAMEDA · WISHBOARD</div>
     <nav><a href="#cases">工程</a><a href="#panel">多模型评审</a><a href="#swap">换件判定</a><a href="#ir">语义差分</a><a href="#art">图与审计</a></nav></header>""")
-    body.append("<h1>评审台：五个工程、两份评审、三份换件判定</h1>")
-    body.append("<p class='sub'>本页只读（A/B/D/E/K 五块板 + C 拒单）：数字全部来自 <code>cases/&lt;id&gt;/</code> 下的 JSON 与 PNG，可逐条点开核对。"
+    body.append("<h1>评审台：八块板、两份评审、三份换件判定</h1>")
+    body.append("<p class='sub'>本页只读（A/B/D/E/K/L/M/N 八块板 + C 拒单）：数字全部来自 <code>cases/&lt;id&gt;/</code> 下的 JSON 与 PNG，可逐条点开核对。"
                 "判定权在 DRC 与规则层，模型只负责提意见，且意见必须带可解析的证据路径。</p>")
 
     body.append("<h2 id='cases'>一、工程与检查</h2><table class='t'><tr><th>案例</th><th>层数</th><th>器件</th>"
