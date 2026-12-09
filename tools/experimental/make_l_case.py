@@ -46,7 +46,8 @@ def main():
     j1 = next(x for x in a_design["parts"] if x["id"] == "J1")
     j1 = json.loads(json.dumps(j1))
     # 本板不做 PD/快充，CC1/CC2 悬空（不生成单脚网络，避免布线器报失败）
-    j1["pins"] = {"A4B9": "VBUS", "B4A9": "VBUS", "A1B12": "GND", "B1A12": "GND"}
+    j1["pins"] = {"A4B9": "VBUS", "B4A9": "VBUS", "A1B12": "GND", "B1A12": "GND",
+                  "A5": "NC", "B5": "NC"}
     parts = [j1,
              {"id": "C0", "symbol": "CAP", "footprint": "C0603", "value": "10uF",
               "pins": {"1": "VBUS", "2": "GND"}}]
@@ -57,21 +58,21 @@ def main():
                   "pins": {"1": "VBUS", "2": "VBAT"}})
     # 自动布局：J1/C0 在左上；每个通道一组 4 列 × 3 行，横向排开
     sch_place, pcb_place = {}, {}
-    sch_place["J1"] = [130, 230, 0]; pcb_place["J1"] = [300, 620, 0]
-    sch_place["C0"] = [130, 120, 0]; pcb_place["C0"] = [300, 400, 0]
-    sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [300, 840, 0]
+    sch_place["J1"] = [130, 230, 0]; pcb_place["J1"] = [400, 800, 0]
+    sch_place["C0"] = [130, 120, 0]; pcb_place["C0"] = [400, 300, 0]
+    sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [400, 1300, 0]
     for i in range(1, a.channels + 1):
-        base_x = 420 + (i - 1) * 1150
+        base_x = 900 + (i - 1) * 1700
         ids = [f"U{i}", f"R{i}a", f"R{i}b", f"C{i}a", f"C{i}b",
                f"R{i}c", f"C{i}c", f"Q{i}", f"R{i}d", f"D{i}", f"J{i+1}"]
         for k, pid in enumerate(ids):
             col, row = k % 4, k // 4
             sch_place[pid] = [base_x + col * 270, 640 + row * 210, 0]
-            pcb_place[pid] = [base_x + col * 190, 400 + row * 190, 0]
+            pcb_place[pid] = [base_x + col * 430, 420 + row * 430, 0]
     width = 640 + a.channels * 1150
     d = {"name": f"L-{a.channels}ch-555", "sheet": {"schematic": "Schematic1", "name": "P1"},
          "powers": {"VBUS": "up", "VBAT": "up", "GND": "down"},
-         "board": {"width": width, "height": 1500, "layers": 2},
+         "board": {"width": 6200, "height": 3200, "layers": 2},
          "parts": parts,
          "sch": {"place": sch_place, "wires": [], "flags": []},
          "pcb": {"mode": "placed-only", "place": pcb_place},

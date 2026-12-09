@@ -1,0 +1,26 @@
+{
+ "case": "L",
+ "status": "WIP",
+ "layers": 2,
+ "components": 36,
+ "pads": 97,
+ "tracks": 234,
+ "vias": 53,
+ "fills": 104,
+ "netcheck": "OK 95 pins",
+ "sch_drc": "100/100 placed-only",
+ "local_drc": {
+  "errors": 6,
+  "warnings": 2,
+  "score": 22
+ },
+ "known_issues": [
+  "布线器在 SOIC-8 引脚间走了 2~3 mil 的近失（D001×6），需要手工调间距或改通道",
+  "J1.A5/B5 为 NC（本板不做 PD），netcheck 已通过但 DRC 提示 2 pad 无网络"
+ ],
+ "next": [
+  "按教程 P23 的 45°/10 mil/电源加宽规则重布",
+  "SOIC 附近给布线器留 30 mil 通道",
+  "补丝印与缝合（200 mil）"
+ ]
+}
