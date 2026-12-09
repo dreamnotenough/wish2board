@@ -18,13 +18,17 @@ ANCHOR3 = {"in": (120, 300), "tim": (740, 300), "out": (740, 740)}
 GAP = 0  # 额外横向间距（mil）
 
 
+STRETCH = (1.0, 1.0)  # 团内 (x,y) 拉伸系数
+
+
 def regrid(place: dict, ids: list[str], ax: int, ay: int) -> dict:
     ids = [i for i in ids if i in place]
     if not ids:
         return {}
     xs = min(place[i][0] for i in ids)
     ys = min(place[i][1] for i in ids)
-    return {i: [ax + (place[i][0] - xs), ay + (place[i][1] - ys), place[i][2]] for i in ids}
+    sx, sy = STRETCH
+    return {i: [int(ax + (place[i][0] - xs) * sx), int(ay + (place[i][1] - ys) * sy), place[i][2]] for i in ids}
 
 
 def apply_block3(design: dict) -> dict:
