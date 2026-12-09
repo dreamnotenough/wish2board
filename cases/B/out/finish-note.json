@@ -1,0 +1,16 @@
+{
+ "layers": 2,
+ "tracks": 154,
+ "vias": 73,
+ "stitch_vias": 33,
+ "fills_outer": 241,
+ "gerber_bytes": 31893,
+ "bom_bytes": 7289,
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 2,
+  "score": 94
+ },
+ "image_note": "pcb.png 为 260 mil 版示意；200 mil 版以 PCB1.epcb2 + Gerber 为准"
+}
