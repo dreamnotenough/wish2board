@@ -76,3 +76,11 @@ netcheck: OK — schematic ↔ PCB netlists match (52 pins)
   - 结论：**基于 flag 的连通方式在 18 器件、50+ 引脚规模上很难做到零碰撞**。真正像人画的做法是「引脚之间直接画线 + 少量电源符号」，需要重写为 pin-to-pin 曼哈顿布线并处理 T 形节点，属于独立课题（见下）。
 - 代码保留：v5 在 `tools/sch_layout.py`（可过构建的基线），v7 实验在 `tools/experimental/sch_layout_v7_wip.py`（未接入交付）。
 - 下一步（v8）建议：① 先在符号层把 `usb-c-power` 的 `pitch` 从 30 提到 100，引脚名不压；② 连通改成「同网络引脚直接连线」，只给跨簇的电源/地画电源符号；③ 用 `drc` 的 `OBJECTOUTSIDESHEET` 与 `touches` 作为迭代信号，逐轮跑构建。
+
+## v8 前置结论（2026-12-09 下午）
+
+1. **J1 符号引脚间距是硬约束**：`USB_C_PWR` 由客户端库提供，`design.json` 里给 `symbol.pins`（含 `pitch:60`）**不生效**——`build.js --geometry` 回读仍是 `(-50,-10)/( -50,0)/(-50,10)`，即 10 mil 间距。6 个引脚名必然压在一起，任何扇出都会在 20 mil 内互撞（实测 `wire VBUS contacts GND at 240,1110`）。
+   → 要用自绘符号：仓库里已有 `scripts/generate-symbol.js`（支持 `--pitch`），先生成并注册自定义 `USB_C_PWR_60`，再让 `agent/library.py` 引用它。
+2. **v7 簇布局自身的坑**：同一簇里多个件若不占不同 `SLOT`，会**重叠在同一坐标**（Q1 与 R7 曾同为 `[2670,1400]`）；漏配的 C3/C6 被丢到 `[400,560]` 角落。已修：簇内第 2 件起按 `(0,-140*i)` 下移，C3/C6 归入 tim_l/tim_r。
+3. **错误驱动修补器** `tools/sch_fix_loop.py` 已写好：跑 build、解析 `wire A touches B at x,y`、把该网络自由端点沿线段方向挪 20 mil 重试。它能推进 2–3 轮，但**共线重叠**（两条线同 y 并行）靠挪端点是死循环（延长仍在同一条线上），最后变 `zero-length segment`。结论：修补器只能救「点对点误撞」，救不了「共线设计错误」。
+4. 因此 v8 的正解是 **pin-to-pin 曼哈顿布线**（引脚之间直接连线，只对跨簇电源/地画电源符号）+ **自绘宽间距符号**，两者一起做；仅改布局算法不够。

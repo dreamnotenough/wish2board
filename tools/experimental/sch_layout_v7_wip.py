@@ -267,18 +267,19 @@ def layout_v7(design, geo):
     place = {}
     for name, c in CLUSTERS.items():
         ox, oy = c["origin"]
-        for ref in c["refs"]:
-            if ref not in parts:
-                continue
-            dx, dy = SLOT.get(ref, (0, 0))
-            if name in ("usb", "bat", "chg", "tim", "drv"):
-                place[ref] = [ox, oy, 0]
-            else:
-                place[ref] = [ox + dx, oy + dy, 0]
-    # 漏掉的件补在右下角
+        refs = [r for r in c["refs"] if r in parts]
+        for idx, ref in enumerate(refs):
+            dx, dy = SLOT.get(ref, (0, -140 * idx))
+            place[ref] = [ox + (dx if idx else 0), oy + (dy if idx else 0), 0]
+    extra = {"C6": "tim_r", "C3": "tim_l"}
+    for ref, cl in extra.items():
+        if ref in parts and ref not in place:
+            ox, oy = CLUSTERS[cl]["origin"]
+            idx = len([1 for r in CLUSTERS[cl]["refs"] if r in place])
+            place[ref] = [ox, oy - 140 * (idx + 1), 0]
     rest = [r for r in parts if r not in place]
     for i, ref in enumerate(rest):
-        place[ref] = [300 + i * 220, 420, 0]
+        place[ref] = [400 + i * 260, 560, 0]
 
     pins = {}
     for ref, (x, y, _ang) in place.items():
@@ -319,7 +320,8 @@ def layout_v7(design, geo):
                 else:
                     _seg((ax, ay), (bx, by), net, wires)
                 used.add((r1, net)); used.add((r2, net))
-    # 同侧多脚：按纵向顺序错开引出长度，避免贴脚标签互相压
+    # 同侧多脚：三折扇出（横 30 → 纵 20k → 横 20），末端唯一，避免共线
+    lane = 0
     for ref, plist in pins.items():
         by_side = {}
         for q in plist:
@@ -328,21 +330,22 @@ def layout_v7(design, geo):
             by_side.setdefault(q["side"], []).append(q)
         for side, qs in by_side.items():
             qs.sort(key=lambda q: (q["at"][1], q["at"][0]))
-            for i, q in enumerate(qs):
-                net = q["net"]
-                px, py = q["at"]
-                sd = (1 if side == "R" else -1) if side in ("L", "R") else (1 if side == "T" else -1)
-                end = None
-                for extra in (0, 25, 50, 80, 120, 170):
-                    step = 60 + 22 * i + extra
-                    cand = [int(px + sd * step), int(py)] if side in ("L", "R") else [int(px), int(py + sd * step)]
-                    if not _clash(wires, (px, py), cand) and not any(_pt_key(cand) == _pt_key(f["at"]) for f in flags):
-                        end = cand
-                        break
-                if end is None:
-                    continue
-                _seg((px, py), end, net, wires)
-                flags.append({"net": net, "at": end, "kind": "up"})
+            for k, q in enumerate(qs):
+                net = q["net"]; px, py = q["at"]; lane += 1
+                if side in ("L", "R"):
+                    sd = 1 if side == "R" else -1
+                    p1 = [int(px + sd * 30), int(py)]
+                    p2 = [int(px + sd * 30), int(py + (20 + 20 * k) * (1 if k % 2 == 0 else -1))]
+                    p3 = [int(p2[0] + sd * 40), int(p2[1])]
+                else:
+                    sd = 1 if side == "T" else -1
+                    p1 = [int(px), int(py + sd * 30)]
+                    p2 = [int(px + (20 + 20 * k) * (1 if k % 2 == 0 else -1)), int(p1[1])]
+                    p3 = [int(p2[0]), int(p2[1] + sd * 40)]
+                _seg((px, py), p1, net, wires)
+                _seg(p1, p2, net, wires)
+                _seg(p2, p3, net, wires)
+                flags.append({"net": net, "at": p3, "kind": "up"})
     design["sch"] = {"place": place, "wires": wires, "flags": flags}
     return design
 
