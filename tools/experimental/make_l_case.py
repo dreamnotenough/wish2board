@@ -40,6 +40,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channels", type=int, default=3)
     ap.add_argument("--out", default="cases/L/design.json")
+    ap.add_argument("--cols", type=int, default=3)
     a = ap.parse_args()
     # J1 直接复用案例 A 的内联符号/封装定义（自绘 6 焊盘 USB-C 取电座）
     a_design = json.loads(pathlib.Path("cases/A/design.json").read_text(encoding="utf-8"))
@@ -63,14 +64,17 @@ def main():
     sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [420, 1800, 0]
     for i in range(1, a.channels + 1):
         base_x = 700 + (i - 1) * 1000
-        pcb_x = 640 + (i - 1) * 1860
+        cols = a.cols
+        col_i, row_i = (i - 1) % cols, (i - 1) // cols
+        pcb_x = 640 + col_i * 1860
+        row_base = 900 + row_i * 1050
         ids = [f"U{i}", f"R{i}a", f"R{i}b", f"C{i}a", f"C{i}b",
                f"R{i}c", f"C{i}c", f"Q{i}", f"R{i}d", f"D{i}", f"J{i+1}"]
         for k, pid in enumerate(ids):
             col, row = k % 4, k // 4
             sch_place[pid] = [base_x + col * 270, 640 + row * 210, 0]
         # PCB：U 居中，RC 计时件在上排，器件按「上排-中排-下排」分区
-        cx, cy = pcb_x + 520, 900
+        cx, cy = pcb_x + 520, row_base
         offs = {
             f"R{i}a": (-380, 540), f"R{i}b": (-100, 540), f"C{i}a": (180, 540),
             f"C{i}b": (460, 540), f"C{i}c": (-380, -260), f"R{i}c": (-100, -260),
