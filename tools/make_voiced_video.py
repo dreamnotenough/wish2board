@@ -165,7 +165,7 @@ TTS_FIX = [
     ("eprj3", "E P R J 三"),
     ("PCB", "P C B"),
     ("datasets", "数据集"),
-    ("Gerber", "哥伯"),
+    ("Gerber", "杰伯"),
     ("EDA", "E D A"),
     ("PD", "P D"),
     ("GitHub", "GitHub"),
