@@ -8,5 +8,24 @@
   "placed-only 88/100（3 ERC 警告：PD 引脚 NC）",
   "重布后 1 处 D001：track(VBAT) 1.9 mil from U3.3(OUT)"
  ],
- "not_adopted": "交付版仍是旧图；布线仅差 1.9 mil，调 U3 又引出 4 处新错，需重排 U3 周边再试"
+ "not_adopted": "交付版仍是旧图；布线仅差 1.9 mil，调 U3 又引出 4 处新错，需重排 U3 周边再试",
+ "placement_trials": [
+  {
+   "change": "C4/C5/C6 上移 70 mil",
+   "errors": 3
+  },
+  {
+   "change": "U3/R6 左移 70 mil",
+   "errors": 3
+  },
+  {
+   "change": "Q1 下移 70 mil",
+   "errors": 2
+  },
+  {
+   "change": "U3 右移 14 mil",
+   "errors": 4
+  }
+ ],
+ "conclusion": "布线器对这个 2 层小板很敏感，单点微调会连锁出更多错；要 0 error 需重排 U3/Q1/C4-C6 整块区域"
 }
