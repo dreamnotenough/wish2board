@@ -22,7 +22,7 @@
 
 ## 已知差距
 
-- **B 重建不稳**：用新原理图重跑会出 4 条 `D003 track crosses the board outline`（无坐标、改板框无效、查过不是空 LINE 墓碑），暂沿用旧版 0 error 产物；需要在 `build.js` 里查这条报错的来源。
+- **B 重建不稳（已定位）**：`cases/B/design.json` 是 `pcb.mode="routed"` 且带 154 条手写走线，换原理图后旧走线与新网表/板框冲突，报 4 条无坐标的 `D003`。改成 `placed-only` 重建+重布可 0 error，但布线质量不如旧版，故交付仍用旧版；对照产物在 `cases/B/rebuild/`（note.json 写明不替换交付版）。
 - **K 的 6 个 warn**：2 个 NC 焊盘（J1.A5/B5）+ 4 个环形焊盘提示，非间距问题。
 - **M 的 4 层变体**：实测 6 error（4 层下布线通道分配不同），未采用；M 交付版仍是 2 层 0 error。
 - **D/E 内层平面**：几何已由脚本填入（D 116 块 / E 全启用），但客户端 `rebuildCopperRegion` 不可用，无法在 GUI 里二次重建。
