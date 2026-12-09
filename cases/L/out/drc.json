@@ -1,18 +1,12 @@
-error D001: track (DI3) is 2.5 mil from pad U3.6 (TH3) at [4309,483] — min 4
+error D001: track (TH2) is 2.1 mil from pad U3.5 (CT3) at [2786,456] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (DI1) is 2.5 mil from pad U1.6 (TH1) at [907,485] — min 4
+error D001: track (TH2) is 1.9 mil from pad U3.6 (TH3) at [2741,574] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (TH1) is 3.5 mil from pad U1.5 (CT1) at [946,494] — min 4
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (VBAT) is 3.3 mil from pad U2.6 (TH2) at [2644,573] — min 4
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT3) is 1.9 mil from pad U3.2 (TH3) at [4257,354] — min 4
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: pad U2.5 (CT2) is 2.5 mil from via (VBAT) at [2675,529] — min 4
+error D001: track (TH2) is 2.4 mil from pad U3.8 (VBAT) at [2603,569] — min 4
   fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
 warn D006: no copper pour on the board (expected a ground plane)
   fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
 warn D007: 2 pad(s) have no net: J1.A5 J1.B5
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
-drc 97 pads, 234 tracks, 53 vias, 0 pours
-drc score 22/100 (6 error(s), 2 warning(s))
+drc 97 pads, 278 tracks, 54 vias, 0 pours
+drc score 58/100 (3 error(s), 2 warning(s))

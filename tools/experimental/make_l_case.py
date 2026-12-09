@@ -62,7 +62,7 @@ def main():
     sch_place["C0"] = [130, 120, 0]; pcb_place["C0"] = [400, 300, 0]
     sch_place["R0"] = [130, 340, 0]; pcb_place["R0"] = [400, 1300, 0]
     for i in range(1, a.channels + 1):
-        base_x = 900 + (i - 1) * 1700
+        base_x = 700 + (i - 1) * 1000
         ids = [f"U{i}", f"R{i}a", f"R{i}b", f"C{i}a", f"C{i}b",
                f"R{i}c", f"C{i}c", f"Q{i}", f"R{i}d", f"D{i}", f"J{i+1}"]
         for k, pid in enumerate(ids):
