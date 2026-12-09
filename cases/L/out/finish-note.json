@@ -1,28 +1,29 @@
 {
  "case": "L",
- "status": "WIP",
+ "status": "OK",
  "layers": 2,
  "components": 36,
  "pads": 97,
  "board_mil": [
-  5760,
-  1940
+  5800,
+  1760
  ],
  "tracks": 228,
- "vias": 245,
- "fills": 298,
+ "vias": 192,
+ "fills": 466,
+ "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
-  "errors": 1,
-  "warnings": 2,
-  "score": 82
+  "errors": 0,
+  "warnings": 3,
+  "score": 92
  },
- "known_issues": [
-  "U1.8(VBAT) 旁 1 处 D001 近失 1.6 mil（通道 1 起始区域太挤）"
- ],
- "fixed": [
-  "板框按器件包围盒收窄到 5760×1940",
-  "铺铜按板框自适应并缝合 236 孔"
+ "gerber_bytes": 51106,
+ "bom_bytes": 7231,
+ "notes": [
+  "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
+  "铺铜 200 mil 缝合 190 孔、466 块铜皮",
+  "丝印：标题/通道号/OUT 号/J1 标注"
  ]
 }

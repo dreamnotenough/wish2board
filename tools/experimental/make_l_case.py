@@ -69,7 +69,17 @@ def main():
         for k, pid in enumerate(ids):
             col, row = k % 4, k // 4
             sch_place[pid] = [base_x + col * 270, 640 + row * 210, 0]
-            pcb_place[pid] = [pcb_x + col * 420, 460 + row * 430, 0]
+        # PCB：U 居中，RC 计时件在上排，器件按「上排-中排-下排」分区
+        cx, cy = pcb_x + 520, 900
+        offs = {
+            f"R{i}a": (-380, 460), f"R{i}b": (-100, 460), f"C{i}a": (180, 460),
+            f"C{i}b": (460, 460), f"C{i}c": (-380, -260), f"R{i}c": (-100, -260),
+            f"Q{i}": (180, -260), f"R{i}d": (460, -260), f"D{i}": (740, -260),
+            f"J{i+1}": (700, 420),
+        }
+        pcb_place[f"U{i}"] = [cx, cy, 0]
+        for pid, (ox, oy) in offs.items():
+            pcb_place[pid] = [cx + ox, cy + oy, 0]
     # 收框：按器件包围盒 + 300 mil 边距，并把所有件平移到左下角对齐
     xs = [v[0] for v in pcb_place.values()]; ys = [v[1] for v in pcb_place.values()]
     dx, dy = 300 - min(xs), 300 - min(ys)
