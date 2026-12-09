@@ -5,7 +5,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "review" / "index.html"
-CASES = ["A", "B", "C", "D", "E", "K", "L"]
+CASES = ["A", "B", "C", "D", "E", "K", "L", "M"]
 
 
 def load(p: pathlib.Path):

@@ -1,0 +1,30 @@
+{
+ "case": "M",
+ "status": "WIP",
+ "layers": 2,
+ "components": 47,
+ "pads": 124,
+ "board_mil": [
+  7660,
+  1760
+ ],
+ "tracks": 252,
+ "vias": 257,
+ "fills": 1260,
+ "silks": 6,
+ "netcheck": "OK 124 pins",
+ "sch_drc": "100/100 placed-only",
+ "local_drc": {
+  "errors": 1,
+  "warnings": 3,
+  "score": 80
+ },
+ "gerber_bytes": 72256,
+ "known_issues": [
+  "U2 附近 1 处 D001 近失 2.5 mil（新增第 4 通道后布线器挤）"
+ ],
+ "next": [
+  "按 2×2 通道排布（板长宽比 4.35 太扁）",
+  "上排再抬 40 mil 或通道间距 1880 复测"
+ ]
+}
