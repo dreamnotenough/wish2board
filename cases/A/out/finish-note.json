@@ -2,12 +2,12 @@
  "case": "A",
  "layers": 2,
  "components": 18,
- "tracks": 139,
- "vias": 45,
- "fills_outer": 220,
- "fills_inner": 12,
+ "tracks": 138,
+ "vias": 43,
+ "fills_outer": 218,
+ "fills_inner": 0,
  "silks": 4,
- "gerber_bytes": 34530,
+ "gerber_bytes": 34210,
  "bom_bytes": 7249,
  "drc_local": {
   "clearance_mil": 4,
@@ -16,7 +16,7 @@
   "score": 98
  },
  "notes": [
-  "原理图 v16 两遍法：52 根 30 mil 短桩 + 52 面旗标",
-  "铺铜 200 mil 缝合，43 个新过孔"
+  "原理图 v17：53 线 / 51 标签 / 0 电源符号（同名网络合并到干线）",
+  "铺铜 200 mil 缝合，41 个新过孔"
  ]
 }
