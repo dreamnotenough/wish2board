@@ -21,7 +21,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from video_meta import video_meta
 
 VDUR = video_meta()["duration_text"]
-VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@7bf64ff/docs/demo/wish2board-demo.mp4"
+VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@25a8b32/docs/demo/wish2board-demo-720p.mp4"
 
 
 def b64(rel: str) -> str:
@@ -206,7 +206,7 @@ def main() -> None:
 </body></html>
 """
     (OUT / "index.html").write_text(html, encoding="utf-8")
-    src = ROOT / "docs" / "demo" / "wish2board-demo.mp4"
+    src = ROOT / "docs" / "demo" / "wish2board-demo-720p.mp4"
     if src.exists():
         shutil.copy2(src, OUT / "wish2board-demo.mp4")
     print({"index": str(OUT / "index.html"), "bytes": (OUT / "index.html").stat().st_size,
