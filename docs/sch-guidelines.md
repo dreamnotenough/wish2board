@@ -50,3 +50,11 @@
 
 这三条都保留在 `tools/experimental/sch_v17_apply.py` 里（`SCH_PER_PIN`、`MAX_STEP_BY_REF`、`k` 偏移），D/E/K 的交付版暂时不动。
 下一步：给 16P 连接器单独做「分组扇出模板」（VBUS/GND 各引一条 45° 汇流线到外侧），而不是通用扇出。
+
+## 七、16P 连接器分组扇出（已跑通构建）
+
+给 J1 单独做模板 `fanout_connector()`：先按左右侧分组（16 脚在左、4 个壳脚在右），同网引脚汇到一条竖直干线，干线按网络错开 **25 + k×22 mil**，标签落在 `max(25, x_trunk-80)`。
+
+- K 实测：`77 线 / 54 标签 / 0 旗标`，`netcheck OK（62 pins）`，placed-only `88/100`；
+- 仍差：重布后 1 处 `D001 track(VBAT) 1.9 mil from U3.3(OUT)`；把 U3 右移 14 mil 反而变 4 处，需连同周边重排；
+- 提案存档：`cases/K/sch-v18/`（design.json + sch.png + note.json），交付版未切换。

@@ -1,0 +1,12 @@
+{
+ "case": "K",
+ "variant": "sch-v18",
+ "status": "proposal",
+ "what": "16P 连接器分组扇出 + 其余器件合并标签（77 线 / 54 标签 / 0 旗标）",
+ "evidence": [
+  "netcheck OK 62 pins",
+  "placed-only 88/100（3 ERC 警告：PD 引脚 NC）",
+  "重布后 1 处 D001：track(VBAT) 1.9 mil from U3.3(OUT)"
+ ],
+ "not_adopted": "交付版仍是旧图；布线仅差 1.9 mil，调 U3 又引出 4 处新错，需重排 U3 周边再试"
+}

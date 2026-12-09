@@ -100,6 +100,38 @@ def fanout(place, pins, per_pin=True):
     return wires
 
 
+def fanout_connector(ref, pins, place):
+    """连接器专用：先按左右侧分组，再按网络把同侧引脚汇到竖直干线，干线错开 30 mil。
+    左侧（信号/电源）与右侧（壳脚）分开处理，避免一侧线横穿整个符号。"""
+    cx, cy, _ = place[ref]
+    for p in pins:
+        p["side"] = "L" if p["x"] < cx else "R"
+    wires = []
+    for side in ("L", "R"):
+        side_pins = [p for p in pins if p["side"] == side]
+        if not side_pins:
+            continue
+        groups = {}
+        for p in side_pins:
+            groups.setdefault(p["net"], []).append(p)
+        for k, (net, ps) in enumerate(sorted(groups.items())):
+            ps.sort(key=lambda q: q["y"])
+            base = ps[0]["x"]
+            off = 25 + k * 22
+            x_trunk = base - off if side == "L" else base + off
+            if len(ps) > 1:
+                for p in ps:
+                    wires.append({"net": net, "points": [[p["x"], p["y"]], [x_trunk, p["y"]]]})
+                wires.append({"net": net, "points": [[x_trunk, ps[0]["y"]], [x_trunk, ps[-1]["y"]]]})
+                mid = ps[len(ps) // 2]["y"]
+            else:
+                mid = ps[0]["y"]
+                wires.append({"net": net, "points": [[ps[0]["x"], mid], [x_trunk, mid]]})
+            x_lab = max(25, x_trunk - 80) if side == "L" else x_trunk + 80
+            wires.append({"net": net, "points": [[x_trunk, mid], [x_lab, mid]], "label": True})
+    return wires
+
+
 def main(cases):
     for case in cases:
         dp = ROOT / f"cases/{case}/design.json"
@@ -111,7 +143,13 @@ def main(cases):
             print(f"[{case}] pass1 没取到引脚，跳过")
             continue
         per_pin = os.environ.get("SCH_PER_PIN", "1") != "0"
-        wires = fanout(design["sch"]["place"], pins, per_pin=per_pin)
+        conn = {"J1"}
+        rest = [p for p in pins if p["ref"] not in conn]
+        wires = fanout(design["sch"]["place"], rest, per_pin=per_pin)
+        for ref in conn:
+            ps = [p for p in pins if p["ref"] == ref]
+            if ps:
+                wires += fanout_connector(ref, ps, design["sch"]["place"])
         design["sch"]["wires"] = wires
         design["sch"]["flags"] = []
         dp.write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
