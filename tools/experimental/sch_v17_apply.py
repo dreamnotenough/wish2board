@@ -14,6 +14,7 @@ ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
 STUB = 25
 STAIR = 18
 STAIR_BY_REF = {"U2": 30, "J1": 24}  # 个别器件左侧留白更大，阶梯可放长
+MAX_STEP_BY_REF = {"J1": 150}  # J1 右侧扇出必须停在 U2 左边缘之前（D/K 板 U2 在 480）
 
 
 def build(design_path, out_dir):
@@ -62,6 +63,7 @@ def fanout(place, pins, per_pin=True):
             for i, p in enumerate(ps):
                 side = p["side"]
                 step = STUB + i * STAIR_BY_REF.get(p["ref"], STAIR)
+                step = min(step, MAX_STEP_BY_REF.get(p["ref"], 10 ** 6))
                 if side in ("L", "R"):
                     ex = p["x"] - step if side == "L" else p["x"] + step
                     wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [ex, p["y"]]], "label": True})
@@ -69,7 +71,10 @@ def fanout(place, pins, per_pin=True):
                     ey = p["y"] + step if side == "T" else p["y"] - step
                     wires.append({"net": p["net"], "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
         return wires
+    trunk_i = {}
     for (ref, side, net), ps in groups.items():
+        k = trunk_i.get((ref, side), 0)
+        trunk_i[(ref, side)] = k + 1
         ps.sort(key=lambda q: (q["y"], q["x"]))
         if len(ps) == 1:
             p = ps[0]
@@ -81,13 +86,13 @@ def fanout(place, pins, per_pin=True):
                 wires.append({"net": net, "points": [[p["x"], p["y"]], [p["x"], ey]], "label": True})
             continue
         if side in ("L", "R"):
-            tx = ps[0]["x"] - STUB * 2 if side == "L" else ps[0]["x"] + STUB * 2
+            tx = ps[0]["x"] - (STUB * 2 + k * STUB) if side == "L" else ps[0]["x"] + (STUB * 2 + k * STUB)
             for p in ps:
                 wires.append({"net": net, "points": [[p["x"], p["y"]], [tx, p["y"]]], "label": False})
             ys = [p["y"] for p in ps]
             wires.append({"net": net, "points": [[tx, min(ys)], [tx, max(ys)]], "label": True})
         else:
-            ty = ps[0]["y"] + STUB * 2 if side == "T" else ps[0]["y"] - STUB * 2
+            ty = ps[0]["y"] + (STUB * 2 + k * STUB) if side == "T" else ps[0]["y"] - (STUB * 2 + k * STUB)
             for p in ps:
                 wires.append({"net": net, "points": [[p["x"], p["y"]], [p["x"], ty]], "label": False})
             xs = [p["x"] for p in ps]
@@ -105,7 +110,8 @@ def main(cases):
         if not pins:
             print(f"[{case}] pass1 没取到引脚，跳过")
             continue
-        wires = fanout(design["sch"]["place"], pins)
+        per_pin = os.environ.get("SCH_PER_PIN", "1") != "0"
+        wires = fanout(design["sch"]["place"], pins, per_pin=per_pin)
         design["sch"]["wires"] = wires
         design["sch"]["flags"] = []
         dp.write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
