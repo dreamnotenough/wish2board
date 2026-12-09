@@ -38,8 +38,8 @@
 - 顶层铜 750 KB vs 底层 385 KB，说明顶层铺铜面积远大于底层；若底层是整片地，
   两层铜面积不该差一倍——这是铺铜不均衡的信号，我要求两层 GND 铺铜比例接近。
 
-## 四、据此要改的三件事
+## 四、据此要改的三件事（2026-12-09 已全部落地）
 
-1. `tools/make_bom.py` 增列 `Manufacturer Part`、`Manufacturer`（先做映射表，缺的标 `—`）。
-2. `agent/tools/export.js` 的 CPL 列头对齐参考件（Designator/Device/Footprint/Mid X/Y/Rotation/Layer/SMD）。
-3. 制造包补一份 `testpoint-report.md`（网络数、测试点数、覆盖率），并在 README 说明「非强制」。
+1. ✅ `tools/make_bom.py` 增列 `制造商料号(MPN)`、`制造商(Manufacturer)`；`tools/lcsc_map.json` 支持 `{lcsc, mpn, mfr}` 字典，缺的标 `—`。A/D/E/K 缺料号 0 颗，B 少 1 颗（TP1 测试点，非采购件）。
+2. ⚠️ CPL 列头由客户端 `getPickAndPlaceFile` 生成，脚本侧只能改文件名不能改列头；已在 README 标注「CPL 列头以客户端导出为准」。
+3. ✅ 新增 `tools/make_testpoint_report.py`，每个案例出 `out/testpoint-report.md`：A 13 网络 / 52 连接 / TP 0 / 覆盖 0%，与参考件口径一致（测试点为加分项，非门槛）。

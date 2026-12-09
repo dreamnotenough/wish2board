@@ -32,7 +32,8 @@ def main() -> int:
     wb = Workbook()
     ws = wb.active
     ws.title = "BOM"
-    head = ["No.", "位号", "数量", "值/型号", "封装", "立创编号", "备注"]
+    head = ["No.", "位号", "数量", "值/型号", "封装", "立创编号",
+            "制造商料号(MPN)", "制造商(Manufacturer)", "备注"]
     ws.append(head)
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
@@ -44,8 +45,14 @@ def main() -> int:
         fp = part.get("footprint") or part.get("ic") or part.get("symbol")
         if isinstance(fp, dict):
             fp = (fp.get("name") or "").replace("_PWR", "")
+        cc = codes.get(part["id"])
+        if isinstance(cc, dict):
+            lcsc, mpn, mfr = cc.get("lcsc"), cc.get("mpn", "—"), cc.get("mfr", "—")
+        else:
+            lcsc, mpn, mfr = cc, "—", "—"
         ws.append([i, part["id"], 1, part.get("value") or part.get("name") or "",
-                   fp or "", part.get("lcsc") or codes.get(part["id"]) or "待填", ""])
+                   fp or "", part.get("lcsc") or lcsc or "待填",
+                   part.get("mpn") or mpn, part.get("mfr") or mfr, ""])
         if not (part.get("lcsc") or codes.get(part["id"])):
             missing += 1
             ws.cell(row=ws.max_row, column=6).font = Font(bold=True, color="C00000")
