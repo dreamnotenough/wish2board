@@ -40,3 +40,20 @@ tracks 40 · vias 10 · 失败 3 条（LED_A 一处、VBUS 两处）
 - v2 的**规则模型**是对的（净空、过孔占位、空网络、占位归属），在 2 层板上可 0 error（见 `tools/pcb_finish.sh` 走的还是 v1，尚未切换）。
 - 4/6 层还差两件事：**窄口重排**（J1 与 U2/D3 之间留出 ≥200 mil 走廊）与 **D003 来源确认**（疑似过孔参与轮廓检查）。
 - 因此案例 E 仍用「客户端布线 + 内层 6 段线」的版本交付，v2 作为实验工具留在 `tools/pcb_route2.py`，未接管交付链路。
+
+## 附：D003 追查记录（2026-12-09）
+
+现象：v2 布线后 DRC 报 20 条 `D003 track crosses the board outline`，字段是 `net:"" / at:[null,null]`，
+说明送进检查器的铜对象 **rect 为空**，不是真的压板边。
+
+已排除的假设（逐条做过）：
+
+- **不是空网络线**：v2 已 `if not net: continue`，`route.js` 里 `create("")` 计数为 0；
+- **不是零长度线**：137 段里 0 段首尾重合；
+- **不是层号错**：板子只用到 layer 1（layerId=2 的 LINE 计数为 0）；
+- **不是过孔几何**：`.epcb2` 里 10 条 VIA 记录都有 `centerX/centerY`，钻孔 12 / 外径 24 合法；
+- **不是文件里少了坐标**：160 条 LINE 记录逐条 `json.loads` 都能解析出 `netName/layerId/x1…`（我第一版脚本按 `||` 切分才误判成 unparsable）。
+
+结论：`drc.js` 的 copper 收集器对「由 API 创建、刚保存」的 LINE 可能拿到未展开的 geometry（`c.rect` 为空），
+与 `.epcb2` 落盘内容不一致。下一步应当用 `--save` 跑 `eda.js run`（而不是脚本里自己调 `pcb_Document.save()`）再 DRC 一次验证；
+这件事没做完，所以 v2 不进交付链路。
