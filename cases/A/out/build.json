@@ -158,8 +158,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 70675,
-  "generatedAt": "2026-12-10T15:16:41.133Z",
+  "elapsed_ms": 68807,
+  "generatedAt": "2026-12-10T15:19:18.110Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -178,8 +178,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "5a8db6bcbb7f92d0"
+            "sheet": "f037ddea7c421721",
+            "id": "c092a02a03e72123"
           }
         ]
       },
@@ -191,8 +191,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "a6b00367e184b169"
+            "sheet": "f037ddea7c421721",
+            "id": "9bcbb6be795c6fd2"
           }
         ]
       },
@@ -204,8 +204,8 @@
           {
             "name": "VBAT",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "05ea01888e18eb30"
+            "sheet": "f037ddea7c421721",
+            "id": "9559517b2b0333d4"
           }
         ]
       },
@@ -217,8 +217,8 @@
           {
             "name": "THRS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "57a155de542b6cc0"
+            "sheet": "f037ddea7c421721",
+            "id": "783852f4a719f2d0"
           }
         ]
       },
@@ -230,8 +230,8 @@
           {
             "name": "DISCH",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "a9c4c0e3d37477f2"
+            "sheet": "f037ddea7c421721",
+            "id": "9e55948e6f8719cd"
           }
         ]
       },
@@ -243,8 +243,8 @@
           {
             "name": "VBAT",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "4e9bf388e0192a17"
+            "sheet": "f037ddea7c421721",
+            "id": "a0555e1c73eaff01"
           }
         ]
       },
@@ -256,8 +256,8 @@
           {
             "name": "OUT",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "9905ed0bc6b1cc11"
+            "sheet": "f037ddea7c421721",
+            "id": "8c868b1972be4070"
           }
         ]
       },
@@ -269,8 +269,8 @@
           {
             "name": "THRS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "736ad510e3c4556d"
+            "sheet": "f037ddea7c421721",
+            "id": "c97ec3c9e5c9c691"
           }
         ]
       },
@@ -282,8 +282,8 @@
           {
             "name": "GND",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "6675758ee00f8bfc"
+            "sheet": "f037ddea7c421721",
+            "id": "ba139b8b51a33a02"
           }
         ]
       },
@@ -295,8 +295,8 @@
           {
             "name": "GND",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "1192aa8c68e88754"
+            "sheet": "f037ddea7c421721",
+            "id": "532922cf16c27059"
           }
         ]
       },
@@ -308,8 +308,8 @@
           {
             "name": "GND",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "a3e87658eac49d86"
+            "sheet": "f037ddea7c421721",
+            "id": "51856a8cdedaa30d"
           }
         ]
       },
@@ -321,8 +321,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "5a8db6bcbb7f92d0"
+            "sheet": "f037ddea7c421721",
+            "id": "c092a02a03e72123"
           }
         ]
       },
@@ -334,8 +334,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "a6b00367e184b169"
+            "sheet": "f037ddea7c421721",
+            "id": "9bcbb6be795c6fd2"
           }
         ]
       },
@@ -347,8 +347,8 @@
           {
             "name": "CC2",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "1f261592a5088c4a"
+            "sheet": "f037ddea7c421721",
+            "id": "b203555d69d18fbd"
           }
         ]
       },
@@ -360,8 +360,8 @@
           {
             "name": "CC2",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "d70af553542e267b"
+            "sheet": "f037ddea7c421721",
+            "id": "39b2ded3f3eddfc2"
           }
         ]
       },
@@ -373,8 +373,8 @@
           {
             "name": "GND",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "390747eb2392962a"
+            "sheet": "f037ddea7c421721",
+            "id": "fec48ae949ba8e9d"
           }
         ]
       },
@@ -386,8 +386,8 @@
           {
             "name": "GND",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "f0848d82103a48b4"
+            "sheet": "f037ddea7c421721",
+            "id": "a271caf2cfb8b41a"
           }
         ]
       },
@@ -399,8 +399,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "73d53a3fb0779a24"
+            "sheet": "f037ddea7c421721",
+            "id": "602db8d755aca69d"
           }
         ]
       },
@@ -412,8 +412,8 @@
           {
             "name": "VBUS",
             "designator": null,
-            "sheet": "1c8000935b30cea5",
-            "id": "cec65bf314a0797f"
+            "sheet": "f037ddea7c421721",
+            "id": "db4d1d9a7a06a424"
           }
         ]
       }
