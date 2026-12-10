@@ -61,3 +61,6 @@
 | L | 电源入口 + 每通道一块 | — | 3 通道，`docs/images/sch-L.png` |
 | M | 电源入口 + 每通道一块 | — | 4 通道，`docs/images/sch-M.png` |
 | K / N | 16P 链式（不设外框） | 77 / 54 | 连接器标签间距是格式约束 |
+
+| P | 2 层 · 13 件 | TB6612 双路电机驱动模块（用户要求的新题型） | 48 焊盘 / 152 线 / 79 孔 / 851 铜 / **0 error** | `cases/P/out/pcb.png`、`manufacture/TB6612_gerber.zip` |
+

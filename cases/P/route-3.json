@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "value": {
+    "pcb": "PCB1",
+    "routed": true,
+    "saved": true,
+    "result": {
+      "success": true,
+      "totalNetsCount": 14,
+      "successNetsCount": 0,
+      "failedNets": [
+        "BO1",
+        "BO2",
+        "AO1",
+        "VM",
+        "AO2",
+        "GND",
+        "VCC",
+        "AIN1",
+        "STBY",
+        "AIN2",
+        "BIN1",
+        "PWMA",
+        "BIN2",
+        "PWMB"
+      ],
+      "duration": 638
+    }
+  }
+}

@@ -11,9 +11,9 @@ TMP = pathlib.Path(os.environ.get("TEMP", r"C:/Users/ASUS/AppData/Local/Temp")) 
 SKILL = r"D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
 CLI = r"D:/lceda-pro/lceda-pro.exe"
 ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
-STUB = 25
-STAIR = 18
-STAIR_BY_REF = {"U2": 30, "J1": 24}  # 个别器件左侧留白更大，阶梯可放长
+STUB = 30
+STAIR = 20
+STAIR_BY_REF = {"U2": 30, "J1": 40}  # 个别器件左侧留白更大，阶梯可放长
 MAX_STEP_BY_REF = {"J1": 150}  # J1 右侧扇出必须停在 U2 左边缘之前（D/K 板 U2 在 480）
 
 
