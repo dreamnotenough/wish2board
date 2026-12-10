@@ -1,7 +1,24 @@
 {
-  "ok": false,
-  "error": {
-    "code": "INVOKE_FAILED",
-    "message": "invoke failed: {\"code\":\"EXECUTION_ERROR\",\"message\":\"Cannot read properties of null (reading 'map')\",\"cause\":{\"name\":\"TypeError\"}}"
+  "ok": true,
+  "value": {
+    "grid": 5,
+    "nx": 1150,
+    "ny": 342,
+    "layers": {
+      "1:GND": {
+        "planeFallback": false,
+        "freeCells": 371770,
+        "totalCells": 393300,
+        "rects": 104
+      },
+      "2:GND": {
+        "planeFallback": true,
+        "freeCells": 391356,
+        "totalCells": 393300,
+        "rects": 14
+      }
+    },
+    "createdFills": 118,
+    "vias": 600
   }
 }

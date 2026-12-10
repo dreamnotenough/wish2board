@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "value": {
+    "pours": [
+      {
+        "layer": 1,
+        "id": "d71e4e198b362a73",
+        "filled": false
+      },
+      {
+        "layer": 2,
+        "id": "4881cda7d1bf4af5",
+        "filled": false
+      }
+    ],
+    "saved": true
+  }
+}
