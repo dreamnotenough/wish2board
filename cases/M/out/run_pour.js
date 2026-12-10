@@ -1,4 +1,4 @@
-const __ARGS = {"w":5800,"h":1760,"grid":5,"clear":6,"thermalRing":10,"thermalSpoke":8,"stitch":{"spacing":120,"drill":12,"diameter":24,"keepout":[]}};
+const __ARGS = {"w":3940,"h":2450,"grid":5,"clear":6,"thermalRing":10,"thermalSpoke":8,"stitch":{"spacing":120,"drill":12,"diameter":24,"keepout":[]}};
 // 在客户端里用填充矩形拼出铺铜（API 无「重建覆铜」，用它替代）
 // 运行：node <skill>/scripts/eda.js run --dir <project> --file tools/pour_fill.js --pcb
 //

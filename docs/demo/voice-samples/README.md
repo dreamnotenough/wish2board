@@ -1,24 +1,16 @@
-# 配音候选（同一句台词 × 5 音色）
+# 配音样音（同一句话，五种音色）
 
-页面：`index.html`（本地双击即可试听）。
+同一句：“做一块锂电池供电、Type-C 充电的 555 呼吸灯板，1Hz 呼吸，15 元以内，两层板。”
+生成模型：**Kokoro-82M**（Apache-2.0，可商用；本机 venv 装在 `%TEMP%\kokoro`，`KOKORO_PIP` 可指向镜像）。
+命令：`python tools/make_voiced_video.py`（设置 `KOKORO_PY=<venv python>`、`KOKORO_VOICE=<voice>` 即整片换声）。
 
-| # | 音色 | 命令 | 时长/字节 |
-|---|---|---|---|
-| ① | XiaoXiao（当前成片） | `--voice zh-CN-XiaoxiaoNeural` | 54,432 B |
-| ② | YunJian（男，松弛） | `--voice zh-CN-YunxiNeural` | 52,128 B |
-| ③ | YunJian（男，纪录片） | `--voice zh-CN-YunjianNeural` | 51,840 B |
-| ④ | XiaoYi（女，年轻） | `--voice zh-CN-XiaoyiNeural` | 54,864 B |
-| ⑤ | YunYang（男，新闻） | `--voice zh-CN-YunyangNeural` | 50,112 B |
+| 文件 | voice | 音色印象 |
+|---|---|---|
+| `kokoro-zf_xiaoxiao.mp3` | zf_xiaoxiao | 女声，温和清晰（当前默认） |
+| `kokoro-zf_xiaoyi.mp3` | zf_xiaoyi | 女声，偏轻快 |
+| `kokoro-zm_yunxi.mp3` | zm_yunxi | 男声，口语自然 |
+| `kokoro-zm_yunjian.mp3` | zm_yunjian | 男声，沉稳 |
+| `kokoro-zm_yunyang.mp3` | zm_yunyang | 男声，播音腔 |
 
-台词：「做一块锂电池供电、Type-C 充电的 555 呼吸灯板，一赫兹呼吸，两分钟内拿到能打样的工程。」（全部 +2% 语速）
-
-选定后重跑整片：
-
-```bash
-python tools/make_voiced_video.py --voice zh-CN-YunxiNeural
-bash tools/assemble_intro_outro.py && python tools/qc_video.py --video docs/demo/wish2board-demo.mp4
-```
-
-英文/符号读法由脚本内 `TTS_FIX` 词表兜住（16P、45°、XH2.54、TP4056、AMS1117、MP1584、DCDC、3V3、VIN/VOUT/GND/VBUS 等）。
-
-更「真人」但不要合成音：提供任意 TTS API key（ElevenLabs / 火山 / 阿里云 / MiniMax），我接进同一条 `synth()` 即可，其余流程不变。
+> 选好后告诉我编号即可；我会用该音色重做整片（旁白+字幕时间轴自动重排）并重新部署线上视频。
+> 英文/型号朗读规则集中在 `tools/make_voiced_video.py` 的 `TTS_FIX`（eprj3→E P R J 三、DRC→D R C、0.5Hz→零点五赫兹 等），字幕保持原样不改。

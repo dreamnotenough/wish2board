@@ -182,6 +182,17 @@ TTS_FIX = [
     ("XH2.54", "X H 二点五四"),
     ("TP4056", "T P 四零五六"),
     ("TP1", "T P 一"),
+    ("0.5Hz", "零点五赫兹"),
+    ("1Hz", "一赫兹"),
+    ("1 Hz", "一赫兹"),
+    ("Hz", "赫兹"),
+    ("R8", "R 八"),
+    ("R1", "R 一"),
+    ("C5", "C 五"),
+    ("C1", "C 一"),
+    ("J2", "J 二"),
+    ("J1", "J 一"),
+    ("TP2", "T P 二"),
     ("U2", "U 二"),
     ("U1", "U 一"),
     ("U3", "U 三"),
@@ -218,7 +229,7 @@ def synth_kokoro(pages: list[dict]) -> dict[str, Path]:
         raise SystemExit("KOKORO_PY 未设置（指向 kokoro venv 的 python.exe）")
     vo = WORK / "vo"; vo.mkdir(parents=True, exist_ok=True)
     voice = os.environ.get("KOKORO_VOICE", "zf_xiaoxiao")
-    jobs = [{"id": p["id"], "text": tts_text(p["text"])} for p in pages]
+    jobs = [{"id": p["id"], "text": p.get("say") or tts_text(p["text"])} for p in pages]
     jf = WORK / "kokoro-jobs.json"; jf.write_text(_json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
     out = _sp.run([py, str(ROOT / "tools" / "kokoro_synth.py"), "--jobs", str(jf), "--out", str(vo),
                    "--voice", voice], capture_output=True, text=True, cwd=str(ROOT))
