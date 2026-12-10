@@ -627,9 +627,13 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT_DIR / "wish2board-demo.mp4"))
+    ap.add_argument("--voice", default=None, help="覆盖 script.json 里的音色")
+    ap.add_argument("--rate", default=None, help="覆盖语速，如 +3%")
     args = ap.parse_args()
 
     cfg = json.loads(SCRIPT.read_text(encoding="utf-8"))
+    if args.voice: cfg["voice"] = args.voice
+    if args.rate: cfg["rate"] = args.rate
     pages = cfg["pages"]
     gap = float(cfg.get("gap_s", 0.45))
     WORK.mkdir(parents=True, exist_ok=True)
