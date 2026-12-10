@@ -11,12 +11,11 @@
         "rects": 256
       },
       "2:GND": {
-        "freeCells": 0,
+        "freeCells": 31175,
         "totalCells": 31175,
-        "rects": 0
+        "rects": 1
       }
     },
-    "createdFills": 256,
-    "vias": 55
+    "createdFills": 257
   }
 }
