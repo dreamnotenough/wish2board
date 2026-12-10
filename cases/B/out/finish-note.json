@@ -22,5 +22,6 @@
  "fills": 270,
  "components": 19,
  "pour_grid": 10,
- "thermal": true
+ "thermal": true,
+ "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)"
 }

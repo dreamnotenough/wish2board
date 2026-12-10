@@ -28,5 +28,6 @@
  "fills_outer": 896,
  "fills_inner": 0,
  "pour_grid": 10,
- "thermal": true
+ "thermal": true,
+ "sch": "blocks with titled frames: 00 电源入口 + 每通道一块"
 }
