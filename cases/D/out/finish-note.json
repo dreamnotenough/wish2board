@@ -12,7 +12,7 @@
  "tracks": 171,
  "vias": 43,
  "fills_outer": 257,
- "fills_inner": 274,
+ "fills_inner": 269,
  "silks": 5,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -27,7 +27,7 @@
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
   "布线 try1 即 0 error；丝印 5 条"
  ],
- "fills": 257,
+ "fills": 526,
  "pour_grid": 10,
  "thermal": true
 }

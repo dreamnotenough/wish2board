@@ -12,7 +12,7 @@
  "tracks": 132,
  "vias": 47,
  "fills_outer": 211,
- "fills_inner": 434,
+ "fills_inner": 417,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -27,7 +27,7 @@
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 211,
+ "fills": 628,
  "pour_grid": 10,
  "thermal": true
 }
