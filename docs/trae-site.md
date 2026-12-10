@@ -1,10 +1,12 @@
 # Trae CN 的站点与模型（本机实测）
 
-## 〇、已经上线了（2026-12-08 20:45 实测）
+## 〇、已经上线了（2026-12-10 15:41 复核）
 
 - 站点根：**https://37ogpuyyp8kixvzb7ga.traesite.cn/**（200，内容就是参赛专题页）
-- 专题页：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/**（200，含五道闸门/三案例/2·4·6 层/多模型表）
-- 演示片：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/wish2board-demo.mp4**（206，可拖动播放）
+- 专题页：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/**（200，**3,638,640 B**，12 块板口径，含「04 十二块可跑板」）
+- 演示片：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/wish2board-demo.mp4**（200，**8,630,985 B**，720p / 4:33，可拖动播放）
+- 本次部署 ID：`dep_6b1a57744dfaa11f495c51e6`（状态 succeeded；站点 `37ogpuyyp8kixvzb7ga`）
+- 部署路径：`blog/contest/`（自包含 HTML + 视频）→ `/contest/`；页面与视频都按原字节上传，未改 HTML。
 - 部署方式：把 `blog/contest/`（自包含 HTML + 视频）作为静态源交给 Trae CN 的「站点部署」，它自己复制到站点目录并发布。
 - 另有一个 Hexo 站点 `https://blackcore-blog.traesite.cn/`（根 200 但归档为空），那是之前部署的空骨架，不作为交付入口。
 
@@ -43,10 +45,30 @@
 没有「TraeWork」桌面安装包；本机能直接打开的是上表前三个。
 
 
-## 四、2026-12-10：部署包已就绪，等一次重新部署
+## 四、2026-12-10：CDP 直连 Trae，自己把 `/contest/` 重新部署了（已成功）
 
-- `blog/contest/` 已是新版本：`index.html`（统计 **8 个可跑板**）+ `wish2board-demo.mp4`（**720p / 8.2 MB / 4:33**，符合站点 10 MB 单文件上限）。
-- 线上 `/contest/`：页面 200 / **1,339,622 B**（旧一版，缺「03b 原理图」与新数字；本地已 2,071,101 B），视频 200 / **8,630,985 B**（与本地 720p 一致，这部分是新的）。
-- 根页面 `https://37ogpuyyp8kixvzb7ga.traesite.cn/` 仍是旧版 `site/index.html`（435,667 B，含旧文案「3 分 42 秒」）；需要时在 Trae 发一句「把 F:\嘉立创比赛\wish2board\site 部署为站点根页面」。
-- 本轮尝试用 `--remote-debugging-port=9223` 拉起 `F:\Trae CN\Trae CN.exe` 走 CDP 自动提交，25 s 后 `127.0.0.1:9223/json/version` 无响应（进程已在跑，调试口未开），故未完成。
-- 手动一步：Trae →「我的站点」→ 选 wish2board → 发「把 F:\嘉立创比赛\wish2board\blog\contest 重新部署到 /contest/」，完成后 `curl -o /dev/null -w "%{http_code} %{size_download}"` 复核页面与视频。
+结论：不需要人点。Trae CN 拉起时**必须清掉 `ELECTRON_RUN_AS_NODE`**，否则它按 Node 跑、不开窗口也不开调试口。
+
+```bash
+cd "/f/Trae CN"
+nohup env -u ELECTRON_RUN_AS_NODE "./Trae CN.exe" --remote-debugging-port=9223 --remote-allow-origins=* > out 2>&1 &
+curl -s http://127.0.0.1:9223/json/version     # 看到 TraeCN/1.107.1 / Chrome/142 才算成功
+```
+
+驱动方式（`C:\Users\ASUS\AppData\Local\Temp\tjdeploy\cdp.py`，`websocket-client`）：
+
+1. `GET /json/list` 取第一个 `type=page` 的 `webSocketDebuggerUrl`；
+2. `Runtime.evaluate`（`returnByValue:true`）读 DOM、定位控件：左上 `新任务` 是 `SPAN.index-module__new-task-text___jMn82`，输入框是页面里唯一的 `[contenteditable="true"]`，模型选择器是 composer 底部 `GLM-5.3-Flash` 的 SPAN；
+3. `Input.dispatchMouseEvent`（moved→pressed→released）点控件，`Input.insertText` 填中文，`Input.dispatchKeyEvent`（rawKeyDown/char/keyUp，Enter，`windowsVirtualKeyCode=13`）提交；
+4. 轮询 `document.body.innerText`，等出现 `部署完成 / traesite.cn / Content-Length`；
+5. 最后用 `curl -sI` 自己复核，不听 Trae 单方面结论。
+
+本次结果：部署 ID `dep_6b1a57744dfaa11f495c51e6`，`succeeded`；页面 200 / 3,638,640 B，视频 200 / 8,630,985 B。
+
+坑与对策：
+
+- 直接 `SetForegroundWindow` + `SendKeys` 不可靠：会把中文粘到微信/其他窗口，还触发过 Trae 安装包窗口。**所有键盘输入都走 CDP `Input.insertText`**，不要用系统级模拟键盘。
+- Trae 自定义模型的 `GLM-5.3-Flash` 可能排队（实测回过「排队 186 位」）。先在模型菜单里换成 `DeepSeek-V4.1-Flash`（0.12x）再发任务，或直接重发同一句。
+- 别用 `Stop-Process` 杀 Trae：会留坏状态，恢复要靠重新拉起（见上）。
+
+旧记录（2026-12-08）：当时页面 1,339,622 B、视频 8,630,985 B；根页面 `https://37ogpuyyp8kixvzb7ga.traesite.cn/` 仍为 `site/index.html`（435,667 B，旧文案「3 分 42 秒」），需要时再把 `site/` 当根页部署一次。
