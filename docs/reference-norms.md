@@ -186,3 +186,23 @@ v17 的做法（`tools/experimental/sch_layout_v17.py`）：
   或者把 16 脚拆成两组「左 8 / 右 8」再各自挂标签；靠栈层（stagger）在本尺寸下压不下去。
 - 试验产物：`tools/experimental/sch_v17_apply.py` 的两列交错参数保留（默认 COL_GAP=140）；
   A 的试改已 `git stash`（"round73-sch-label-experiments"），仓库交付版本未被改动。
+
+
+## 十四、16P 连接器换画法：旋转 90° + 四向扇出（v4，2026-12-10，第 74 轮）
+
+十三节留下的两条路里，选「换画法」而不是「拉长桩」：
+
+1. **把连接器旋转 90°**：`design.json` 的 `sch.place.J1 = [x, y, 90]`，16 个脚从左右两列变成上下两排，
+   每排 8 脚沿 x 展开约 700 mil，标签有横向空间，不再和 R1/C1/R2 那一竖列抢位置。
+2. **扇出按最近边分四向**：`sch_v17_apply.py` 新增 `fanout_connector_v4(ref, pins, place, pitch=45, pad=60)`，
+   分类 `side = min((|dx|,'L'),(|dx|,'R'),(|dy|,'T'),(|dy|,'B'))`；L/R 走竖直干线、T/B 走水平干线，
+   同网引脚先并到干线，标签只挂在干线端点向外一格（pad），不再每脚一个长桩。
+3. **调用开关**：`CONN_V4=1` 走 v4，`CONN_V3=1` 走 v3（`CONN_ROW`/`CONN_PAD` 可调），默认走 v2 连接器扇出。
+
+实测（A 板）：`pins=52 wires=58 labels=52 flags=0`、`netcheck OK（52 pins）`、lint 仅 1 条
+（`label "OUT" sits on R6`，03 输出块内部，与连接器无关）；出图里 J1 的 CC1/CC2/GND/VBUS 已分行排开，
+U2 左侧不再被 16P 的桩穿过。12 板批量脚本：`tools/experimental/apply_v4_all.sh`（逐板备份→置 J1 旋转→
+应用→build `--allow-lint`→截 `cases/<id>/out/sch.png`）。
+
+遗留：`label OUT sits on R6` 这类「标签压在器件体上」的 lint 仍需手工挪 R6/C5 一带；NETOBJECTONGRID
+警告（网络对象不在 100 mil 栅格）是坐标取整引起，不影响 netcheck。
