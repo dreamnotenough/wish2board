@@ -214,6 +214,8 @@ agent/
 7. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
 8. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
 
+- **铺铜是网格 FILL，不是引擎算出来的整片铜**：本机 CLI/headless 下 `rebuildCopperRegion()` 返回 undefined、POUR 不出铜，多环 FILL 的 API 入参也不可用；原因、复现与两条出路见 `docs/pour-native.md`。
+
 ## 没有装 EDA 客户端时能跑到哪一步
 
 生成链路要调用嘉立创 EDA 专业版内置 CLI（4.1.70+，本机实测 4.1.126）。没有客户端或没启动时，`pipeline` 会在开跑前探一次 `doctor`，直接返回 `status: no-client` 并写一份对应报告，不会跑到一半抛栈。
