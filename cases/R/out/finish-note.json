@@ -9,18 +9,17 @@
   1600
  ],
  "netcheck": "OK 32 pins",
- "tracks": 40,
+ "fills": 256,
  "vias": 55,
- "fills": 180,
  "local_drc": {
   "errors": 0,
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 26923,
+ "gerber_bytes": 27679,
  "notes": [
-  "USB-C 5V 进 → 5V 直通（J2）+ AMS1117-3.3 出 3V3（J3）",
-  "TP1/TP2 测试点、C1-C5 去耦、R1/R2 反馈预留、R3 限流",
-  "原理图 32 pins / 32 标签；PCB 布线与铺铜由脚本落"
+  "第二版摆位：U1 居中、去耦贴脚、连接器贴边；一次布线即 0 error",
+  "USB-C 5V 进 → 5V 直通（J2）+ AMS1117-3.3 出 3V3（J3），TP1/TP2 测试点",
+  "铺铜 180+ 块 + 缝合孔由脚本落"
  ]
 }

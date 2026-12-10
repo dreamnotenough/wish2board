@@ -1,10 +1,10 @@
 {
   "name": "USB-C 双路电源 + 电流采样",
-  "owner_uuid": "2ad1a4706f077917abefa3c7b723570b",
-  "creator_uuid": "2ad1a4706f077917abefa3c7b723570b",
-  "created_at": "2026-12-10 13:53:44",
-  "updated_at": "2026-12-10 13:57:20",
-  "modifier_uuid": "2ad1a4706f077917abefa3c7b723570b",
+  "owner_uuid": "160763c40512215625c700d1a7f0279e",
+  "creator_uuid": "160763c40512215625c700d1a7f0279e",
+  "created_at": "2026-12-10 14:01:54",
+  "updated_at": "2026-12-10 14:05:05",
+  "modifier_uuid": "160763c40512215625c700d1a7f0279e",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "4810bf771e1d4f50": {
-        "uuid": "4810bf771e1d4f50",
+      "768ffbc0a168ad90": {
+        "uuid": "768ffbc0a168ad90",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "f78bcda12aa53c36": {
-        "uuid": "f78bcda12aa53c36",
+      "cf253603bf3b454c": {
+        "uuid": "cf253603bf3b454c",
         "name": "Schematic1",
-        "board": "4810bf771e1d4f50",
+        "board": "768ffbc0a168ad90",
         "source": "",
-        "version": "1796882035467",
-        "updateTime": 1796882035467
+        "version": "1796882525528",
+        "updateTime": 1796882525528
       }
     },
     "sheets": {
-      "bfa384be75c37e0a": {
-        "uuid": "bfa384be75c37e0a",
+      "4bd940216bef43cb": {
+        "uuid": "4bd940216bef43cb",
         "title": "P1",
-        "schematic_uuid": "f78bcda12aa53c36",
+        "schematic_uuid": "cf253603bf3b454c",
         "zIndex": 1,
         "source": "",
-        "version": "1796882035467",
-        "updateTime": 1796882035467
+        "version": "1796882525528",
+        "updateTime": 1796882525528
       }
     },
     "pcbs": {
-      "4fa6d24bb0c9f3ed": {
-        "uuid": "4fa6d24bb0c9f3ed",
+      "b91a4e70c11333b9": {
+        "uuid": "b91a4e70c11333b9",
         "title": "PCB1",
-        "board": "4810bf771e1d4f50",
+        "board": "768ffbc0a168ad90",
         "parent_uuid": "",
         "source": "",
-        "version": "1796882172588",
-        "updateTime": 1796882172588
+        "version": "1796882648603",
+        "updateTime": 1796882648603
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "2ad1a4706f077917abefa3c7b723570b"
+      "uuid": "160763c40512215625c700d1a7f0279e"
     },
     "simSchematics": {},
     "simulations": {}
