@@ -240,3 +240,7 @@ U2 左侧不再被 16P 的桩穿过。12 板批量脚本：`tools/experimental/a
 - **网络**：靠短 wire + 器件自带引脚名表达连接，只有跨区才用 net label；电源符号集中在各块就近位置。
 - **绘图**：细红线画框、绿色 wire、蓝色元件/网名；线宽统一，无 45° 斜拉长线。
 - **PCB 侧**：器件本体丝印必须完整（外框/极性/1 脚标记），铺铜 `SOLID` + `fineness 8`，规则 6 mil，过孔 24/12 mil `SUTURE`。
+
+## 十八、落地进度（2026-12-10）
+- 图签已开：设计里 `frame.titleBlock=true` 后，A4 图纸右下角自动出「原理图/板子/日期/版本/页」图签（见 docs/images/case-A-sch-titleblock.png）。
+- 分区框染色：eprj3 的 RECT 需要 `strokeColor` 为 **ARGB 整数**（0xFFxxxxxx），`strokeStyle='DASHED'`；TEXT 用 `fillColor`。已在 skill 的 schRectLine/schTextLine 加可选字段，样式待下一轮用正确 ARGB 复验。
