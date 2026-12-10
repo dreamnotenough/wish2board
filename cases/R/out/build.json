@@ -1,0 +1,1427 @@
+{
+  "dir": "F:\\嘉立创比赛\\wish2board\\cases\\R\\out",
+  "design": "F:\\嘉立创比赛\\wish2board\\cases\\R\\design.json",
+  "name": "USB-C 双路电源 + 电流采样",
+  "schematic": {
+    "parts": 14,
+    "blocks": [
+      "01 输入与保护",
+      "02 5V 直通与测试点",
+      "03 3V3 LDO"
+    ],
+    "wiring": "ai-authored",
+    "segments": 32,
+    "flags": 0,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 14,
+    "mode": "routed",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 2200,
+      "height": 1500
+    },
+    "rats": 0
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "USB_C",
+      "value": "USB-C 16P",
+      "footprint": "FP_USB-C_SMD-TYPE-C-31-M-12_1_PWR",
+      "lcsc": null
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C4",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C5",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "U1",
+      "device": "AMS1117-3.3",
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "lcsc": null
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "0.1R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "TP1",
+      "device": null,
+      "value": "TP_5V",
+      "footprint": "TP0.5",
+      "lcsc": null
+    },
+    {
+      "ref": "TP2",
+      "device": null,
+      "value": "TP_LOAD",
+      "footprint": "TP0.5",
+      "lcsc": null
+    },
+    {
+      "ref": "J2",
+      "device": null,
+      "value": "5V LOAD",
+      "footprint": "FP_HDR-2.54-2P-LOAD",
+      "lcsc": null
+    },
+    {
+      "ref": "J3",
+      "device": null,
+      "value": "3V3 OUT",
+      "footprint": "FP_HDR-2.54-2P-3V3",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 56095,
+  "generatedAt": "2026-12-10T12:46:10.866Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 12
+    },
+    "total": 12,
+    "violations": [
+      {
+        "type": "warn",
+        "rule": "OBJECTOUTSIDESHEET",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "18242ef0ab1be6a9"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "OBJECTOUTSIDESHEET",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "dccdea4d06d7d1e0"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "GND",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "449a403c60f355d4"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "GND",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "8217df75e84dbc4b"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "18242ef0ab1be6a9"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "dccdea4d06d7d1e0"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "CC2",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "fa04ab3582e53c15"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "CC2",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "54563878578881cc"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "GND",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "39597a20ba80507f"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "GND",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "1ad33c9e2c01dcc8"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "a19f450048067046"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "net": null,
+        "primitives": [
+          {
+            "name": "VBUS",
+            "designator": null,
+            "sheet": "7abad72e7935dea5",
+            "id": "6602baf4be18e096"
+          }
+        ]
+      }
+    ]
+  },
+  "validate": {
+    "errors": [
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6eb8f92843abba06 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1c4bd178201b28a5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 721bcce0ccdb21b9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 089d260b3af2cdc0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 70fd16fea6e8cc7f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4385088ea7457aa3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 045fe72d0e262db6 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d87e626ac959239e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 16f4907dee327577 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL eb7f715a55eba10b path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 62618890d7c77b19 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 00a3897cf68f0af8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 05574fe4d5db27f2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 40c2d52e1daddb24 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL cbd75f0080b91173 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL dfd40c34ceb08c6d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 74107d1f2f6e49c6 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2a47238da542b520 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 75662c7d3dbde317 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6286b34544b19404 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2a3187ec2e6d3f55 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL db4e95810f2b1c6c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 149d7ca7dff95bc8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2c38ff6ef44e0550 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b99d915ec5bfd6d5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7c7074c04bbe34bb path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1d5e20337dcf04d2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d6025297867da3de path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 37cd4c32b1f8a9e4 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8ac6dd1f5573ccad path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6c1449c5371cd297 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b84e09a9c7ac0f76 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b3277f9e4b34b54e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1ea711ca59d191bc path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL fb828fcffce456d3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d32d325003daf0a5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8521c5b19e3ddaaf path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4b3992b24614a22f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL dbfa2a87da3676d7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f16f93892c2278af path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 15a7a7e2a86fbd75 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4f213b788fc385a0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 957c471c5c231c9e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 90afd463e712538d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL dff0de045ed53b12 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0d8949c4c8a9c2da path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL eceaa68eb576bcbf path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL bbec336cd9d2164e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2fc691ea07fdb1e0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ecfb0bbc10d22322 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL edd5e356166e6852 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ed5c9601b70b7b5e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ac9e12c69016f9f9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b91efdb77e8202ad path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8f864abc1273daf8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7302f60dc62ebdc2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 82c355fd42c0b667 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 9e4f059eb21761ce path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL bc57f648140f7135 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0d226bb4f2161acc path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL e99030628dedf9ea path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6a233b6f0ff6ca63 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4e48466fb11c5e16 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8f3e9bbe47fb635b path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 66196ac1cfbed275 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b25c700632d75d64 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c8572c8d180c0eeb path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 990d324b8d14e1b3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 09919b25734d0cf0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL a3b62ad4ac0009ba path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL e237b9a08f01db38 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c26b134ec9763f25 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 83f1f82bb71e3fa9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 376816041c8f67d6 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8a122a7a237f69ba path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d2861e6b7c666975 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0fa4a73b0f6bbb14 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL a63da07b9ac02939 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 985719ff3e9ef7eb path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 252433b9eb65b26f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 73eb2640e69a0366 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8cefa451c50cd865 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d65de47271152ec9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 16a14ea28232f9f1 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2d43fb902f120034 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5f07e298641dbd51 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 416c539f6b7baf44 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL fccfb74c2f973c27 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c7dd8dbd782f2131 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6b582d2c9b337356 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 077f2a36243907a5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 135bbd4f515a84ee path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 01ea1fc7fb1085ac path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL e9c081555ab4ace1 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7e94ff5fba304a57 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5de039dbe885c59e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1660da07336bedf8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 55ee3f1f3449cff2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 548cca840033eb89 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b6a7036df1d06efb path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 011417040df81227 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 23db68770094a261 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 962800237bf94e63 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c53cce149063844e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2aed01caa10c1303 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL e048f278a072f81c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 918131ca4ea5f4d8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 247ccc1dde497898 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b0f2f5e7d14dbca0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b46c7d565ba4f8df path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8e70913cdbdf8834 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2700378899172533 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f8e66a40f9946552 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5eddd7f74fcb9175 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 69834fe200abaf0c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7565dcb903dd7d50 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4d665ad02c9dc740 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ffbe5d819e239128 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1839a08aa8fb4e33 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 36b0279f4dbca098 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1574479416832439 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 37ed8f977e896ecf path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 218974aff13c6d79 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 65fa5b37ed916d72 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b798b7cf1e9cbe72 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8ec44d7cf9668482 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4581f707b5fbd75d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 93cebb88b4902399 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL bc9ff19ca93ee476 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f5844ecb25a93f63 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 30221643688f9eab path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL abfc5d19e76872e7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5058f4262121d97e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1dbbef4f63021286 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL a04789d90080b9c7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4111ffde92e5efa9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL cafa4eafa9378119 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d5e32d25f91d7f21 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL fa3fbdc8b2132e5f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ba11dd1fc9807dcf path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4ea9d79f0eaa2759 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8e2173d1f941cf8a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4d5f1da1286ba511 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ad77634daba7d6ff path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 61bb2941141c86cb path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 05dbfd3c32d10027 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6e01d31d8d1e93f7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 73042a320626bc51 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 73194ad37b3506a7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 3cfd8973380201d1 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 475b87948368de35 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1945e796a84f1931 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 34bc6a35b58bde71 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 885e6e7cf2805ea7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL a56b940ff4a1b985 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 51e2b522d1fab4b6 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 09cfd34d72cbbe9f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 672add1004caa73a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 61b465f47911f14a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 83421bbf8f5a3a58 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 19bad0cb4a749bf0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c19507dd6485d9d9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7d26d3a5291f1172 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ec3fd58a3cd24d2f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 89996206b548e954 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 61a49faf906847a7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6447560feab4af87 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d028e6cf02a4b21d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f53d99e72a3c0c7a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 139373ecc4ad4f4c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL a29d42979f5d2cab path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4774c8f125a0c286 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL cd2a623ff95921f5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b91c2091bcec8d62 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4f6c64c7feec410d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5201eeb0987a2798 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 524eeb832eb82d13 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0c9db37079f85217 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 233d69390fb57515 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 808a6e227b6ed75a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL cb11175a3e3ba377 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL cebecb477bd075a2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ee11cb624a435048 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ad1a3bcf551ed37d path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 14f376f988b3578c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 492d0d1f44524263 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ff1973e769a7e2ca path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7736c4687ede4b49 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 73f8121540ee84b2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b54fca96d2dbae5a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL fd6d800dc4b326fc path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f9950e20e075706b path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL adb2ad0835fccc63 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5619d472b6d18407 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b37c1f4d76da679c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 5a1a52b03c62f400 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8bb68365cf753d85 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 253a717f5ef30c62 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 18165261a0055f1a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ba815ae327de7046 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 87367524b23e3403 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL bd142a5b801b1bd8 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 98247576a553858c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 34e503b1ba5231fe path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 3782f43cdec45828 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 2a7d6f0c4e81b9cd path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d0f7b27e665483ba path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7b85babc291a67a3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 9e4e34595b52dfa0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL c75ed5a0b4cbb672 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 33ae6c61c79aca01 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ceeb386abb92fbf7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL bbc92b10f410e3d0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 31f53b217a93de10 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 51ba7f980548423c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6d46aae0f74d527b path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ce33ca08ee35392a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0535a89b6f6b0c69 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 651a01f1eaa30a27 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0ab25636295f4c9a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d473c485914eaa37 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 04c091a882ce59ba path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 672258a07a7ca919 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f850ff17252c8aee path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 01fc630613c1cd91 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1322684ceae366f6 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f6387667a155eba9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b49678195f40d62a path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 530e9371a01072aa path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 758ff3813b31a209 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 46d19d60ac3e1fd3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL ca384d2efb70e4f0 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 210d35c9720c3bab path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL f4d2d70869172ddc path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6a4445c1ede5ac4f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b16487481f77a8f5 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 646c9980ec0ed6b2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 91f0739c228db8d4 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 82671f3110d8f9a2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 93eb63b109e15ce3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 080d1cc0cee56efa path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 3fc6e3b7d247a180 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL d62f1d517d4477e7 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 9842208248daa4e2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL dcc3c9e8eb2d56f9 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 204ce6280752ddb2 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 7943000f31122873 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 15708b544147862f path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL b2236cf66ac87db3 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL fa39f6ebdab318fe path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 8e4c0deb9916c973 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0984e8f841025d87 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 393b5994d27cb40e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 1c5d897b7eb18334 path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 4db10cbd3c2a4cfa path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 89c2e1de7c7dab3b path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 6109578e996bdd1e path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 0302e6ee873a312c path must be an array of polygon arrays",
+      "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2: FILL 510632c1f8a5d37f path must be an array of polygon arrays"
+    ],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [
+      {
+        "id": "W001",
+        "sheet": "Schematic1/P1",
+        "net": "3V3",
+        "msg": "power net \"3V3\" has no power flag (drawn as a plain wire)",
+        "fix": "declare \"3V3\" in the design's \"powers\" (style \"up\" for supplies, \"down\" for ground)"
+      },
+      {
+        "id": "W001",
+        "sheet": "Schematic1/P1",
+        "net": "5V",
+        "msg": "power net \"5V\" has no power flag (drawn as a plain wire)",
+        "fix": "declare \"5V\" in the design's \"powers\" (style \"up\" for supplies, \"down\" for ground)"
+      },
+      {
+        "id": "W001",
+        "sheet": "Schematic1/P1",
+        "net": "GND",
+        "msg": "power net \"GND\" has no power flag (drawn as a plain wire)",
+        "fix": "declare \"GND\" in the design's \"powers\" (style \"up\" for supplies, \"down\" for ground)"
+      },
+      {
+        "id": "W001",
+        "sheet": "Schematic1/P1",
+        "net": "VBUS",
+        "msg": "power net \"VBUS\" has no power flag (drawn as a plain wire)",
+        "fix": "declare \"VBUS\" in the design's \"powers\" (style \"up\" for supplies, \"down\" for ground)"
+      }
+    ],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 15,
+          "pins": 32,
+          "nets": 8,
+          "unconnected": 0
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 32,
+          "nets": 8
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 32,
+        "nets": 8,
+        "parts": 14
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 32
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 32,
+          "nets": 8,
+          "parts": 14
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 32
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": [
+      {
+        "severity": "warn",
+        "code": "POWER_FLAG_MISSING",
+        "net": "3V3",
+        "pins": [
+          "C4.1",
+          "C5.1",
+          "J3.1",
+          "U1.2",
+          "U1.4"
+        ],
+        "msg": "supply-looking net \"3V3\" has no power flag"
+      },
+      {
+        "severity": "warn",
+        "code": "POWER_FLAG_MISSING",
+        "net": "5V",
+        "pins": [
+          "C2.1",
+          "C3.1",
+          "R3.1",
+          "U1.3"
+        ],
+        "msg": "supply-looking net \"5V\" has no power flag"
+      },
+      {
+        "severity": "warn",
+        "code": "POWER_FLAG_MISSING",
+        "net": "GND",
+        "pins": [
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "C4.2",
+          "C5.2",
+          "J1.A1B12",
+          "J1.B1A12",
+          "J2.2",
+          "J3.2",
+          "R1.2",
+          "R2.2",
+          "U1.1"
+        ],
+        "msg": "supply-looking net \"GND\" has no power flag"
+      },
+      {
+        "severity": "warn",
+        "code": "POWER_FLAG_MISSING",
+        "net": "VBUS",
+        "pins": [
+          "C1.1",
+          "J1.A4B9",
+          "J1.B4A9"
+        ],
+        "msg": "supply-looking net \"VBUS\" has no power flag"
+      }
+    ]
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\sch\\Schematic1\\P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 190,1080 touches nothing",
+            "at": "190,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 90,1080 touches nothing",
+            "at": "90,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 390,1080 touches nothing",
+            "at": "390,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 290,1080 touches nothing",
+            "at": "290,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 490,1080 touches nothing",
+            "at": "490,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 590,1080 touches nothing",
+            "at": "590,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 950,1080 touches nothing",
+            "at": "950,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1050,1080 touches nothing",
+            "at": "1050,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1470,1080 touches nothing",
+            "at": "1470,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1570,1080 touches nothing",
+            "at": "1570,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1670,1080 touches nothing",
+            "at": "1670,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1770,1080 touches nothing",
+            "at": "1770,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1870,1080 touches nothing",
+            "at": "1870,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1970,1080 touches nothing",
+            "at": "1970,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1610,690 touches nothing",
+            "at": "1610,690"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1590,700 touches nothing",
+            "at": "1590,700"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1570,710 touches nothing",
+            "at": "1570,710"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1780,700 touches nothing",
+            "at": "1780,700"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,320 touches nothing",
+            "at": "850,320"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,320 touches nothing",
+            "at": "750,320"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1150,670 touches nothing",
+            "at": "1150,670"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1300,670 touches nothing",
+            "at": "1300,670"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 930,300 touches nothing",
+            "at": "930,300"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1030,300 touches nothing",
+            "at": "1030,300"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1950,300 touches nothing",
+            "at": "1950,300"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2050,300 touches nothing",
+            "at": "2050,300"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 25,710 touches nothing",
+            "at": "25,710"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 218,710 touches nothing",
+            "at": "218,710"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 226,700 touches nothing",
+            "at": "226,700"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 234,690 touches nothing",
+            "at": "234,690"
+          }
+        ],
+        "score": 40,
+        "counts": {
+          "parts": 14,
+          "wires": 38
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 190,1080 touches nothing",
+        "at": "190,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 90,1080 touches nothing",
+        "at": "90,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 390,1080 touches nothing",
+        "at": "390,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 290,1080 touches nothing",
+        "at": "290,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 490,1080 touches nothing",
+        "at": "490,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 590,1080 touches nothing",
+        "at": "590,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 950,1080 touches nothing",
+        "at": "950,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1050,1080 touches nothing",
+        "at": "1050,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1470,1080 touches nothing",
+        "at": "1470,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1570,1080 touches nothing",
+        "at": "1570,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1670,1080 touches nothing",
+        "at": "1670,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1770,1080 touches nothing",
+        "at": "1770,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1870,1080 touches nothing",
+        "at": "1870,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1970,1080 touches nothing",
+        "at": "1970,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1610,690 touches nothing",
+        "at": "1610,690"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1590,700 touches nothing",
+        "at": "1590,700"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1570,710 touches nothing",
+        "at": "1570,710"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1780,700 touches nothing",
+        "at": "1780,700"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,320 touches nothing",
+        "at": "850,320"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,320 touches nothing",
+        "at": "750,320"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1150,670 touches nothing",
+        "at": "1150,670"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1300,670 touches nothing",
+        "at": "1300,670"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 930,300 touches nothing",
+        "at": "930,300"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1030,300 touches nothing",
+        "at": "1030,300"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1950,300 touches nothing",
+        "at": "1950,300"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2050,300 touches nothing",
+        "at": "2050,300"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 25,710 touches nothing",
+        "at": "25,710"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 218,710 touches nothing",
+        "at": "218,710"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 226,700 touches nothing",
+        "at": "226,700"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 234,690 touches nothing",
+        "at": "234,690"
+      }
+    ],
+    "errors": 0,
+    "warnings": 30,
+    "score": 40
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 9.6 mil from track (GND) at [255,239] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          255,
+          239
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.1 mil from track (GND) at [257,258] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          257,
+          258
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.1 mil from track (GND) at [350,259] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          350,
+          259
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.1 mil from pad J1.A5 (CC1) at [350,259] — min 10",
+        "a": "VBUS",
+        "b": "CC1",
+        "at": [
+          350,
+          259
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.1 mil from pad J1.B5 (CC2) at [350,259] — min 10",
+        "a": "VBUS",
+        "b": "CC2",
+        "at": [
+          350,
+          259
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.1 mil from track (GND) at [443,258] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          443,
+          258
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 9.6 mil from track (GND) at [444,239] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          444,
+          239
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 8.5 mil from track (CC1) at [893,243] — min 10",
+        "a": "CC2",
+        "b": "CC1",
+        "at": [
+          893,
+          243
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 8.5 mil from track (CC1) at [629,186] — min 10",
+        "a": "CC2",
+        "b": "CC1",
+        "at": [
+          629,
+          186
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 6.2 mil from pad J1.B4A9 (VBUS) at [629,186] — min 10",
+        "a": "CC2",
+        "b": "VBUS",
+        "at": [
+          629,
+          186
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 6.2 mil from pad J1.B1A12 (GND) at [629,186] — min 10",
+        "a": "CC2",
+        "b": "GND",
+        "at": [
+          629,
+          186
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 8.5 mil from track (CC1) at [421,188] — min 10",
+        "a": "CC2",
+        "b": "CC1",
+        "at": [
+          421,
+          188
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC2) is 8.8 mil from pad J1.B4A9 (VBUS) at [419,206] — min 10",
+        "a": "CC2",
+        "b": "VBUS",
+        "at": [
+          419,
+          206
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (3V3) is 8.9 mil from pad U1.1 (GND) at [1370,747] — min 10",
+        "a": "3V3",
+        "b": "GND",
+        "at": [
+          1370,
+          747
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (3V3) is 6.1 mil from pad C4.2 (GND) at [1677,629] — min 10",
+        "a": "3V3",
+        "b": "GND",
+        "at": [
+          1677,
+          629
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (CC1) is 6.1 mil from pad R2.1 (CC2) at [977,302] — min 10",
+        "a": "CC1",
+        "b": "CC2",
+        "at": [
+          977,
+          302
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (GND) is 7.5 mil from pad J3.1 (3V3) at [1809,517] — min 10",
+        "a": "GND",
+        "b": "3V3",
+        "at": [
+          1809,
+          517
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (5V) is 6.2 mil from pad C1.2 (GND) at [981,900] — min 10",
+        "a": "5V",
+        "b": "GND",
+        "at": [
+          981,
+          900
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (5V) is 7.5 mil from pad C1.1 (VBUS) at [981,900] — min 10",
+        "a": "5V",
+        "b": "VBUS",
+        "at": [
+          981,
+          900
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (5V) is 6.2 mil from pad C1.2 (GND) at [985,1076] — min 10",
+        "a": "5V",
+        "b": "GND",
+        "at": [
+          985,
+          1076
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (5V) is 8.3 mil from pad C1.1 (VBUS) at [985,1076] — min 10",
+        "a": "5V",
+        "b": "VBUS",
+        "at": [
+          985,
+          1076
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (5V) is 7.5 mil from pad C1.2 (GND) at [1180,1080] — min 10",
+        "a": "5V",
+        "b": "GND",
+        "at": [
+          1180,
+          1080
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.2 mil from pad J1.A1B12 (GND) at [228,186] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          228,
+          186
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 8.0 mil from pad J1.A1B12 (GND) at [203,188] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          203,
+          188
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "track (VBUS) is 6.2 mil from pad J1.A1B12 (GND) at [201,244] — min 10",
+        "a": "VBUS",
+        "b": "GND",
+        "at": [
+          201,
+          244
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D006",
+        "level": "warn",
+        "msg": "no copper pour on the board (expected a ground plane)",
+        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+      }
+    ],
+    "errors": 25,
+    "warnings": 1,
+    "score": 0,
+    "counts": {
+      "pads": 30,
+      "tracks": 71,
+      "vias": 55,
+      "pours": 0
+    }
+  }
+}
