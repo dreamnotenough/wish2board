@@ -17,6 +17,7 @@
       }
     },
     "createdFills": 257,
-    "skippedVias": 2
+    "vias": 70,
+    "skippedVias": 1
   }
 }
