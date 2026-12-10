@@ -2,5 +2,9 @@ warn D006: no copper pour on the board (expected a ground plane)
   fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
 warn D007: 2 pad(s) have no net: U2.6 U2.7
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+warn D011: silkscreen "TP4056" at 1000,520 (top silk) overlaps pad U2.4
+  fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
+warn D011: silkscreen "NE555" at 1600,520 (top silk) overlaps pad U3.3
+  fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
 drc 54 pads, 141 tracks, 52 vias, 0 pours
-drc score 94/100 (0 error(s), 2 warning(s))
+drc score 90/100 (0 error(s), 4 warning(s))

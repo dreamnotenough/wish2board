@@ -1,3 +1,4 @@
+nohup: ignoring input
 {
   "ok": true,
   "value": {
@@ -9,7 +10,7 @@
       "totalNetsCount": 13,
       "successNetsCount": 13,
       "failedNets": [],
-      "duration": 24987
+      "duration": 19543
     }
   }
 }

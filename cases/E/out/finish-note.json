@@ -9,23 +9,23 @@
   2150,
   1250
  ],
- "tracks": 174,
- "vias": 45,
- "fills_outer": 285,
- "fills_inner": 616,
+ "tracks": 161,
+ "vias": 43,
+ "fills_outer": 211,
+ "fills_inner": 434,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
   "errors": 0,
-  "warnings": 4,
-  "score": 90
+  "warnings": 3,
+  "score": 92
  },
- "gerber_bytes": 58447,
+ "gerber_bytes": 45514,
  "notes": [
   "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 901
+ "fills": 645
 }
