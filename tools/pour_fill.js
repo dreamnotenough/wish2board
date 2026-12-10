@@ -162,6 +162,12 @@ for (const { layer, net } of targets) {
     }
     if (touch) for (const [a, b] of comp) keep[a][b] = true;
   }
+  // 无同网铜的层按「整层平面」处理：该层还没有任何 GND 焊盘/走线（如无元件的底层）时，
+  // 连通性剪枝会误删整层孤岛，导致「底层几乎没铜」。此时保留所有自由单元，让缝合孔后续连通。
+  const layerHasNetCopper = gnd.some(row => row.some(Boolean));
+  const planeFallback = (A.planeFallback !== false) && !layerHasNetCopper;
+  if (planeFallback) report.layers[`${layer}:${net}`] = report.layers[`${layer}:${net}`] || {};
+  if (planeFallback) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (free[i][j]) keep[i][j] = true;
   if (A.keepIslands) { for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (free[i][j]) keep[i][j] = true; }
 
   // 贪心矩形合并
@@ -196,6 +202,7 @@ for (const { layer, net } of targets) {
 
   keeps[layer] = keep;
   report.layers[`${layer}:${net}`] = {
+    planeFallback,
     freeCells: keep.flat().filter(Boolean).length,
     totalCells: nx * ny,
     rects: rects.length,
@@ -211,8 +218,13 @@ for (const { layer, net } of targets) {
 // 缝合前用「中立网络」重算各层自由格：任何网络（含同名网络）的铜都算障碍
 {
   const LS = Array.from(new Set([1, 2, ...targets.map(t => t.layer)])).sort((a, b) => a - b);
+  // 缝合孔本体半径也要计入净空，否则「孔中心离焊盘 1.4 mil」这类违例仍会出现
+  const VIA_R = ((A.stitch && A.stitch.diameter) || 26) / 2;
   for (const L of LS) {
     const obs2 = buildObstacles('__VIA__', L);
+    obs2.boxes = obs2.boxes.map(o => ({ ...o, x1: o.x1 - VIA_R, y1: o.y1 - VIA_R, x2: o.x2 + VIA_R, y2: o.y2 + VIA_R }));
+    obs2.segs = obs2.segs.map(g => ({ ...g, r: g.r + VIA_R }));
+    obs2.circles = obs2.circles.map(c => ({ ...c, r: c.r + VIA_R }));
     const keep = [];
     for (let i = 0; i < nx; i++) {
       const row = [];

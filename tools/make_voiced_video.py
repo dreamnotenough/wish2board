@@ -24,6 +24,7 @@ import sys
 import tempfile
 import wave
 from pathlib import Path
+import os
 
 ROOT = Path(__file__).resolve().parent.parent
 SLIDES = ROOT / "docs" / "demo-slides.html"
@@ -180,6 +181,11 @@ TTS_FIX = [
     ("45°", "四十五度"),
     ("XH2.54", "X H 二点五四"),
     ("TP4056", "T P 四零五六"),
+    ("TP1", "T P 一"),
+    ("U2", "U 二"),
+    ("U1", "U 一"),
+    ("U3", "U 三"),
+    ("Q1", "Q 一"),
     ("AMS1117", "A M S 一一一七"),
     ("MP1584", "M P 一五八四"),
     ("DCDC", "D C D C"),
@@ -187,6 +193,9 @@ TTS_FIX = [
     ("5V", "五 V"),
     ("12V", "十二 V"),
     ("VIN", "V I N"),
+    ("VBAT", "V BAT"),
+    ("VCC", "V C C"),
+    ("VBUS", "V BUS"),
     ("VOUT", "V OUT"),
     ("GND", "G N D"),
     ("VU", "V U"),
@@ -201,7 +210,28 @@ def tts_text(text: str) -> str:
         text = text.replace(a, b)
     return text
 
+def synth_kokoro(pages: list[dict]) -> dict[str, Path]:
+    """用本机 Kokoro-82M（Apache-2.0）合成；KOKORO_PY 指向装有 torch/kokoro 的 venv python。"""
+    import json as _json, os, subprocess as _sp
+    py = os.environ.get("KOKORO_PY")
+    if not py:
+        raise SystemExit("KOKORO_PY 未设置（指向 kokoro venv 的 python.exe）")
+    vo = WORK / "vo"; vo.mkdir(parents=True, exist_ok=True)
+    voice = os.environ.get("KOKORO_VOICE", "zf_xiaoxiao")
+    jobs = [{"id": p["id"], "text": tts_text(p["text"])} for p in pages]
+    jf = WORK / "kokoro-jobs.json"; jf.write_text(_json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+    out = _sp.run([py, str(ROOT / "tools" / "kokoro_synth.py"), "--jobs", str(jf), "--out", str(vo),
+                   "--voice", voice], capture_output=True, text=True, cwd=str(ROOT))
+    if out.returncode != 0:
+        raise SystemExit(f"kokoro 失败: {out.stderr[-800:]}")
+    m = _json.loads(out.stdout.strip().splitlines()[-1])
+    print(f"[kokoro] {len(m)} 页，voice={voice}")
+    return {k: Path(v) for k, v in m.items()}
+
+
 def synth(pages: list[dict], voice: str, rate: str) -> dict[str, Path]:
+    if os.environ.get("KOKORO_PY"):
+        return synth_kokoro(pages)
     import asyncio
 
     import edge_tts

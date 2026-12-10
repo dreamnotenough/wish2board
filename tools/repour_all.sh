@@ -39,6 +39,7 @@ JS
 
   run "$D" "$ROOT/agent/tools/export.js" > "$D/export.json" 2>&1
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" screenshot --dir "$D" --out shots --doc pcb > /dev/null 2>&1
+  [ -f "$D/shots/pcb/pcb.png" ] && cp "$D/shots/pcb/pcb.png" "$D/pcb.png"
   node "$SKILL/scripts/drc.js" --dir "$D" --clearance 4 > "$D/drc.json" 2>&1
   rm -f "$D/run_pour.js"
   echo "   $(tail -1 "$D/drc.json")"

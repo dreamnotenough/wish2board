@@ -6,18 +6,19 @@
     "ny": 240,
     "layers": {
       "1:GND": {
+        "planeFallback": false,
         "freeCells": 90632,
         "totalCells": 100800,
         "rects": 53
       },
       "2:GND": {
+        "planeFallback": false,
         "freeCells": 100476,
         "totalCells": 100800,
         "rects": 4
       }
     },
     "createdFills": 57,
-    "vias": 203,
-    "skippedVias": 5
+    "vias": 64
   }
 }

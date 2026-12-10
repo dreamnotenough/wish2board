@@ -6,5 +6,5 @@ warn D011: silkscreen "J2 BAT 3.7V" at 1010,505 (top silk) overlaps pad U2.1
   fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
 warn D011: silkscreen "TP4056" at 1000,760 (top silk) overlaps pad U2.7
   fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
-drc 54 pads, 140 tracks, 234 vias, 0 pours
+drc 54 pads, 140 tracks, 241 vias, 0 pours
 drc score 90/100 (0 error(s), 4 warning(s))
