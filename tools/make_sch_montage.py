@@ -25,12 +25,24 @@ def font(sz: int):
 
 
 def meta(c: str) -> str:
-    p = ROOT / f"cases/{c}/out/finish-note.json"
+    layers = parts = None
     try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        return f"{c} · {d.get('layers')} 层 · {d.get('parts')} 件"
+        d = json.loads((ROOT / f"cases/{c}/out/finish-note.json").read_text(encoding="utf-8"))
+        layers, parts = d.get("layers"), d.get("parts")
     except Exception:
-        return c
+        pass
+    if layers is None or parts is None:
+        try:
+            d = json.loads((ROOT / f"cases/{c}/design.json").read_text(encoding="utf-8"))
+            b = d.get("board") or {}
+            layers = layers if layers is not None else b.get("layers")
+            parts = parts if parts is not None else len(d.get("parts") or [])
+        except Exception:
+            pass
+    bits = [c]
+    if layers: bits.append(f"{layers} 层")
+    if parts: bits.append(f"{parts} 件")
+    return " · ".join(bits)
 
 
 def main() -> None:

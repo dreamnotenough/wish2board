@@ -101,3 +101,15 @@
 3. 构建后 `build.js` 会画框线 + 两条文字（标题、说明）；`drc`/`netcheck` 不受影响。
 4. 已有 PCB 走线的板不要就地重建（会覆盖走线）：先 `build.js --design <tmp> --dir <tmp/out>`，再只把 `out/sch` 拷回 `cases/<id>/out`。
 5. 连接器（如 16P USB-C）引脚扇出的 NET 标签会超出任何矩形，K/N 因此不上外框——这是格式约束，不是漏做。
+
+## 单块/16P 板：图签压器件时的两行修法
+
+```python
+s = d["sch"]; dy = 180
+for v in s["place"].values(): v[1] += dy
+for w in s.get("wires", []):
+    for pt in w["points"]: pt[1] += dy
+s["frames"] = {"1": [8, 39, 1050, 880]}   # 有内容就能把页推到 A3，图签自动到底部
+```
+
+注意 `design y` 与渲染上下的方向：先 `dy=+180` 试一次（K/N 实测有效），`-180` 反而更糟。改了 `place` 必须同步 `wires`，否则 netcheck 直接失败。
