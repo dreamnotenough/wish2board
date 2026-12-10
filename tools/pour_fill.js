@@ -162,6 +162,7 @@ for (const { layer, net } of targets) {
     }
     if (touch) for (const [a, b] of comp) keep[a][b] = true;
   }
+  if (A.keepIslands) { for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (free[i][j]) keep[i][j] = true; }
 
   // 贪心矩形合并
   const used = keep.map(r => r.map(() => false));
