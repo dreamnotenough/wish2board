@@ -257,3 +257,19 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 - 新增 **热焊盘（thermal relief）**：同网通孔焊盘周围留 10 mil 环、只开 4 条 16 mil 宽辐条，视觉和工艺上都更像人工铺铜；开关在 `tools/pour_fill.js` 的 `thermal` / `thermalRing` / `thermalSpoke` 参数（默认开）。
 - 试过 5 mil 栅格：A 板铜块 277→530，但焊盘周边出现大量单格孔洞（“麻点”），且缝合过孔数下降（21→13），判定更差，已回退到 10 mil。
 - 多层板要跑两遍：先外层 `layers:[1,2]`，再内层 `planes:[{layer,net},…]`；`tools/repour_all.sh` 支持 `PLANES`、`POUR_GRID`、`STITCH_SPACING`、`STITCH_KEEPOUT` 环境变量。
+
+## 已知限制：为什么铺铜是 FILL 栅格而不是 POUR 多边形
+
+用户自己的板子（`docs/reference/user-boards.md`）用的是 **POUR 多边形铺铜**（14 个 POUR + 36 个 POURED + 泪滴 714 条）。本机 API 做不到同样形态：
+
+1. `pcb_PrimitivePour.create(...)` 可以建覆铜边框，但 `pour.rebuildCopperRegion()` 在纯 API 创建的覆铜上会报内部错误；
+   官方 API 文档原文：「当前版本在纯 API 创建的覆铜上重建会报内部错误，捕获后继续」
+   （`skills/easyeda-api/references/classes/IPCB_PrimitivePour.md`）。所以拿不到 POURED 填充。
+2. `POURED`（铜皮填充）没有 `create`，只能由 `rebuildCopperRegion()` 产生 → 无法直接写。
+3. 泪滴 `TEARDROP` 只出现在文件格式/制造数据枚举里（`PCB_ManufactureData`），没有创建 API；客户端「工具 → 补泪滴」是 GUI 操作。
+
+因此脚本化铺铜只能走 `pcb_PrimitiveFill` 栅格（`tools/pour_fill.js`），我们做了这些逼近：
+- 10 mil 栅格（5 mil 试过更差：块数翻倍、DRC 降分）、净空 15 mil、只保留与网络连通的块；
+- 热焊盘隔离环（4 辐条，15 mil 间隙）；
+- 缝合过孔（140/200 mil 网格，钻 12 / 焊环 26），A 加密后 54 孔；
+- 丝印禁布区（A 板）。
