@@ -12,5 +12,5 @@ warn D010: pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) —
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
 warn D011: silkscreen "TP4056" at 1000,520 (top silk) overlaps pad U2.1
   fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
-drc 64 pads, 178 tracks, 49 vias, 0 pours
+drc 64 pads, 178 tracks, 152 vias, 0 pours
 drc score 80/100 (0 error(s), 7 warning(s))

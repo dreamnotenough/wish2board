@@ -4,5 +4,5 @@ warn D007: 2 pad(s) have no net: J1.A5 J1.B5
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
 warn D011: silkscreen "J1 USB-C 5V" at 300,1450 (top silk) overlaps pad R0.2
   fix: move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper
-drc 97 pads, 248 tracks, 481 vias, 0 pours
+drc 97 pads, 248 tracks, 900 vias, 0 pours
 drc score 92/100 (0 error(s), 3 warning(s))
