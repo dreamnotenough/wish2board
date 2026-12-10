@@ -244,3 +244,12 @@ U2 左侧不再被 16P 的桩穿过。12 板批量脚本：`tools/experimental/a
 ## 十八、落地进度（2026-12-10）
 - 图签已开：设计里 `frame.titleBlock=true` 后，A4 图纸右下角自动出「原理图/板子/日期/版本/页」图签（见 docs/images/case-A-sch-titleblock.png）。
 - 分区框染色：eprj3 的 RECT 需要 `strokeColor` 为 **ARGB 整数**（0xFFxxxxxx），`strokeStyle='DASHED'`；TEXT 用 `fillColor`。已在 skill 的 schRectLine/schTextLine 加可选字段，样式待下一轮用正确 ARGB 复验。
+
+## 十八、红虚线分区框 + 图签（已落地）
+用户板（60W 反激）的版式已复刻到生成器，实测有效的写法：
+- 分区框：`E.schRectLine({x1,y1,x2,y2, strokeColor:'#CC0000', strokeStyle:'SHORT_DASH', strokeWidth:1, fillStyle:'NONE'})`。
+  颜色必须是 **`'#RRGGBB'` 字符串**；传 ARGB 整数（如 `4291624960`）客户端会整条丢弃，框直接消失。
+- 区块标题：`E.schTextLine({x, y, value, fontSize:20, color:'#CC0000'})`（`color` 为字符串；`fillColor` 是填充，不是字色）。
+- 图签：设计 JSON 里 `frame.titleBlock=true`，A4 右下角自动出「原理图/板子/创建日期/更新日期/版本/页数/嘉立创EDA」。
+- 全批工具：`bash tools/restyle_sch_all.sh [板号...]`（build → route×3 → repour → export → sch/pcb 截图）。
+- 校验截图：`docs/images/case-A-sch-titleblock.png`（红虚线框 + 红色 20px 标题 + 图签）。
