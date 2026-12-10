@@ -157,7 +157,7 @@ def main() -> None:
   <h2><i>03</i>同一份设计，2 / 4 / 6 层都跑通</h2>
   <p class="sub">换层数不改设计：同一套 placement、同一批库件，内层平面由脚本自动铺。</p>
   <figure>
-    <img src="{b64('docs/images/layers-2-4-6.png')}" alt="2 层 / 4 层 / 6 层三块板">
+    <img src="{b64('docs/images/boards-8.png')}" alt="八块板：2 层 / 4 层 / 6 层 / 16P">
     <figcaption>左到右：案例 A（2 层）、D（4 层，Inner1 GND / Inner2 VBAT）、E（6 层，Inner1–4 全部启用）。外层与内层 GND 均已铺铜。</figcaption>
   </figure>
 </div></section>
