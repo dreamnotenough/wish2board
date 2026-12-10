@@ -13,6 +13,7 @@ const INSET = A.inset != null ? A.inset : 25;
 const GRID = A.grid || 10;
 const CLEAR = A.clear != null ? A.clear : 15; // 15 − 半格对角 7.07 ≈ 8 mil 净空，稳过 6 mil 规则
 const DRY = !!A.dryRun;
+try { // diag
 
 const targets = A.planes
   ? A.planes.map(p => ({ layer: p.layer, net: p.net || 'GND' }))
@@ -30,9 +31,9 @@ function segDist(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
 
-const pads = await eda.pcb_PrimitivePad.getAll();
-const lines = await eda.pcb_PrimitiveLine.getAll();
-const vias = await eda.pcb_PrimitiveVia.getAll();
+const pads = ((await eda.pcb_PrimitivePad.getAll()) || []);
+const lines = ((await eda.pcb_PrimitiveLine.getAll()) || []);
+const vias = ((await eda.pcb_PrimitiveVia.getAll()) || []);
 
 function padBox(p) {
   let w = 0, h = 0;
@@ -284,3 +285,4 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
 if (!DRY) await eda.pcb_Document.save();
 report.createdFills = created.length;
 return report;
+} catch (e) { return { ok:false, error:{ code:"POUR_EX", message:(e && e.stack) ? e.stack : String(e) } }; }
