@@ -5,7 +5,7 @@
 | # | 音色 | 命令 | 时长/字节 |
 |---|---|---|---|
 | ① | XiaoXiao（当前成片） | `--voice zh-CN-XiaoxiaoNeural` | 54,432 B |
-| ② | YunXi（男，松弛） | `--voice zh-CN-YunxiNeural` | 52,128 B |
+| ② | YunJian（男，松弛） | `--voice zh-CN-YunxiNeural` | 52,128 B |
 | ③ | YunJian（男，纪录片） | `--voice zh-CN-YunjianNeural` | 51,840 B |
 | ④ | XiaoYi（女，年轻） | `--voice zh-CN-XiaoyiNeural` | 54,864 B |
 | ⑤ | YunYang（男，新闻） | `--voice zh-CN-YunyangNeural` | 50,112 B |

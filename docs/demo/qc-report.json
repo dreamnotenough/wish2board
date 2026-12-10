@@ -7,8 +7,8 @@
   "audio_codec": "aac",
   "audio_rate": 48000,
   "audio_channels": "mono",
-  "bytes": 27640334,
-  "mb": 26.36,
+  "bytes": 27634160,
+  "mb": 26.35,
   "loudness": {
     "input_i": -16.26,
     "input_tp": -1.24,
