@@ -23,7 +23,7 @@
 | D | 4 | `cases/D/out/*.eprj3` | 25,112 B | 7,228 B | 0 / 1（98） | passed |
 | E | 6 | `cases/E/out/*.eprj3` | 26,598 B | 7,228 B | 0 / 1（98） | passed |
 
-- 三块板**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配；对照图 `docs/images/layers-2-4-6.png`。
+- 三块板**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配；对照图 `docs/images/boards-8.png`。
 - 唯一 warning 是 `D007 U2.6/U2.7 无网络`：TP4056 的 STDBY/CHRG 开漏脚，设计上就是 NC。
 - 丝印五条：`555 BLINKER`（70 mil 高）、`USB-C 5V`、`BAT 3.7V`、`LED`、`GND`；位号由封装自动渲染，未压焊盘。
 - 板框核对：`Gerber_BoardOutlineLayer.GKO` 只有一段闭合矩形 `(0,0)→(54.61,31.75) mm`，与 2150×1250 mil 一致。

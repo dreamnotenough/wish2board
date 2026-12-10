@@ -138,7 +138,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
 
-![2 层 / 4 层 / 6 层：同一份 placement，只改叠层](docs/images/layers-2-4-6.png)
+![2 层 / 4 层 / 6 层：同一份 placement，只改叠层](docs/images/boards-8.png)
 
 三块板是**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配——「换层数不改设计」的直接证据。
 每个产物旁边都有 `out/finish-note.json`（tracks / vias / pours / DRC / 字节数），总清单见 [docs/DELIVERY.md](docs/DELIVERY.md)。

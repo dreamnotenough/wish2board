@@ -98,7 +98,7 @@ netcheck: OK — schematic ↔ PCB netlists match (52 pins)
 正解是把 R5/R6/C1/C2/C4/C5/C6 统一**旋转 90°（竖直放置）**，让两脚上下分布，横线从中间穿过
 不会碰脚。这需要先跑一次带 rotation 的 `build --geometry` 再生成走线——下一轮继续。
 
-对比图：`docs/images/sch-compare.png`（左 v5 标签远近不一，右 v6c 标签对齐 128 mil、列距 260/500）。
+对比图：`docs/archive/sch-evolution/sch-compare.png`（左 v5 标签远近不一，右 v6c 标签对齐 128 mil、列距 260/500）。
 
 ## v12/v13 转折点：预设符号 + 实例旋转 90°
 
