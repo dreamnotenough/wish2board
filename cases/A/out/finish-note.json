@@ -3,7 +3,7 @@
  "parts": 18,
  "tracks": 150,
  "vias": 107,
- "fills_outer": 0,
+ "fills_outer": 251,
  "fills_inner": 0,
  "gerber_bytes": 34464,
  "bom_bytes": 7249,
@@ -14,5 +14,7 @@
   "score": 94
  },
  "sch_style": "partition frames + title block",
- "sch_labels": 52
+ "sch_labels": 52,
+ "copper_top_pct": 80.6,
+ "copper_bottom_pct": 98.0
 }
