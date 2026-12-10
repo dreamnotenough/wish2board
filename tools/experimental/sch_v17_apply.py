@@ -260,6 +260,57 @@ def spread_clusters(place, factor=1.8):
         x_cursor += (gx - xs) + int(140 * factor)
     return out
 
+def fanout_connector_merge(ref, pins, place, group_gap=44, lab_pitch=64, stub=40, lab_off=40, all_pins=None):
+    """连接器画法：同网合并成 1 根竖干 + 1 个标签（16 脚 8 网 -> 8 标签）。"""
+    cx = place[ref][0]
+    L = [p for p in pins if p["x"] < cx]
+    R = [p for p in pins if p["x"] >= cx]
+    wires = []
+    for side, ps in (("L", L), ("R", R)):
+        if not ps:
+            continue
+        groups = {}
+        for p in ps:
+            groups.setdefault(p["net"], []).append(p)
+        order = sorted(groups.items(), key=lambda kv: sum(p["y"] for p in kv[1]) / len(kv[1]))
+        ys = [p["y"] for p in ps]
+        center = (min(ys) + max(ys)) / 2
+        n = len(order)
+        for k, (net, g) in enumerate(order):
+            if side == "L":
+                tx = min(p["x"] for p in ps) - stub - k * group_gap
+                lab_x = tx - lab_off
+            else:
+                tx = max(p["x"] for p in ps) + stub + k * group_gap
+                lab_x = tx + lab_off
+            y_lab = center + (k - (n - 1) / 2.0) * lab_pitch
+            x_lo, x_hi = min(tx, lab_x) - 6, max(tx, lab_x) + 6
+            for _ in range(8):
+                clash = any(
+                    q["ref"] != ref and x_lo <= q["x"] <= x_hi and abs(q["y"] - y_lab) < 26
+                    for q in (all_pins or [])
+                )
+                if not clash:
+                    break
+                y_lab += lab_pitch
+            y0 = min(min(p["y"] for p in g), y_lab)
+            y1 = max(max(p["y"] for p in g), y_lab)
+            def _add(pts, lab=False):
+                clean = [pts[0]]
+                for q in pts[1:]:
+                    if (q[0], q[1]) != (clean[-1][0], clean[-1][1]):
+                        clean.append(q)
+                if len(clean) >= 2:
+                    wires.append({"net": net, "points": clean, "label": lab})
+            if y1 > y0:
+                _add([[tx, y0], [tx, y1]])
+            for p in g:
+                if p["x"] != tx:
+                    _add([[p["x"], p["y"]], [tx, p["y"]]])
+            _add([[tx, y_lab], [lab_x, y_lab]], True)
+    return wires
+
+
 def main(cases):
     for case in cases:
         dp = ROOT / f"cases/{case}/design.json"
@@ -289,13 +340,18 @@ def main(cases):
         _pl = design["sch"]["place"]
         _j1 = _pl.get("J1")
         rot_j1 = _j1[2] if isinstance(_j1, list) and len(_j1) > 2 else 0
-        conn = {"J1"} if (os.environ.get("CONN_V4") and rot_j1 and len(j1_pins) >= 12) else set()
-        rest = [p for p in pins if p["ref"] not in conn]
+        merge = os.environ.get("CONN_MERGE") == "1"
+        conn = {"J1"} if (not merge and os.environ.get("CONN_V4") and rot_j1 and len(j1_pins) >= 12) else set()
+        rest = [p for p in pins if p["ref"] not in conn and not (merge and p["ref"].startswith("J"))]
         wires = fanout(design["sch"]["place"], rest, per_pin=per_pin)
         for ref in conn:
             ps = [p for p in pins if p["ref"] == ref]
             if ps:
                 wires += (fanout_connector_v4(ref, ps, design["sch"]["place"]) if os.environ.get("CONN_V4") else (fanout_connector_v3(ref, ps, design["sch"]["place"], row_pitch=int(os.environ.get("CONN_ROW", "80")), pad=int(os.environ.get("CONN_PAD", "140"))) if os.environ.get("CONN_V3") else fanout_connector(ref, ps, design["sch"]["place"])))
+        if merge:
+            for ref in sorted({p["ref"] for p in pins if p["ref"].startswith("J")}):
+                ps = [p for p in pins if p["ref"] == ref]
+                wires += fanout_connector_merge(ref, ps, design["sch"]["place"], all_pins=pins)
         design["sch"]["wires"] = wires
         design["sch"]["flags"] = []
         dp.write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
