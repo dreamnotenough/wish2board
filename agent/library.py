@@ -150,3 +150,19 @@ def parts_of(blocks: list[str]) -> list[dict]:
     for bid in blocks:
         out.extend(BLOCKS.get(bid, {}).get("parts", []))
     return out
+
+BLOCKS["mcu-stm32f103-minimal"] = {
+    "title": "STM32F103C8T6 最小系统",
+    "desc": "LQFP-48 + 8MHz 晶振 + AMS1117-3.3 + 复位/BOOT0 + 去耦（案例 Q）",
+    "parts": [
+        {"id": "U1", "ic": "STM32F103C8T6", "value": "STM32F103C8T6",
+         "pins": {"1": "BOOT0", "7": "NRST", "5": "OSC_IN", "6": "OSC_OUT",
+                  "34": "SWDIO", "37": "SWCLK", "30": "UART_TX", "31": "UART_RX"}},
+        {"id": "U2", "ic": "AMS1117-3.3", "value": "AMS1117-3.3",
+         "pins": {"1": "GND", "2": "V33", "3": "VIN5"}},
+        {"id": "Y1", "symbol": "XTAL_2P", "footprint": "XTAL-5032", "value": "8MHz",
+         "pins": {"1": "OSC_IN", "2": "OSC_OUT"}},
+    ],
+    "verify": "draft",
+    "evidence": ["cases/Q"],
+}

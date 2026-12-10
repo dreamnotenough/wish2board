@@ -16,7 +16,7 @@
 | 重建 | `python tools/make_voiced_video.py --voice zh-CN-XiaoxiaoNeural`（约 6 分钟） |
 | 静音版 | `docs/demo/wish2board-demo-silent.mp4`（给需要后期配音的场合） |
 
-## 2. 八块板（全部本地 DRC 0 error）
+## 2. 十块板（全部本地 DRC 0 error）
 
 | 板 | 层 | 器件 | 布线 | 过孔 | 铜块 | DRC error | Gerber |
 |---|---|---|---|---|---|---|---|
@@ -72,10 +72,15 @@
 | 位置 | 内容 |
 | --- | --- |
 | `agent/` | 契约校验、愿望解析、组合与拒单、双 DRC、电源核算、导出、模型矩阵、自检 49 项 |
-| `cases/<id>/` | 八块板的 design.json / 产物 / 体检报告 |
+| `cases/<id>/` | 十块板的 design.json / 产物 / 体检报告 |
 | `tools/` | 布线与铺铜、视频流水线、专题页/看板/评审台生成 |
 | `docs/` | 设计依据、规范（`reference-norms.md`）、铺铜（`pcb-layout.md`）、原理图纪律（`sch-guidelines.md`）、目标对照（`objective-audit.md`） |
 | `docs/images/` | 现行渲染：`boards-8.png`、`sch-A/D/E.png`、`case-B-schematic.png` |
 | `docs/archive/` | 过程图（不代表现状） |
 
 - 本地成品目录：`F:\嘉立创比赛\PCB工程\`（八个工程文件夹，每个含 .eprj3 / PCB截图 / 原理图截图 / 产物 Gerber+BOM / 数据.json；先看 `全部板_8块.png` 与 `README.md`）。旧版已挪到 `F:\嘉立创比赛\备份\PCB工程_旧版_20261210_1153\`。
+
+## 加练题型（超出 555 板）
+
+- `cases/P`：TB6612FNG 双路电机驱动模块（13 件，0 error，`docs/images/case-P-pcb.png`）。
+- `cases/Q`：STM32F103C8T6 最小系统板（LQFP-48 + 8MHz + AMS1117-3.3，0 error，`cases/Q/out/pcb.png`）。

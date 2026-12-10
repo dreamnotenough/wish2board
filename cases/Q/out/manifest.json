@@ -1,0 +1,12 @@
+{
+ "case": "Q",
+ "artifacts": [
+  "STM32 最小系统板（LQFP-48 + 8MHz + LDO）.eprj3",
+  "pcb/PCB1.epcb2",
+  "sch/P1.esch2",
+  "pcb.png",
+  "sch.png",
+  "manufacture/STM32-mini_gerber.zip",
+  "manufacture/STM32-mini_bom.xlsx"
+ ]
+}

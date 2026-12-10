@@ -1,0 +1,6 @@
+warn D006: no copper pour on the board (expected a ground plane)
+  fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+warn D007: 29 pad(s) have no net: U1.3 U1.4 U1.10 U1.11 U1.12 U1.13
+  fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+drc 88 pads, 168 tracks, 80 vias, 0 pours
+drc score 94/100 (0 error(s), 2 warning(s))
