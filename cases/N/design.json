@@ -1412,7 +1412,15 @@
     "label": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "frames": {
+   "1": [
+    8,
+    39,
+    1050,
+    693
+   ]
+  }
  },
  "pcb": {
   "mode": "placed-only",
@@ -1512,5 +1520,31 @@
  "frequency_hz": 1.0,
  "frame": {
   "titleBlock": true
- }
+ },
+ "blocks": [
+  {
+   "title": "N 主体",
+   "desc": "接插件与信号链",
+   "parts": [
+    "J1",
+    "C1",
+    "R1",
+    "R2",
+    "U2",
+    "R3",
+    "C2",
+    "J2",
+    "U3",
+    "R5",
+    "R6",
+    "C5",
+    "C4",
+    "R7",
+    "C6",
+    "Q1",
+    "R8",
+    "D3"
+   ]
+  }
+ ]
 }

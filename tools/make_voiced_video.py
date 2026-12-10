@@ -38,6 +38,14 @@ EDGE_CANDIDATES = [
 
 BGM = Path(os.environ.get("WISHBOARD_BGM", r"C:/Users/ASUS/AppData/Local/Temp/bgm/Cipher2.mp3"))
 HIDE_CSS = "<style>.hint,.bar,.foot{display:none!important}</style>"
+NAV_HTML = """<style>
+#w2b-brand{position:fixed;left:26px;top:18px;z-index:99;font:600 20px/1.2 "Microsoft YaHei";color:#8FB3D9;letter-spacing:.5px}
+#w2b-brand i{display:inline-block;width:8px;height:20px;background:#4FD1C5;margin-right:8px;vertical-align:-3px;border-radius:2px}
+#w2b-nav{position:fixed;right:26px;top:16px;z-index:99;display:flex;gap:22px;font:500 17px/1 "Microsoft YaHei";color:#7F93AD}
+#w2b-nav b{color:#E9F1FA;font-weight:700;border-bottom:3px solid #4FD1C5;padding-bottom:6px}
+#w2b-tag{position:fixed;left:26px;top:64px;z-index:99;font:600 16px/1 "Microsoft YaHei";color:#9CC0E4;background:rgba(13,22,35,.55);border:1px solid rgba(79,209,197,.45);border-radius:999px;padding:9px 16px}
+</style><div id="w2b-brand"><i></i>DreamEDA · AI Agent 赛道</div><div id="w2b-nav"></div><div id="w2b-tag">愿望 → 契约 → eprj3 → 双 DRC → Gerber</div><script>(function(){var NAV=["开场","问题","输入","契约","生成","改版","拒单","多模型","仓库","证据","怎么看","边界"];var MAP=[0,1,2,3,4,4,5,6,7,7,8,9,10,11,11];function paint(){var h=(location.hash||"#1").replace("#","");var i=parseInt(h,10);if(isNaN(i))i=1;var a=MAP[Math.max(0,Math.min(MAP.length-1,i-1))]||0;var box=document.getElementById("w2b-nav");if(!box)return;box.innerHTML=NAV.map(function(n,k){return k===a?"<b>"+n+"</b>":"<span>"+n+"</span>"}).join("");}window.addEventListener("load",paint);window.addEventListener("hashchange",paint);paint();})();</script>"""
+
 
 # 转场：按顺序循环，0.55s；只用不会让文字抖动的类型（无缩放）
 # 转场按「同一类型不连用」排：柔推 / 擦除 / 圆形展开 / 上滑 / 像素化 / 径向 /
@@ -125,7 +133,7 @@ def duration(path: Path) -> float:
 def render_frames(pages: list[dict]) -> dict[str, Path]:
     frames = WORK / "frames"
     frames.mkdir(parents=True, exist_ok=True)
-    html = (SLIDES.read_text(encoding="utf-8").replace("</body>", HIDE_CSS + "</body>"))
+    html = (SLIDES.read_text(encoding="utf-8").replace("</body>", HIDE_CSS + NAV_HTML + "</body>"))
     img_src = ROOT / "docs" / "images"
     if img_src.is_dir():
         shutil.copytree(img_src, WORK / "images", dirs_exist_ok=True)
@@ -361,6 +369,51 @@ def make_impact(total: float, at: list[float], rate: int = 48000) -> Path:
     return WORK / "impact.wav"
 
 
+
+def make_ticks(total: float, at: list[float], rate: int = 48000) -> Path:
+    """章节切换的一下轻 tick（2.6 kHz 短正弦 + 噪声微尘）。"""
+    import numpy as np
+
+    n = int(total * rate)
+    out = np.zeros(n, dtype=np.float32)
+    rng = np.random.default_rng(11)
+    for t0 in at:
+        i0 = int(t0 * rate)
+        if i0 >= n:
+            continue
+        dur = int(0.09 * rate)
+        t = np.arange(dur, dtype=np.float32) / rate
+        env = np.exp(-t * 60.0)
+        tone = 0.6 * np.sin(2 * np.pi * 2600 * t) + 0.25 * np.sin(2 * np.pi * 1300 * t)
+        dust = rng.normal(0, 0.25, dur)
+        w = (tone + dust) * env
+        end = min(n, i0 + dur)
+        out[i0:end] += 0.16 * w[: end - i0]
+    write_wav(WORK / "tick.wav", out, rate)
+    return WORK / "tick.wav"
+
+
+def make_ding(total: float, at: list[float], rate: int = 48000) -> Path:
+    """收尾提示音：两个泛音 + 长衰减。"""
+    import numpy as np
+
+    n = int(total * rate)
+    out = np.zeros(n, dtype=np.float32)
+    for t0 in at:
+        i0 = int(t0 * rate)
+        if i0 >= n:
+            continue
+        dur = int(1.2 * rate)
+        t = np.arange(dur, dtype=np.float32) / rate
+        env = np.exp(-t * 4.2)
+        w = (0.55 * np.sin(2 * np.pi * 880 * t) + 0.3 * np.sin(2 * np.pi * 1320 * t)
+             + 0.15 * np.sin(2 * np.pi * 1760 * t)) * env
+        end = min(n, i0 + dur)
+        out[i0:end] += 0.12 * w[: end - i0]
+    write_wav(WORK / "ding.wav", out, rate)
+    return WORK / "ding.wav"
+
+
 def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
                 durs: list[float], total: float) -> Path:
     ff = ffmpeg()
@@ -388,10 +441,17 @@ def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
     k = len(pages)
     if bgm is not None:
         inputs += ["-i", str(bgm)]
+    base = k + (1 if bgm is not None else 0)
     inputs += ["-i", str(whoosh)]
-    filters.append(f"[{k + 1}:a]volume=0.55[wh]")
+    filters.append(f"[{base}:a]volume=0.55[wh]")
     inputs += ["-i", str(impact)]
-    filters.append(f"[{k + 2}:a]volume=0.9[im]")
+    filters.append(f"[{base + 1}:a]volume=0.9[im]")
+    tick_at = [starts[i] + 0.02 for i in sorted(CHAPTERS)]
+    ding_at = [starts[-1] + 0.5]
+    inputs += ["-i", str(make_ticks(total, tick_at))]
+    filters.append(f"[{base + 2}:a]volume=0.9[tk]")
+    inputs += ["-i", str(make_ding(total, ding_at))]
+    filters.append(f"[{base + 3}:a]volume=1.0[dg]")
     # 人声先过一遍高通 + 轻压缩，去掉 TTS 的干硬感
     filters.append("".join(labels) + f"amix=inputs={k}:normalize=0,"
                    "highpass=f=95,acompressor=threshold=0.06:ratio=3:attack=8:release=180,"
@@ -401,9 +461,9 @@ def build_audio(pages: list[dict], tracks: dict[str, Path], starts: list[float],
     if bgm is not None:
         filters.append(f"[{k}:a]volume=0.20[bgmin]")
         filters.append("[bgmin][vkey]sidechaincompress=threshold=0.015:ratio=6:attack=20:release=380[bgmd]")
-        filters.append("[bgmd][vmain][wh][im]amix=inputs=4:normalize=0:dropout_transition=0[mixed]")
+        filters.append("[bgmd][vmain][wh][im][tk][dg]amix=inputs=6:normalize=0:dropout_transition=0[mixed]")
     else:
-        filters.append("[vmain][wh][im]amix=inputs=3:normalize=0:dropout_transition=0[mixed]")
+        filters.append("[vmain][wh][im][tk][dg]amix=inputs=5:normalize=0:dropout_transition=0[mixed]")
     filters.append("[mixed]alimiter=limit=0.95[out]")
     out = WORK / "narration_mix.wav"
     run([ff, "-y", *inputs, "-filter_complex", ";".join(filters),
@@ -485,8 +545,8 @@ def build_ass(pages: list[dict], starts: list[float], durs: list[float]) -> Path
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        "Style: Def,Microsoft YaHei,62,&H00FFFFFF,&H00FFFFFF,&H00201810,&H64000000,"
-        "-1,0,0,0,100,100,0,0,1,2,0,2,80,80,36,1\n\n"
+        "Style: Def,Microsoft YaHei,68,&H00FFFFFF,&H00FFFFFF,&H00201810,&HA8000000,"
+        "-1,0,0,0,100,100,0,0,3,1,0,2,80,80,40,1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     rows, n = [], 0
@@ -528,7 +588,7 @@ def badge_filter(idx: int, total: int) -> str:
     text = f"{idx + 1:02d}/{total:02d} · {name}"
     font = "C\\:/Windows/Fonts/msyh.ttc"
     return (
-        f"drawtext=fontfile='{font}':text='{text}':x=w-tw-26:y=16:"
+        f"drawtext=fontfile='{font}':text='{text}':x=w-tw-26:y=100:"
         f"fontsize=26:fontcolor=0x7F93AD@0.85"
     )
 
