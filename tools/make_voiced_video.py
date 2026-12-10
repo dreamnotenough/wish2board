@@ -612,7 +612,7 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
     total = duration(silent)
     sub = srt.as_posix().replace(":", r"\:")
     vf = (f"subtitles='{sub}',"
-          f"fade=t=in:st=0:d=0.6,fade=t=out:st={max(0.0, total - 0.9):.3f}:d=0.9")
+          f"fade=t=in:st=0:d=0.5,fade=t=out:st={max(0.0, total - 0.32):.3f}:d=0.30")
     af = ("highpass=f=85,lowpass=f=11500,"
           "acompressor=threshold=-19dB:ratio=2.6:attack=6:release=160:makeup=2,"
           "loudnorm=I=-16:TP=-1.5:LRA=11")
@@ -628,7 +628,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT_DIR / "wish2board-demo.mp4"))
     ap.add_argument("--voice", default=None, help="覆盖 script.json 里的音色")
-    ap.add_argument("--rate", default=None, help="覆盖语速，如 +3%")
+    ap.add_argument("--rate", default=None, help="覆盖语速，如 +5%%")
     args = ap.parse_args()
 
     cfg = json.loads(SCRIPT.read_text(encoding="utf-8"))

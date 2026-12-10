@@ -19,7 +19,7 @@ qc-report.json: pass = true
 
 ## 声音与读音
 
-- 音色 `zh-CN-YunxiNeural`，语速 +3%，48 kHz；BGM 有 ducking，人声段自动压低。
+- 音色 `zh-CN-XiaoxiaoNeural`，语速 +3%，48 kHz；BGM 有 ducking，人声段自动压低。
 - `TTS_FIX` 表把容易读错的词替换成中文音读，正文里出现的关键词：`Gerber`×2、`DRC`×2、`555`×1、`BOM`×1；`Type-C` 走中文「Type-C 充电」读法；工程文件统一说「工程文件」，避免把 `.eprj3` 逐字母念出来。
 
 ## 还没做的
