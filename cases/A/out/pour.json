@@ -16,6 +16,9 @@
         "rects": 38
       }
     },
-    "createdFills": 277
+    "createdFills": 277,
+    "vias": 13,
+    "keepoutVias": 3,
+    "skippedVias": 3
   }
 }

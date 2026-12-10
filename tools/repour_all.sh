@@ -8,6 +8,7 @@ run() { LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir "$1" --file 
 
 SP="${STITCH_SPACING:-260}"
 G="${POUR_GRID:-10}"
+PLANES="${PLANES:-}"
 for D in ${DIRS:-$ROOT/cases/A/out $ROOT/cases/B/out $ROOT/cases/D/out $ROOT/cases/E/out $ROOT/cases/K/out}; do
   [ -d "$D" ] || continue
   echo "== $(basename "$(dirname "$D")") (spacing=$SP)"
@@ -24,6 +25,14 @@ const __ARGS = $ARGS;
 JS
   cat "$ROOT/tools/pour_fill.js" >> "$D/run_pour.js"
   run "$D" "$D/run_pour.js" > "$D/pour.json" 2>&1
+  if [ -n "$PLANES" ]; then
+    cat > "$D/run_planes.js" <<JS
+const __ARGS = {"w":$BW,"h":$BH,"grid":$G,"clear":12,"planes":$PLANES};
+JS
+    cat "$ROOT/tools/pour_fill.js" >> "$D/run_planes.js"
+    run "$D" "$D/run_planes.js" > "$D/pour-planes.json" 2>&1
+    rm -f "$D/run_planes.js"
+  fi
 
   run "$D" "$ROOT/agent/tools/export.js" > "$D/export.json" 2>&1
   LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" screenshot --dir "$D" --out shots --doc pcb > /dev/null 2>&1

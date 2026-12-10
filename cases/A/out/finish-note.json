@@ -10,7 +10,7 @@
   1250
  ],
  "tracks": 139,
- "vias": 43,
+ "vias": 13,
  "fills_outer": 277,
  "fills_inner": 0,
  "silks": 6,
@@ -19,7 +19,7 @@
  "local_drc": {
   "errors": 0,
   "warnings": 3,
-  "score": 92
+  "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
  "gerber_bytes": 35476,
  "notes": [
@@ -27,5 +27,7 @@
   "构建一次通过、布线 try1 即 0 error（139 线 / 43 孔 / 277 铜）",
   "丝印：标题 / J1 / J2 极性 / LED"
  ],
- "fills": 277
+ "fills": 277,
+ "pour_grid": 10,
+ "thermal": true
 }

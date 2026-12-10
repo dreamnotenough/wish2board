@@ -19,7 +19,7 @@
  "local_drc": {
   "errors": 0,
   "warnings": 3,
-  "score": 92
+  "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
  "gerber_bytes": 45514,
  "notes": [
@@ -27,5 +27,7 @@
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 645
+ "fills": 211,
+ "pour_grid": 10,
+ "thermal": true
 }

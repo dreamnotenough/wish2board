@@ -10,14 +10,14 @@
  ],
  "tracks": 228,
  "vias": 192,
- "fills": 466,
+ "fills": 876,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
   "errors": 0,
   "warnings": 3,
-  "score": 92
+  "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
  "gerber_bytes": 51106,
  "bom_bytes": 7231,
@@ -27,5 +27,7 @@
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
  "fills_outer": 466,
- "fills_inner": 0
+ "fills_inner": 0,
+ "pour_grid": 10,
+ "thermal": true
 }

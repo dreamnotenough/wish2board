@@ -250,3 +250,10 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 
 4/6 层（D/E）用同一套逻辑时还会撞到 1 个 `track (VBAT) is 0.0 mil from via (GND)`——内层 VBAT 走线与缝合孔位置冲突，
 这一版没有强行合并，D/E 保持原 0 error 版本，缝合实验留在 git stash（`D-E-stitched-experiment`），等内层走线重排后再铺。
+
+## 铺铜：热焊盘 + 网格选择（2026-12-10）
+
+- 铺铜仍是「10 mil 栅格矩形填充 + 15 mil 净空」（API 无重建覆铜，只能用填充拼）。
+- 新增 **热焊盘（thermal relief）**：同网通孔焊盘周围留 10 mil 环、只开 4 条 16 mil 宽辐条，视觉和工艺上都更像人工铺铜；开关在 `tools/pour_fill.js` 的 `thermal` / `thermalRing` / `thermalSpoke` 参数（默认开）。
+- 试过 5 mil 栅格：A 板铜块 277→530，但焊盘周边出现大量单格孔洞（“麻点”），且缝合过孔数下降（21→13），判定更差，已回退到 10 mil。
+- 多层板要跑两遍：先外层 `layers:[1,2]`，再内层 `planes:[{layer,net},…]`；`tools/repour_all.sh` 支持 `PLANES`、`POUR_GRID`、`STITCH_SPACING`、`STITCH_KEEPOUT` 环境变量。

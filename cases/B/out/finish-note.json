@@ -15,11 +15,12 @@
  "image_note": "pcb.png 为 260 mil 版示意；200 mil 版以 PCB1.epcb2 + Gerber 为准",
  "variant": "v2-chain",
  "local_drc": {
-  "clearance_mil": 4,
   "errors": 0,
   "warnings": 2,
-  "score": 94
+  "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 249,
- "components": 19
+ "fills": 270,
+ "components": 19,
+ "pour_grid": 10,
+ "thermal": true
 }

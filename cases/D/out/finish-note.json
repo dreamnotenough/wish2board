@@ -19,7 +19,7 @@
  "local_drc": {
   "errors": 0,
   "warnings": 4,
-  "score": 90
+  "raw": "drc score 90/100 (0 error(s), 4 warning(s))"
  },
  "gerber_bytes": 42949,
  "notes": [
@@ -27,5 +27,7 @@
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
   "布线 try1 即 0 error；丝印 5 条"
  ],
- "fills": 531
+ "fills": 257,
+ "pour_grid": 10,
+ "thermal": true
 }

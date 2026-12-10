@@ -112,12 +112,33 @@ for (const { layer, net } of targets) {
     return false;
   };
 
+  // 热焊盘：同网通孔焊盘周围留环，只开 4 条辐条（更像人工铺铜）
+  const TH = A.thermal !== false;
+  const TH_RING = A.thermalRing != null ? A.thermalRing : 10;   // 焊盘外留环宽
+  const TH_SPOKE = A.thermalSpoke != null ? A.thermalSpoke : 8;  // 辐条半宽
+  const thPads = TH ? pads.filter(p => {
+    if ((p.getState_Net ? p.getState_Net() : '') !== net) return false;
+    const hole = p.getState_Hole ? p.getState_Hole() : null;
+    if (!hole) return false;
+    return p.getState_Layer() === layer;
+  }).map(p => { const b = padBox(p); return { x: p.getState_X(), y: p.getState_Y(), half: Math.max(b.w, b.h) / 2 }; }) : [];
+  const inThermalGap = (cx, cy) => {
+    for (const t of thPads) {
+      const dx = Math.abs(cx - t.x), dy = Math.abs(cy - t.y);
+      const d = Math.max(dx, dy);
+      if (d > t.half && d <= t.half + TH_RING) {
+        if (dx > TH_SPOKE && dy > TH_SPOKE) return true;  // 环内但不在十字辐条上 → 不通
+      }
+    }
+    return false;
+  };
+
   const free = [], gnd = [];
   for (let i = 0; i < nx; i++) {
     const rowF = [], rowG = [];
     for (let j = 0; j < ny; j++) {
       const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
-      rowF.push(!blocked(cx, cy));
+      rowF.push(!blocked(cx, cy) && !inThermalGap(cx, cy));
       rowG.push(onNetCopper(cx, cy, layer, net));
     }
     free.push(rowF); gnd.push(rowG);
