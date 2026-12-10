@@ -7,9 +7,23 @@
     "result": {
       "success": true,
       "totalNetsCount": 13,
-      "successNetsCount": 13,
-      "failedNets": [],
-      "duration": 26504
+      "successNetsCount": 0,
+      "failedNets": [
+        "GND",
+        "DISCH",
+        "VBUS",
+        "VBAT",
+        "CTRL",
+        "THRS",
+        "RC",
+        "LED_A",
+        "LED_K",
+        "CC1",
+        "CC2",
+        "PROG",
+        "OUT"
+      ],
+      "duration": 8458
     }
   }
 }

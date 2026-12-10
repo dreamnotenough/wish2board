@@ -1,10 +1,10 @@
 {
   "name": "锂电呼吸灯-布局A",
-  "owner_uuid": "f73570e306edc4e9876023cfc07d6a5a",
-  "creator_uuid": "f73570e306edc4e9876023cfc07d6a5a",
-  "created_at": "2026-12-10 21:15:58",
-  "updated_at": "2026-12-10 21:15:58",
-  "modifier_uuid": "f73570e306edc4e9876023cfc07d6a5a",
+  "owner_uuid": "43fa2d458a2ee1462304268fb0f3f5cf",
+  "creator_uuid": "43fa2d458a2ee1462304268fb0f3f5cf",
+  "created_at": "2026-12-10 05:28:57",
+  "updated_at": "2026-12-10 05:32:24",
+  "modifier_uuid": "43fa2d458a2ee1462304268fb0f3f5cf",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,53 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "31d55be61ea013ce": {
-        "uuid": "31d55be61ea013ce",
+      "21438c7c39d9b854": {
+        "uuid": "21438c7c39d9b854",
         "title": "Board1",
         "zIndex": 1
+      },
+      "165a093be4bdb312": {
+        "uuid": "165a093be4bdb312",
+        "title": "Board2",
+        "zIndex": 2
       }
     },
     "schematics": {
-      "19fd05d6e0cabda1": {
-        "uuid": "19fd05d6e0cabda1",
+      "89a4c2b31d9d98da": {
+        "uuid": "89a4c2b31d9d98da",
         "name": "Schematic1",
-        "board": "31d55be61ea013ce",
+        "board": "165a093be4bdb312",
         "source": "",
-        "version": "1796908591726",
-        "updateTime": 1796908591726
+        "version": "1796874072770",
+        "updateTime": 1796874072770
       }
     },
     "sheets": {
-      "adce6b38aaa98833": {
-        "uuid": "adce6b38aaa98833",
+      "642c61337309c286": {
+        "uuid": "642c61337309c286",
         "title": "P1",
-        "schematic_uuid": "19fd05d6e0cabda1",
+        "schematic_uuid": "89a4c2b31d9d98da",
         "zIndex": 1,
         "source": "",
-        "version": "1796908591726",
-        "updateTime": 1796908591726
+        "version": "1796874072770",
+        "updateTime": 1796874072770
       }
     },
     "pcbs": {
-      "f13c1af8f856f3b8": {
-        "uuid": "f13c1af8f856f3b8",
+      "4513720facaf7529": {
+        "uuid": "4513720facaf7529",
         "title": "PCB1",
-        "board": "31d55be61ea013ce",
+        "board": "21438c7c39d9b854",
         "parent_uuid": "",
         "source": "",
-        "version": "1796908637207",
-        "updateTime": 1796908637207
+        "version": "1796896237570",
+        "updateTime": 1796896237570
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "f73570e306edc4e9876023cfc07d6a5a"
+      "uuid": "43fa2d458a2ee1462304268fb0f3f5cf"
     },
     "simSchematics": {},
     "simulations": {}
