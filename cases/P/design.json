@@ -1031,5 +1031,8 @@
   "vias": [],
   "fills": [],
   "silks": []
+ },
+ "frame": {
+  "titleBlock": true
  }
 }

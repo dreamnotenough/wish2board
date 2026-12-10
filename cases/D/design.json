@@ -1347,5 +1347,8 @@
     "C6"
    ]
   }
- ]
+ ],
+ "frame": {
+  "titleBlock": true
+ }
 }

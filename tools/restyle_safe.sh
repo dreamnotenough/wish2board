@@ -24,13 +24,19 @@ for b in "${BOARDS[@]}"; do
     continue
   fi
 
-  timeout 900 node "$SK/eda.js" route --dir "cases/$b/out" > "cases/$b/out/route.json" 2>&1
-  node "$SK/drc.js" --dir "cases/$b/out" --clearance 4 --json > "cases/$b/out/drc.json" 2>/dev/null
-  errs=$(python -c "
+  errs=-1
+  for try in 1 2 3 4 5; do
+    cp -a "cases/$b/out/pcb" "$BK/${b}_pcb_clean"
+    timeout 900 node "$SK/eda.js" route --dir "cases/$b/out" > "cases/$b/out/route.json" 2>&1
+    node "$SK/drc.js" --dir "cases/$b/out" --clearance 4 --json > "cases/$b/out/drc.json" 2>/dev/null
+    errs=$(python -c "
 import json,pathlib
 try: print(json.loads(pathlib.Path('cases/$b/out/drc.json').read_text(encoding='utf-8')).get('errors'))
 except Exception: print(-1)")
-  echo "  route errors=$errs" | tee -a "$LOG"
+    echo "  route try$try errors=$errs" | tee -a "$LOG"
+    [ "$errs" = "0" ] && break
+    rm -rf "cases/$b/out/pcb"; mv "$BK/${b}_pcb_clean" "cases/$b/out/pcb"
+  done
   if [ "$errs" != "0" ]; then
     if [ -f "$BK/$b.tar" ]; then rm -rf "cases/$b/out"; tar -C "cases/$b" -xf "$BK/$b.tar"; fi
     continue

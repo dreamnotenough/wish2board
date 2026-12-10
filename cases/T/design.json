@@ -799,5 +799,8 @@
   },
   "tracks": [],
   "vias": []
+ },
+ "frame": {
+  "titleBlock": true
  }
 }

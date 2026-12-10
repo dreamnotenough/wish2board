@@ -3807,5 +3807,8 @@
     "TP1"
    ]
   }
- ]
+ ],
+ "frame": {
+  "titleBlock": true
+ }
 }

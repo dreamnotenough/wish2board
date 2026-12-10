@@ -2248,5 +2248,8 @@
     "J4"
    ]
   }
- ]
+ ],
+ "frame": {
+  "titleBlock": true
+ }
 }

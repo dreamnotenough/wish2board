@@ -1529,5 +1529,8 @@
    ]
   }
  },
- "frequency_hz": 1.0
+ "frequency_hz": 1.0,
+ "frame": {
+  "titleBlock": true
+ }
 }

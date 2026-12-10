@@ -2901,5 +2901,8 @@
     "J5"
    ]
   }
- ]
+ ],
+ "frame": {
+  "titleBlock": true
+ }
 }
