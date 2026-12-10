@@ -174,6 +174,17 @@ def main(cases):
         if os.environ.get("SCH_SPREAD"):
             design["sch"]["place"] = spread_clusters(design["sch"]["place"], float(os.environ["SCH_SPREAD"]))
             print(f"[{case}] 团块放大 x{os.environ['SCH_SPREAD']}")
+            if os.environ.get("SCH_CONN_GAP"):
+                gap = int(os.environ["SCH_CONN_GAP"])
+                pl = design["sch"]["place"]
+                for k, v in pl.items():
+                    if k.startswith("J") and k != "J1":
+                        pl[k] = [v[0] + gap, v[1], v[2]]
+                    elif k != "J1":
+                        pl[k] = [v[0] + gap, v[1], v[2]]
+                if "J1" in pl:
+                    pl["J1"] = [40, pl["J1"][1], pl["J1"][2]]
+                print(f"[{case}] 连接器左置、其余整体右移 {gap}")
         conn = {"J1"}
         rest = [p for p in pins if p["ref"] not in conn]
         wires = fanout(design["sch"]["place"], rest, per_pin=per_pin)
