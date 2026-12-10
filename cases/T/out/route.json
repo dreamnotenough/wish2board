@@ -7,19 +7,11 @@
     "result": {
       "success": true,
       "totalNetsCount": 9,
-      "successNetsCount": 0,
+      "successNetsCount": 8,
       "failedNets": [
-        "COMP",
-        "V33",
-        "FB",
-        "SW",
-        "VIN5",
-        "GND",
-        "BST",
-        "EN",
         "FREQ"
       ],
-      "duration": 411
+      "duration": 14366
     }
   }
 }

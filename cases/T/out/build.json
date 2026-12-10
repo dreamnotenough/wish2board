@@ -24,8 +24,8 @@
     "tracks": 0,
     "vias": 0,
     "board": {
-      "width": 2000,
-      "height": 1400
+      "width": 3000,
+      "height": 1700
     },
     "rats": 8
   },
@@ -122,8 +122,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 66596,
-  "generatedAt": "2026-12-10T06:30:23.080Z",
+  "elapsed_ms": 65901,
+  "generatedAt": "2026-12-10T06:45:01.087Z",
   "issues": [],
   "schDrc": {
     "passed": true,
@@ -142,8 +142,8 @@
           {
             "name": "$1N6",
             "designator": null,
-            "sheet": "5b30f91dcd0df6fc",
-            "id": "713a16f6a62cc8d7"
+            "sheet": "aff9eae8256afb1c",
+            "id": "9a7a0132259eac26"
           }
         ]
       },
@@ -155,8 +155,8 @@
           {
             "name": "VIN5",
             "designator": null,
-            "sheet": "5b30f91dcd0df6fc",
-            "id": "f80a3e0ee9920ec1"
+            "sheet": "aff9eae8256afb1c",
+            "id": "2eeba3abff324c4f"
           }
         ]
       },
@@ -168,8 +168,8 @@
           {
             "name": "VIN5",
             "designator": null,
-            "sheet": "5b30f91dcd0df6fc",
-            "id": "a1040c4502a153cd"
+            "sheet": "aff9eae8256afb1c",
+            "id": "e452baf5493c6be7"
           }
         ]
       }

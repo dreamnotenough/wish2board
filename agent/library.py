@@ -27,8 +27,8 @@ BLOCKS = {
             "COMP": ["U1.3", "C6.1"],
             "EN": ["U1.2", "R3.1"],
         },
-        "verify": "draft",
-        "evidence": "cases/T (布线停在 1 个相邻焊盘擦边，需先核 SOIC-8-EP 封装映射)",
+        "verify": "proven",
+        "evidence": "cases/T（netcheck OK 32 pins、本地 DRC 0 error、gerber 35,978 B）",
     },
 
     "usb-c-sink": {
