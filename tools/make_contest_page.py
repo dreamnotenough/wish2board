@@ -163,6 +163,19 @@ def main() -> None:
 </div></section>
 
 <section><div class="wrap">
+  <h2><i>03b</i>原理图：模块外框 + 每脚标签</h2>
+  <p class="sub">每块框图都带标题与一句话说明（生成器原生支持 blocks + frames），电源与信号一律用 NET 标签，连接器处按引脚分组扇出；不靠人工画线，也不靠模型自由发挥。</p>
+  <figure>
+    <img src="{b64('docs/images/sch-A.png')}" alt="A 板原理图：输入与充电 / 555 定时 / 输出与指示">
+    <figcaption>A（2 层）：三块带框模块，52 pins 全部有 NET 标签；B/D/E 同款版式。</figcaption>
+  </figure>
+  <figure style="margin-top:18px">
+    <img src="{b64('docs/images/sch-L.png')}" alt="L 板原理图：电源入口 + 三通道">
+    <figcaption>L（3 通道 555 调光）：00 电源入口 + 每通道一块，36 器件一屏看完。</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="wrap">
   <h2><i>04</i>多模型兼容：同一愿望、同一校验</h2>
   <p class="sub">判定不是模型自评，而是它输出的契约能不能过字段与取值校验。换谁来跑，结果都一样。</p>
   <table>
