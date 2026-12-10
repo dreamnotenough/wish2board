@@ -206,3 +206,25 @@ U2 左侧不再被 16P 的桩穿过。12 板批量脚本：`tools/experimental/a
 
 遗留：`label OUT sits on R6` 这类「标签压在器件体上」的 lint 仍需手工挪 R6/C5 一带；NETOBJECTONGRID
 警告（网络对象不在 100 mil 栅格）是坐标取整引起，不影响 netcheck。
+
+## 十五、原理图标签：第 73–76 轮试过什么、为什么还是回到基线（2026-12-10）
+
+结论先说：**在现有 builder 的坐标系里微调位置/扇出，换不来"不压字"**。四类尝试全部失败或被回退：
+
+| 尝试 | 做法 | 结果 |
+|---|---|---|
+| 两列交错 | `step = STUB + col*COL_GAP + (i//2)*STAIR` | A 能 build（52 引脚 / 58 线），16P 仍压字 |
+| 连接器行距 v3 | `fanout_connector_v3(row_pitch=80, pad=140)` | 标签被推到画布边缘，长横线横穿 R1 → `P1: wire GND touches R1.1` |
+| 整块平移 | 输入块右移 130~500 mil | `P1: wire GND touches U2.8 at 680,410`、`P1: GND contacts OUT at 790,440` |
+| 旋转连接器 v4 | `J1=[x,y,90]` + 四侧扇出 | A 可出图，但 12 板批量里 E/L/M/N/P/Q 全报 `schematic connectivity`、`dangling endpoint`；J1 转 90° 后与 R1 撞 |
+
+证据：`tools/experimental/apply_v4_*.sh`、`apply_v18_all.sh`、`apply_sch_one.sh` 与 `/c/Users/ASUS/AppData/Local/Temp/schall2.log`（A/B/D/E 均先失败、再用 `J1 y=230` 回退才净表一致）。
+
+**下一版要换的是"画法"而不是"坐标"**（按参考板 850 线 / 401 标签 ≈ 2:1）：
+
+1. 连接器不再逐脚出线：同网引脚在符号旁合并成 1 个标签 + 1 根短竖干（16 脚 8 网 → 8 个标签）；
+2. 其余器件保留"每脚一标签"，标签统一贴脚、不画长横线；
+3. 块框按"输入/定时/输出"三团，块内间距 ≥ 200 mil，跨块只走 NET 名不画线；
+4. 若 builder 增加"模块端口（hierarchical port）"或"1 网 1 标签"语法，再谈把 12 板统一重排。
+
+在此之前，仓库里的 12 板原理图维持 HEAD 基线（0 error），不为"好看"引入 lint error。
