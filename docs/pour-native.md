@@ -57,3 +57,18 @@
    （A 板 5 mil 已到 530 块），Gerber 体积也会上去；视觉改善有限。
 
 在拿到 GUI 重建的板之前，仓库里 12 块板保持「网格 FILL + 5 mil/10 mil 栅格 + 0 error」，并在 README 写明限制。
+
+## 五、GUI 侧复测的卡点（2026-12-10 17:2x）
+
+想在 GUI 里点「铺铜 → 重建铜皮」做实机验证，卡在窗口与坐标两件事上，如实记录：
+
+1. **窗口会互相抢前台**：用 Win32 `ShowWindow(6/9)` 最小化 Trae CN / DeepSeek Harness 后把 `lceda-pro` 提到前台，`MainWindowTitle` 已正确显示 `锂电呼吸灯-布局A | 嘉立创EDA(专业版) - V4.1.126`；但连续点击鼠标后前台又回到 Trae，点击落到了 Trae 的「我的产物」页（截图 `%TEMP%\br\e3.png`）。
+2. **逻辑/物理坐标换算易错**：屏幕物理 2560×1600，应用逻辑约 1707×1067（缩放 1.5）。`mouse_event`/`SetCursorPos` 用逻辑坐标，截图是物理像素；换算公式 `逻辑 = 物理 ÷ 1.5`。树里 `PCB1` 在物理 (272,547) 附近 → 逻辑约 (181,365)，前几次按 (171,344)/(308,344) 点都没命中。
+3. **bridge 只连起始页**：`/health` 里 `edaWindowCount=1`、窗口 href 是起始页；工程窗口的渲染器没有重新握手，`pcb_PrimitivePour.getAll()` 返回 `null`（报 `Cannot read properties of null (reading 'map')`）。要么在工程窗口里刷新页面让扩展重新握手，要么纯靠坐标点击。
+
+结论：**GUI 重建这条路仍然可行，但需要先解决「前台稳定 + 精确坐标」**。可用的稳妥做法：
+- 用 `pyautogui` 的 `screenshot()` + 模板匹配确认窗口位置，再点；或
+- 把 EDA 窗口用 `SetWindowPos` 固定到 (0,0)，并把系统缩放临时感知成 100%（改 `SetProcessDpiAwareness`），坐标就等于物理像素；
+- 更省事的办法：在工程窗口里按 `Ctrl+R` 刷新，让扩展对工程窗口握手，之后全部走 bridge（`pcb_PrimitivePour` 就能拿到对象），用 `rebuildCopperRegion()` + `save()` 一次完成。
+
+下一轮从这三条里选一条继续，不再盲点。
