@@ -133,6 +133,44 @@ def fanout_connector(ref, pins, place):
 
 
 
+# 连接器扇出 v3：每个网络独占一条标签行，短支线 + 竖向错位 + 长横线，避免标签压字与线交叉
+def fanout_connector_v3(ref, pins, place, row_pitch=40, pad=160):
+    cx, cy, _ = place[ref]
+    for p in pins:
+        p["side"] = "L" if p["x"] < cx else "R"
+    wires = []
+    for side in ("L", "R"):
+        ps = [p for p in pins if p["side"] == side]
+        if not ps:
+            continue
+        groups = {}
+        for p in ps:
+            groups.setdefault(p["net"], []).append(p)
+        items = sorted(groups.items(), key=lambda kv: min(q["y"] for q in kv[1]))
+        n = len(items)
+        base_x = min(p["x"] for p in ps) if side == "L" else max(p["x"] for p in ps)
+        # 标签行围绕连接器中心、按引脚顺序等距展开
+        y_mid = sum(p["y"] for p in ps) / len(ps)
+        rows = [y_mid + (k - (n - 1) / 2) * row_pitch for k in range(n)]
+        for k, (net, g) in enumerate(items):
+            g.sort(key=lambda q: q["y"])
+            x_vert = (base_x - 40 - k * 8) if side == "L" else (base_x + 40 + k * 8)
+            y_row = rows[k]
+            pts = []
+            for p in g:  # 每个同网引脚先短支线到自己的竖线
+                pts.append([[p["x"], p["y"]], [x_vert, p["y"]]])
+            if len(g) > 1:
+                pts.append([[x_vert, g[0]["y"]], [x_vert, g[-1]["y"]]])
+            # 竖线从本网最后引脚所在 y 走到标签行
+            y_from = g[-1]["y"] if side == "L" else g[0]["y"]
+            pts.append([[x_vert, y_from], [x_vert, y_row]])
+            x_lab = x_vert - pad if side == "L" else x_vert + pad
+            pts.append({"net": net, "points": [[x_vert, y_row], [x_lab, y_row]], "label": True})
+            for q in pts:
+                q2 = dict(q) if isinstance(q, dict) else {"net": net, "points": q}
+                wires.append(q2)
+    return wires
+
 def spread_clusters(place, factor=1.8):
     """按 x 方向把器件切成 3 个功能团，团内相对坐标保留、团间空隙放大。"""
     ids = sorted(place, key=lambda k: place[k][0])
@@ -191,7 +229,7 @@ def main(cases):
         for ref in conn:
             ps = [p for p in pins if p["ref"] == ref]
             if ps:
-                wires += fanout_connector(ref, ps, design["sch"]["place"])
+                wires += (fanout_connector_v3(ref, ps, design["sch"]["place"]) if os.environ.get("CONN_V3") else fanout_connector(ref, ps, design["sch"]["place"]))
         design["sch"]["wires"] = wires
         design["sch"]["flags"] = []
         dp.write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
