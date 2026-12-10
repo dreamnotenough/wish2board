@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "value": {
+    "pcb": "PCB1",
+    "routed": true,
+    "saved": true,
+    "result": {
+      "success": true,
+      "totalNetsCount": 9,
+      "successNetsCount": 0,
+      "failedNets": [
+        "COMP",
+        "V33",
+        "FB",
+        "SW",
+        "VIN5",
+        "GND",
+        "BST",
+        "EN",
+        "FREQ"
+      ],
+      "duration": 411
+    }
+  }
+}

@@ -12,6 +12,23 @@ v1 的诚实声明：四块拼起来正好是 555 呼吸灯这块板（18 器件
 from __future__ import annotations
 
 BLOCKS = {
+    # 开关降压（draft）：SOIC-8-EP 的 pad↔pin 映射待核，见 docs/cases-status.md
+    "buck-5v-3v3-mp1584": {
+        "title": "5V→3.3V 同步降压 (MP1584EN)",
+        "pins": {
+            "VIN5": ["U1.7", "C1.1", "C2.1", "J1.1"],
+            "V33": ["L1.2", "C4.1", "C5.1", "R1.1", "J2.1"],
+            "GND": ["U1.5", "U1.9", "C1.2", "C2.2", "C3.2", "C4.2", "C5.2", "R1.2", "R2.2", "J1.2", "J2.2"],
+            "SW": ["U1.1", "D1.2", "L1.1"],
+            "BST": ["U1.8", "C3.1"],
+            "FB": ["U1.4", "R1.1", "R2.1"],
+            "COMP": ["U1.3", "C6.1"],
+            "EN": ["U1.2", "R3.1"],
+        },
+        "verify": "draft",
+        "evidence": "cases/T (布线停在 1 个相邻焊盘擦边，需先核 SOIC-8-EP 封装映射)",
+    },
+
     "usb-c-sink": {
         "title": "Type-C 取电",
         "desc": "5V 受电口 + CC1/CC2 5.1k 下拉 + 输入去耦",
