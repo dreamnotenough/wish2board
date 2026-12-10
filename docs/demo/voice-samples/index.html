@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DreamEDA 演示片 · 配音候选（5 条）</title>
+<style>
+  body{background:#0a0f16;color:#dbe6f3;font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:900px;margin:0 auto;padding:40px 24px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:#8fa3bf;margin-bottom:28px}
+  .row{border:1px solid #1e2a3a;border-radius:12px;padding:16px 18px;margin:14px 0;background:#0e1622}
+  .row b{color:#ffd166}
+  .desc{color:#9fb2c9;font-size:14px;margin:2px 0 10px}
+  audio{width:100%}
+  code{background:#151f2c;padding:2px 6px;border-radius:6px;font-size:13px}
+  .hint{margin-top:26px;color:#8fa3bf;font-size:14px}
+</style>
+</head>
+<body>
+<h1>演示片配音候选 · 同一句台词 5 个音色</h1>
+<div class="sub">台词：「做一块锂电池供电、Type-C 充电的 555 呼吸灯板，一赫兹呼吸，两分钟内拿到能打样的工程。」<br>全部由 edge-tts 神经音色合成（离线、免费、可商用），语速 +2%。你听完回一个编号即可。</div>
+
+<div class="row"><b>① XiaoXiao（当前成片用的音色）</b>
+  <div class="desc">女声，标准播音，稳但略「播音腔」。</div>
+  <audio controls src="zh-CN-XiaoxiaoNeural.mp3"></audio>
+  <div class="desc"><code>zh-CN-XiaoxiaoNeural</code></div></div>
+
+<div class="row"><b>② YunXi（男声，更松弛）</b>
+  <div class="desc">男声，语气偏自然口语，像产品讲解。</div>
+  <audio controls src="zh-CN-YunxiNeural.mp3"></audio>
+  <div class="desc"><code>zh-CN-YunxiNeural</code></div></div>
+
+<div class="row"><b>③ YunJian（男声，纪录片感）</b>
+  <div class="desc">男声，低沉、有叙述感，适合「工程复现」叙事。</div>
+  <audio controls src="zh-CN-YunjianNeural.mp3"></audio>
+  <div class="desc"><code>zh-CN-YunjianNeural</code></div></div>
+
+<div class="row"><b>④ XiaoYi（女声，更年轻）</b>
+  <div class="desc">女声，偏高偏轻，亲和度高，适合短视频。</div>
+  <audio controls src="zh-CN-XiaoyiNeural.mp3"></audio>
+  <div class="desc"><code>zh-CN-XiaoyiNeural</code></div></div>
+
+<div class="row"><b>⑤ YunYang（男声，新闻播报）</b>
+  <div class="desc">男声，字正腔圆，信息密度高但偏正式。</div>
+  <audio controls src="zh-CN-YunyangNeural.mp3"></audio>
+  <div class="desc"><code>zh-CN-YunyangNeural</code></div></div>
+
+<div class="hint">
+  提示：选好后我用 <code>python tools/make_voiced_video.py --voice &lt;编号音色&gt;</code> 重跑全片（约 8 分钟，含字幕重排、混音、1080p/720p 两版），不用你再动手。<br>
+  若你想更「真人」但不要合成音，可提供任意 TTS API key（ElevenLabs / 火山 / 阿里云 / MiniMax 均可），我直接接进同一条流水线。
+</div>
+</body>
+</html>

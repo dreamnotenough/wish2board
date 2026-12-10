@@ -1,14 +1,24 @@
-# 配音音色候选（同一句、同一语速 +3%）
+# 配音候选（同一句台词 × 5 音色）
 
-用 `edge-tts`（微软 Edge 的神经语音，免费、可商用场景按 Edge 条款使用）生成，四段同一句话：
+页面：`index.html`（本地双击即可试听）。
 
-| 文件 | 音色 ID | 风格 |
-|---|---|---|
-| `xiaoxiao.mp3` | zh-CN-XiaoxiaoNeural | 女声，最常用、亲和、偏讲解 |
-| `yunxi.mp3` | zh-CN-YunxiNeural | 男声，偏年轻、叙述（当前成片用的就是它） |
-| `yunjian.mp3` | zh-CN-YunjianNeural | 男声，新闻/纪录片腔，字正腔圆 |
-| `xiaoyi.mp3` | zh-CN-XiaoyiNeural | 女声，偏活泼、轻快 |
+| # | 音色 | 命令 | 时长/字节 |
+|---|---|---|---|
+| ① | XiaoXiao（当前成片） | `--voice zh-CN-XiaoxiaoNeural` | 54,432 B |
+| ② | YunXi（男，松弛） | `--voice zh-CN-YunxiNeural` | 52,128 B |
+| ③ | YunJian（男，纪录片） | `--voice zh-CN-YunjianNeural` | 51,840 B |
+| ④ | XiaoYi（女，年轻） | `--voice zh-CN-XiaoyiNeural` | 54,864 B |
+| ⑤ | YunYang（男，新闻） | `--voice zh-CN-YunyangNeural` | 50,112 B |
 
-改音色只需一行：`python tools/make_voiced_video.py --voice zh-CN-YunjianNeural`（默认 Yunxi，`--rate +3%` 可调语速）；
-读音修正表在 `tools/make_voiced_video.py` 的 `TTS_FIX`（Type-C / 555 / DRC / eprj3 / Gerber / .eprj3 等），
-改完重跑即生效。
+台词：「做一块锂电池供电、Type-C 充电的 555 呼吸灯板，一赫兹呼吸，两分钟内拿到能打样的工程。」（全部 +2% 语速）
+
+选定后重跑整片：
+
+```bash
+python tools/make_voiced_video.py --voice zh-CN-YunxiNeural
+bash tools/assemble_intro_outro.py && python tools/qc_video.py --video docs/demo/wish2board-demo.mp4
+```
+
+英文/符号读法由脚本内 `TTS_FIX` 词表兜住（16P、45°、XH2.54、TP4056、AMS1117、MP1584、DCDC、3V3、VIN/VOUT/GND/VBUS 等）。
+
+更「真人」但不要合成音：提供任意 TTS API key（ElevenLabs / 火山 / 阿里云 / MiniMax），我接进同一条 `synth()` 即可，其余流程不变。
