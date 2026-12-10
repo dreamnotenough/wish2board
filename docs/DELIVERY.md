@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 文件 | `docs/demo/wish2board-demo.mp4`（本地副本：`$WORKSPACE\WishBoard_演示视频.mp4`） |
-| 规格 | 1920×1080 / 30 fps / **3 分 42 秒** / 9.8 MB / AAC 单声道 48 kHz |
+| 规格 | 1920×1080 / 30 fps / **4 分 33 秒** / 20.7 MB / AAC 单声道 48 kHz |
 | 响度 | −17.3 LUFS（QC 判据 −16 ± 2 内） |
 | 内容 | 11 段控制台卡片 + 2 段补充（数据集、怎么看），页间 xfade 0.55 s，逐页旁白 + 烧字幕 |
 | 质检 | `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4` → 五项全过，报告 `docs/demo/qc-report.json` |

@@ -115,7 +115,7 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 
 修法在 `tools/make_voiced_video.py:render_clips()` —— 给除最后一段外的每段尾部用
 `tpad=stop_mode=clone:stop_duration=XFADE+0.3` 克隆 0.85 s 静止帧，再把 `-frames:v`
-按 `hold+tail` 重算。改完后 `video_only.mp4` 与成片都是 3:41.80，QC 五项仍全过。
+按 `hold+tail` 重算。改完后 `video_only.mp4` 与成片都是 4:33.80，QC 五项仍全过。
 
 > 排查顺序（下次照这个走）：先 `ffmpeg -i` 看每段 clip 时长 → 再单独跑拼接命令看
 > `video_only.mp4` 的时长 → 最后才怀疑字幕/混音。
@@ -138,7 +138,7 @@ bash tools/make_jianying_draft.sh    # 同内容生成为剪映可编辑草稿
 | 卡点音效 | 只放三处：开场 0.05 s、拒单页起点、结论页起点 | `build_audio()` 的 `beat` |
 | 双版封面 | `docs/images/cover-16x9.png`（1920×1014，取自放映页首页并裁掉提示条）、`cover-9x16.png`（1080×1920，PIL 合成） | 同目录 |
 
-重建后：3:44.43 / 1920×1080 / 30 fps / 9.8 MB，QC 五项全过。
+重建后：3:44.43 / 1920×1080 / 30 fps / 20.7 MB，QC 五项全过。
 
 ## 30 秒动效样片（2026-12-08）
 

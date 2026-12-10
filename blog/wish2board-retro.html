@@ -69,7 +69,7 @@ a{color:var(--cyan)}
 <p>一个必须写下来的坑：<strong>带库件的工程在中文路径下会 <code>importChanges returned false</code></strong>，必须在</p>
 <p>ASCII 临时目录构建、再同步回仓库。</p>
 <h2>六、视频：先修抖动，再修截断</h2>
-<p>成片 3 分 42 秒、1080p、30 fps、9.6 MB，配音用 edge-tts，字幕按旁白原文排（不用 ASR，</p>
+<p>成片 4 分 33 秒、1080p、30 fps、9.6 MB，配音用 edge-tts，字幕按旁白原文排（不用 ASR，</p>
 <p>因为小模型会把「嘉立创 EDA」听成「家里创意带」）。中间踩了两个坑：</p>
 <ol><li><strong>抖动</strong>：每页用 <code>zoompan</code> 做缓慢推镜，非整数缩放被逐帧取整，画面轻微跳。改成静态帧 + 底部整数进度条。</li><li><strong>截断</strong>：<code>xfade</code> 的 offset 正好落在上一段最后一帧，第三处转场后图就停了，222 秒被截成 51.57 秒。修法是给非末段尾部克隆 0.85 s 静止帧（<code>tpad=stop_mode=clone</code>）。</li></ol>
 <p>另外还做了一份可继续编辑的剪映工程（13 段画面、11 处转场、53 条字幕、13 段关键帧），</p>

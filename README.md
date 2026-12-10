@@ -58,7 +58,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 ## 文档索引
 
-> 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 3 分 42 秒、12 种转场、配音+字幕，见 [docs/demo/](docs/demo/)。
+> 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 4 分 33 秒、12 种转场、配音+字幕，见 [docs/demo/](docs/demo/)。
 
 | 文档 | 读者 | 内容 |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 > 成片结构：开场卡（赛事/标题）→ 15 页实录（旁白 + 章节卡 + xfade）→ 结束卡（仓库 / 展厅 / 复现命令）。 720p 部署版 `docs/demo/wish2board-demo-720p.mp4`（8.2 MB，站点 10 MB 单文件上限内）。
 | [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 33 秒 / 20.7 MB（转场版），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
-| [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 9.8 MB，无配音无字幕，留作对照 |
+| [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 20.7 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 字幕维护者 | 13 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/jianying-project.md`](docs/jianying-project.md) | 后期编辑者 | **剪映可编辑工程**：13 段画面 + 11 个原生转场 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
 | [`docs/video-tooling.md`](docs/video-tooling.md) | 评审 / 二次开发者 | 视频工具调研：剪映四条自动化路线哪条能用、喵影 skill、素材库与配音字幕选型 |
