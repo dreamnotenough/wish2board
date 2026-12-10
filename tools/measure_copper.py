@@ -17,8 +17,10 @@ def load_records(path: Path):
         line = line.strip()
         if not line:
             continue
+        payload = line.split('||', 1)[1] if '||' in line else line
+        payload = payload.rstrip('|')
         try:
-            yield json.loads(line)
+            yield json.loads(payload)
         except Exception:
             # 可能是文本节点包装：取第一个 '{' 到最后一个 '}'
             a, b = line.find("{"), line.rfind("}")
