@@ -164,3 +164,25 @@ v17 的做法（`tools/experimental/sch_layout_v17.py`）：
 结果：构建报 `P1: wire THRS touches U3.3 at 302,540` —— 说明「按 x 聚集」切出来的团并不等于真实功能块（U3 与 R6/C5 被分到不同团，树桩线落到 555 的引脚上）。
 
 处理：`design.json` 已从 `%TEMP%/sch-v17/A.bak.json` 还原；脚本改动保留（`spread_clusters()` 可用），下轮改为「团内不动、只调团间锚点 + 冲突逐件回退」。
+
+## 十三、v19 标签两列交错：能 build，但 16P 与 U2 左侧仍压字（2026-12-10，第 73 轮）
+
+对着「同侧相邻引脚标签必压字」这条，试了三版排布：
+
+1. **两列交错（保留）**：`sch_v17_apply.py` 里把扇出改成 `col = i % 2; step = STUB + col*COL_GAP + (i//2)*STAIR`，
+   COL_GAP 先取 140（J1 上限 150→360）。A 板构建通过：`pins=52 wires=58 labels=52 flags=0`，
+   `netcheck OK（52 pins）`，只剩 1 条 layout lint（`--allow-lint` 可过）。
+   出图看：中低密度器件（U2 右侧、U3 周边）标签已分开；**J1 的 16 个脚与 U2 左侧 4 脚仍压字**——
+   16P 连接器同侧 16 个脚在 100 mil 间距下，两列 140 mil 错位不足以塞下 ~80 mil 宽的网名。
+2. **整块右移（失败）**：`sch_blocks_apply.py` 的 ANCHOR3 改成 in(200,300)/tim(820,300)/out(820,740)，
+   COL_GAP=220、J1 上限 520。构建直接报 `Error: P1: wire GND touches U2.8 at 680,410 — supply or correct the AI layout`。
+   原因：块间距变大后，J1 的长桩/干线落进了移动后器件的新位置，builder 的 lint 不接受。
+3. **只移输入块 +130（失败）**：报 `Error: P1: GND contacts OUT at 790,440 — supply or correct the AI layout`。
+
+结论（写给下一版）：
+
+- 标签交错的**方向是对的**，但**不能靠移动块或无限拉长桩**解决；桩越长越容易穿过别的器件，lint 会直接拒。
+- 16P 连接器需要换画法：同一网名合并成 1 个标签 + 短竖干（参考板就是这么做的，401 标签/850 线 ≈ 2:1），
+  或者把 16 脚拆成两组「左 8 / 右 8」再各自挂标签；靠栈层（stagger）在本尺寸下压不下去。
+- 试验产物：`tools/experimental/sch_v17_apply.py` 的两列交错参数保留（默认 COL_GAP=140）；
+  A 的试改已 `git stash`（"round73-sch-label-experiments"），仓库交付版本未被改动。

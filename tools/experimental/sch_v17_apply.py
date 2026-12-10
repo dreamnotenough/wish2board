@@ -13,8 +13,9 @@ CLI = r"D:/lceda-pro/lceda-pro.exe"
 ENV = {**os.environ, "LCEDA_PRO_CLI": CLI}
 STUB = 30
 STAIR = 20
+COL_GAP = 220  # 同侧相邻标签分两列：偶数列 STUB、奇数列 STUB+COL_GAP，防压字
 STAIR_BY_REF = {"U2": 30, "J1": 40}  # 个别器件左侧留白更大，阶梯可放长
-MAX_STEP_BY_REF = {"J1": 150}  # J1 右侧扇出必须停在 U2 左边缘之前（D/K 板 U2 在 480）
+MAX_STEP_BY_REF = {"J1": 520}  # J1 右侧扇出必须停在 U2 左边缘之前（D/K 板 U2 在 480）
 
 
 def build(design_path, out_dir):
@@ -62,7 +63,9 @@ def fanout(place, pins, per_pin=True):
             ps.sort(key=lambda q: q["y"])
             for i, p in enumerate(ps):
                 side = p["side"]
-                step = STUB + i * STAIR_BY_REF.get(p["ref"], STAIR)
+                # 两列交错：邻近引脚一近一远，标签错开一列，避免长串阶梯把标签挤到同一点
+                col = i % 2
+                step = STUB + col * COL_GAP + (i // 2) * STAIR_BY_REF.get(p["ref"], STAIR)
                 step = min(step, MAX_STEP_BY_REF.get(p["ref"], 10 ** 6))
                 if side in ("L", "R"):
                     ex = p["x"] - step if side == "L" else p["x"] + step
