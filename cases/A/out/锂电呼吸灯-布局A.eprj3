@@ -1,10 +1,10 @@
 {
   "name": "锂电呼吸灯-布局A",
-  "owner_uuid": "6483f8036fe30c8c53babe61f4d8b859",
-  "creator_uuid": "6483f8036fe30c8c53babe61f4d8b859",
-  "created_at": "2026-12-10 23:34:32",
-  "updated_at": "2026-12-10 23:34:32",
-  "modifier_uuid": "6483f8036fe30c8c53babe61f4d8b859",
+  "owner_uuid": "c0641d7bedfc1a505286c2bc61876aab",
+  "creator_uuid": "c0641d7bedfc1a505286c2bc61876aab",
+  "created_at": "2026-12-10 23:54:17",
+  "updated_at": "2026-12-10 23:54:17",
+  "modifier_uuid": "c0641d7bedfc1a505286c2bc61876aab",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "0922f7ff854d9162": {
-        "uuid": "0922f7ff854d9162",
+      "a10694a60a752b11": {
+        "uuid": "a10694a60a752b11",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "e85a7b4619002fca": {
-        "uuid": "e85a7b4619002fca",
+      "6c89c0889673fbf1": {
+        "uuid": "6c89c0889673fbf1",
         "name": "Schematic1",
-        "board": "0922f7ff854d9162",
+        "board": "a10694a60a752b11",
         "source": "",
-        "version": "1796916872508",
-        "updateTime": 1796916872508
+        "version": "1796918101755",
+        "updateTime": 1796918101755
       }
     },
     "sheets": {
-      "6f4e78a344d602c2": {
-        "uuid": "6f4e78a344d602c2",
+      "4ef749a5ca5eaa3e": {
+        "uuid": "4ef749a5ca5eaa3e",
         "title": "P1",
-        "schematic_uuid": "e85a7b4619002fca",
+        "schematic_uuid": "6c89c0889673fbf1",
         "zIndex": 1,
         "source": "",
-        "version": "1796916872511",
-        "updateTime": 1796916872511
+        "version": "1796918101755",
+        "updateTime": 1796918101755
       }
     },
     "pcbs": {
-      "f1959e33f2f1daea": {
-        "uuid": "f1959e33f2f1daea",
+      "7b5ec420e7847518": {
+        "uuid": "7b5ec420e7847518",
         "title": "PCB1",
-        "board": "0922f7ff854d9162",
+        "board": "a10694a60a752b11",
         "parent_uuid": "",
         "source": "",
-        "version": "1796916872500",
-        "updateTime": 1796916872500
+        "version": "1796918296699",
+        "updateTime": 1796918296699
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "6483f8036fe30c8c53babe61f4d8b859"
+      "uuid": "c0641d7bedfc1a505286c2bc61876aab"
     },
     "simSchematics": {},
     "simulations": {}
