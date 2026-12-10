@@ -280,3 +280,13 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 - `POURED` 只有 `set/converted` 相关成员、没有 `create`；`rebuildCopperRegion` 在 4.1.126 返回 undefined —— 两条路都不通。
 - 结论维持：**交付版继续用「多边形边界 + FILL 栅格 + 热焊盘 + 缝合孔」**；若要真 POUR，只能在客户端 GUI 里手画区域再重建铜皮。
 - 网桥使用注意：`/execute` 必须显式 `return`（`1+1` 返回 null）；只有已激活文档才能取图元（否则 `getAll()` 抛 `reading 'map'` of null）。
+
+## 铺铜观感实验记录（2026-12-10）
+
+| 试验 | 做法 | 结果 | 结论 |
+|---|---|---|---|
+| 5 mil 栅格 | `POUR_GRID=5` 重铺 A（530 块） | 视觉与 10 mil 无差别，DRC 警告 2→3 | 否掉，保持 10 mil |
+| 泪滴（TEARDROP） | `tools/experimental/teardrops.js` 用 FILL 多边形补 158 处 | 大焊盘旁出现「鼓包」，画面更乱，DRC 仍 0 error | 否掉；真泪滴需切向弧，当前 API 造不出 |
+| 对比图 | `docs/images/grid-10-vs-5mil.png` | — | 以上两条均不改变交付 |
+
+> 当前交付仍为：FILL 栅格（10 mil）+ 热焊盘（4 辐条）+ 缝合孔（180/140 mil）+ 内外层平面；用户如指定「要 POUR 多边形那种效果」，需先让客户端 API 暴露 POUR 重建（`pcb_PrimitivePour.create` 目前返回空）。
