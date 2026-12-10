@@ -55,3 +55,12 @@ node tools/measure_copper.js --step 3 \
 - **P 板 TB6612**：底层区域数 1340（细碎铜块多），观感不如大面积整铜；考虑把细碎孤岛并到主平面或提高最小面积阈值。
 - **K/L/M/N 原理图**：分区框已套上（`tools/fit_sch_frames.py`），但每脚标签密度与三团块组织还没按 A/B/D/E 的规范重排。
 - 与用户自己板子的差距：用户板是「实心 GND + 热焊盘辐条 + 大电流走线加宽」，我们的生成器目前只做到 FILL 实心 + 热焊盘环/辐条参数化，**大电流线宽还按信号线处理**，这是观感差异的下一个主要来源。
+
+## 附：大电流线宽实验（K，2026-12-11）
+
+- 目的：电源线 10 mil 偏细，试按用户板规范加粗。
+- 做法：`eda.pcb_PrimitiveLine.getAll()` 遍历 178 条线，命中电源网 109 条，`toAsync().setState_LineWidth(20).done()` 后 save。
+- 结果：视觉明显变粗（`docs/images/experiments/k-track-20mil-before-revert.png`），但客户端 DRC 爆 **1107 个 Clearance Error**（pad-to-track 0.05–0.15 mm），根因是路由器按 10 mil + 6 mil 净空排的平行线。
+- 处理：102 条已改回 10 mil（`back:109`，含重复），K 恢复 0 error。
+- 探明：`pcb_Drc.getCurrentRuleConfiguration()` 只有 `config.Spacing/Physics/Plane/...` 矩阵（mm），没有 netClass 线宽表；`autoRouting(t)` 只认 `optimization`，无 width 参数。
+- 结论：要加粗必须「先规划通道再布线」（用 `run` 自写布线段），当前不做。
