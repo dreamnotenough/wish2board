@@ -2,7 +2,7 @@
 // 与 pour_fill.js 的区别：不再拼矩形，而是每个连通区一个多边形（孔洞先开一条通道并到外边界）。
 // 运行：node <skill>/scripts/eda.js run --dir <project> --file tools/pour_poly.js --pcb --save
 // 参数：{ w,h,inset:10,grid:5,clear:12,layers:[1,2],net:'GND',thermal:true,simplify:4,dryRun:false }
-const A = JSON.parse(String(eda.__args || "{}"));
+const A = (typeof CONFIG !== 'undefined' && CONFIG) ? CONFIG : {};
 const BW = A.w || 2150, BH = A.h || 1250;
 const INSET = A.inset != null ? A.inset : 10;
 const GRID = A.grid || 5;
@@ -145,8 +145,29 @@ function traceLoops(keep) {
   return loops;
 }
 
+let holesTotal = 0;
 const report = { grid: GRID, nx, ny, inset: INSET, layers: {}, polys: 0, holes: 0 };
 const created = [];
+// 先清掉同网络的旧 FILL（栅格铺铜），否则新多边形被旧块盖住、DRC 也会重复计
+if (!DRY && A.cleanExisting !== false) {
+  try {
+    const targetNets = new Set(targets.map(t => t.net));
+    const targetLayers = new Set(targets.map(t => t.layer));
+    const old = await eda.pcb_PrimitiveFill.getAll();
+    let removed = 0;
+    const killIds = [];
+    for (const f of old) {
+      const n = f.getState_Net ? f.getState_Net() : '';
+      const l = f.getState_Layer ? f.getState_Layer() : null;
+      if (targetNets.has(n) && (targetLayers.has(l) || l === undefined || l === null)) {
+        killIds.push(f.getState_PrimitiveId());
+      }
+    }
+    if (killIds.length) { await eda.pcb_PrimitiveFill.delete(killIds); removed = killIds.length; }
+    report.removedFills = removed;
+  } catch (e) { report.cleanError = String(e); }
+}
+
 
 for (const { layer, net } of targets) {
   const obs = buildObstacles(net, layer);
@@ -193,28 +214,45 @@ for (const { layer, net } of targets) {
     if (touch) for (const [a, b] of comp) keep[a][b] = true;
   }
 
-  // 开孔：凡是「水密」的内孔，向上开一条 1 格通道连到外部
-  let holesOpened = 0;
-  for (let pass = 0; pass < 200; pass++) {
-    const loops = traceLoops(keep);
-    const hole = loops.find(l => l.area < 0);
-    if (!hole) break;
-    // 取孔内一点：孔中心
-    let sx = 0, sy = 0;
-    for (const p of hole.pts) { sx += p[0]; sy += p[1]; }
-    sx /= hole.pts.length; sy /= hole.pts.length;
-    let i = Math.max(0, Math.min(nx - 1, Math.floor((sx - x0) / GRID)));
-    let j = Math.max(0, Math.min(ny - 1, Math.floor((sy - y0) / GRID)));
-    // 向上清掉 keep，直到走出当前孔（碰到未铺格）
-    let steps = 0;
-    while (j < ny - 1 && steps++ < ny) {
-      keep[i][j] = false;
-      if (!keep[i][j + 1]) break;
-      j++;
+  // 开孔：外轮廓取 |area| 最大者，其余若落在其内部即为孔洞 → 向上开 1 格通道连到外部
+  const pointInPoly = (px, py, pts) => {
+    let inside = false;
+    for (let a = 0, b = pts.length - 1; a < pts.length; b = a++) {
+      const [ax, ay] = pts[a], [bx, by] = pts[b];
+      if (((ay > py) !== (by > py)) && (px < (bx - ax) * (py - ay) / ((by - ay) || 1e-9) + ax)) inside = !inside;
     }
+    return inside;
+  };
+  let holesOpened = 0;
+  for (let pass = 0; pass < 40; pass++) {
+    const loops = traceLoops(keep);
+    if (!loops.length) break;
+    loops.sort((a, b) => Math.abs(b.area) - Math.abs(a.area));
+    const outer = loops[0];
+    const hole = loops.slice(1).find(l => Math.abs(l.area) < Math.abs(outer.area) * 0.9 && pointInPoly(l.pts[0][0], l.pts[0][1], outer.pts));
+    if (!hole) break;
+    let sx = 0, sy = 0;
+    for (const q of hole.pts) { sx += q[0]; sy += q[1]; }
+    sx /= hole.pts.length; sy /= hole.pts.length;
+    const ci = Math.max(0, Math.min(nx - 1, Math.floor((sx - x0) / GRID)));
+    const cj = Math.max(0, Math.min(ny - 1, Math.floor((sy - y0) / GRID)));
+    let done = false;
+    for (const di of [0, 2, -2, 4, -4]) {
+      const i2 = ci + di;
+      if (i2 < 0 || i2 >= nx) continue;
+      for (const dir of [1, -1]) {
+        let j = cj, guard = 0;
+        while (j >= 0 && j < ny && !keep[i2][j] && guard++ < ny) j += dir;   // 跳过孔内空格
+        if (j < 0 || j >= ny) continue;
+        let cleared = 0;
+        while (j >= 0 && j < ny && keep[i2][j] && cleared < ny) { keep[i2][j] = false; j += dir; cleared++; }
+        if (cleared > 0) { done = true; break; }
+      }
+      if (done) break;
+    }
+    if (!done) break;
     holesOpened++;
   }
-
   const loops = traceLoops(keep).filter(l => l.area > 0);
   report.layers[`${layer}:${net}`] = { kept: keep.flat().filter(Boolean).length, loops: loops.length, holesOpened };
   if (DRY) continue;
@@ -234,5 +272,5 @@ for (const { layer, net } of targets) {
 }
 
 if (!DRY && created.length) { try { await eda.pcb_Document.save(); } catch (e) { report.saveError = String(e); } }
-report.holesOpened = holesOpened;
+report.holesOpened = holesTotal;
 return report;

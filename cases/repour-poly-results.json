@@ -1,0 +1,131 @@
+{
+ "P": {
+  "pour": {
+   "grid": 5,
+   "nx": 556,
+   "ny": 316,
+   "inset": 10,
+   "layers": {
+    "1:GND": {
+     "kept": 154318,
+     "loops": 8,
+     "holesOpened": 14
+    },
+    "2:GND": {
+     "kept": 155937,
+     "loops": 1,
+     "holesOpened": 6
+    }
+   },
+   "polys": 9,
+   "holes": 0,
+   "removedFills": 851,
+   "holesOpened": 0
+  },
+  "drc": {
+   "errors": 0,
+   "warnings": 1,
+   "score": 96,
+   "codes": [
+    "D006"
+   ]
+  }
+ },
+ "Q": {
+  "pour": {
+   "grid": 5,
+   "nx": 476,
+   "ny": 316,
+   "inset": 10,
+   "layers": {
+    "1:GND": {
+     "kept": 124652,
+     "loops": 6,
+     "holesOpened": 4
+    },
+    "2:GND": {
+     "kept": 144461,
+     "loops": 2,
+     "holesOpened": 6
+    }
+   },
+   "polys": 8,
+   "holes": 0,
+   "removedFills": 168,
+   "holesOpened": 0
+  },
+  "drc": {
+   "errors": 0,
+   "warnings": 2,
+   "score": 94,
+   "codes": [
+    "D006",
+    "D007"
+   ]
+  }
+ },
+ "R": {
+  "pour": {
+   "grid": 5,
+   "nx": 436,
+   "ny": 296,
+   "inset": 10,
+   "layers": {
+    "1:GND": {
+     "kept": 115660,
+     "loops": 2,
+     "holesOpened": 6
+    },
+    "2:GND": {
+     "kept": 129056,
+     "loops": 1,
+     "holesOpened": 0
+    }
+   },
+   "polys": 3,
+   "holes": 0,
+   "removedFills": 256,
+   "holesOpened": 0
+  },
+  "drc": {
+   "errors": 0,
+   "warnings": 1,
+   "score": 96,
+   "codes": [
+    "D006"
+   ]
+  }
+ },
+ "T": {
+  "pour": {
+   "grid": 5,
+   "nx": 596,
+   "ny": 336,
+   "inset": 10,
+   "layers": {
+    "1:GND": {
+     "kept": 180012,
+     "loops": 3,
+     "holesOpened": 6
+    },
+    "2:GND": {
+     "kept": 195083,
+     "loops": 1,
+     "holesOpened": 4
+    }
+   },
+   "polys": 4,
+   "holes": 0,
+   "removedFills": 337,
+   "holesOpened": 0
+  },
+  "drc": {
+   "errors": 0,
+   "warnings": 1,
+   "score": 96,
+   "codes": [
+    "D006"
+   ]
+  }
+ }
+}
