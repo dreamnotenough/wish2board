@@ -273,3 +273,10 @@ error D001: track (GND) is 0.0 mil from pad J1.4 () at [417,420] — min 4
 - 热焊盘隔离环（4 辐条，15 mil 间隙）；
 - 缝合过孔（140/200 mil 网格，钻 12 / 焊环 26），A 加密后 54 孔；
 - 丝印禁布区（A 板）。
+
+### 2026-12-10 实测补充（POUR 创建路径）
+
+- `eda.pcb_MathPolygon.createPolygon(['R',…])` 可造多边形，但 `eda.pcb_PrimitivePour.create(net, layer, poly, 'solid', false, name, 5, 10, false)` 在 headless session 里没有产出可用填充（副本 epcb2 无新增 POUR/FILL 记录），session 关闭后无从校验；
+- `POURED` 只有 `set/converted` 相关成员、没有 `create`；`rebuildCopperRegion` 在 4.1.126 返回 undefined —— 两条路都不通。
+- 结论维持：**交付版继续用「多边形边界 + FILL 栅格 + 热焊盘 + 缝合孔」**；若要真 POUR，只能在客户端 GUI 里手画区域再重建铜皮。
+- 网桥使用注意：`/execute` 必须显式 `return`（`1+1` 返回 null）；只有已激活文档才能取图元（否则 `getAll()` 抛 `reading 'map'` of null）。
