@@ -1,84 +1,79 @@
-# 交付清单：每个产物在哪、怎么验、还差什么
+# 交付清单：每个产物在哪、怎么验
 
-> 一句话：视频、2/4/6 三块板、五个案例、数据集、展厅都已就位；
-> **只有一件事需要人点**——在客户端里对覆铜点一次「重建覆铜」。原因写在最后一节。
+> 一句话：**8 块板 + 一条命令复现 + 4 分 32.9 秒演示片 + 在线展厅**都在仓库里；
+> 只剩「在 Trae 里把站点重新部署一次」这个人点一步（原因见第 5 节）。
 
-## 1. 视频（可直接上传）
+## 1. 演示视频（可直接上传）
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `docs/demo/wish2board-demo.mp4`（本地副本：`$WORKSPACE\WishBoard_演示视频.mp4`） |
-| 规格 | 1920×1080 / 30 fps / **4 分 33 秒** / 20.7 MB / AAC 单声道 48 kHz |
-| 响度 | −17.3 LUFS（QC 判据 −16 ± 2 内） |
-| 内容 | 11 段控制台卡片 + 2 段补充（数据集、怎么看），页间 xfade 0.55 s，逐页旁白 + 烧字幕 |
+| 1080p 成片 | `docs/demo/wish2board-demo.mp4` — 1920×1080 / 30 fps / **4 分 32.9 秒** / 20.7 MB |
+| 720p 部署版 | `docs/demo/wish2board-demo-720p.mp4` — 8.2 MB（站点单文件上限 10 MB） |
+| 音色 | `zh-CN-XiaoxiaoNeural`（edge-tts，开放可用）；四音色样本在 `docs/demo/voice-samples/` |
+| 结构 | 2.6 s 开场卡 + 15 页主片（18 种 xfade、章节角标、落版提亮、漂浮运镜）+ 3.2 s 结束卡 |
+| 读音 | 旁白里的 8 个拉丁词全部走 `TTS_FIX` 映射（USB-C / DRC / BOM / EDA / Gerber / PD / datasets / Agent） |
 | 质检 | `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4` → 五项全过，报告 `docs/demo/qc-report.json` |
-| 重建 | `python tools/make_voiced_video.py`（约 2 分钟；旁白文案在 `docs/demo/vo/script.json`，改词只动这一个文件） |
-| 静音版 | `docs/demo/wish2board-demo-silent.mp4`（10.5 MB，给需要后期配音的场合） |
+| 重建 | `python tools/make_voiced_video.py --voice zh-CN-XiaoxiaoNeural`（约 6 分钟） |
+| 静音版 | `docs/demo/wish2board-demo-silent.mp4`（给需要后期配音的场合） |
 
-## 2. 板子（2 / 4 / 6 层，同一份设计）
+## 2. 八块板（全部本地 DRC 0 error）
 
-| 案例 | 层数 | 工程 | Gerber | BOM | 本地 DRC（4 mil） | 客户端 DRC |
-| --- | --- | --- | --- | --- | --- | --- |
-| A | 2 | `cases/A/out/*.eprj3` | 23,881 B | 7,228 B | 0 error / 1 warn（98 分） | passed |
-| D | 4 | `cases/D/out/*.eprj3` | 25,112 B | 7,228 B | 0 / 1（98） | passed |
-| E | 6 | `cases/E/out/*.eprj3` | 26,598 B | 7,228 B | 0 / 1（98） | passed |
+| 板 | 层 | 器件 | 布线 | 过孔 | 铜块 | DRC error | Gerber |
+|---|---|---|---|---|---|---|---|
+| A | 2 | 18 | 139 | 13 | 277 | 0 | 35,476 |
+| B | 2 | 19 | 154 | 73 | 270 | 0 | 31,893 |
+| K | 2 | 18 | 171 | 46 | 369 | 0 | 52,497 |
+| N | 2 | 18 | 171 | 41 | 379 | 0 | 52,488 |
+| L | 2 | 36 | 228 | 192 | 876 | 0 | 51,106 |
+| M | 2 | 47 | 252 | 164 | 1062 | 0 | 60,455 |
+| D | 4 | 18 | 171 | 43 | 526 | 0 | 42,949 |
+| E | 6 | 18 | 132 | 47 | 628 | 0 | 45,514 |
 
-- 三块板**同一份 placement、同一套丝印**，只改 `board.layers` 与内层平面分配；对照图 `docs/images/boards-8.png`。
-- 唯一 warning 是 `D007 U2.6/U2.7 无网络`：TP4056 的 STDBY/CHRG 开漏脚，设计上就是 NC。
-- 丝印五条：`555 BLINKER`（70 mil 高）、`USB-C 5V`、`BAT 3.7V`、`LED`、`GND`；位号由封装自动渲染，未压焊盘。
-- 板框核对：`Gerber_BoardOutlineLayer.GKO` 只有一段闭合矩形 `(0,0)→(54.61,31.75) mm`，与 2150×1250 mil 一致。
-- 每个产物旁有 `out/finish-note.json`：tracks / vias / pours / DRC / 字节数 / 备注。
-- 复现：`bash tools/pcb_finish.sh <工程目录> PCB1`（build → 自动布线 → 丝印 → 铺铜边界 + GND 填充 → 导出 → 截图 → 本地 DRC）。
+- 每块板一个案例目录：`cases/<id>/out/` = 工程（`.eprj3` + `pcb/` + `sch/`）+ Gerber/BOM + 截图 + `finish-note.json`。
+- 原理图画法：A / B / D / E 统一「三团块 + 每脚 NET 标签」；L / M 按通道分行；K / N 为 16P 连接器（连接器旁标签挤是构建器格式约束，见 `docs/sch-guidelines.md`）。
+- 铺铜：脚本生成的 FILL 矩形（10 mil 栅格、15 mil 净空）+ **焊盘热隔离**（10 mil 环 / 4×16 mil 辐条）+ 缝合过孔；多层板外层与内层平面分两遍铺（D 526 块、E 628 块）。API 没有「重建覆铜」入口，这是替代方案，不是没试——见第 4 节。
+- 复现：`bash tools/pcb_finish.sh <工程目录> PCB1`（build → 布线 → 丝印 → 铺铜 → 导出 → 截图 → DRC）。
+- 批量重铺：`DIRS=... STITCH_SPACING=200 POUR_GRID=10 PLANES='[...]' bash tools/repour_all.sh`。
 
-## 3. 五个案例（一条命令一个）
+## 3. 案例与命令（八板 + 拒单）
 
 | 案例 | 内容 | 命令 |
 | --- | --- | --- |
-| A | 合规愿望：锂电池 + Type-C + 555 呼吸灯 | `python agent/pipeline.py --case cases/A` |
-| B | 改版愿望：0.5 Hz、OUT 加测试点、锁定量不动 | `python agent/pipeline.py --case cases/B` |
-| C | 不可行愿望：5 元 4 层带 PD 100W → 拒单 | `python agent/pipeline.py --case cases/C` |
+| A | 合规愿望：锂电池 + Type-C + 555 呼吸灯，2 层 | `python agent/pipeline.py --case cases/A` |
+| B | 改版愿望：0.5 Hz、OUT 加测试点、锁定项不动 | `python agent/pipeline.py --case cases/B` |
+| C | 不可行愿望：5 元 4 层带 PD 100W → 拒单 | `python agent/pipeline.py --case cases/C --skip-llm` |
 | D | 四层愿望：内层 15 GND / 16 VBAT | `bash tools/pcb_finish.sh cases/D PCB1` |
 | E | 六层愿望：Inner1–4 全启用 | `bash tools/pcb_finish.sh cases/E PCB1` |
+| K / N | 16P USB-C 全引脚（D+/D-/SBU/全部 VBUS/GND） | `python agent/pipeline.py --case cases/K` |
+| L / M | 3 通道 / 4 通道 555 调光 | `python agent/pipeline.py --case cases/L` |
 
-离线也能跑：`python agent/selftest.py` → **49/49**。
+离线自检：`python agent/selftest.py` → **49/49**。
 
-## 4. 数据集与展厅
-
-- 登记表：`datasets/rules.csv`（38）、`cases.csv`（5）、`models.csv`（11）；由 `python tools/make_dataset.py` 从仓库产物重算。
-- 海外数据：`$WORKSPACE\datasets\`（约 125 MB，6 个包，SHA-256 校验通过），说明见 `docs/datasets-downloaded.md`。
-- 展厅：仓库根 `index.html`（单文件、离线可开）；本地入口页 `$WORKSPACE\打开看板.html`。
-
-## 5. 还差的那一步：重建覆铜
-
-API 到不了——这是实测结论，不是没试：
+## 4. 覆铜为什么是脚本铺而不是原生覆铜
 
 | 尝试 | 结果 |
 | --- | --- |
 | `pcb_PrimitivePour.create(...,'solid',...)` | 只建边界，`filled:false` |
-| `pour.rebuildCopperRegion()` | 返回 `undefined`（官方文档亦注明纯 API 覆铜重建会报内部错误） |
+| `pour.rebuildCopperRegion()` | 返回 `undefined`（4.1.126 实测） |
 | `pcb_PrimitivePoured.convertToFill()` | 抛 `Cannot read properties of null (reading 'map')` |
-| `pcb_PrimitiveFill.create` 四种签名 | 全部报 `getSource` / `primitiveId` 类错误（beta，无签名文档） |
-| 关掉用 GUI 重开工程 | 覆铜仍不自动填充 |
-| 合成点击菜单 / UIAutomation / Alt+T | 菜单不展开，UIA 查不到菜单项 |
 
+所以用 `tools/pour_fill.js` 按栅格写 `pcb_PrimitiveFill`：电气上等同整面地、Gerber 里是真实铜；代价是没有圆弧倒角（10 mil 栅格边缘是阶梯状）。
 
-### 2026-12-08 补测：走网桥拿页面 DOM 也不行
+## 5. 只剩这个人点一步：站点部署
 
-| 尝试 | 结果 |
+- 线上 `/contest/` 最后一次验证是 12-10 10:29（页面 1,339,622 B、视频 8,630,985 B，逐字节一致）。
+- 之后又重铺了铜、重出了专题页（`blog/contest/index.html` 1.16 MB），需要再部署一次；根页面 `site/index.html` 也是新版未部署。
+- 在 Trae：「我的站点」→ wish2board → 发：
+  `把 F:\嘉立创比赛\wish2board\blog\contest 重新部署到 /contest/；把 F:\嘉立创比赛\wish2board\site 部署为站点根页面。`
+- 部署后用 `curl -o /dev/null -w "%{http_code} %{size_download}"` 复核即可。
+
+## 6. 目录导航
+
+| 位置 | 内容 |
 | --- | --- |
-| 起 `easyeda-api` 网桥（49620）→ `/execute` 拿到页面 `document` | 可以拿到 `document`（`title = 嘉立创EDA(专业版)`），但该窗口停在**开始页**，顶层菜单只有 文件/视图/工具/高级/设置/帮助 |
-| 在开始页点「工具」 | 菜单项只有 日志… / 网表对比… / PCB对比…，没有重建覆铜 |
-| 用网桥 `dmt_Project.openProject(path)` | 返回 `false`（该入口只对已登记的工程目录生效） |
-| 改用 CLI `lceda-pro open` 打开工程 | 工程确实打开了（`sessionId 9dce6d4b…`），但网桥窗口仍是开始页，PCB 编辑器的菜单抓不到 |
-| 在开始页调 `pcb_PrimitiveComponent.getAll()` | 抛 `Cannot read properties of null` —— 这是**窗口上下文不对**，不是工程损坏：同两个工程用 CLI 会话调，B 返回 19 个器件、A 返回 18 个，一切正常 |
-
-结论不变：填充那一下只能人在 GUI 里点。
-
-**人要做的一次点击**：打开 `cases/A/out/锂电呼吸灯-布局A.eprj3` → 右键任意覆铜 →「重建覆铜」（或菜单 工具 → 重建覆铜），保存。
-填完之后告诉本项目，本项目重跑 `export` 并把三块板的 Gerber/BOM/截图与 `finish-note.json` 一起更新。
-
-现在内层由 `tools/pour_fill.js` 填出，`Copper Areas` 不再是 0；报告不再写 `planes-unfilled`。
-
-## 公网展厅
-
-https://37ogpuyyp8kixvzb7ga.traesite.cn/（Trae「我的站点」部署，所有人可见，2026-12-08 15:47）
+| `agent/` | 契约校验、愿望解析、组合与拒单、双 DRC、电源核算、导出、模型矩阵、自检 49 项 |
+| `cases/<id>/` | 八块板的 design.json / 产物 / 体检报告 |
+| `tools/` | 布线与铺铜、视频流水线、专题页/看板/评审台生成 |
+| `docs/` | 设计依据、规范（`reference-norms.md`）、铺铜（`pcb-layout.md`）、原理图纪律（`sch-guidelines.md`）、目标对照（`objective-audit.md`） |
+| `docs/images/` | 现行渲染：`boards-8.png`、`sch-A/D/E.png`、`case-B-schematic.png` |
+| `docs/archive/` | 过程图（不代表现状） |
