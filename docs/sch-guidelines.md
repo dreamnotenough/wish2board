@@ -91,3 +91,13 @@
 - **B（19 件）**：套用后 `build` 报 `P1: GND contacts PROG at 335,400`；把 U2 组右移 130 后变成 `wire VBUS touches U2.1 at 550,410`。原因是 B 的 J1↔U2 原始间距比 A 小，`regrid` 保相对坐标把两块挤在一起；加 `GAP`/`STAIR=30` 都不解决。B 已回滚到 `HEAD` 版本，交付未变。
 - **E（18 件）**：套用后 `build` 报 `REQUEST_TIMEOUT`（invoke 180 s 超时）——连续多轮 build/route 后 EDA 客户端积压，需重启客户端再试。
 - **结论**：三团块对 A/D 有效（A 38 件以内、D 同拓扑），但 B 这种「引脚间距更密」的板不能只挪团，要连团内行距一起放大；跨板批量套用暂不划算，逐板调更好。
+
+## 模块外框（blocks + frames）——排版最省力的一步
+
+构建器原生支持「模块外框 + 标题 + 说明」，比手画线干净得多：
+
+1. `design.blocks = [{ "title": "01 输入与充电", "desc": "USB-C 5V → TP4056 → 电池", "parts": ["J1","C1",...] }, ...]`（每颗器件必须且只能属于一个 block）。
+2. `design.sch.frames = { "1": [x1, y1, x2, y2], "2": [...] }`，键是 block 序号，矩形按该块器件的 `sch.place` 包围盒外扩（本仓库用 左/下 100、上 80、右 110/上 90）。
+3. 构建后 `build.js` 会画框线 + 两条文字（标题、说明）；`drc`/`netcheck` 不受影响。
+4. 已有 PCB 走线的板不要就地重建（会覆盖走线）：先 `build.js --design <tmp> --dir <tmp/out>`，再只把 `out/sch` 拷回 `cases/<id>/out`。
+5. 连接器（如 16P USB-C）引脚扇出的 NET 标签会超出任何矩形，K/N 因此不上外框——这是格式约束，不是漏做。

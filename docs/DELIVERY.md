@@ -30,7 +30,7 @@
 | E | 6 | 18 | 132 | 47 | 628 | 0 | 45,514 |
 
 - 每块板一个案例目录：`cases/<id>/out/` = 工程（`.eprj3` + `pcb/` + `sch/`）+ Gerber/BOM + 截图 + `finish-note.json`。
-- 原理图画法：A / B / D / E 统一「三团块 + 每脚 NET 标签」；L / M 按通道分行；K / N 为 16P 连接器（连接器旁标签挤是构建器格式约束，见 `docs/sch-guidelines.md`）。
+- 原理图画法：A / B / D / E 统一「三团块 + 每脚 NET 标签 + 模块外框（标题/说明）」；L / M 为「电源入口 + 每通道一块」带框；K / N 为 16P 连接器（连接器旁标签挤是构建器格式约束，见 `docs/sch-guidelines.md`）。
 - 铺铜：脚本生成的 FILL 矩形（10 mil 栅格、15 mil 净空）+ **焊盘热隔离**（10 mil 环 / 4×16 mil 辐条）+ 缝合过孔；多层板外层与内层平面分两遍铺（D 526 块、E 628 块）。API 没有「重建覆铜」入口，这是替代方案，不是没试——见第 4 节。
 - 复现：`bash tools/pcb_finish.sh <工程目录> PCB1`（build → 布线 → 丝印 → 铺铜 → 导出 → 截图 → DRC）。
 - 批量重铺：`DIRS=... STITCH_SPACING=200 POUR_GRID=10 PLANES='[...]' bash tools/repour_all.sh`。
