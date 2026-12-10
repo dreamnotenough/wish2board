@@ -611,8 +611,10 @@ def mux(silent: Path, narration: Path, srt: Path, out: Path) -> Path:
     ff = ffmpeg()
     total = duration(silent)
     sub = srt.as_posix().replace(":", r"\:")
-    vf = (f"subtitles='{sub}',"
-          f"fade=t=in:st=0:d=0.5,fade=t=out:st={max(0.0, total - 0.32):.3f}:d=0.30")
+    vf = f"subtitles='{sub}'"
+    if os.environ.get("VIDEO_FADES", "1") != "0":
+        vf += (f",fade=t=in:st=0:d=0.5,"
+               f"fade=t=out:st={max(0.0, total - 0.32):.3f}:d=0.30")
     af = ("highpass=f=85,lowpass=f=11500,"
           "acompressor=threshold=-19dB:ratio=2.6:attack=6:release=160:makeup=2,"
           "loudnorm=I=-16:TP=-1.5:LRA=11")
