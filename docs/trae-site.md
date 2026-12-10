@@ -45,7 +45,7 @@
 
 ## 四、2026-12-10：部署包已就绪，等一次重新部署
 
-- `blog/contest/` 已是新版本：`index.html`（统计 **8 个可跑板**）+ `wish2board-demo.mp4`（**720p / 8.1 MB / 4:22**，符合站点 10 MB 单文件上限）。
+- `blog/contest/` 已是新版本：`index.html`（统计 **8 个可跑板**）+ `wish2board-demo.mp4`（**720p / 8.2 MB / 4:33**，符合站点 10 MB 单文件上限）。
 - 线上 `https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/` 仍是旧版（5 案例、旧视频），需要 Trae 侧重新执行一次站点部署。
 - 本轮尝试用 `--remote-debugging-port=9223` 拉起 `F:\Trae CN\Trae CN.exe` 走 CDP 自动提交，25 s 后 `127.0.0.1:9223/json/version` 无响应（进程已在跑，调试口未开），故未完成。
 - 手动一步：Trae →「我的站点」→ 选 wish2board → 发「把 F:\嘉立创比赛\wish2board\blog\contest 重新部署到 /contest/」，完成后 `curl -o /dev/null -w "%{http_code} %{size_download}"` 复核页面与视频。
