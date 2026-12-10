@@ -15,6 +15,8 @@ BLOCKS = {
     # 开关降压（draft）：SOIC-8-EP 的 pad↔pin 映射待核，见 docs/cases-status.md
     "buck-5v-3v3-mp1584": {
         "title": "5V→3.3V 同步降压 (MP1584EN)",
+        "desc": "5V 入、3.3V/3A 出；SW-L-C 环路紧贴 U1，反馈走线远离 SW",
+        "blocks": ["U1", "L1", "D1", "C1", "C2", "C3", "C4", "C5", "R1", "R2", "R3", "TP1", "J1", "J2"],
         "pins": {
             "VIN5": ["U1.7", "C1.1", "C2.1", "J1.1"],
             "V33": ["L1.2", "C4.1", "C5.1", "R1.1", "J2.1"],
