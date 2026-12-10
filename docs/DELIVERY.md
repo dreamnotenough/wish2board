@@ -77,3 +77,5 @@
 | `docs/` | 设计依据、规范（`reference-norms.md`）、铺铜（`pcb-layout.md`）、原理图纪律（`sch-guidelines.md`）、目标对照（`objective-audit.md`） |
 | `docs/images/` | 现行渲染：`boards-8.png`、`sch-A/D/E.png`、`case-B-schematic.png` |
 | `docs/archive/` | 过程图（不代表现状） |
+
+- 本地成品目录：`F:\嘉立创比赛\PCB工程\`（八个工程文件夹，每个含 .eprj3 / PCB截图 / 原理图截图 / 产物 Gerber+BOM / 数据.json；先看 `全部板_8块.png` 与 `README.md`）。旧版已挪到 `F:\嘉立创比赛\备份\PCB工程_旧版_20261210_1153\`。
