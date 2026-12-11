@@ -129,6 +129,18 @@ python agent/selftest.py    # 49/49
 | `tools/make_voiced_video.py` | 视频（Kokoro/Edge TTS + 章节 + 字幕 + 音效） |
 | `F:\嘉立创比赛\PCB工程` | 用户打开的交付目录（12 工程 + README + 2 张总览） |
 
+## 6.5 本轮（12-11 20:00–20:40）做完的
+
+1. **交付目录里的工程本体是旧的**（最影响观感）：E/L/M 交付的 `pcb/PCB1.epcb2` 是补布线前的空板（0 走线），其余板铜皮/过孔也旧。
+   `sync_pcb_folder.py` 改为整份同步 `.eprj3 + pcb/ + sch/` 并自检 LINE 条数 → 12 目录 `lines OK`（`docs/PROGRESS.md §3.10`）。
+2. 制造文件：12 板全部重导 Gerber/BOM/CPL；每个目录只留规范名一套（`Gerber.zip/BOM.xlsx/CPL.xlsx`）（`§3.12`）。
+3. `数据.json` 改从 `.epcb2` 现数 + `drc-client.json` 写入，不再抄出图快照（旧快照把 A 写成 107 过孔，实际 261）。
+4. L/M 原理图 **A0 → A2**（2×2 通道，00 电源入口放右下空档）（`§3.8`）。
+5. 用户板的工艺规格已从 `参考/Gerber_PCB1_2026-12-09.zip` 反推：100×100 mm、信号 8/10/12 mil、电源 0.6–1.0 mm、过孔 0.3 mm 单一档
+   （`docs/reference/user-boards/user-board-spec.md`）。**我们信号一致，电源 20 mil 比用户细一档。**
+6. `tools/widen_traces.py` 新增 `--signal-target`（默认 0 不动信号线）；要用必须整链跑
+   `widen → fit_traces → repour → 客户端 DRC → 重导 Gerber`，别只加宽不重铺。
+
 ## 7. 下一轮的验收清单
 
 - [x] 12 板 `drc-client.json` 均 0 error（E 为已知 1 error，需布局级改动）。
