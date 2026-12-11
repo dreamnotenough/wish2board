@@ -9,7 +9,7 @@
   2150,
   1250
  ],
- "tracks": 163,
+ "tracks": 166,
  "vias": 83,
  "fills_outer": 165,
  "fills_inner": 1211,
@@ -37,7 +37,7 @@
   "errors": 1,
   "warnings": 2,
   "pads": 54,
-  "tracks": 163,
+  "tracks": 166,
   "vias": 83
  },
  "drc_local": {
