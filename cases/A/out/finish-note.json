@@ -4,8 +4,8 @@
  "tracks": 150,
  "vias": 42,
  "fills_outer": 275,
- "fills_inner": 4092,
- "gerber_bytes": 34180,
+ "fills_inner": 4367,
+ "gerber_bytes": 34245,
  "bom_bytes": 7248,
  "drc_local": {
   "clearance_mil": 4,
@@ -18,7 +18,7 @@
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
  "pads": 34,
- "fills": 4367,
+ "fills": 4642,
  "drc": {
   "mode": "routed",
   "errors": 0,

@@ -1,0 +1,15 @@
+{
+ "epcb": "F:\\嘉立创比赛\\wish2board\\cases\\T\\out\\pcb\\PCB1.epcb2",
+ "tracks": 73,
+ "powerTracks": 21,
+ "changed": 21,
+ "atTarget": 17,
+ "perNet": {
+  "GND": {
+   "n": 21,
+   "min": 15.37,
+   "max": 24.0
+  }
+ }
+}
+已写盘 F:\嘉立创比赛\wish2board\cases\T\out\pcb\PCB1.epcb2（备份 PCB1.epcb2.bak-widen）

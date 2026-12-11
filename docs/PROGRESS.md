@@ -41,6 +41,18 @@
 - K 残件修复：epcb 第 1244 行一条 `{"type":"LINE",...,"id":"43af40d6d15059bb"}|||` 正文为空，删掉后 DRC 由 1 error 归零（备份 `/tmp/K_before_trim.epcb2`）。
 - 教训（已写入交接）：重建/实验一律先 `cp -r cases/<id>/out /tmp/<id>_base_<hhmm>`；pcb/sch 产物要进 git 或每次重拍；截图 `--out` 是进程 cwd 相对路径，必须给绝对路径。修复用 `git show`，不用 `git restore/checkout --`。
 
+## 3.17 电源线加宽到 24 mil（2026-12-11 第 5 轮）
+
+用户板的工艺规格（`docs/reference/user-boards/user-board-spec.md`）是信号 8/10/12 mil、电源 0.6–1.0 mm（24–40 mil）。
+我们原来是信号 8–10、电源 20 —— 电源细一档。
+
+- 30 mil 试过：A 板 fit 收敛后有 2 条被压到 6 mil，触发 `error D002: track ... 6 mil wide (min 8)`，回滚。
+- 改 **24 mil**（规格下沿）+ `fit_traces --min-w 10`：`narrowed 0`，12 板全过；E 仍是既有的 1 error。
+- 各板电源线现在：A 24×49 / B 24×65 / D 24×58 / E 24×56 / K 24×71 / L 24×159 / M 24×217 / N 24×66 / P 24×20 / Q 24×24 / R 24×38 / T 24×17；
+  受净空限制没能到 24 的落在 11–23 mil，没有低于 8 mil 的线。
+- 信号线保持原样（`--signal-target 0`）：L/M 仍有 130/183 条 8 mil 信号线，是布线器对细网给的默认宽度，在用户规格内。
+- 随之重导 12 份 Gerber/BOM/CPL、刷新 `数据.json`、同步交付目录；布线/过孔数不变（2218 / 1013）。
+
 ## 4. 视频（已上线）
 
 - 定稿版：4:07、1080p30、Kokoro 云希音色、顶部品牌+章节导航、底部字幕条、切镜 tick / 章节 ding 音效、结尾 CTA 三卡。

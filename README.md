@@ -235,11 +235,12 @@ agent/
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
 2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。客户端布线器按约 3.9–4.2 mil 走线，本地 4 mil 校验 0 error，按 5 mil 校验会剩 3–4 处近失，已写在 [docs/pcb-layout.md](docs/pcb-layout.md)。
 3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（净空 15 mil、只保留连通块）。外层与内层都已填：A 184 块、D 外层 198 + 内层 58、E 外层 235 + 内层 146；Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节。
-4. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
-5. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。内层线不影响缝合：`pour_fill.js` 的缝合孔会逐层避让异网铜皮，D/E 均已 0 error。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
-6. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
-7. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
-8. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
+4. **线宽按用户板规格分档**：电源网络 24 mil、信号 8–10 mil（用户板实测 电源 24–40 / 信号 8–12 mil）；30 mil 试过会把两条线压到 6 mil 触发 D002，取规格下沿。见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.17。
+5. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
+6. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。内层线不影响缝合：`pour_fill.js` 的缝合孔会逐层避让异网铜皮，D/E 均已 0 error。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
+7. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
+8. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
+9. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
 
 - **铺铜是网格 FILL，不是引擎算出来的整片铜**：本机 CLI/headless 下 `rebuildCopperRegion()` 返回 undefined、POUR 不出铜，多环 FILL 的 API 入参也不可用；原因、复现与两条出路见 `docs/pour-native.md`。
 
@@ -323,8 +324,8 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 
 仓库根目录已有 `index.html`（21 KB 单文件，无外部依赖）。在 GitHub 网页上：
 
-1. `Settings → Pages`；
-2. `Source` 选 **Deploy from a branch**，分支 `main`，目录 `/ (root)`，保存。
+2. `Settings → Pages`；
+3. `Source` 选 **Deploy from a branch**，分支 `main`，目录 `/ (root)`，保存。
 
 约 1 分钟后访问 `https://dreamnotenough.github.io/wish2board/`。在此之前，直接双击本地 `index.html` 也能看到同样的页面。
 

@@ -11,8 +11,8 @@
  ],
  "tracks": 163,
  "vias": 68,
- "fills_outer": 162,
- "fills_inner": 719,
+ "fills_outer": 165,
+ "fills_inner": 881,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -21,13 +21,13 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 36161,
+ "gerber_bytes": 36493,
  "notes": [
   "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 881,
+ "fills": 1046,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",

@@ -10,7 +10,7 @@
  ],
  "tracks": 456,
  "vias": 209,
- "fills": 1202,
+ "fills": 1623,
  "silks": 6,
  "netcheck": "OK 124 pins",
  "sch_drc": "100/100 placed-only",
@@ -19,14 +19,14 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "gerber_bytes": 50837,
+ "gerber_bytes": 51685,
  "notes": [
   "2×2 通道排布（3940×2450），比单行版少了 2 处边界近失",
   "铺铜 200 mil 缝合 162 孔 / 896 块铜皮",
   "丝印：4CH 555 DIMMER / CH1-4 / J1 标注"
  ],
- "fills_outer": 387,
- "fills_inner": 815,
+ "fills_outer": 421,
+ "fills_inner": 1202,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",

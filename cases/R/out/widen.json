@@ -1,0 +1,35 @@
+{
+ "epcb": "F:\\嘉立创比赛\\wish2board\\cases\\R\\out\\pcb\\PCB1.epcb2",
+ "tracks": 71,
+ "powerTracks": 59,
+ "changed": 50,
+ "atTarget": 38,
+ "perNet": {
+  "5V": {
+   "n": 9,
+   "min": 13.1,
+   "max": 24.0
+  },
+  "3V3": {
+   "n": 9,
+   "min": 12.96,
+   "max": 24.0
+  },
+  "OUT": {
+   "n": 1,
+   "min": 24.0,
+   "max": 24.0
+  },
+  "GND": {
+   "n": 28,
+   "min": 15.88,
+   "max": 24.0
+  },
+  "VBUS": {
+   "n": 3,
+   "min": 24.0,
+   "max": 24.0
+  }
+ }
+}
+已写盘 F:\嘉立创比赛\wish2board\cases\R\out\pcb\PCB1.epcb2（备份 PCB1.epcb2.bak-widen）
