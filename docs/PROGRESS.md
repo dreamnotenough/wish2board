@@ -895,5 +895,15 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 已把 `autoFrameMargin` 从两板 `design.json` 删掉并重建，重建产物与已交付版本视觉一致；
 `.esch2/.ecfg/PNG` 全部从 HEAD 还原（重建会重排 ticket，产生无意义 diff）。
 
-结论：要真正"框包住标签"，得改 `authored-layout.js` 让 bbox 纳入 wire 端点与标签宽度
-（属生成器改动，影响所有板），或缩短 00 块的引出线；当前先保持交付版本。
+**换个做法就成了**：改用显式 `sch.frames`（不走 autoFrames），只把 `00 电源入口` 那一框按标签范围放宽：
+
+| 板 | 00 框（design 坐标） | 效果 |
+|---|---|---|
+| L | `[985,20,1245,420]`（原 1028..1210） | USB-C 的 VBUS/GND/SBU/CC/DP/DN 标签全部落进框内；同时把 `03 通道 3` 的右边收到 965，两框留 20 单位间隙 |
+| M | `[1955,480,2190,860]`，并把两个通道行的右边收到 1990 | 00 框包住标签；02 框与 00 框只剩一个角部交叉（空区，无器件） |
+
+于是 L/M 都从 `autoFrames: true` 改为 `autoFrames: false` + 手写 frames。构建、lint 0/100、ERC 4 条不变；
+截图、`.esch2`、交付目录（`原理图.png` + `sch/`）与 `全部原理图_12块.png` 已同步，`check_delivery.py` 打 `ALL OK`。
+
+结论：**autoFrames 只按器件 extent 加边距（默认 40/70），框不住导线标签**；要框住标签就得写显式 frames，
+或改 `lib/authored-layout.js` 让 bbox 纳入 wire 端点（属生成器改动，影响所有板，本次没动）。
