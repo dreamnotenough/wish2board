@@ -32,13 +32,16 @@
 - `drc.js` 不把 FILL 当铺铜（`pours:0`），所以"铺铜连通"它不校验；连通性以 `D001/D004` 与目检为准，别指望它统计铜块。
 - 交付 README 的"线路段/过孔/铜块"必须每轮从 `drc-client.json`、`pour.json`、`epcb2` 的 `"type":"FILL"` 计数重算，别沿用上一轮数字（本轮就发现旧表 L/M 的线路段是编的）。
 - 原理图（K/N 的 J1 扇出标签、L/M 图框偏空）仍是老的 `design.json → build.js` 链路；`agent/lib/authored-layout.js` 不存在，见 §3 的说明。
+- **`build.js --force --schematic-only` 会连 `pcb/` 一起删**：`--force` 删的是 skill 拥有的整个目录集（`sch/ pcb/ panel/ .tmp/`），只画原理图也照删；删完 `.eprj3` 里不再登记 PCB，`drc.js` 报 `no PCB in <dir>`。恢复要**同时**放回 `pcb/PCB1.epcb2` 和 `.eprj3`（只放 .epcb2 不够，索引里 boards 为空照样认不到）；更省事的做法是直接 `bash tools/rebuild_sch_only.sh L M`（构建前后自动备份/还原）。
 
 ## 3. 仍未完成（按优先级）
 
 ### P0 原理图排版与标签（用户第 2 条的另一半）
+- **L/M 已重排（2026-12-11 20:10）**：`tools/relayout_sch.py` 按 `build.js --geometry` 的引脚落点判导线归属、整块平移；L 3380×940/A0 → 1810×1120/**A2**，M 4424×963/A0 → 1940×1090/**A2**，构建 0 error、ERC 4 warn（改前就有）。细节见 `docs/PROGRESS.md §3.8`。
 - K/N：16P 竖排 J1 的扇出标签互相压（`GND GND`、`SBU2 SBU2` 重叠），需「三列错位 + 列内 20 mil 间距」，或把重复网络（GND/VBUS 各 2 脚）合并成一个标签 + 短跳线。
-- L/M：通道外框内偏空（内容只占图幅左侧），可给框内做垂直居中 + 通道中文丝印。
+- L/M 残留：`00 电源入口` 三个器件同 x、扇出 `FAN=40`，J1 六脚标签密排且伸出虚线框；块级平移修不了，要改块内布局生成器。
 - 落点：`cases/<id>/design.json` 的 `sch.place / sch.wires / sch.flags / sch.autoFrames` 是**作者数据**，`build.js --schematic-only` 渲染；改完必须 `netcheck`（62/62 pins 一致），并重出 `sch.png` + 交付 `原理图.png`。
+- 已知边界：`autoFrames` 的框按「块内器件 extent 并集 ±40」算，相邻块矩形重叠时会按中线互相切边；**不要用 `--move-ref` 在块内拉器件**（试过拉开 `00` 的三个器件，`00/03` 的框被切成竖条）。只做块级平移。
 - 参考：用户板丝印习惯（中文短标签贴功能块）见 `docs/reference/user-boards/*.png`。
 
 ### P1 读用户 EDA 工程的「真实规范」
@@ -87,6 +90,9 @@ python tools/decode_export.py A B D E K L M N P Q R T
 python tools/sync_pcb_folder.py
 
 # 原理图重建（仅 schematic）
+# ⚠️ --force 会删 pcb/ 和 .eprj3 里的 PCB 登记，用这个包装脚本：
+bash tools/rebuild_sch_only.sh K N
+# 手工等价写法（构建前备份 pcb/ 与 .eprj3，构建后放回）
 node "$SK/scripts/build.js" --design cases/K/design.json --dir cases/K/out --force --schematic-only --allow-erc --allow-lint
 
 # 总览 + 自检
@@ -129,6 +135,7 @@ python agent/selftest.py    # 49/49
 - [x] 铺铜截图能看到热焊盘环 + 辐条，铜面不比旧版碎。
 - [x] 电源线宽 ≥20 mil（12 板主干），加宽后 DRC 无新增 error。
 - [x] 交付目录 12 目录可打开，制造文件为本轮重导且**每目录只有一套**（旧命名已由 `clean_delivery.py` 清掉）。
-- [ ] 原理图 K/N/L/M 标签不重叠、netcheck 通过（**未做**）。
+- [x] L/M 原理图重排（A0→A2、块级平移、构建 0 error、交付已同步）。
+- [ ] 原理图 K/N 的 J1 扇出标签不重叠（**未做**）、L/M 的 `00 电源入口` 块内间距（**未做**）。
 - [ ] 用户口头确认视频音色/英文读音（或换音色后重部署）。
 - [ ] `docs/PROGRESS.md` 与 `PCB工程/README.md` 数字同步（本轮已同步，下次改完再校）。
