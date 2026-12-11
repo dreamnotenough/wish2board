@@ -15,38 +15,6 @@
       "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
     },
     {
-      "code": "D010",
-      "level": "warn",
-      "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
-      "net": "GND",
-      "ref": "J1",
-      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
-    },
-    {
-      "code": "D010",
-      "level": "warn",
-      "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
-      "net": "GND",
-      "ref": "J1",
-      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
-    },
-    {
-      "code": "D010",
-      "level": "warn",
-      "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
-      "net": "GND",
-      "ref": "J1",
-      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
-    },
-    {
-      "code": "D010",
-      "level": "warn",
-      "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
-      "net": "GND",
-      "ref": "J1",
-      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
-    },
-    {
       "code": "D011",
       "level": "warn",
       "msg": "silkscreen \"TP4056\" at 1000,520 (top silk) overlaps pad U2.1",
@@ -56,8 +24,8 @@
     }
   ],
   "errors": 0,
-  "warnings": 7,
-  "score": 80,
+  "warnings": 3,
+  "score": 92,
   "counts": {
     "pads": 64,
     "tracks": 163,
