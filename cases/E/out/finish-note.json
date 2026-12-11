@@ -12,7 +12,7 @@
  "tracks": 163,
  "vias": 81,
  "fills_outer": 156,
- "fills_inner": 1700,
+ "fills_inner": 8,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -27,14 +27,25 @@
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 1856,
+ "fills": 164,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
  "bom_bytes": 7247,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [
+   "SMD Pad to Via",
+   "Fill Region",
+   "SMD Pad",
+   "Via",
+   "SMD Pad"
+  ],
+  "warnings": 2,
+  "pads": 54,
+  "tracks": 163,
+  "vias": 83,
+  "error_details": [
    {
     "type": "SMD Pad to Via",
     "objs": [
@@ -54,86 +65,14 @@
     "layer": "Top Layer"
    },
    {
-    "type": "Hole to Hole",
-    "objs": [
-     "a5b284e63a2ffbac",
-     "5195dfc57ec85a33"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(GND): e13",
-     "(GND): e14"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "a75d72fc6d91bcec",
-     "a5b284e63a2ffbac"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(GND): e16",
-     "(GND): e13"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "a75d72fc6d91bcec",
-     "5195dfc57ec85a33"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(GND): e16",
-     "(GND): e14"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "db3e54d1c6f3bd9c",
-     "27512abb5050590b"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(GND): e20",
-     "(GND): e22"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
     "type": "Fill Region",
     "objs": [
-     "184221e24ce31465"
+     "ae5e9c330c9e8c05"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e1642",
+     "(GND): e1798",
      null
     ],
     "kinds": [
@@ -167,7 +106,7 @@
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e76",
+     "(GND): e72",
      null
     ],
     "kinds": [
@@ -194,10 +133,7 @@
     "layer": null
    }
   ],
-  "warnings": null,
-  "pads": 54,
-  "tracks": 163,
-  "vias": 83
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

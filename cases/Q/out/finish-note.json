@@ -11,7 +11,7 @@
  ],
  "tracks": 168,
  "vias": 75,
- "fills": 1085,
+ "fills": 359,
  "stitch_vias": 67,
  "netcheck": "OK 59 pins",
  "local_drc": {
@@ -26,88 +26,17 @@
   "29 个 NC 焊盘无网络（D007 warning），不影响下单"
  ],
  "fills_outer": 351,
- "fills_inner": 734,
+ "fills_inner": 8,
  "bom_bytes": 7231,
  "drc": {
-  "mode": "routed",
-  "errors": [
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "4197439af7b6fe03e11",
-     "74806ca3805699fb"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(V33): U2_4",
-     "(GND): e6331"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "4197439af7b6fe03e11",
-     "aba272cc98596d4c"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(V33): U2_4",
-     "(GND): e6333"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "4197439af7b6fe03e11",
-     "95ecb655bd13d657"
-    ],
-    "minDist": 3.1,
-    "clearance": 6.0,
-    "suffix": [
-     "(V33): U2_4",
-     "(GND): e6334"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "4197439af7b6fe03e11",
-     "f7b4accc4e6ae72c"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(V33): U2_4",
-     "(GND): e6298"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   }
-  ],
-  "warnings": null,
+  "mode": "client",
+  "errors": [],
+  "warnings": 2,
   "pads": 88,
   "tracks": 168,
-  "vias": 75
+  "vias": 75,
+  "error_details": [],
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

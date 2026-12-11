@@ -11,7 +11,7 @@
  ],
  "tracks": 158,
  "vias": 78,
- "fills": 14423,
+ "fills": 917,
  "netcheck": "OK 48 pins",
  "sch": "v18-style, 50 wires / 48 labels, 3 blocks",
  "local_drc": {
@@ -26,15 +26,17 @@
   "router is non-deterministic: same design may leave 1 near-miss; loop route->DRC until 0"
  ],
  "fills_outer": 856,
- "fills_inner": 13567,
+ "fills_inner": 61,
  "bom_bytes": 6984,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [],
-  "warnings": null,
+  "warnings": 1,
   "pads": 48,
   "tracks": 158,
-  "vias": 15
+  "vias": 15,
+  "error_details": [],
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

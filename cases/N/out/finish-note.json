@@ -31,18 +31,31 @@
  "thermal": true,
  "bom_bytes": 7278,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [
+   "Fill Region to Slot Region",
+   "Fill Region to Slot Region",
+   "Fill Region to Slot Region",
+   "Fill Region",
+   "Fill Region",
+   "Fill Region",
+   "Fill Region"
+  ],
+  "warnings": 2,
+  "pads": 64,
+  "tracks": 163,
+  "vias": 42,
+  "error_details": [
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "6582e2aaf4cf0cec",
+     "6784a7b3fd7a657f",
      "85da9eee570096b6e56"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e3482",
+     "(GND): e125",
      ": e6e56"
     ],
     "kinds": [
@@ -54,13 +67,13 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "12c12bd9773f7e42",
+     "6bbb8f4708f870b0",
      "85da9eee570096b6e55"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e3677",
+     "(GND): e320",
      ": e6e55"
     ],
     "kinds": [
@@ -72,13 +85,13 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "a5ce40d5a6268640",
+     "eab6515a528781de",
      "85da9eee570096b6e56"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e3676",
+     "(GND): e319",
      ": e6e56"
     ],
     "kinds": [
@@ -90,12 +103,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "d0ed90f77b85c591"
+     "2d6e5ccc8f480b1f"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e3446",
+     "(GND): e89",
      null
     ],
     "kinds": [
@@ -107,12 +120,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "8c8f7677877e3104"
+     "3ba4f1592324c992"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e3652",
+     "(GND): e295",
      null
     ],
     "kinds": [
@@ -124,12 +137,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "ee98a28ee9bb4986"
+     "b4f252b029a95078"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e3447",
+     "(GND): e90",
      null
     ],
     "kinds": [
@@ -141,12 +154,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "041c5ae5512257af"
+     "1bd401ff5586a50e"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e3653",
+     "(GND): e296",
      null
     ],
     "kinds": [
@@ -156,10 +169,7 @@
     "layer": null
    }
   ],
-  "warnings": null,
-  "pads": 64,
-  "tracks": 163,
-  "vias": 42
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

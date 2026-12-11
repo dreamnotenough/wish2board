@@ -19,20 +19,22 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 5369,
+ "fills": 314,
  "components": 19,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
  "pads": 54,
- "fills_inner": 5105,
+ "fills_inner": 50,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [],
-  "warnings": null,
+  "warnings": 2,
   "pads": 54,
   "tracks": 154,
-  "vias": 67
+  "vias": 67,
+  "error_details": [],
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "score": 94,
  "errors": 0,

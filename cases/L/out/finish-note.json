@@ -10,7 +10,7 @@
  ],
  "tracks": 345,
  "vias": 213,
- "fills": 3136,
+ "fills": 310,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -27,49 +27,21 @@
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
  "fills_outer": 302,
- "fills_inner": 2834,
+ "fills_inner": 8,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "ddc20f4dd3fd0811",
-     "c367e8529005c182"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(VBAT): e12",
-     "(VBAT): e11"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "48117da7deba6262",
-     "21486eb660cab073"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(VBAT): e19",
-     "(VBAT): e18"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
+   "Hole to Hole",
+   "Hole to Hole"
+  ],
+  "warnings": 1,
+  "pads": 97,
+  "tracks": 345,
+  "vias": 216,
+  "error_details": [
    {
     "type": "Hole to Hole",
     "objs": [
@@ -79,26 +51,8 @@
     "minDist": 0.0,
     "clearance": 11.8,
     "suffix": [
-     "(VBAT): e21",
-     "(VBAT): e22"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "a4387c10658892b8",
-     "a071b8d077f52723"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(GND): e36",
-     "(GND): e34"
+     "(VBAT): e19",
+     "(VBAT): e20"
     ],
     "kinds": [
      "Hole",
@@ -116,7 +70,7 @@
     "clearance": 11.8,
     "suffix": [
      "(VBAT): J2_1",
-     "(VBAT): e20"
+     "(VBAT): e18"
     ],
     "kinds": [
      "Hole",
@@ -125,10 +79,7 @@
     "layer": "Multi-Layer"
    }
   ],
-  "warnings": null,
-  "pads": 97,
-  "tracks": 345,
-  "vias": 216
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

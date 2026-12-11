@@ -106,6 +106,19 @@ def main() -> None:
                 "rule_set": dc.get("cfgName") or dc.get("rule_set") or "JLCPCB Capability(Two Layers Board)",
                 "error_types": kinds,
             }
+            # 历史字段 drc 曾是"本地 + 旧客户端样本"的混合，会残留旧错误；这里统一刷成当前客户端结果
+            legacy = dict(note.get("drc") or {})
+            legacy.update({
+                "mode": "client",
+                "errors": [e.get("type") for e in errs],
+                "error_details": errs,
+                "warnings": note.get("warnings"),
+                "rule_set": note["drc_client"]["rule_set"],
+                "pads": legacy.get("pads"),
+                "tracks": legacy.get("tracks"),
+                "vias": legacy.get("vias"),
+            })
+            note["drc"] = legacy
         note["drc_local"] = {
             "clearance_mil": 4,
             "errors": note.get("errors"),

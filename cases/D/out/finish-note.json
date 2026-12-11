@@ -12,7 +12,7 @@
  "tracks": 140,
  "vias": 63,
  "fills_outer": 269,
- "fills_inner": 5856,
+ "fills_inner": 54,
  "silks": 5,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -27,18 +27,20 @@
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
   "布线 try1 即 0 error；丝印 5 条"
  ],
- "fills": 6125,
+ "fills": 323,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
  "bom_bytes": 7248,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [],
-  "warnings": null,
+  "warnings": 4,
   "pads": 54,
   "tracks": 140,
-  "vias": 63
+  "vias": 63,
+  "error_details": [],
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,

@@ -4,7 +4,7 @@
  "tracks": 150,
  "vias": 57,
  "fills_outer": 260,
- "fills_inner": 5718,
+ "fills_inner": 54,
  "gerber_bytes": 34395,
  "bom_bytes": 7247,
  "drc_local": {
@@ -18,14 +18,16 @@
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
  "pads": 54,
- "fills": 5978,
+ "fills": 314,
  "drc": {
-  "mode": "routed",
+  "mode": "client",
   "errors": [],
-  "warnings": null,
+  "warnings": 2,
   "pads": 54,
   "tracks": 150,
-  "vias": 57
+  "vias": 57,
+  "error_details": [],
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "score": 94,
  "errors": 0,
