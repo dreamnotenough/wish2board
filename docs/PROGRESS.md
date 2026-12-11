@@ -90,3 +90,25 @@ node "D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/eda.js" screensho
 # 全量重建（危险：会覆盖 pcb/sch；先备份）
 bash tools/finish_generic.sh A "555 BLINKER"
 ```
+
+### 3.1 客户端 routed-DRC 实测（`cases/<id>/out/drc-client.json`）
+
+| 板 | 分 | error | warn 代码 |
+|---|---|---|---|
+| A | 94 | 0 | D006, D007 |
+| B | 94 | 0 | D006, D007 |
+| D | 90 | 0 | D006, D007, D011×2 |
+| E | 98 | 0 | D007 |
+| K | 80 | 0 | D006, D007, D010×4, D011 |
+| L | 98 | 0 | D007 |
+| M | 98 | 0 | D007 |
+| N | 80 | 0 | 同 K |
+| P | 96 | 0 | D006 |
+| Q | 94 | 0 | D006, D007 |
+| R | 96 | 0 | D006 |
+| T | 96 | 0 | D006 |
+
+- D006：检测器没看到 FILL 记录（我们用的是 free polygon 铺铜；渲染有铜、DFM 检测器不认）。若要求检测器认可，需 `pour_fill` 产出 FILL 记录或文档标注“已用多边形铺铜”。
+- D010：铺铜/丝印压焊盘 4 处，均在 K/N 的 16P 底座丝印框（真 DFM 问题，下一轮可删该框两段丝印）。
+- D007：2 个焊盘无网络（U2.6/U2.7 NC，正常）。
+- D011：板边/净空次级警告。
