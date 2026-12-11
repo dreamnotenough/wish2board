@@ -217,3 +217,4 @@ const thPads = TH ? pads.filter(p => {
 - `tools/sync_pcb_folder.py`：把最新 `pcb.png/sch.png/manufacture/*` 同步到 `F:\嘉立创比赛\PCB工程\<B>_*`，并重写 `数据.json`。
 - `tools/make_board_montage.py` / `make_sch_montage.py`：重出 `docs/images/boards-12.png`、`sch-boards-12.png` 并复制到交付根目录。
 - `PCB工程/README.md`：统计表按实测重写；"已知限制"改成铺铜口径（10 mil 栅格 FILL、100 mil 缝合孔、热焊盘 16/10）、E 的唯一 error、K/N 的 J1 标签仍偏密。
+- `tools/clean_delivery.py`（新增）：每块板目录只留**一套**最新制造文件（根目录 `Gerber.zip/BOM.xlsx/CPL.xlsx` + `产物/` 同名三件），清掉跨轮次残留的 `*_gerber.zip/*_bom.xlsx/*_cpl.xlsx` 与空 `manufacture/`；顺手删掉与根目录重复的旧 `shots/`。本轮共清掉 A 9 / B 7 / D 9 / E 9 / K 10 / L 7 / M 7 / N 7 / P 13 / Q 14 / R 13 / T 14 个旧文件——用户说"打开的基本都是差的"，一半原因是同一个目录里躺着三代制造文件。

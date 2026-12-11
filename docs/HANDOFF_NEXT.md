@@ -119,7 +119,7 @@ python agent/selftest.py    # 49/49
 | `tools/widen_traces.py` `tools/fit_traces.py` | 电源线加宽 / 过近收窄 |
 | `tools/pcb_route.py` | 离线布线器（GND 最后、不许换层） |
 | `tools/epcb_strip.py` `tools/epcb_add_copper.py` `tools/epcb_drop_vias.py` `tools/nudge_via.py` | 铜/孔级手术 |
-| `tools/decode_export.py` `tools/sync_pcb_folder.py` | 制造文件解码 / 交付同步 |
+| `tools/decode_export.py` `tools/sync_pcb_folder.py` `tools/clean_delivery.py` | 制造文件解码 / 交付同步 / 交付目录去旧留新 |
 | `tools/make_voiced_video.py` | 视频（Kokoro/Edge TTS + 章节 + 字幕 + 音效） |
 | `F:\嘉立创比赛\PCB工程` | 用户打开的交付目录（12 工程 + README + 2 张总览） |
 
@@ -128,7 +128,7 @@ python agent/selftest.py    # 49/49
 - [x] 12 板 `drc-client.json` 均 0 error（E 为已知 1 error，需布局级改动）。
 - [x] 铺铜截图能看到热焊盘环 + 辐条，铜面不比旧版碎。
 - [x] 电源线宽 ≥20 mil（12 板主干），加宽后 DRC 无新增 error。
-- [x] 交付目录 12 目录可打开，制造文件为本轮重导（Gerber/BOM/CPL 体积见 README）。
+- [x] 交付目录 12 目录可打开，制造文件为本轮重导且**每目录只有一套**（旧命名已由 `clean_delivery.py` 清掉）。
 - [ ] 原理图 K/N/L/M 标签不重叠、netcheck 通过（**未做**）。
 - [ ] 用户口头确认视频音色/英文读音（或换音色后重部署）。
 - [ ] `docs/PROGRESS.md` 与 `PCB工程/README.md` 数字同步（本轮已同步，下次改完再校）。
