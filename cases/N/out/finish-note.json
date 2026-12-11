@@ -10,7 +10,7 @@
  ],
  "tracks": 163,
  "vias": 42,
- "fills": 521,
+ "fills": 512,
  "silks": 4,
  "netcheck": "OK 62 pins",
  "sch_drc": "88/100 placed-only（3 ERC 警告）",
@@ -25,7 +25,7 @@
   "布线非确定性：同一设计连跑 5 次得 1/1/2/3/0 error，第 5 次取到 0",
   "铺铜 200 mil 缝合 39 孔 / 375 块铜皮"
  ],
- "fills_outer": 431,
+ "fills_outer": 422,
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
