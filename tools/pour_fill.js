@@ -73,7 +73,8 @@ function buildObstacles(NET, layer) {
     // 槽孔（SLOT）焊盘的铜体往往比 getState_Pad 给出的尺寸大：getState_Hole() 返回
     // ["SLOT", w, h]，把它并进包围盒，否则铺铜会压进槽（客户端报 Fill Region to Slot Region）。
     const hs = hole && Array.isArray(hole) ? Math.max(hole[1] || 0, hole[2] || 0) : 0;
-    const half = Math.max(w, h, hs) / 2 + CLEAR;
+    // padExtra：只给焊盘多加的净空（客户端 Fill→SMD Pad 违例时逐板加）
+    const half = Math.max(w, h, hs) / 2 + CLEAR + (A.padExtra || 0);
     const x = p.getState_X(), y = p.getState_Y();
     boxes.push({ x1: x - half, x2: x + half, y1: y - half, y2: y + half });
   }

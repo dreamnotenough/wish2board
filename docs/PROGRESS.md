@@ -574,9 +574,11 @@ L 的 1 对 / M 的 5 对 VBAT 过孔，孔心相距 10 mil、孔边重叠 2 mil
 | N | 0 | 7 | Fill→Slot 0.0 ×3 + Fill Region ×4 |
 | Q | 0 | 3 | Fill→SMD Pad（U2_4 / V33） |
 | R | 0 | 3 | Fill→SMD Pad（U1_2/3/4） |
-| T | 0 | 9 | Fill→SMD Pad（L1_1/2） |
+| T | 0 | 9 → 8 | Fill→SMD Pad（L1_1/2），已加 `padExtra=6` |
 
-合计客户端残余 **42 条**（较对齐前的 120 条降 65%）。三类根因：
+合计客户端残余 **41 条**（较对齐前的 120 条降 66%）。
+
+新增可调项：`tools/pour_fill.js` 的 `padExtra`（只给焊盘加的净空，`PAD_EXTRA` 环境变量经 `tools/repour_all.sh` 透传），用来压 Fill→SMD Pad 违例；T 板加 6 mil 后 9→8，Q/R 分别用 `clear=24`、`clear=20` 压到 3 条。三类根因：
 
 1. **Fill→SMD Pad（Q/R/T 共 15 条）**：大片 GND 铜皮贴着 U2_4、U1_2/3/4、L1_1/2 这类焊盘，实测 0–4.9 mil。
    已靠调大净空压掉一部分（Q clear=24、R/T clear=20），再要降只能对这些焊盘做局部净空或切小铜皮。
