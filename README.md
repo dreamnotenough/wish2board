@@ -356,3 +356,7 @@ MIT，见 [LICENSE](LICENSE)。
 - 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`**，把链接填回提交页即可
 | `docs/official-checklist.md` | 评审 | 对照官方四层板教程的验收清单：DRC/叠层/外形/BOM/导出三件套逐项打勾 |
 | `docs/scope-v2.md` | 评审 | 选题收敛：从「任意板」到「MCU + 工业接口子板」，含参考工程分析与边界声明 |
+
+## 已知问题清单
+
+12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 19 条，集中在 E/K/N 的封装内部几何）。

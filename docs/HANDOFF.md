@@ -346,3 +346,16 @@ python tools/update_delivery_table.py && python tools/make_board_montage.py
 2. 挑 5.1(b) 的 L/M 叠孔或 5.1(c) 的 E pad-via 做单点修复（不动布局，只挪孔/改层）。
 3. 封装类（5.1a）先与用户确认是否允许换封装。
 4. 视频只差用户确认后上传；站点重部署需用户在 Trae 点一次。
+
+## 13. 最新状态（第 24 轮，2026-12-12）
+
+- 12 块板全部可开、可导出、可交付；`tools/check_delivery.py` = **ALL OK**，`agent/selftest.py` = **49/49**。
+- 客户端 DRC（`JLCPCB Capability(Two Layers Board)`，间距 6 mil）：**9 块零违例**（A B D L M P Q R T），
+  合计剩余 **19 条**：E 5、K 7、N 7。
+- 19 条的定性（已用四类实验排除非封装原因）：**转换来的封装内部几何**
+  - E：TP4056/J1 封装内 `Via e10` 与 GND 焊盘 5.2 mil；另有 1 个孤立填充 + 1 个孤立过孔 + 2 个未连通焊盘
+  - K/N：16P USB-C 封装的 Slot Region 与板级 GND 填充 0.0 mil；每板另有 4 个孤立填充
+- 已排除：铺铜净空 12/14/16/18/20/24、按网络单独加大、离线补线、客户端 API 补线、tombstone 清理。
+- 已生效：同网叠孔合并（L/M 8→2）、冗余过孔删除（L/M 2→0）、客户端洞到洞规则实为 **11.8 mil**（不是 6）。
+- 逐板剩余违例：`docs/KNOWN_ISSUES.md`（`python tools/gen_known_issues.py` 生成）。
+- 下一步只有两条：① 换 16P USB-C / TP4056 封装（清 19 条）；② 视频上传 B 站与 Trae 站点重部署（需用户操作）。

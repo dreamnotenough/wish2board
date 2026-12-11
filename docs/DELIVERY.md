@@ -105,3 +105,9 @@
 
 - `cases/P`：TB6612FNG 双路电机驱动模块（13 件，0 error，`docs/images/case-P-pcb.png`）。
 - `cases/Q`：STM32F103C8T6 最小系统板（LQFP-48 + 8MHz + AMS1117-3.3，0 error，`cases/Q/out/pcb.png`）。
+
+## 已知问题
+
+各板剩余违例（客户端 DRC）逐条列在 [`docs/KNOWN_ISSUES.md`](#docs/KNOWN_ISSUES.md)，
+由 `python tools/gen_known_issues.py` 从 `cases/<id>/out/drc-client.json` 生成，
+与交付目录每块板的 `数据.json` 同源。当前合计 **19 条**，集中在 E(5) / K(7) / N(7)，全部是封装内部几何。
