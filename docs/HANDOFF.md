@@ -328,6 +328,16 @@ python tools/make_sch_montage.py
 - `tools/write_delivery_readme.py`：`F:/嘉立创比赛/PCB工程/README.md` 整篇现算（12 板表 + 打开顺序 + 已知限制），`--apply` 写入。
 - `tools/drop_fills_near.py` / `tools/trim_fills_at_slots.py`：按坐标删/裁剪铺铜块（K 槽孔实验用，实验后已回滚，工具保留）。
 
+### 12.4 重铺铺铜的正确姿势（2026-12-12 实测）
+
+- 交付几何 = **铺铜参数 + 若干轮 `client_drc_fix.py`** 叠加的结果，只按参数重铺回不到 0：
+  R 按 `POUR_CLEAR=20, 3V3:20/5V:14` 重铺 → 客户端 3 条；用默认 16 → 9 条；交付态是 0。
+- 按板参数已固化：`tools/pour_tuning.json`（当前 Q/R/T）+ `tools/pour_profile.py`，
+  用法 `DIRS="$PWD/cases/R/out" POUR_PROFILE=R POST=1 bash tools/repour_all.sh`，再跑 `client_drc_fix.py`。
+- 客户端删 FILL 留空壳（tombstone）会让 `fills` 翻倍；`refresh_stats.py` 已跳过空 body，
+  `repour_all.sh` 铺完自动清墓碑。
+- `STITCH_SPACING` 默认已从 260 改 200（交付口径）。
+
 ### 12.3 复现命令
 
 ```bash

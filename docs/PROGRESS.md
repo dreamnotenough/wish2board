@@ -930,3 +930,25 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 另外删掉交付根目录里重复的 `全部板_12块.png`（与 `全部PCB_12块.png` 同 md5），
 并把两张 `原理图示例_*.png` 换成当前版本。
+
+### 3.36 铺铜可复现性：墓碑会翻倍计数；重铺不等于回到交付态
+
+起因是想验证"一条命令能复现交付"，结果发现两处会让人误判的地方：
+
+1. **墓碑让 `fills` 翻倍**：客户端删 FILL 会留 `{"type":"FILL","ticket":N,"id":"eM"}|||` 空壳。
+   `tools/refresh_stats.py` 的 `count_records()` 原来按行首计数，重铺后"清空的旧块 + 新块"一起算，
+   R 一次重铺就从 263 变 526。已改成**跳过空 body 的记录**；`repour_all.sh` 也在铺完自动调
+   `tools/epcb_clean_tombstones.py`（本轮 L −310、M −418、R −254 条，文件随之变小，客户端 DRC 不变）。
+
+2. **重铺 ≠ 交付态**（实测）：R 的交付几何是"铺铜(clear=20, 3V3:20/5V:14) + 若干轮 `client_drc_fix.py` 收线宽"
+   叠出来的。只按参数重铺一遍，客户端违例是 **3 条**（R）、9 条（默认参数），不是 0。
+   为了不让下一个人误以为"重铺一遍就行"，把按板参数固化到 `tools/pour_tuning.json`（Q/R/T 三条），
+   并加 `tools/pour_profile.py` + `repour_all.sh` 的 `POUR_PROFILE=<板>`：
+   ```bash
+   DIRS="$PWD/cases/R/out" POUR_PROFILE=R POST=1 bash tools/repour_all.sh   # 只复现到 3 条
+   python tools/client_drc_fix.py R                                        # 再收线宽才回到 0
+   ```
+   注释里写明：**profile 只管铺铜那一半，最后的 0 依赖 fix 步骤**；直接改铺铜参数重跑会退回 3–9 条。
+
+3. 顺带把 `repour_all.sh` 的 `STITCH_SPACING` 默认从 260 改成 **200**（交付口径，260 会让过孔数少一半），
+   并加 `POST=1` 钩子（铺完自动 `decode_export.py` + `refresh_stats.py`），这样一条命令能产出与交付一致的数据文件。

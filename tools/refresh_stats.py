@@ -79,6 +79,10 @@ def count_records(path: Path) -> dict:
     out = {"tracks": 0, "vias": 0, "pads": 0, "fills": 0, "fills_outer": 0, "fills_inner": 0}
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         head = line.split("||")[0]
+        # 空 body = 客户端删对象留下的墓碑，不是真几何，不能计数
+        body_part = line.split("||", 1)[1] if "||" in line else ""
+        if not body_part.strip("|").strip():
+            continue
         if head.startswith('{"type":"LINE"'):
             out["tracks"] += 1
         elif head.startswith('{"type":"VIA"'):

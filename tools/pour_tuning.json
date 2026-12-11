@@ -1,0 +1,6 @@
+{
+  "_comment": "按板调过的铺铜参数；repour_all.sh 用 POUR_PROFILE=<板> 读取。不定 profile 就用全局默认(clear=16, extra=4)",
+  "Q": {"clear": 24, "extra_net": "V33:20"},
+  "R": {"clear": 20, "extra_net": "3V3:20,5V:14"},
+  "T": {"clear": 20, "extra": 6, "extra_net": "SW:20,V33:20"}
+}

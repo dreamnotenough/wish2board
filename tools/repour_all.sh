@@ -10,11 +10,12 @@
 #   POUR_CLEAR=16         铺铜到异网铜的净空 mil（交付口径；客户端规则 6 mil + 栅格余量）
 #   POUR_THERMAL_RING=16  热焊盘环宽 mil
 #   POUR_THERMAL_SPOKE=10 热焊盘辐条半宽 mil
-#   STITCH_SPACING=100    缝合过孔间距 mil
+#   STITCH_SPACING=200    缝合过孔间距 mil（交付口径；260 是早期默认，过孔数会少一半）
 #   STITCH_KEEPOUT=[...]  丝印禁布矩形
 #   PLANES=...            内层平面
 #   SKIP_EXPORT=1         跳过导出（只铺铜+截图+DRC 的快速试验）
 #   SKIP_SCREEN=1         跳过截图
+#   POST=1                铺完后解码导出 + 刷新 finish-note（跑完整交付链时用）
 set -u
 SKILL="D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
 CLI="D:/lceda-pro/lceda-pro.exe"
@@ -39,12 +40,19 @@ sys.exit(0)
 PY
 }
 
-SP="${STITCH_SPACING:-260}"
+SP="${STITCH_SPACING:-200}"
 G="${POUR_GRID:-10}"
 PLANES="${PLANES:-}"
 CLEAR="${POUR_CLEAR:-16}"
 PE="${PAD_EXTRA:-0}"
 PEN="${PAD_EXTRA_NET:-}"
+
+# 按板调参：POUR_PROFILE=R 时读 tools/pour_tuning.json（Q/R/T 靠它才做到客户端 0 违例）
+if [ -n "${POUR_PROFILE:-}" ] && [ -f "$ROOT/tools/pour_tuning.json" ]; then
+  PF="$(python "$ROOT/tools/pour_profile.py" "$POUR_PROFILE")"
+  [ -n "$PF" ] && eval "$PF"
+  echo "   profile $POUR_PROFILE: clear=$CLEAR extra=$PE extra_net=$PEN"
+fi
 THR="${POUR_THERMAL_RING:-10}"
 THS="${POUR_THERMAL_SPOKE:-8}"
 FAILED=""
@@ -111,6 +119,13 @@ t=open(sys.argv[1],encoding='utf-8',errors='replace').read()
 m=re.findall(r'([0-9]+) error', t)
 print(m[0] if m else '?')
 " "$D/drc.json")
+  # 删墓碑：客户端删 fill/via 会留空壳记录，既胀文件也会被 DRC 当 0 尺寸铜块
+  python "$ROOT/tools/epcb_clean_tombstones.py" "$D/pcb/PCB1.epcb2" >/dev/null 2>&1 || true
+
+  if [ -n "${POST:-}" ]; then
+    python "$ROOT/tools/decode_export.py" "$D" >/dev/null 2>&1 || echo "   (decode_export 跳过)"
+    python "$ROOT/tools/refresh_stats.py" "$B" >/dev/null 2>&1 || echo "   (refresh_stats 跳过)"
+  fi
   echo "   STATUS $B pour=ok drc_error=$ERR"
   case "$ERR" in 0) ;; *) FAILED="$FAILED $B($ERR)";; esac
 done
