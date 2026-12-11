@@ -313,12 +313,12 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 | 维度 | 验收标准 | 实测证据 |
 | --- | --- | --- |
 | 自动化 | 一个案例一条命令产出 `.eprj3` + Gerber + BOM | `python agent/pipeline.py --case cases/A`，约 3 分钟 |
-| 正确性 | 网表一致、本地 6 mil DRC 0 error、客户端 DRC passed | A：52 pins / 0 error / passed=true；B：53 pins / 0 error / passed=true |
+| 正确性 | 网表一致、本地 6 mil DRC 0 error、客户端 DRC passed | A：54 焊盘 / 0 error / 客户端 0 违例；B：53 焊盘 / 0 error / 客户端 0 违例 |
 | 增量改版 | 改完只有目标器件与受影响的网络变化 | B：`C5 4.7uF→10uF` + `TP1(OUT)`，板框未动 |
 | 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |
 | 闭环复验 | 每次改动自动重跑四项检查并留存原始输出 | 每案例 `out/build.log`、`drc-local.json`、`drc-client.json` |
 | 鲁棒性 | 不可行愿望被拒绝并给出替代 | C：4 条理由 + 3 条替代，未生成工程 |
-| 多模型 | ≥3 家厂商同一套样例实测 | **7 家厂商 / 9 个模型 9/9 通过**（`agent/matrix/matrix.md`） |
+| 多模型 | ≥3 家厂商同一套样例实测 | **7 家厂商 / 9 个模型 9/9 通过**（`agent/matrix/matrix.md`）；另有 2 个宿主侧模型单独记录，合计 11 条 |
 | 可复现 | 干净机器按 README 跑出同样结果 | 依赖与命令见 `docs/setup.md` |
 
 ## 公网展厅（可选的 2 次点击）
