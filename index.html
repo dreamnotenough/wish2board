@@ -175,7 +175,7 @@ main{counter-reset:sec}
     <a class="btn" href="#data">数据集与规则</a>
   </div>
   <div class="kpis">
-    <div class="kpi reveal"><b>8</b><span>个可跑板</span><em>2/4/6 层、16 针、3·4 通道，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
+    <div class="kpi reveal"><b>12</b><span>块可跑板</span><em>2/4/6 层、16 针、3·4 通道，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>11</b><span>个模型实测</span><em>7 家厂商，全过 11 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
   </div>
 </div>
 
@@ -186,26 +186,26 @@ main{counter-reset:sec}
 </section>
 
 <section id="cases">
-  <h2>五个案例 <small>生成 / 改版 / 拒单 / 四层 / 六层</small></h2>
+  <h2>12 块板 + 1 个拒单 <small>2 层单板 / 三通道 / 四通道 / 4 层 / 6 层 / 16P</small></h2>
   <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
   <div class="cards"><article class="card reveal ok">
-  <div class="thumb"><img src="cases/A/out/shots/pcb/pcb.png" alt="案例 A PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="thumb"><img src="cases/A/out/shots/pcb.png" alt="案例 A PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
   <div class="card-body">
     <h3>合规愿望 <span class="cid">A</span></h3>
     <p class="sub">锂电池供电、Type-C 充电的 555 呼吸灯板</p>
-    <div class="stats"><div><b>181s</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>22.5 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>181s</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>42.5 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
-      <a href="cases/A/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/A/contract.json" target="_blank" rel="noopener">契约</a>
       <a href="cases/A/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
     </div>
   </div>
 </article><article class="card reveal ok">
-  <div class="thumb"><img src="cases/B/out/shots/pcb/pcb.png" alt="案例 B PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="thumb"><img src="cases/B/out/shots/pcb.png" alt="案例 B PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
   <div class="card-body">
     <h3>带改动愿望 <span class="cid">B</span></h3>
     <p class="sub">频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动</p>
-    <div class="stats"><div><b>191s</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>22.7 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>191s</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>33.4 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
       <a href="cases/B/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/B/contract.json" target="_blank" rel="noopener">契约</a>
@@ -225,11 +225,11 @@ main{counter-reset:sec}
     </div>
   </div>
 </article><article class="card reveal ok">
-  <div class="thumb"><img src="cases/D/out/shots/pcb/pcb.png" alt="案例 D PCB" loading="lazy"><span class="chip ok">生成通过 · 内层已填</span></div>
+  <div class="thumb"><img src="cases/D/out/shots/pcb.png" alt="案例 D PCB" loading="lazy"><span class="chip ok">生成通过 · 内层已填</span></div>
   <div class="card-body">
     <h3>四层愿望 <span class="cid">D</span></h3>
     <p class="sub">四层板实现的 555 呼吸灯，验证叠层与内层平面</p>
-    <div class="stats"><div><b>182s</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>23.9 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>182s</b><span>端到端</span></div><div><b>0 / 4</b><span>DRC 错误 / 警告</span></div><div><b>43.4 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
       <a href="cases/D/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/D/contract.json" target="_blank" rel="noopener">契约</a>
@@ -237,15 +237,111 @@ main{counter-reset:sec}
     </div>
   </div>
 </article><article class="card reveal ok">
-  <div class="thumb"><img src="cases/E/out/pcb.png" alt="案例 E PCB" loading="lazy"><span class="chip ok">已跑通</span></div>
+  <div class="thumb"><img src="cases/E/out/shots/pcb.png" alt="案例 E PCB" loading="lazy"><span class="chip ok">已跑通</span></div>
   <div class="card-body">
     <h3>六层愿望 <span class="cid">E</span></h3>
     <p class="sub">同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计</p>
-    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b> / </b><span>DRC 错误 / 警告</span></div><div><b>57.1 KB</b><span>Gerber 包</span></div></div>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>1 / 2</b><span>DRC 错误 / 警告</span></div><div><b>42.4 KB</b><span>Gerber 包</span></div></div>
     <div class="links">
       <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
       <a href="cases/E/contract.json" target="_blank" rel="noopener">契约</a>
       <a href="cases/E/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/K/out/shots/pcb.png" alt="案例 K PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>16P 取电 <span class="cid">K</span></h3>
+    <p class="sub">J1 换成 16 pin USB-C：D+/D-、SBU、CC1/2 全接</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>56.4 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/K/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/K/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/L/out/shots/pcb.png" alt="案例 L PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>三通道 <span class="cid">L</span></h3>
+    <p class="sub">一块板上三个独立 555 通道，各带负载座</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>58.3 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/L/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/L/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/M/out/shots/pcb.png" alt="案例 M PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>四通道 <span class="cid">M</span></h3>
+    <p class="sub">四个通道 + 共用电源入口，验证多实例不撞网</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>62.8 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/M/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/M/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/N/out/shots/pcb.png" alt="案例 N PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>16P 小座 <span class="cid">N</span></h3>
+    <p class="sub">16 pin 座 + 双路输出，板框更紧</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>54.9 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/N/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/N/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/P/out/shots/pcb.png" alt="案例 P PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>直插版 <span class="cid">P</span></h3>
+    <p class="sub">全 THT 器件，手焊友好</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>33.9 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/P/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/P/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/Q/out/shots/pcb.png" alt="案例 Q PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>STM32 双控 <span class="cid">Q</span></h3>
+    <p class="sub">STM32 最小系统 + 双路呼吸灯</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 2</b><span>DRC 错误 / 警告</span></div><div><b>29.1 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/Q/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/Q/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/R/out/shots/pcb.png" alt="案例 R PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>双路电源 <span class="cid">R</span></h3>
+    <p class="sub">USB-C 双路供电与切换</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>24.3 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/R/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/R/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
+    </div>
+  </div>
+</article><article class="card reveal ok">
+  <div class="thumb"><img src="cases/T/out/shots/pcb.png" alt="案例 T PCB" loading="lazy"><span class="chip ok">生成通过</span></div>
+  <div class="card-body">
+    <h3>呼吸灯 V2 <span class="cid">T</span></h3>
+    <p class="sub">第二代呼吸灯，器件更少、板更小</p>
+    <div class="stats"><div><b>—</b><span>端到端</span></div><div><b>0 / 1</b><span>DRC 错误 / 警告</span></div><div><b>30.3 KB</b><span>Gerber 包</span></div></div>
+    <div class="links">
+      <a href="cases/C/out/report.html" target="_blank" rel="noopener">体检报告 →</a>
+      <a href="cases/T/contract.json" target="_blank" rel="noopener">契约</a>
+      <a href="cases/T/out/manufacture/" target="_blank" rel="noopener">产物目录</a>
     </div>
   </div>
 </article></div>
@@ -267,7 +363,7 @@ main{counter-reset:sec}
   <p class="sec-lead">规则、案例、模型三张表，字段能对上仓库里的原始产物；改代码后重跑 <code>python tools/make_dataset.py</code> 即可复算。</p>
   <div class="ds">
     <a href="datasets/rules.csv" target="_blank" rel="noopener"><b>38</b>条判定规则<span>5 闸门 + 6 契约字段 + 14 DRC + 9 电源核算 · rules.csv</span></a>
-    <a href="datasets/cases.csv" target="_blank" rel="noopener"><b>9</b>个案例结果<span>状态 / 耗时 / DRC / 产物字节 · cases.csv</span></a>
+    <a href="datasets/cases.csv" target="_blank" rel="noopener"><b>13</b>个案例结果<span>状态 / 耗时 / DRC / 产物字节 · cases.csv</span></a>
     <a href="datasets/models.csv" target="_blank" rel="noopener"><b>11</b>条模型记录<span>7 家厂商 + 宿主侧 · models.csv</span></a>
   </div>
   <p class="dim" style="margin-top:14px;font-size:13px">公开多层数据集（PCBKit、PCB-Bench、pcb-layout-vlm…）清单与对比见

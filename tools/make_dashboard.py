@@ -42,10 +42,18 @@ CASES_META = {
               cls="ok", tag="生成通过 · 内层已填"),
     "E": dict(title="六层愿望", sub="同一份设计换成 6 层：Inner1–4 全启用，验证叠层不改设计",
               cls="ok", tag="已跑通"),
+    "K": dict(title="16P 取电", sub="J1 换成 16 pin USB-C：D+/D-、SBU、CC1/2 全接", cls="ok", tag="生成通过"),
+    "L": dict(title="三通道", sub="一块板上三个独立 555 通道，各带负载座", cls="ok", tag="生成通过"),
+    "M": dict(title="四通道", sub="四个通道 + 共用电源入口，验证多实例不撞网", cls="ok", tag="生成通过"),
+    "N": dict(title="16P 小座", sub="16 pin 座 + 双路输出，板框更紧", cls="ok", tag="生成通过"),
+    "P": dict(title="直插版", sub="全 THT 器件，手焊友好", cls="ok", tag="生成通过"),
+    "Q": dict(title="STM32 双控", sub="STM32 最小系统 + 双路呼吸灯", cls="ok", tag="生成通过"),
+    "R": dict(title="双路电源", sub="USB-C 双路供电与切换", cls="ok", tag="生成通过"),
+    "T": dict(title="呼吸灯 V2", sub="第二代呼吸灯，器件更少、板更小", cls="ok", tag="生成通过"),
 }
 
 
-CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七"}
+CN = {1:"一",2:"二",3:"三",4:"四",5:"五",6:"六",7:"七",8:"八",9:"九",10:"十",11:"十一",12:"十二",13:"十三",14:"十四",15:"十五"}
 
 
 def num(v: str, default: float = 0.0) -> float:
@@ -84,14 +92,14 @@ def build() -> str:
     passes = sum(1 for m in models if m["verdict"] == "PASS")
 
     kpi = [
-        (str(len([c for c in cases if c != "C"])), "个可跑板", "2/4/6 层、16 针、3·4 通道，一条命令复现"),
+        (str(len([c for c in cases if c != "C"])), "块可跑板", "2/4/6 层、16 针、3·4 通道，一条命令复现"),
         (str(len({r['code'] for r in rules})), "条判定规则", "5 闸门 + 6 契约字段 + 14 DRC + 9 电源"),
         (str(len(models)), "个模型实测", f"{len(vendors)} 家厂商，全过 {passes} 条"),
         ("49", "项确定性自检", "不联网、不开客户端也能跑"),
     ]
 
     cards = []
-    for cid in ("A", "B", "C", "D", "E"):
+    for cid in ("A", "B", "C", "D", "E", "K", "L", "M", "N", "P", "Q", "R", "T"):
         row = cases.get(cid)
         if not row:
             continue
@@ -101,7 +109,7 @@ def build() -> str:
         if not shot.exists() and alt.exists():
             shot = alt
         if shot.exists():
-            for cand in (f"cases/{cid}/out/shots/pcb/pcb.png", f"cases/{cid}/out/pcb.png"):
+            for cand in (f"cases/{cid}/out/shots/pcb.png", f"cases/{cid}/out/shots/pcb/pcb.png", f"cases/{cid}/out/pcb.png"):
                 if Path(cand).exists():
                     img = f'<img src="{cand}" alt="案例 {cid} PCB" loading="lazy">'
                     break
@@ -360,7 +368,7 @@ main{{counter-reset:sec}}
 </section>
 
 <section id="cases">
-  <h2>{CN[len(cards)]}个案例 <small>生成 / 改版 / 拒单 / 四层 / 六层</small></h2>
+  <h2>{len(cards)-1} 块板 + 1 个拒单 <small>2 层单板 / 三通道 / 四通道 / 4 层 / 6 层 / 16P</small></h2>
   <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
   <div class="cards">{''.join(cards)}</div>
 </section>

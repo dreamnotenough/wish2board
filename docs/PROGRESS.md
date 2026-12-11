@@ -384,3 +384,19 @@ const thPads = TH ? pads.filter(p => {
 
 ### 还没做的
 页面上线要通过 Trae 的「我的站点」重新部署（本机没有可用的部署 API），部署后需复核 `index.html` 与视频的实际字节数。
+
+
+---
+
+## §3.15 音色定版 + 仓库首页/看板更新（2026-12-11 21:0x）
+
+- 用户点单：「音色挑一个最像真人的」。选 **Edge TTS `zh-CN-XiaoxiaoNeural`（晓晓）**：
+  `edge_tts` 本机可用（先单句冒烟通过），重出 `docs/demo/wish2board-demo.mp4` = **4 分 23.8 秒 / 24.73 MB / 1080p**，
+  `qc_video.py` 五项全过；720p 用 `-crf 32 -maxrate 850k -b:a 112k` 压到 **8.62 MB**（<10 MB 站点上限），已覆盖 `blog/contest/wish2board-demo.mp4`。
+- README 首屏改成「12 块可直接打开的工程」，徽章 `案例-12`、`演示视频-4:23`；新增「12 块板一览」两张拼图（`docs/images/boards-12.png` / `sch-boards-12.png`）
+  与逐板表（焊盘/走线/过孔/铺铜/客户端 DRC，合计 2218 条走线、4462 个过孔、11/12 零 error）。
+- `tools/make_dataset.py`：案例列表补齐 P/Q/R/T；`cases.csv` 的 DRC 与 Gerber/BOM 字节改成从
+  `cases/<id>/out/drc-client.json` 与 `out/manufacture/*` 现取（此前 A 写 23,032 B，实际 43,497 B）。
+- `tools/make_dashboard.py`：卡片从 5 张扩到 12 张（+C 拒单），缩略图候选加 `out/shots/pcb.png`，
+  KPI「12 块可跑板」，标题改「12 块板 + 1 个拒单」；`index.html` 重出（32,799 B）。
+- 本地用 headless Edge 截图核过版面（1440×4400）：12 张卡片都有图、数字为当前值。

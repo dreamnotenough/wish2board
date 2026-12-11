@@ -1,6 +1,6 @@
 # DreamEDA 许愿台（WishBoard）
 
-四个可直接打开的嘉立创 EDA 工程（含打开方式与逐项欠账）：`F:\嘉立创比赛\PCB工程\`
+12 块可直接打开的嘉立创 EDA 工程（2 / 4 / 6 层；单板、三通道、四通道），每块都带逐项体检报告：`F:\嘉立创比赛\PCB工程\`
 
 在线展厅（公网，随时可看）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
 
@@ -8,8 +8,8 @@
 https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@c1a6496/blog/contest/index.html
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
-[![演示视频](https://img.shields.io/badge/演示视频-4:33_配音字幕_1080p_开场结束卡-2C7AC0)](docs/demo/wish2board-demo.mp4)
-[![案例](https://img.shields.io/badge/案例-3_可复跑-5FD08A)](cases)
+[![演示视频](https://img.shields.io/badge/演示视频-4:23_配音字幕_1080p_开场结束卡-2C7AC0)](docs/demo/wish2board-demo.mp4)
+[![案例](https://img.shields.io/badge/案例-12_可复跑-5FD08A)](cases)
 
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
@@ -22,6 +22,31 @@ https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2b
 一句愿望 ──► wish.json 契约 ──► 功能块组合 ──► .eprj3 工程 ──► 双道 DRC ──► Gerber / BOM
 （自然语言）  （白名单+硬约束）   （确定性脚本）   （原理图+PCB）    （本地6mil+嘉立创口径）（可直接下单）
 ```
+
+## 12 块板一览
+
+![12 块板：2 层 / 4 层 / 6 层 / 16P](docs/images/boards-12.png)
+
+![12 块板的原理图](docs/images/sch-boards-12.png)
+
+| 板 | 层 | 器件(焊盘) | 走线 | 过孔 | 铺铜 | 客户端 DRC |
+| --- | --- | --- | --- | --- | --- | --- |
+| A 单板呼吸灯 | 2 | 54 | 150 | 261 | — | 0 error / 2 warn · 94 |
+| B 增量改版 | 2 | 54 | 154 | 276 | — | 0 error / 2 warn · 94 |
+| D 四层 | 4 | 54 | 140 | 274 | 内层 2 面 | 0 error / 4 warn · 90 |
+| E 六层 | 6 | 54 | 163 | 195 | 内层 4 面 | 1 error / 2 warn · 82 |
+| K 16P 取电 | 2 | 64 | 177 | 220 | — | 0 error / 2 warn · 94 |
+| L 三通道 | 2 | 97 | 345 | 769 | 2 | 0 error / 1 warn · 98 |
+| M 四通道 | 2 | 126 | 456 | 670 | 2 | 0 error / 1 warn · 98 |
+| N 16P 小座 | 2 | 64 | 163 | 166 | — | 0 error / 2 warn · 94 |
+| P 直插版 | 2 | 48 | 158 | 433 | — | 0 error / 1 warn · 96 |
+| Q STM32 双控 | 2 | 88 | 168 | 272 | — | 0 error / 2 warn · 94 |
+| R 双路电源 | 2 | 30 | 71 | 329 | — | 0 error / 1 warn · 96 |
+| T 呼吸灯 V2 | 2 | 31 | 73 | 597 | — | 0 error / 1 warn · 96 |
+| **合计** | | | **2218** | **4462** | | **11/12 零 error** |
+
+> 数字取自每块板 `cases/<id>/out/drc-client.json`（客户端 `JLCPCB Capability` 规则集，`--clearance 4`）；
+> E 的唯一 error 是 6 层板 GND 平面在客户端口径下「16 个焊盘分 3 组未连通」，其余 11 块 0 error。逐板明细见 [docs/DELIVERY.md §2](docs/DELIVERY.md)。
 
 ## 先看这个：在线展厅 / 数据集
 
@@ -58,7 +83,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 ## 文档索引
 
-> 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 4 分 33 秒、12 种转场、配音+字幕，见 [docs/demo/](docs/demo/)。
+> 板子是怎么重排、怎么布线、丝印与铺铜规则、2/4/6 层各自的证据：见 [docs/pcb-layout.md](docs/pcb-layout.md)。 视频 4 分 23 秒、12 种转场、配音+字幕，见 [docs/demo/](docs/demo/)。
 
 | 文档 | 读者 | 内容 |
 | --- | --- | --- |
@@ -80,7 +105,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/video-script.md`](docs/video-script.md) | 录制者 | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
 
 > 成片结构：开场卡（赛事/标题）→ 15 页实录（旁白 + 章节卡 + xfade）→ 结束卡（仓库 / 展厅 / 复现命令）。 720p 部署版 `docs/demo/wish2board-demo-720p.mp4`（8.2 MB，站点 10 MB 单文件上限内）。
-| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 07 秒 / 21.1 MB（转场版），旁白 Kokoro v1.0（zm_yunxi 云希，Apache-2.0、可商用）、字幕按旁白文本排，QC 五项全过；720p 版 8.7 MB 用于线上 |
+| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 24 秒 / 24.7 MB，旁白 Edge TTS `zh-CN-XiaoxiaoNeural`（晓晓）、字幕按旁白文本排，QC 五项全过；720p 版 8.2 MB 用于线上 |
 | [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 20.7 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 字幕维护者 | 13 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/jianying-project.md`](docs/jianying-project.md) | 后期编辑者 | **剪映可编辑工程**：13 段画面 + 11 个原生转场 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
@@ -109,7 +134,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 | 2 层定稿（案例 A） | 6 层跑通（案例 E） |
 | --- | --- |
-| ![](cases/A/out/shots/pcb/pcb.png) | ![](cases/E/out/pcb.png) |
+| ![](cases/A/out/shots/pcb.png) | ![](cases/E/out/pcb.png) |
 
 案例 B 是同一个工程改版后的样子（C5 换 10 µF、OUT 加 TP1），可以对照看「只改了该改的」：
 

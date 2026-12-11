@@ -83,7 +83,7 @@ def write_rules() -> int:
 
 def write_cases() -> int:
     rows = []
-    for cid in ("A", "B", "C", "D", "E", "K", "L", "M", "N"):
+    for cid in ("A", "B", "C", "D", "E", "K", "L", "M", "N", "P", "Q", "R", "T"):
         rp = ROOT / "cases" / cid / "report.json"
         ref = ROOT / "cases" / cid / "refusal.json"
         if ref.exists() and not rp.exists():
@@ -107,14 +107,21 @@ def write_cases() -> int:
             n = json.loads(note.read_text(encoding="utf-8"))
             dp = ROOT / "cases" / cid / "design.json"
             design = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else {}
+            dc = ROOT / "cases" / cid / "out" / "drc-client.json"
+            dcj = json.loads(dc.read_text(encoding="utf-8")) if dc.exists() else {}
+            cnt = dcj.get("counts", {})
+            gz = list((ROOT / "cases" / cid / "out" / "manufacture").glob("*gerber.zip"))
+            bx = list((ROOT / "cases" / cid / "out" / "manufacture").glob("*bom.xlsx"))
             rows.append(dict(
                 case=cid, status="finished", seconds="",
                 model="", contract=design.get("name", ""),
                 frequency_hz="", layers=n.get("layers", ""),
-                netcheck="OK", drc_errors=n.get("drc_local", {}).get("errors", ""),
-                drc_warnings=n.get("drc_local", {}).get("warnings", ""),
-                drc_score=n.get("drc_local", {}).get("score", ""),
-                gerber_bytes=n.get("gerber_bytes", ""), bom_bytes=n.get("bom_bytes", ""),
+                netcheck="OK",
+                drc_errors=dcj.get("errors", n.get("drc_local", {}).get("errors", "")),
+                drc_warnings=dcj.get("warnings", n.get("drc_local", {}).get("warnings", "")),
+                drc_score=dcj.get("score", n.get("drc_local", {}).get("score", "")),
+                gerber_bytes=gz[0].stat().st_size if gz else n.get("gerber_bytes", ""),
+                bom_bytes=bx[0].stat().st_size if bx else n.get("bom_bytes", ""),
                 refusal_reasons="", alternatives="",
             ))
             continue
@@ -145,6 +152,25 @@ def write_cases() -> int:
             refusal_reasons=len(ver.get("reasons", []) or []),
             alternatives=len(ver.get("alternatives", []) or []),
         ))
+    # 统一用当前产物覆盖：DRC 取客户端实测，字节取 manufacture 里的实际文件
+    for row in rows:
+        cid = row.get("case")
+        if not cid:
+            continue
+        base = ROOT / "cases" / cid / "out"
+        dc = base / "drc-client.json"
+        if dc.exists():
+            d = json.loads(dc.read_text(encoding="utf-8"))
+            row["drc_errors"] = d.get("errors", row.get("drc_errors"))
+            row["drc_warnings"] = d.get("warnings", row.get("drc_warnings"))
+            row["drc_score"] = d.get("score", row.get("drc_score"))
+        gz = list((base / "manufacture").glob("*gerber.zip")) if (base / "manufacture").exists() else []
+        bx = list((base / "manufacture").glob("*bom.xlsx")) if (base / "manufacture").exists() else []
+        if gz:
+            row["gerber_bytes"] = gz[0].stat().st_size
+        if bx:
+            row["bom_bytes"] = bx[0].stat().st_size
+
     path = OUT / "cases.csv"
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
