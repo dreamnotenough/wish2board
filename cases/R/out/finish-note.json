@@ -9,14 +9,14 @@
   1600
  ],
  "netcheck": "OK 32 pins",
- "fills": 272,
+ "fills": 768,
  "vias": 50,
  "local_drc": {
   "errors": 0,
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 27895,
+ "gerber_bytes": 27700,
  "notes": [
   "第二版摆位：U1 居中、去耦贴脚、连接器贴边；一次布线即 0 error",
   "USB-C 5V 进 → 5V 直通（J2）+ AMS1117-3.3 出 3V3（J3），TP1/TP2 测试点",
@@ -24,9 +24,9 @@
  ],
  "tracks": 71,
  "pads": 30,
- "fills_outer": 255,
- "fills_inner": 17,
- "bom_bytes": 7142,
+ "fills_outer": 246,
+ "fills_inner": 522,
+ "bom_bytes": 7143,
  "drc": {
   "mode": "routed",
   "errors": [
@@ -208,11 +208,9 @@
  "errors": 0,
  "warnings": 1,
  "drc_client": {
-  "passed": false,
-  "count": 3,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Fill Region to SMD Pad": 3
-  }
+  "error_types": {}
  }
 }

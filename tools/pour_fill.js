@@ -11,7 +11,13 @@ const A = (typeof args !== 'undefined' && args) ? args
 const BW = A.w || 2150, BH = A.h || 1250;
 const INSET = A.inset != null ? A.inset : 25;
 const GRID = A.grid || 10;
-const CLEAR = A.clear != null ? A.clear : 15; // 15 − 半格对角 7.07 ≈ 8 mil 净空，稳过 6 mil 规则
+const CLEAR = A.clear != null ? A.clear : 15;
+// padExtraNetRaw 形如 "V33:12,3V3:12"（避免在生成的 JS 里塞嵌套引号）
+const NET_EXTRA = {};
+if (A.padExtraNetRaw) String(A.padExtraNetRaw).split(",").forEach(s => {
+  const i = s.indexOf(":");
+  if (i > 0) { const k = s.slice(0, i).trim(); const v = parseFloat(s.slice(i + 1)); if (k && !isNaN(v)) NET_EXTRA[k] = v; }
+}); // 15 − 半格对角 7.07 ≈ 8 mil 净空，稳过 6 mil 规则
 const DRY = !!A.dryRun;
 try { // diag
 
@@ -74,7 +80,11 @@ function buildObstacles(NET, layer) {
     // ["SLOT", w, h]，把它并进包围盒，否则铺铜会压进槽（客户端报 Fill Region to Slot Region）。
     const hs = hole && Array.isArray(hole) ? Math.max(hole[1] || 0, hole[2] || 0) : 0;
     // padExtra：只给焊盘多加的净空（客户端 Fill→SMD Pad 违例时逐板加）
-    const half = Math.max(w, h, hs) / 2 + CLEAR + (A.padExtra || 0);
+    // padExtraNet：按网络再加（例如 V33/3V3/SW 这类贴大铜皮的焊盘）
+    let extra = A.padExtra || 0;
+    const pn = p.getState_Net ? p.getState_Net() : null;
+    if (pn && NET_EXTRA[pn] != null) extra = Math.max(extra, NET_EXTRA[pn]);
+    const half = Math.max(w, h, hs) / 2 + CLEAR + extra;
     const x = p.getState_X(), y = p.getState_Y();
     boxes.push({ x1: x - half, x2: x + half, y1: y - half, y2: y + half });
   }

@@ -566,19 +566,21 @@ L 的 1 对 / M 的 5 对 VBAT 过孔，孔心相距 10 mil、孔边重叠 2 mil
 
 | 板 | 本地 DRC | 客户端 DRC | 主要残余 |
 |---|---|---|---|
-| A / B / D / P | 0 | **0** | — |
+| A / B / D / P / Q / R / T | 0 | **0** | — |
 | E | 1（D004 GND 未连通，164 走线） | 5 | J1 两焊盘 + 过孔间距 |
 | K | 0 | 7 | Fill→Slot 0.0 ×3 + Fill Region ×4 |
 | L | 0 | 2 | Hole→Hole（VBAT 过孔 vs J2 焊盘孔） |
 | M | 0 | 6 | Hole→Hole（同上） |
 | N | 0 | 7 | Fill→Slot 0.0 ×3 + Fill Region ×4 |
-| Q | 0 | 3 | Fill→SMD Pad（U2_4 / V33） |
-| R | 0 | 3 | Fill→SMD Pad（U1_2/3/4） |
-| T | 0 | 9 → 8 | Fill→SMD Pad（L1_1/2），已加 `padExtra=6` |
+| T | 0 | 9 → 8 → **0** | Fill→SMD Pad（L1_1/2），`padExtra=6` + `SW/V33:20` |
 
-合计客户端残余 **41 条**（较对齐前的 120 条降 66%）。
+合计客户端残余 **27 条**（较对齐前的 120 条降 78%）。
 
-新增可调项：`tools/pour_fill.js` 的 `padExtra`（只给焊盘加的净空，`PAD_EXTRA` 环境变量经 `tools/repour_all.sh` 透传），用来压 Fill→SMD Pad 违例；T 板加 6 mil 后 9→8，Q/R 分别用 `clear=24`、`clear=20` 压到 3 条。三类根因：
+新增两个可调项（都由 `tools/repour_all.sh` 透传）：
+- `PAD_EXTRA`：所有焊盘统一多加的净空；
+- `PAD_EXTRA_NET="V33:20,3V3:20"`：按网络再加（避免在生成的 JS 里塞嵌套引号，用 `网络:mil` 逗号串）。
+靠它们把三块"大铜皮贴小焊盘"的板彻底清零：Q（V33:20）、R（3V3:20,5V:14）、T（SW:20,V33:20 + PAD_EXTRA=6）。
+至此 **A/B/D/P/Q/R/T 七块客户端 DRC 0 违例**；剩下 E 5、K 7、L 2、M 6、N 7。三类根因：
 
 1. **Fill→SMD Pad（Q/R/T 共 15 条）**：大片 GND 铜皮贴着 U2_4、U1_2/3/4、L1_1/2 这类焊盘，实测 0–4.9 mil。
    已靠调大净空压掉一部分（Q clear=24、R/T clear=20），再要降只能对这些焊盘做局部净空或切小铜皮。

@@ -19,7 +19,7 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "gerber_bytes": 51439,
+ "gerber_bytes": 51435,
  "notes": [
   "2×2 通道排布（3940×2450），比单行版少了 2 处边界近失",
   "铺铜 200 mil 缝合 162 孔 / 896 块铜皮",
@@ -30,7 +30,7 @@
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
- "bom_bytes": 7252,
+ "bom_bytes": 7253,
  "drc": {
   "mode": "routed",
   "errors": [

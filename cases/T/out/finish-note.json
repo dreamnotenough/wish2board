@@ -14,7 +14,7 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 35382,
+ "gerber_bytes": 35155,
  "notes": [
   "MP1584EN + L1 6.8uH + SS34 + 输入/输出电容 + FB 分压 + EN 上拉 + TP1",
   "SW 侧器件全部移到 U1 左侧，消除 BST 焊盘擦边（原先 1 个 0.5 mil 错误）",
@@ -23,10 +23,10 @@
  "tracks": 73,
  "vias": 90,
  "pads": 31,
- "fills": 700,
- "fills_outer": 329,
- "fills_inner": 371,
- "bom_bytes": 7163,
+ "fills": 1342,
+ "fills_outer": 317,
+ "fills_inner": 1025,
+ "bom_bytes": 7164,
  "drc": {
   "mode": "routed",
   "errors": [
@@ -244,11 +244,9 @@
  "errors": 0,
  "warnings": 1,
  "drc_client": {
-  "passed": false,
-  "count": 8,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Fill Region to SMD Pad": 8
-  }
+  "error_types": {}
  }
 }

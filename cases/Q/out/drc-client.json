@@ -1,63 +1,8 @@
 {
  "ok": true,
- "passed": false,
- "count": 1,
+ "passed": true,
+ "count": null,
  "rule": "JLCPCB Capability(Two Layers Board)",
- "errors": [
-  {
-   "type": "Fill Region to SMD Pad",
-   "objs": [
-    "4197439af7b6fe03e11",
-    "f86cac8d4bb3b226"
-   ],
-   "minDist": 3.1,
-   "clearance": 6.0,
-   "suffix": [
-    "(V33): U2_4",
-    "(GND): e25"
-   ],
-   "kinds": [
-    "SMD Pad",
-    "Fill Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to SMD Pad",
-   "objs": [
-    "4197439af7b6fe03e11",
-    "f4d910ced15599b2"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(V33): U2_4",
-    "(GND): e23"
-   ],
-   "kinds": [
-    "SMD Pad",
-    "Fill Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to SMD Pad",
-   "objs": [
-    "4197439af7b6fe03e11",
-    "433b5ce1c083211e"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(V33): U2_4",
-    "(GND): e1"
-   ],
-   "kinds": [
-    "SMD Pad",
-    "Fill Region"
-   ],
-   "layer": "Top Layer"
-  }
- ],
- "at": "2026-12-12T01:17:21"
+ "errors": [],
+ "at": "2026-12-12T01:37:01"
 }
