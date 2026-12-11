@@ -11,7 +11,7 @@
  ],
  "tracks": 168,
  "vias": 70,
- "fills": 5118,
+ "fills": 5521,
  "stitch_vias": 67,
  "netcheck": "OK 59 pins",
  "local_drc": {
@@ -19,14 +19,14 @@
   "warnings": 2,
   "score": 94
  },
- "gerber_bytes": 35725,
+ "gerber_bytes": 35655,
  "notes": [
   "STM32F103C8T6(LQFP-48) + 8MHz 晶振 + AMS1117-3.3 + 复位/BOOT0 + 去耦",
   "J1=5V 输入 2P、J2=SWD 4P、J3=UART 4P（内联排针符号）",
   "29 个 NC 焊盘无网络（D007 warning），不影响下单"
  ],
- "fills_outer": 407,
- "fills_inner": 4711,
+ "fills_outer": 403,
+ "fills_inner": 5118,
  "bom_bytes": 7231,
  "drc": {
   "mode": "routed",

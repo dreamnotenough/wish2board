@@ -10,7 +10,7 @@
  ],
  "tracks": 345,
  "vias": 216,
- "fills": 1605,
+ "fills": 1928,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -19,7 +19,7 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 46402,
+ "gerber_bytes": 46397,
  "bom_bytes": 7230,
  "notes": [
   "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
@@ -27,7 +27,7 @@
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
  "fills_outer": 323,
- "fills_inner": 1282,
+ "fills_inner": 1605,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",

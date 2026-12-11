@@ -2,10 +2,10 @@
  "layers": 2,
  "parts": 18,
  "tracks": 150,
- "vias": 42,
+ "vias": 57,
  "fills_outer": 275,
- "fills_inner": 4367,
- "gerber_bytes": 34245,
+ "fills_inner": 4917,
+ "gerber_bytes": 34553,
  "bom_bytes": 7248,
  "drc_local": {
   "clearance_mil": 4,
@@ -18,13 +18,13 @@
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
  "pads": 54,
- "fills": 4642,
+ "fills": 5192,
  "drc": {
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
   "pads": 54,
   "tracks": 150,
-  "vias": 42
+  "vias": 57
  }
 }

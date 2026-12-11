@@ -19,6 +19,8 @@
       }
     },
     "createdFills": 264,
+    "groups": 4,
+    "prunedGroups": 0,
     "skippedVias": 1
   }
 }

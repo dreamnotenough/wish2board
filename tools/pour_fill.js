@@ -201,6 +201,78 @@ for (const { layer, net } of targets) {
     }
   }
 
+  // —— 连通性裁剪（几何真值兜底）——
+  // 栅格剪枝只保证「与含铜格子相邻」，客户端仍可能报孤立 Fill：这里按矩形做并查集，
+  // 每个连通块再和同网铜（焊盘/走线/过孔）做 bbox 相交测试，不相交的整块删掉。
+  {
+    const netBoxes = [];
+    for (const p of pads) {
+      if ((p.getState_Net ? p.getState_Net() : '') !== net) continue;
+      const hole = p.getState_Hole ? p.getState_Hole() : null;
+      if (p.getState_Layer() !== layer && !hole) continue;
+      const { w, h } = padBox(p);
+      const x = p.getState_X(), y = p.getState_Y();
+      netBoxes.push({ x1: x - w / 2, x2: x + w / 2, y1: y - h / 2, y2: y + h / 2 });
+    }
+    for (const l of lines) {
+      if ((l.getState_Net ? l.getState_Net() : '') !== net || l.getState_Layer() !== layer) continue;
+      const r = (l.getState_LineWidth() || 10) / 2;
+      const sx = l.getState_StartX(), sy = l.getState_StartY(), ex = l.getState_EndX(), ey = l.getState_EndY();
+      netBoxes.push({ x1: Math.min(sx, ex) - r, x2: Math.max(sx, ex) + r, y1: Math.min(sy, ey) - r, y2: Math.max(sy, ey) + r });
+    }
+    for (const v of vias) {
+      if ((v.getState_Net ? v.getState_Net() : '') !== net) continue;
+      const r = (v.getState_Diameter() || 24) / 2;
+      netBoxes.push({ x1: v.getState_X() - r, x2: v.getState_X() + r, y1: v.getState_Y() - r, y2: v.getState_Y() + r });
+    }
+    // cell → rect 反查
+    const owner = keep.map(r => r.map(() => -1));
+    rects.forEach((r, idx) => {
+      const i0 = Math.round((r.x - x0) / GRID), j0 = Math.round((r.y - y0) / GRID);
+      const i1 = Math.round((r.x + r.w - x0) / GRID) - 1, j1 = Math.round((r.y + r.h - y0) / GRID) - 1;
+      for (let i = Math.max(0, i0); i <= Math.min(nx - 1, i1); i++)
+        for (let j = Math.max(0, j0); j <= Math.min(ny - 1, j1); j++) owner[i][j] = idx;
+    });
+    // 矩形并查集（4 邻域接触即连通）
+    const uf = rects.map((_, i) => i);
+    const find = a => { while (uf[a] !== a) { uf[a] = uf[uf[a]]; a = uf[a]; } return a; };
+    const uni = (a, b) => { a = find(a); b = find(b); if (a !== b) uf[b] = a; };
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const o = owner[i][j]; if (o < 0) continue;
+      if (i + 1 < nx && owner[i + 1][j] >= 0) uni(o, owner[i + 1][j]);
+      if (j + 1 < ny && owner[i][j + 1] >= 0) uni(o, owner[i][j + 1]);
+    }
+    // 每个连通块的 bbox
+    const groups = new Map();
+    rects.forEach((r, idx) => {
+      const k = find(idx);
+      const g = groups.get(k) || { x1: 1e9, y1: 1e9, x2: -1e9, y2: -1e9, ids: [] };
+      g.x1 = Math.min(g.x1, r.x); g.y1 = Math.min(g.y1, r.y);
+      g.x2 = Math.max(g.x2, r.x + r.w); g.y2 = Math.max(g.y2, r.y + r.h);
+      g.ids.push(idx); groups.set(k, g);
+    });
+    const drop = new Set();
+    for (const g of groups.values()) {
+      let hit = false;
+      for (const b of netBoxes) {
+        if (b.x2 > g.x1 + 0.01 && b.x1 < g.x2 - 0.01 && b.y2 > g.y1 + 0.01 && b.y1 < g.y2 - 0.01) { hit = true; break; }
+      }
+      if (!hit) for (const id of g.ids) drop.add(id);
+    }
+    if (drop.size) {
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const o = owner[i][j];
+        if (o >= 0 && drop.has(o)) keep[i][j] = false;
+      }
+      const kept = rects.filter((_, idx) => !drop.has(idx));
+      report.prunedRects = (report.prunedRects || 0) + drop.size;
+      rects.length = 0;
+      for (const r of kept) rects.push(r);
+    }
+    report.groups = (report.groups || 0) + groups.size;
+    report.prunedGroups = (report.prunedGroups || 0) + drop.size;
+  }
+
   keeps[layer] = keep;
   report.layers[`${layer}:${net}`] = {
     planeFallback,

@@ -18,6 +18,8 @@
         "rects": 171
       }
     },
-    "createdFills": 421
+    "createdFills": 421,
+    "groups": 8,
+    "prunedGroups": 0
   }
 }

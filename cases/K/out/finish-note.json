@@ -10,8 +10,8 @@
   1250
  ],
  "tracks": 177,
- "vias": 45,
- "fills": 5247,
+ "vias": 61,
+ "fills": 6127,
  "silks": 4,
  "netcheck": "OK 62 pins",
  "sch_drc": "88/100 placed-only",
@@ -20,24 +20,24 @@
   "warnings": 7,
   "raw": "drc score 80/100 (0 error(s), 7 warning(s))"
  },
- "gerber_bytes": 54388,
+ "gerber_bytes": 54743,
  "notes": [
   "新画法 16P 板：54 标签 / 0 电源符号，J1 分组扇出",
   "摆位采用 N 的链式布局；布线连跑 9 次，第 9 次取到 0 error",
   "铺铜 200 mil 缝合 44 孔 / 362 块铜皮"
  ],
  "fills_outer": 440,
- "fills_inner": 4807,
+ "fills_inner": 5687,
  "pour_grid": 10,
  "thermal": true,
- "bom_bytes": 7279,
+ "bom_bytes": 7278,
  "drc": {
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
   "pads": 64,
   "tracks": 177,
-  "vias": 45
+  "vias": 61
  },
  "drc_local": {
   "clearance_mil": 4,
