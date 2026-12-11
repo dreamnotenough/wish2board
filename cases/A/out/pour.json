@@ -1,24 +1,7 @@
 {
-  "ok": true,
-  "value": {
-    "grid": 5,
-    "nx": 420,
-    "ny": 240,
-    "layers": {
-      "1:GND": {
-        "planeFallback": false,
-        "freeCells": 85791,
-        "totalCells": 100800,
-        "rects": 443
-      },
-      "2:GND": {
-        "planeFallback": false,
-        "freeCells": 99507,
-        "totalCells": 100800,
-        "rects": 112
-      }
-    },
-    "createdFills": 555,
-    "vias": 10
+  "ok": false,
+  "error": {
+    "code": "CLI_NOT_CONNECTED",
+    "message": "the EDA client is not running — start LCEDA Pro / EasyEDA Pro, then retry."
   }
 }
