@@ -315,3 +315,19 @@ const thPads = TH ? pads.filter(p => {
 - 插件孔 1.0/1.02/1.1/1.2/1.3/1.5/1.6/3.2 mm；NPTH 0.6 mm × 2。
 
 对照我们：信号 8–10 mil ✓ 一致；过孔 0.61/0.30 ✓ 一致；**电源 20 mil 相对用户 24–40 mil 偏细一档**（可接受下限，若继续改可上 24–28 mil）。
+
+
+---
+
+## §3.12 交付包再修三处（2026-12-11 20:35）
+
+1. **制造文件重复**：`sync_pcb_folder.py` 原来把 `manufacture/*` 原样拷进 `产物/`，于是 `Gerber.zip` 旁边又躺着 `wishboard-X_gerber.zip`；
+   用户按名字挑很容易拿到旧的。改成**只写规范名一套**（`Gerber.zip / BOM.xlsx / CPL.xlsx`，根目录与 `产物/` 各一份），
+   配合 `clean_delivery.py` 收尾，现在每个目录只有一套。
+2. **12 板制造文件全部重导**：对 12 块板重跑 `eda.js run --dir cases/<B>/out --file agent/tools/export.js --pcb`（12/12 `ok`），
+   `decode_export.py` 解码 → `clean_delivery` → `sync_pcb_folder`。之前 P/Q/R/T 的 Gerber 还是 16:47 的旧档，L/M 的 export 早于重铺。
+3. **数据.json 说真话**：以前直接抄出图那一刻的 `finish-note.json`（布线/铺铜之前的数，A 写成 107 过孔，实际 261）。
+   现在从 `pcb/PCB1.epcb2` 现数 `LINE/VIA/FILL`，并把 `drc-client.json` 的 `mode/errors/warnings/pads/tracks/vias/pours` 写进去。
+
+同步校核：12 个交付目录 `lines OK`（与仓库逐字节同源）、每个目录 `eprj3=1 pcb=1`、`sch/Schematic1/P1.esch2` 齐全、
+制造文件一套、`数据.json` 带当前 DRC。`python agent/selftest.py` → 49/49。

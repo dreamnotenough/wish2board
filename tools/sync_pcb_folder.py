@@ -39,16 +39,38 @@ for d in sorted(DEST.glob("*")):
     shutil.copy2(out / "pcb.png", d / "PCB截图.png")
     if (out / "sch.png").exists():
         shutil.copy2(out / "sch.png", d / "原理图.png")
+    # 制造文件只按「一套规范名」放：Gerber.zip / BOM.xlsx / CPL.xlsx（根目录与 产物/ 各一份）。
+    # 以前是 manufacture/* 原样拷，把 wishboard-X_gerber.zip 这类旧名一起带回来，用户看到两套。
     man = out / "manufacture"
     if man.exists():
         (d / "产物").mkdir(exist_ok=True)
-        for f in man.iterdir():
-            if f.is_file():
-                shutil.copy2(f, d / "产物" / f.name)
+        canon = {"gerber": "Gerber.zip", "bom": "BOM.xlsx", "cpl": "CPL.xlsx"}
+        for kind, name in canon.items():
+            src = man / f"wishboard-{letter}_{kind}.{'zip' if kind == 'gerber' else 'xlsx'}"
+            if src.exists():
+                for dst in (d / name, d / "产物" / name):
+                    shutil.copy2(src, dst)
+    # 数据.json 用「当前工程实测」，不要用出图那一刻的 finish-note（那里面是布线/铺铜之前的数）
     data = {}
     fn = out / "finish-note.json"
     if fn.exists():
         data = json.loads(fn.read_text(encoding="utf-8"))
+    pcb = out / "pcb" / "PCB1.epcb2"
+    if pcb.exists():
+        raw = pcb.read_text(encoding="utf-8", errors="replace")
+        data.update({
+            "tracks": raw.count('"type":"LINE"'),
+            "vias": raw.count('"type":"VIA"'),
+            "fills": raw.count('"type":"FILL"'),
+        })
+    dc = out / "drc-client.json"
+    if dc.exists():
+        v = json.loads(dc.read_text(encoding="utf-8"))
+        v = v.get("value", v)
+        counts = v.get("counts") or {}
+        data["drc"] = {"mode": v.get("mode"), "errors": v.get("errors"), "warnings": v.get("warnings"),
+                       "pads": counts.get("pads"), "tracks": counts.get("tracks"),
+                       "vias": counts.get("vias"), "pours": counts.get("pours")}
     (d / "数据.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 自检：交付目录里的走线数必须与仓库一致（历史上就是这里悄悄留了旧板子）
