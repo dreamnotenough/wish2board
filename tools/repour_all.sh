@@ -7,7 +7,7 @@
 # 参数（环境变量）：
 #   DIRS=...              要处理的 out 目录列表
 #   POUR_GRID=5           铺铜栅格 mil
-#   POUR_CLEAR=10         铺铜到异网铜的净空 mil
+#   POUR_CLEAR=16         铺铜到异网铜的净空 mil（交付口径；客户端规则 6 mil + 栅格余量）
 #   POUR_THERMAL_RING=16  热焊盘环宽 mil
 #   POUR_THERMAL_SPOKE=10 热焊盘辐条半宽 mil
 #   STITCH_SPACING=100    缝合过孔间距 mil
@@ -42,7 +42,7 @@ PY
 SP="${STITCH_SPACING:-260}"
 G="${POUR_GRID:-10}"
 PLANES="${PLANES:-}"
-CLEAR="${POUR_CLEAR:-12}"
+CLEAR="${POUR_CLEAR:-16}"
 PE="${PAD_EXTRA:-0}"
 PEN="${PAD_EXTRA_NET:-}"
 THR="${POUR_THERMAL_RING:-10}"
