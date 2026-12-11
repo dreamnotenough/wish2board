@@ -1,27 +1,81 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D006",
-      "level": "warn",
-      "msg": "no copper pour on the board (expected a ground plane)",
-      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-    },
-    {
-      "code": "D007",
-      "level": "warn",
-      "msg": "29 pad(s) have no net: U1.3 U1.4 U1.10 U1.11 U1.12 U1.13",
-      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    }
-  ],
-  "errors": 0,
-  "warnings": 2,
-  "score": 94,
-  "counts": {
-    "pads": 88,
-    "tracks": 168,
-    "vias": 272,
-    "pours": 0
+ "ok": true,
+ "passed": false,
+ "count": 1,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "4197439af7b6fe03e11",
+    "74806ca3805699fb"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): U2_4",
+    "(GND): e6331"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "4197439af7b6fe03e11",
+    "aba272cc98596d4c"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): U2_4",
+    "(GND): e6333"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "4197439af7b6fe03e11",
+    "95ecb655bd13d657"
+   ],
+   "minDist": 3.1,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): U2_4",
+    "(GND): e6334"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "4197439af7b6fe03e11",
+    "f7b4accc4e6ae72c"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): U2_4",
+    "(GND): e6298"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
   }
+ ],
+ "at": "2026-12-11T23:45:17"
 }

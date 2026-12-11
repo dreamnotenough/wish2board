@@ -1,27 +1,8 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D006",
-      "level": "warn",
-      "msg": "no copper pour on the board (expected a ground plane)",
-      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-    },
-    {
-      "code": "D007",
-      "level": "warn",
-      "msg": "2 pad(s) have no net: U2.6 U2.7",
-      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    }
-  ],
-  "errors": 0,
-  "warnings": 2,
-  "score": 94,
-  "counts": {
-    "pads": 54,
-    "tracks": 154,
-    "vias": 276,
-    "pours": 0
-  }
+ "ok": true,
+ "passed": true,
+ "count": null,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [],
+ "at": "2026-12-11T23:20:52"
 }

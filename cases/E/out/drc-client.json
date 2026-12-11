@@ -1,35 +1,167 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D004",
-      "level": "error",
-      "msg": "net \"GND\" is not fully routed (16 pads in 3 disconnected groups)",
-      "net": "GND",
-      "pads": 16,
-      "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
-    },
-    {
-      "code": "D006",
-      "level": "warn",
-      "msg": "no copper pour on the board (expected a ground plane)",
-      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-    },
-    {
-      "code": "D007",
-      "level": "warn",
-      "msg": "2 pad(s) have no net: U2.6 U2.7",
-      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    }
-  ],
-  "errors": 1,
-  "warnings": 2,
-  "score": 82,
-  "counts": {
-    "pads": 54,
-    "tracks": 163,
-    "vias": 195,
-    "pours": 0
+ "ok": true,
+ "passed": false,
+ "count": 2,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [
+  {
+   "type": "SMD Pad to Via",
+   "objs": [
+    "28c9233f458a2397e6",
+    "83e85b5528c6a00f"
+   ],
+   "minDist": 5.2,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): J1_B1A12",
+    "(VBUS): e10"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Via"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "a5b284e63a2ffbac",
+    "5195dfc57ec85a33"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(GND): e13",
+    "(GND): e14"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "a75d72fc6d91bcec",
+    "a5b284e63a2ffbac"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(GND): e16",
+    "(GND): e13"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "a75d72fc6d91bcec",
+    "5195dfc57ec85a33"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(GND): e16",
+    "(GND): e14"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "db3e54d1c6f3bd9c",
+    "27512abb5050590b"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(GND): e20",
+    "(GND): e22"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "184221e24ce31465"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e1642",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "SMD Pad",
+   "objs": [
+    "28c9233f458a2397e6"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): J1_B1A12",
+    null
+   ],
+   "kinds": [
+    "SMD Pad",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Via",
+   "objs": [
+    "2fb9eab03275bbba"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e76",
+    null
+   ],
+   "kinds": [
+    "Via",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "SMD Pad",
+   "objs": [
+    "28c9233f458a2397e2"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): J1_A1B12",
+    null
+   ],
+   "kinds": [
+    "SMD Pad",
+    null
+   ],
+   "layer": null
   }
+ ],
+ "at": "2026-12-11T23:52:23"
 }

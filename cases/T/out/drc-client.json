@@ -1,21 +1,207 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D006",
-      "level": "warn",
-      "msg": "no copper pour on the board (expected a ground plane)",
-      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-    }
-  ],
-  "errors": 0,
-  "warnings": 1,
-  "score": 96,
-  "counts": {
-    "pads": 31,
-    "tracks": 73,
-    "vias": 597,
-    "pours": 0
+ "ok": true,
+ "passed": false,
+ "count": 1,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "26ebd9f9faf6e345"
+   ],
+   "minDist": 1.3,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5424"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "d3af65403eaf6f31"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5498"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "f2eee9cb41ee136e"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5471"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "54dae73836ee5870"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5467"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "0dd02e102b6d53c5"
+   ],
+   "minDist": 1.2,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5464"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e5",
+    "d8607759fc9693e1"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(SW): L1_1",
+    "(GND): e5499"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e6",
+    "78c788b1a2b0e9e8"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): L1_2",
+    "(GND): e5472"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e6",
+    "fc877b7cdf166768"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): L1_2",
+    "(GND): e5468"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e6",
+    "d8607759fc9693e1"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): L1_2",
+    "(GND): e5499"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e6",
+    "3f322f92dad9477f"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): L1_2",
+    "(GND): e5465"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to SMD Pad",
+   "objs": [
+    "19643ff274466cc6e6",
+    "9201f60d904da3d2"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(V33): L1_2",
+    "(GND): e5461"
+   ],
+   "kinds": [
+    "SMD Pad",
+    "Fill Region"
+   ],
+   "layer": "Top Layer"
   }
+ ],
+ "at": "2026-12-11T23:42:01"
 }

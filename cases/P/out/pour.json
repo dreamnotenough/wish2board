@@ -1,25 +1,7 @@
 {
-  "ok": true,
-  "value": {
-    "grid": 10,
-    "nx": 275,
-    "ny": 155,
-    "layers": {
-      "1:GND": {
-        "planeFallback": false,
-        "freeCells": 36580,
-        "totalCells": 42625,
-        "rects": 250
-      },
-      "2:GND": {
-        "planeFallback": false,
-        "freeCells": 37551,
-        "totalCells": 42625,
-        "rects": 618
-      }
-    },
-    "createdFills": 868,
-    "groups": 4,
-    "prunedGroups": 0
+  "ok": false,
+  "error": {
+    "code": "INVOKE_FAILED",
+    "message": "invoke failed: {\"code\":\"EXECUTION_ERROR\",\"message\":\"PCB list unavailable (project not loaded?)\",\"cause\":{\"name\":\"Error\"}}"
   }
 }

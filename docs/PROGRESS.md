@@ -501,3 +501,45 @@ Gerber 因钻孔变少缩小（A 43,497 → 34,180 B），12 块全部重导并�
 `(174,522.6)→(174,485.8)→(190.1,469.7)→(409.8,469.7)`；把同一条链注入 E（`epcb_add_copper.py`）后重铺，
 本地 DRC 从 1 涨到 **3**（引入净空错），说明 E 的 6 层版图在这条走廊上没有同等余量。
 正解：给这两个焊盘换层走线（内层 GND 平面 / 层 2），或在布局期就把它们挪出连接器密集区。
+
+## 3.19 客户端 6 mil 规则集：从 120 条降到 4/12 板通过（2026-12-11）
+
+### 怎么发现的
+
+电源加宽到 24 mil 后，用客户端自己的规则集跑一遍才发现**加宽把间距撞了**：A 板 120 条
+`Clearance Error / SMD Pad to Track`，最小 4.6 mil（规则 `JLCPCB Capability(Two Layers Board)`，
+铜厚 1oz，安全间距 6 mil）。这说明之前的「本地 0 error」只证明了本地 6 mil 引擎的口径，不等于客户端口径。
+
+### 工具
+
+| 工具 | 作用 |
+|---|---|
+| `tools/client_drc.py` | 跑客户端 DRC，结构化落到 `cases/<c>/out/drc-client.json`（`passed/count/errors[]`，每条含 `type/objs/suffix/kinds/layer/minDist/clearance`） |
+| `tools/client_drc_fix.py` | 按 `need = clearance - minDist + 0.3` 收窄冲突线宽（`new = max(floor, w - 2*need/目标数)`），可 `--passes` 迭代；`delete_vias` 处理 hole-to-hole；`--no-via-delete` 只收窄 |
+
+解析要点（踩过的坑）：客户端返回的 `sample` 是三层树 `[{name,list:[{name,list:[item]}]}]`，
+字段在 `obj1.suffix` / `explanation.param.minDistance` / `shouldBe`，**没有 `errData`**；
+`minDistance` 是 `"4.6mil"` 这种字符串。
+
+### 铺铜净空换算
+
+栅格 10 mil 时，填充矩形与异网几何的最坏边距是 `C - 7.07（半格对角） - 1（发射时外扩 1 mil）`。
+要满足 6 mil，必须 **C ≥ 14.07**；12/14 都会留 4.8–5.7 mil 的 `Fill to Track/Pad` 残留，最终统一 **16**。
+
+### 结果（clear=16 重铺 + 逐条收窄后）
+
+- 客户端：**A/B/D/P 通过**；E 9、K 7、L 5、M 8、N 7、Q 4、R 9、T 11。
+- 本地 `drc.js --clearance 4`：**11/12 板 0 error**，E 1 error（§3.18 的 D004）。
+- 残留分三类，根因各不相同：
+
+| 类型 | 出现在 | 根因 | 下一步 |
+|---|---|---|---|
+| `Hole to Hole` | E 4 / L 5 / M 8（P 曾 66 条） | 缝合孔落在同网/异网通孔与焊盘孔径内（`pour_fill.js` 的缝合孔只避异网几何，没避**孔**本身） | 缝合孔候选点增加「到任一同网/异网孔的孔边距 ≥ 孔径和 + 0.3 mm」的过滤 |
+| `Fill Region to Slot Region` | K 3 / N 3 | `buildObstacles` 只建 PAD/LINE/VIA，不建**模板框开槽**（Slot/Region 对象） | 把 `SLOT/REGION` 记录当作障碍加入 |
+| `Fill Region to SMD Pad` | Q 4 / R 9 / T 11 | 0–3 mil，集中在 QFP 引脚与电感相邻焊盘：铺铜外扩 1 mil + 栅格取整压到焊盘 | 焊盘障碍按「实际间隙 < 1.5 mil 时整格屏蔽」加严，或对 QFP/电感区域局部用 5 mil 栅格（Q 试过：错 24→4） |
+
+### 没做/回滚的
+
+- 删缝合孔治 hole-to-hole（P 删 66 个过关，过孔 81→15）代价太大，只对 P 采用；E 删 2 孔后本地 D004 由 1 涨到 2，已恢复备份并改走 `--no-via-delete`。
+- Q 的 5 mil 栅格试验：fills 383→770、客户端错 24→4，能解大部分但不是全部，且填充数翻倍，未在全量采用。
+

@@ -14,7 +14,7 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 35789,
+ "gerber_bytes": 35458,
  "notes": [
   "MP1584EN + L1 6.8uH + SS34 + 输入/输出电容 + FB 分压 + EN 上拉 + TP1",
   "SW 侧器件全部移到 U1 左侧，消除 BST 焊盘擦边（原先 1 个 0.5 mil 错误）",
@@ -23,14 +23,213 @@
  "tracks": 73,
  "vias": 90,
  "pads": 31,
- "fills": 5096,
- "fills_outer": 351,
- "fills_inner": 4745,
- "bom_bytes": 7164,
+ "fills": 5786,
+ "fills_outer": 336,
+ "fills_inner": 5450,
+ "bom_bytes": 7163,
  "drc": {
   "mode": "routed",
-  "errors": 0,
-  "warnings": 1,
+  "errors": [
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "26ebd9f9faf6e345"
+    ],
+    "minDist": 1.3,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5424"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "d3af65403eaf6f31"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5498"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "f2eee9cb41ee136e"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5471"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "54dae73836ee5870"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5467"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "0dd02e102b6d53c5"
+    ],
+    "minDist": 1.2,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5464"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e5",
+     "d8607759fc9693e1"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(SW): L1_1",
+     "(GND): e5499"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e6",
+     "78c788b1a2b0e9e8"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(V33): L1_2",
+     "(GND): e5472"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e6",
+     "fc877b7cdf166768"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(V33): L1_2",
+     "(GND): e5468"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e6",
+     "d8607759fc9693e1"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(V33): L1_2",
+     "(GND): e5499"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e6",
+     "3f322f92dad9477f"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(V33): L1_2",
+     "(GND): e5465"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Fill Region to SMD Pad",
+    "objs": [
+     "19643ff274466cc6e6",
+     "9201f60d904da3d2"
+    ],
+    "minDist": 0.0,
+    "clearance": 6.0,
+    "suffix": [
+     "(V33): L1_2",
+     "(GND): e5461"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Fill Region"
+    ],
+    "layer": "Top Layer"
+   }
+  ],
+  "warnings": null,
   "pads": 31,
   "tracks": 73,
   "vias": 90
@@ -40,5 +239,16 @@
   "errors": 0,
   "warnings": 1,
   "score": 96
+ },
+ "score": 96,
+ "errors": 0,
+ "warnings": 1,
+ "drc_client": {
+  "passed": false,
+  "count": 11,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "error_types": {
+   "Fill Region to SMD Pad": 11
+  }
  }
 }

@@ -31,10 +31,15 @@ def drc_counts(base: Path) -> dict:
     if not f.exists():
         return {}
     import re
-    m = re.search(r"drc (\d+) pads, (\d+) tracks, (\d+) vias", f.read_text(encoding="utf-8", errors="replace"))
+    txt = f.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"drc (\d+) pads, (\d+) tracks, (\d+) vias", txt)
     if not m:
         return {}
-    return {"pads": int(m.group(1)), "tracks": int(m.group(2)), "vias": int(m.group(3))}
+    out = {"pads": int(m.group(1)), "tracks": int(m.group(2)), "vias": int(m.group(3))}
+    s = re.search(r"drc score (\d+)/100 \((\d+) error\(s\), (\d+) warning\(s\)\)", txt)
+    if s:
+        out.update({"score": int(s.group(1)), "errors": int(s.group(2)), "warnings": int(s.group(3))})
+    return out
 
 
 def count_records(path: Path) -> dict:
@@ -89,21 +94,29 @@ def main() -> None:
         if bx:
             note["bom_bytes"] = bx[0].stat().st_size
         dc = read_json(out / "drc-client.json")
-        if dc:
-            note["drc"] = {
-                "mode": dc.get("mode", "routed"),
-                "errors": dc.get("errors"),
-                "warnings": dc.get("warnings"),
-                "pads": dc.get("pads", note.get("pads")),
-                "tracks": dc.get("tracks", note.get("tracks")),
-                "vias": dc.get("vias", note.get("vias")),
+        if dc and not dc.get("error"):
+            errs = dc.get("errors") or []
+            kinds = {}
+            for e in errs[:200]:
+                k = (e.get("type") or "?")
+                kinds[k] = kinds.get(k, 0) + 1
+            note["drc_client"] = {
+                "passed": bool(dc.get("passed")),
+                "count": len(errs) if isinstance(dc.get("errors"), list) else dc.get("count"),
+                "rule_set": dc.get("cfgName") or dc.get("rule_set") or "JLCPCB Capability(Two Layers Board)",
+                "error_types": kinds,
             }
-            note["drc_local"] = {
-                "clearance_mil": dc.get("clearance_mil", 4),
-                "errors": dc.get("errors"),
-                "warnings": dc.get("warnings"),
-                "score": dc.get("score"),
-            }
+        note["drc_local"] = {
+            "clearance_mil": 4,
+            "errors": note.get("errors"),
+            "warnings": note.get("warnings"),
+            "score": note.get("score"),
+        }
+        if not note.get("components"):
+            dj = read_json(ROOT / "cases" / c / "design.json")
+            parts = (dj or {}).get("parts") or []
+            if parts:
+                note["components"] = len(parts)
         (out / "finish-note.json").write_text(json.dumps(note, ensure_ascii=False, indent=1), encoding="utf-8")
         d = target(c)
         if d:

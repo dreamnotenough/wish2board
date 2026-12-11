@@ -1,12 +1,8 @@
-error D001: track (CC1) is 2.3 mil from track (GND) at [252,502] — min 4
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (CC1) is 2.3 mil from track (GND) at [352,482] — min 4
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
 error D004: net "GND" is not fully routed (16 pads in 3 disconnected groups)
   fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
 warn D006: no copper pour on the board (expected a ground plane)
   fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
 warn D007: 2 pad(s) have no net: U2.6 U2.7
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
-drc 54 pads, 166 tracks, 83 vias, 0 pours
-drc score 58/100 (3 error(s), 2 warning(s))
+drc 54 pads, 163 tracks, 83 vias, 0 pours
+drc score 82/100 (1 error(s), 2 warning(s))

@@ -1,27 +1,131 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D006",
-      "level": "warn",
-      "msg": "no copper pour on the board (expected a ground plane)",
-      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
-    },
-    {
-      "code": "D007",
-      "level": "warn",
-      "msg": "2 pad(s) have no net: U2.6 U2.7",
-      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    }
-  ],
-  "errors": 0,
-  "warnings": 2,
-  "score": 94,
-  "counts": {
-    "pads": 64,
-    "tracks": 177,
-    "vias": 220,
-    "pours": 0
+ "ok": true,
+ "passed": false,
+ "count": 2,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "0a382d49495dd262",
+    "4aba546d6c66d51ae56"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e6624",
+    ": e6e56"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "6c3c46bce56ff02a",
+    "4aba546d6c66d51ae55"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e6842",
+    ": e6e55"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Bottom Layer"
+  },
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "fabc6c45adb2491b",
+    "4aba546d6c66d51ae56"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e6841",
+    ": e6e56"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Bottom Layer"
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "419713f049a0495d"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e6581",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "f844a8611e6bc42c"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e6819",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "0665a8602f1ea33f"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e6582",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "4c848caf4422a527"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e6820",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
   }
+ ],
+ "at": "2026-12-11T23:26:19"
 }

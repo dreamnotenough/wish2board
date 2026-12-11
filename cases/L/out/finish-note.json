@@ -10,7 +10,7 @@
  ],
  "tracks": 345,
  "vias": 216,
- "fills": 1928,
+ "fills": 2532,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -19,22 +19,113 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 46397,
+ "gerber_bytes": 46141,
  "bom_bytes": 7230,
  "notes": [
   "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
   "铺铜 200 mil 缝合 190 孔、466 块铜皮",
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
- "fills_outer": 323,
- "fills_inner": 1605,
+ "fills_outer": 302,
+ "fills_inner": 2230,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
  "drc": {
   "mode": "routed",
-  "errors": 0,
-  "warnings": 1,
+  "errors": [
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "ddc20f4dd3fd0811",
+     "c367e8529005c182"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(VBAT): e12",
+     "(VBAT): e11"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "48117da7deba6262",
+     "21486eb660cab073"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(VBAT): e19",
+     "(VBAT): e18"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "b39f498171cb8ea7",
+     "80948a07f2024067"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(VBAT): e21",
+     "(VBAT): e22"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "a4387c10658892b8",
+     "a071b8d077f52723"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(GND): e36",
+     "(GND): e34"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "e4b07581565b1784e16",
+     "cec47504e31a12a5"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(VBAT): J2_1",
+     "(VBAT): e20"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   }
+  ],
+  "warnings": null,
   "pads": 97,
   "tracks": 345,
   "vias": 216
@@ -44,5 +135,16 @@
   "errors": 0,
   "warnings": 1,
   "score": 98
+ },
+ "score": 98,
+ "errors": 0,
+ "warnings": 1,
+ "drc_client": {
+  "passed": false,
+  "count": 5,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "error_types": {
+   "Hole to Hole": 5
+  }
  }
 }

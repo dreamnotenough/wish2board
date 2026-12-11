@@ -9,10 +9,10 @@
   2150,
   1250
  ],
- "tracks": 166,
+ "tracks": 163,
  "vias": 83,
- "fills_outer": 165,
- "fills_inner": 1211,
+ "fills_outer": 157,
+ "fills_inner": 1543,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -21,23 +21,182 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 37035,
+ "gerber_bytes": 36997,
  "notes": [
   "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 1376,
+ "fills": 1700,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
- "bom_bytes": 7248,
+ "bom_bytes": 7249,
  "drc": {
   "mode": "routed",
-  "errors": 1,
-  "warnings": 2,
+  "errors": [
+   {
+    "type": "SMD Pad to Via",
+    "objs": [
+     "28c9233f458a2397e6",
+     "83e85b5528c6a00f"
+    ],
+    "minDist": 5.2,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): J1_B1A12",
+     "(VBUS): e10"
+    ],
+    "kinds": [
+     "SMD Pad",
+     "Via"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "a5b284e63a2ffbac",
+     "5195dfc57ec85a33"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(GND): e13",
+     "(GND): e14"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "a75d72fc6d91bcec",
+     "a5b284e63a2ffbac"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(GND): e16",
+     "(GND): e13"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "a75d72fc6d91bcec",
+     "5195dfc57ec85a33"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(GND): e16",
+     "(GND): e14"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Hole to Hole",
+    "objs": [
+     "db3e54d1c6f3bd9c",
+     "27512abb5050590b"
+    ],
+    "minDist": 0.0,
+    "clearance": 11.8,
+    "suffix": [
+     "(GND): e20",
+     "(GND): e22"
+    ],
+    "kinds": [
+     "Hole",
+     "Hole"
+    ],
+    "layer": "Multi-Layer"
+   },
+   {
+    "type": "Fill Region",
+    "objs": [
+     "184221e24ce31465"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): e1642",
+     null
+    ],
+    "kinds": [
+     "Fill Region",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "SMD Pad",
+    "objs": [
+     "28c9233f458a2397e6"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): J1_B1A12",
+     null
+    ],
+    "kinds": [
+     "SMD Pad",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "Via",
+    "objs": [
+     "2fb9eab03275bbba"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): e76",
+     null
+    ],
+    "kinds": [
+     "Via",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "SMD Pad",
+    "objs": [
+     "28c9233f458a2397e2"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): J1_A1B12",
+     null
+    ],
+    "kinds": [
+     "SMD Pad",
+     null
+    ],
+    "layer": null
+   }
+  ],
+  "warnings": null,
   "pads": 54,
-  "tracks": 166,
+  "tracks": 163,
   "vias": 83
  },
  "drc_local": {
@@ -45,5 +204,20 @@
   "errors": 1,
   "warnings": 2,
   "score": 82
+ },
+ "score": 82,
+ "errors": 1,
+ "warnings": 2,
+ "drc_client": {
+  "passed": false,
+  "count": 9,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "error_types": {
+   "SMD Pad to Via": 1,
+   "Hole to Hole": 4,
+   "Fill Region": 1,
+   "SMD Pad": 2,
+   "Via": 1
+  }
  }
 }

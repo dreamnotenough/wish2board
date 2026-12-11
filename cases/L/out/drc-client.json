@@ -1,21 +1,99 @@
 {
-  "mode": "routed",
-  "skipped": [],
-  "findings": [
-    {
-      "code": "D007",
-      "level": "warn",
-      "msg": "2 pad(s) have no net: J1.A5 J1.B5",
-      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    }
-  ],
-  "errors": 0,
-  "warnings": 1,
-  "score": 98,
-  "counts": {
-    "pads": 97,
-    "tracks": 345,
-    "vias": 769,
-    "pours": 2
+ "ok": true,
+ "passed": false,
+ "count": 1,
+ "rule": "JLCPCB Capability(Two Layers Board)",
+ "errors": [
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "ddc20f4dd3fd0811",
+    "c367e8529005c182"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(VBAT): e12",
+    "(VBAT): e11"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "48117da7deba6262",
+    "21486eb660cab073"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(VBAT): e19",
+    "(VBAT): e18"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "b39f498171cb8ea7",
+    "80948a07f2024067"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(VBAT): e21",
+    "(VBAT): e22"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "a4387c10658892b8",
+    "a071b8d077f52723"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(GND): e36",
+    "(GND): e34"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
+  },
+  {
+   "type": "Hole to Hole",
+   "objs": [
+    "e4b07581565b1784e16",
+    "cec47504e31a12a5"
+   ],
+   "minDist": 0.0,
+   "clearance": 11.8,
+   "suffix": [
+    "(VBAT): J2_1",
+    "(VBAT): e20"
+   ],
+   "kinds": [
+    "Hole",
+    "Hole"
+   ],
+   "layer": "Multi-Layer"
   }
+ ],
+ "at": "2026-12-11T23:28:50"
 }

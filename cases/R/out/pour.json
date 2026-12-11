@@ -7,7 +7,7 @@
     "layers": {
       "1:GND": {
         "planeFallback": false,
-        "freeCells": 27477,
+        "freeCells": 27098,
         "totalCells": 31175,
         "rects": 262
       },
