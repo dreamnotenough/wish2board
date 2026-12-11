@@ -25,7 +25,7 @@ https://github.com/dreamnotenough/wish2board
 ```
 
 - 已确认 `private: false`，匿名可打开；默认分支 `main`；MIT 许可。
-- 评审怎么核：点进 README → 「三个案例的真实结果」表格 → 每个数字在 `cases/*/report.json` 里能对上。
+- 评审怎么核：点进 README → 「12 块板一览」表格 → 每个数字在 `cases/*/report.json` 里能对上。
 
 ## 4. 项目演示视频
 
@@ -33,7 +33,7 @@ https://github.com/dreamnotenough/wish2board
 （上传后把链接填这里；B 站 / 小红书 / 抖音 / 视频号均可，别设私密）
 ```
 
-- **片子已经渲染好了，带配音和字幕**：仓库里 `docs/demo/wish2board-demo.mp4`（1920×1080、4 分 33 秒、20.7 MB，旁白 11 段 + 硬字幕，QC 五项全过）。直接下载上传，不用再录。
+- **片子已经渲染好了，带配音和字幕**：仓库里 `docs/demo/wish2board-demo.mp4`（1920×1080、**4 分 24 秒、24.7 MB**，Edge 晓晓配音 13 段 + 硬字幕，QC 五项全过；720p 8.6 MB 用于线上）。直接下载上传，不用再录。
 - 静音版留作对照：`docs/demo/wish2board-demo-silent.mp4`（2 分 56 秒）。
 - 想改词重录：只改 `docs/demo/vo/script.json` 里对应页的 `text`，再跑 `python tools/make_voiced_video.py`；质检跑 `python tools/qc_video.py`。
 - 视频简介第一行必须带话题：`#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`。
@@ -46,7 +46,7 @@ https://github.com/dreamnotenough/wish2board
 立项时承诺三件事：把一句自然语言愿望编译成可验收的工程契约；据此生成能在嘉立创EDA里打开、能继续手工修改的 .eprj3 工程并导出制造文件；判定由确定性规则给出，越界就拒单并给替代方案。
 
 二、完成情况（全部为本机实测，数字可在仓库逐项复核）
-1）端到端跑通。三个可运行案例，一条命令复跑：
+1）端到端跑通。12 块板 + 1 个拒单，一条命令复跑：
    · 案例A（合规愿望，锂电+Type-C 的 555 呼吸灯）：网表 52 引脚一致，本地 6mil DRC 0 error，客户端 DRC 按 JLCPCB 工艺规则 passed=true，导出 14 个 Gerber（23,032 B）与 BOM（7,228 B）。
    · 案例B（增量改版，频率减半并加测试点）：只重生受影响子图，C5 4.7µF→10µF、新增 TP1；网表 53 引脚一致，双 DRC 全过，lock 三项（板框/安装孔/器件位置）0 违规。
    · 案例C（不可行愿望，5 元 4 层 + PD 100W）：12.4 秒给出拒单，列 4 条触发理由与 3 条替代方案，不生成工程。
@@ -58,7 +58,7 @@ https://github.com/dreamnotenough/wish2board
 不做自动布线（布线交给客户端）、不重建铺铜区域、不支持 USB PD / DCDC 等需要协议芯片与电感的块（遇到即拒单）、不能从命令行创建账号云工程（客户端未开放接口）、原理图 lint 因「桩线+网络标签」画法稳定在 50–52/100（网表不受影响）。
 
 四、复核路径
-仓库 README → 三个案例的真实结果表 → cases/A|B|C/out 的报表与原始 DRC 输出 → docs/trae-validation.md（宿主实测）→ docs/compliance-audit.md（赛规逐条对照）→ docs/demo/wish2board-demo.mp4（2 分 56 秒演示视频，随仓库提供，一条命令可重建）。
+仓库 README → 三个案例的真实结果表 → cases/A|B|C/out 的报表与原始 DRC 输出 → docs/trae-validation.md（宿主实测）→ docs/compliance-audit.md（赛规逐条对照）→ docs/demo/wish2board-demo.mp4（4 分 24 秒演示视频，随仓库提供，一条命令可重建）。
 ```
 
 > 如果评审更看重「模型兼容」，把第 3 条提到第 1 条前面；如果更看重「真跑通」，就保持现在的顺序。
