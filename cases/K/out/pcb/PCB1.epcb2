@@ -1757,7 +1757,7 @@
 {"type":"VIA","ticket":2620,"id":"2176b0155fe9ce03"}||{"partitionId":"","groupId":0,"netName":"GND","ruleName":"","centerX":2060,"centerY":1060,"holeDiameter":12,"viaDiameter":24,"viaType":"NORMAL","topSolderExpansion":null,"bottomSolderExpansion":null,"locked":false,"unusedInnerLayers":[],"propagationDelay":0}|
 {"type":"STRING","ticket":2621,"id":"f4137e530b270342"}||{"partitionId":"","groupId":0,"layerId":3,"x":900,"y":1150,"text":"16P 555 BLINKER","fontFamily":"default","fontSize":60,"strokeWidth":6,"bold":0,"italic":0,"origin":"CENTER_MIDDLE","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1}|
 {"type":"STRING","ticket":2622,"id":"293f6135d3df2454"}|||
-{"type":"STRING","ticket":2623,"id":"59590f91ff601c8a"}||{"partitionId":"","groupId":0,"layerId":3,"x":1000,"y":520,"text":"TP4056","fontFamily":"default","fontSize":30,"strokeWidth":6,"bold":0,"italic":0,"origin":"CENTER_MIDDLE","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1}|
+{"type":"STRING","ticket":2623,"id":"59590f91ff601c8a"}||{"partitionId":"","groupId":0,"layerId":3,"x":300,"y":880,"text":"TP4056","fontFamily":"default","fontSize":26,"strokeWidth":5,"bold":0,"italic":0,"origin":"CENTER_MIDDLE","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1}|
 {"type":"STRING","ticket":2624,"id":"b077635cff2822e5"}||{"partitionId":"","groupId":0,"layerId":3,"x":1600,"y":520,"text":"NE555","fontFamily":"default","fontSize":30,"strokeWidth":6,"bold":0,"italic":0,"origin":"CENTER_MIDDLE","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1}|
 {"type":"FILL","ticket":2626,"id":"d093d10c6da9fd14"}|||
 {"type":"FILL","ticket":2627,"id":"63b68a29f6456cc8"}|||

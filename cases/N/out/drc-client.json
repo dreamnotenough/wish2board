@@ -13,19 +13,11 @@
       "level": "warn",
       "msg": "2 pad(s) have no net: U2.6 U2.7",
       "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
-    },
-    {
-      "code": "D011",
-      "level": "warn",
-      "msg": "silkscreen \"TP4056\" at 1000,520 (top silk) overlaps pad U2.1",
-      "net": "GND",
-      "ref": "U2",
-      "fix": "move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper"
     }
   ],
   "errors": 0,
-  "warnings": 3,
-  "score": 92,
+  "warnings": 2,
+  "score": 94,
   "counts": {
     "pads": 64,
     "tracks": 163,
