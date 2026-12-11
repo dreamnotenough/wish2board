@@ -1,0 +1,21 @@
+{
+  "mode": "routed",
+  "skipped": [],
+  "findings": [
+    {
+      "code": "D006",
+      "level": "warn",
+      "msg": "no copper pour on the board (expected a ground plane)",
+      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+    }
+  ],
+  "errors": 0,
+  "warnings": 1,
+  "score": 96,
+  "counts": {
+    "pads": 30,
+    "tracks": 71,
+    "vias": 261,
+    "pours": 0
+  }
+}

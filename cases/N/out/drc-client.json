@@ -1,0 +1,67 @@
+{
+  "mode": "routed",
+  "skipped": [],
+  "findings": [
+    {
+      "code": "D006",
+      "level": "warn",
+      "msg": "no copper pour on the board (expected a ground plane)",
+      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+    },
+    {
+      "code": "D007",
+      "level": "warn",
+      "msg": "2 pad(s) have no net: U2.6 U2.7",
+      "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
+    },
+    {
+      "code": "D010",
+      "level": "warn",
+      "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
+      "net": "GND",
+      "ref": "J1",
+      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
+    },
+    {
+      "code": "D010",
+      "level": "warn",
+      "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
+      "net": "GND",
+      "ref": "J1",
+      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
+    },
+    {
+      "code": "D010",
+      "level": "warn",
+      "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4",
+      "net": "GND",
+      "ref": "J1",
+      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
+    },
+    {
+      "code": "D010",
+      "level": "warn",
+      "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4",
+      "net": "GND",
+      "ref": "J1",
+      "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil"
+    },
+    {
+      "code": "D011",
+      "level": "warn",
+      "msg": "silkscreen \"TP4056\" at 1000,520 (top silk) overlaps pad U2.1",
+      "net": "GND",
+      "ref": "U2",
+      "fix": "move the text (add-pcb-text.js --x/--y) into the silk-safe gap between pads — silk must not print on exposed copper"
+    }
+  ],
+  "errors": 0,
+  "warnings": 7,
+  "score": 80,
+  "counts": {
+    "pads": 64,
+    "tracks": 163,
+    "vias": 45,
+    "pours": 0
+  }
+}
