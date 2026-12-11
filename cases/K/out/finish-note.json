@@ -4,7 +4,7 @@
  "variant": "v2-new-sch",
  "layers": 2,
  "components": 18,
- "pads": 44,
+ "pads": 64,
  "board_mil": [
   2200,
   1250
@@ -35,7 +35,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
-  "pads": 44,
+  "pads": 64,
   "tracks": 177,
   "vias": 45
  },

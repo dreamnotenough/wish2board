@@ -24,13 +24,13 @@
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
- "pads": 35,
+ "pads": 54,
  "fills_inner": 3770,
  "drc": {
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
-  "pads": 35,
+  "pads": 54,
   "tracks": 154,
   "vias": 55
  }

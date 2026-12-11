@@ -17,13 +17,13 @@
  "sch_labels": 52,
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
- "pads": 34,
+ "pads": 54,
  "fills": 4642,
  "drc": {
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
-  "pads": 34,
+  "pads": 54,
   "tracks": 150,
   "vias": 42
  }

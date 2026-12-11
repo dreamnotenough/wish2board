@@ -4,7 +4,7 @@
  "variant": "v20-blocks",
  "layers": 4,
  "components": 18,
- "pads": 34,
+ "pads": 54,
  "board_mil": [
   2200,
   1250
@@ -36,7 +36,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 4,
-  "pads": 34,
+  "pads": 54,
   "tracks": 140,
   "vias": 45
  },

@@ -25,6 +25,18 @@ def read_json(p: Path) -> dict:
         return {}
 
 
+def drc_counts(base: Path) -> dict:
+    """优先用本地 DRC 的解析结果（它展开封装实例，PAD 数才是板上真实焊盘数）。"""
+    f = base / "drc.json"
+    if not f.exists():
+        return {}
+    import re
+    m = re.search(r"drc (\d+) pads, (\d+) tracks, (\d+) vias", f.read_text(encoding="utf-8", errors="replace"))
+    if not m:
+        return {}
+    return {"pads": int(m.group(1)), "tracks": int(m.group(2)), "vias": int(m.group(3))}
+
+
 def count_records(path: Path) -> dict:
     out = {"tracks": 0, "vias": 0, "pads": 0, "fills": 0, "fills_outer": 0, "fills_inner": 0}
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -64,6 +76,7 @@ def main() -> None:
             continue
         note = read_json(out / "finish-note.json")
         note.update(count_records(epcb))
+        note.update(drc_counts(out))
         man = out / "manufacture"
         def newest(pat):
             fs = [f for f in man.glob(pat)] if man.exists() else []

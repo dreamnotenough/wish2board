@@ -4,7 +4,7 @@
  "variant": "v1-minimal-system",
  "layers": 2,
  "components": 18,
- "pads": 66,
+ "pads": 88,
  "board": [
   2400,
   1600
@@ -32,7 +32,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
-  "pads": 66,
+  "pads": 88,
   "tracks": 168,
   "vias": 70
  },

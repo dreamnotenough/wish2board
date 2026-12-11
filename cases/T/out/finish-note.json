@@ -22,7 +22,7 @@
  ],
  "tracks": 73,
  "vias": 90,
- "pads": 20,
+ "pads": 31,
  "fills": 4745,
  "fills_outer": 351,
  "fills_inner": 4394,
@@ -31,7 +31,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 1,
-  "pads": 20,
+  "pads": 31,
   "tracks": 73,
   "vias": 90
  },

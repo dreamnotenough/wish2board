@@ -3,7 +3,7 @@
  "status": "OK",
  "layers": 2,
  "components": 18,
- "pads": 44,
+ "pads": 64,
  "board_mil": [
   2200,
   1250
@@ -34,7 +34,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 2,
-  "pads": 44,
+  "pads": 64,
   "tracks": 163,
   "vias": 42
  },

@@ -23,7 +23,7 @@
   "铺铜 180+ 块 + 缝合孔由脚本落"
  ],
  "tracks": 71,
- "pads": 19,
+ "pads": 30,
  "fills_outer": 263,
  "fills_inner": 2577,
  "bom_bytes": 7142,
@@ -31,7 +31,7 @@
   "mode": "routed",
   "errors": 0,
   "warnings": 1,
-  "pads": 19,
+  "pads": 30,
   "tracks": 71,
   "vias": 50
  },
