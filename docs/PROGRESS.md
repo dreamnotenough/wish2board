@@ -680,8 +680,12 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
   `USB-C_SMD-TYPE-C-31-M-12_1_PWR` 只有 6 个 PAD），**后部**才是 `COMPONENT` 实例
   （`x/y/angle` + `attrs.Footprint` 指向模板），每个实例后面跟一串 `PAD_NET`（按模板焊盘顺序给网）。
 - 关键线索：`COMPONENT` 头里的 `id` 是 `f61ab0d0a98bd64a`，其子原语 id 都以它加后缀（`f61ab0d0a98bd64ae14`、`...e15`），
-  且 body 里有 `footprintPrimitives: true`。**即"某块板上某个焊盘的绝对坐标"可以从 `COMPONENT.x/y/angle` +
-  模板 `PAD.centerX/centerY` 旋转平移算出来，不需要 API 提供位置。** 下一轮可按这个规则补完解析。
+  且 body 里有 `footprintPrimitives: true`，理论上"绝对坐标 = `COMPONENT.x/y/angle` + 模板 `PAD.centerX/centerY`"。
+- **但这套配对还没坐实（本轮试到一半）**：按 `COMPONENT` 后面紧跟的 `PAD_NET` 序列统计，只有一处是 6 个网络
+  `['VBUS','GND','CC1','CC2','VBUS','GND']`（正是 USB-C PWR 6 脚封装该有的），但它落在 `x=2090,y=720`，
+  与截图上 USB-C 在左侧不符；而且 `Designator` 字段与 `PAD_NET` 的相对顺序不稳定，解析结果整体**错位了一位**
+  （把 USB-C 标成了 `D3`）。所以"按 PAD_NET 顺序对齐"不可靠，得先解决 designator/序号对齐与坐标单位，
+  才能用来起线。这是下一轮的第一件事。
 - 同时验证了"删掉挡道的 VBUS 过孔"这条路不通：`(400,564)` 那个孔是**四路交汇点**
   （层 1 三条、层 2 一条，宽 11.79–24 mil 的 VBUS 走线都收在这里），删孔会直接断 VBUS。
   要修 pad-via 只能**移孔 + 补四段短线**，而移孔方向依赖焊盘真实坐标 —— 又回到上一条的解析工作。
