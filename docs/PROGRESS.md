@@ -673,3 +673,15 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
 已用 `.bak-copper` 回滚，复测客户端 5 条 / 本地 1 error，无回归。
 下一步只能在客户端里做：`getState_Pad()` 拿 `[shape,x,y,rot]`、用 pad 的 net 接口确认 `GND`，
 再用 `pcb_PrimitiveTrack.add` 从焊盘中心起线，最后保存并重跑 DRC。
+
+## 3.25 E 板继续挖：元件内原语 id 规则找到了，但 pad-via 那条不能删
+
+- `.epcb2` 的排版是：**前部**是 footprint 模板（`POLY` 轮廓 + `PAD` 模板，如
+  `USB-C_SMD-TYPE-C-31-M-12_1_PWR` 只有 6 个 PAD），**后部**才是 `COMPONENT` 实例
+  （`x/y/angle` + `attrs.Footprint` 指向模板），每个实例后面跟一串 `PAD_NET`（按模板焊盘顺序给网）。
+- 关键线索：`COMPONENT` 头里的 `id` 是 `f61ab0d0a98bd64a`，其子原语 id 都以它加后缀（`f61ab0d0a98bd64ae14`、`...e15`），
+  且 body 里有 `footprintPrimitives: true`。**即"某块板上某个焊盘的绝对坐标"可以从 `COMPONENT.x/y/angle` +
+  模板 `PAD.centerX/centerY` 旋转平移算出来，不需要 API 提供位置。** 下一轮可按这个规则补完解析。
+- 同时验证了"删掉挡道的 VBUS 过孔"这条路不通：`(400,564)` 那个孔是**四路交汇点**
+  （层 1 三条、层 2 一条，宽 11.79–24 mil 的 VBUS 走线都收在这里），删孔会直接断 VBUS。
+  要修 pad-via 只能**移孔 + 补四段短线**，而移孔方向依赖焊盘真实坐标 —— 又回到上一条的解析工作。
