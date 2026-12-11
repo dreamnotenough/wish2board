@@ -202,3 +202,5 @@ python tools/qc_video.py               # 五项质检 -> qc-report.json / contac
 
 改词只动 `docs/demo/vo/script.json` 里对应页的 `text`，再跑上面两条命令；配音、字幕、时长会跟着重算。
 需要真人声或剪映工程时见 `docs/demo/FILMORA-OR-JIANYING.md`（下一步）。
+
+> 音色：默认改用 Kokoro v1.0 开源模型 `zm_yunxi`（云希，男声，Apache-2.0），旁白脚本见本文件；样音 docs/demo/voice-samples/kokoro-*.mp3，命令 `KOKORO_PY=... KOKORO_VOICE=zm_yunxi python tools/make_voiced_video.py`。缩写读音由 `tools/make_voiced_video.py` 的 `SAY_RULES` 处理（DRC→D R C、Gerber→杰伯、TP1→T P 1、VBAT→V bat）。
