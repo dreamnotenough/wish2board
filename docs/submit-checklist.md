@@ -9,9 +9,9 @@
 | GitHub 公开仓库 | https://github.com/dreamnotenough/wish2board | 已完成 |
 | 中文 README | `README.md`：一句话跑案例、三案例结果、架构、已知限制 | 已完成 |
 | 目标验收表 | `README.md` 「目标验收表」一节，8 行全部可对照 | 已完成，已填实测值 |
-| ≥3 个可运行测试案例 | `cases/A`、`cases/B`、`cases/C`，各自 `python agent/pipeline.py --case X` 可复跑 | 已完成 |
+| ≥3 个可运行测试案例 | **12 块板 + 1 个拒单**：A/B/D/E/K/L/M/N/P/Q/R/T 与 C，块库与脚本可复跑（`agent/pipeline.py`、`agent/matrix.py`） | 已完成（12 块，远超 3） |
 | 从启动起连续 commit | 从 `3898f45` 起持续提交，最新见 `git log`（评审可核对日期分布） | 已完成 |
-| 项目演示视频（3–5 分钟） | 已渲染 `docs/demo/wish2board-demo.mp4`（2:56）；上传步骤见 `docs/video-script.md` 开头 | 文件已就绪，**待上传拿链接** |
+| 项目演示视频（3–5 分钟） | 已渲染 `docs/demo/wish2board-demo.mp4`（**4:24 / 1080p / 24.7 MB**，Edge 晓晓配音、字幕、QC 五项全过）；720p 8.6 MB 在 `docs/demo/wish2board-demo-720p.mp4`；上传步骤见 `docs/video-script.md` 开头 | 文件已就绪，**待上传拿链接** |
 | README 与视频话题 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛` | README 首屏已带话题 | 已完成；视频发布时别忘了 |
 
 ## 二、评审关心的四件事
@@ -19,7 +19,7 @@
 | 维度 | 本项目做到什么 | 证据位置 |
 | --- | --- | --- |
 | AI 评审：对照立项目标逐项核验 | 立项写的「一句话 → 可打样工程 + 增量改版 + 拒单」三件事都有可跑的命令 | `agent/pipeline.py`、`cases/*/report.json` |
-| 代码 | 契约校验、拒单规则、块库、改版 lock 比对、双道 DRC、导出 | `agent/*.py`，31 条自检 `python agent/selftest.py` 全过（含 7 条证据完整性回归） |
+| 代码 | 契约校验、拒单规则、块库、改版 lock 比对、双道 DRC、导出 | `agent/*.py`，49 项自检 `python agent/selftest.py` 全过（含 7 条证据完整性回归） |
 | 测试记录 | 三个案例的 build/DRC/导出原始输出全部入库 | `cases/*/out/*.json`、`build.log` |
 | 视频 | 脚本已写，含每条命令的预期输出 | `docs/video-script.md` |
 
