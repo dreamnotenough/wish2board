@@ -46,7 +46,7 @@ https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2b
 | **合计** | | | **2220** | **1197** | | | **10/12 零违例** |
 
 > 表格由 `python tools/update_readme_table.py` 现场生成：**本地 DRC** 用 `drc.js --clearance 4`，**客户端 DRC** 数 `cases/<id>/out/drc-client.json` 里的 errors（嘉立创客户端 `JLCPCB Capability` 规则集）。
-> 客户端 0 违例的是 A/B/D/P/Q/R/T 七块；其余五块的残余均为**封装配图或布线器**带来的，不是铺铜设置问题，逐条根因见 [docs/PROGRESS.md §3.20](docs/PROGRESS.md)。
+> 客户端 0 违例的是 A/B/D/L/M/N/P/Q/R/T 十块；只剩 E 5 条、K 3 条，全部是**转换封装的内部几何**（E 的 TP4056/USB-C 封装、K 的 16P USB-C Slot），逐条列在 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
 
 ## 先看这个：在线展厅 / 数据集
 
