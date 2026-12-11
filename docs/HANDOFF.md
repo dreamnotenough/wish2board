@@ -321,3 +321,45 @@ python tools/make_sch_montage.py
 ### 11.4 本轮未创建任何新板 / 新视频 / 新实验
 
 只新增了：本交接文档（工作目录 + `docs/HANDOFF.md`）与其提交 `10e1796`。其余均为此前已完成产物。
+
+## 12. 追加快照（2026-12-11 13:26，恢复与交付重拍完成）
+
+### 12.1 事故与恢复（已闭）
+
+- 早前 `rm -rf cases/K/out` + `build --force` 破坏了 10 块板的 `out/pcb/*.epcb2`（pcb/ 未跟踪，git 不保）。
+- 已从 git blob 恢复：A/B/D/E/R=`7aa7efb`，K=`c5d2758`+删 1 条空 LINE，N=`44ceb5c`（N5 件，330366 空白件弃用），L/M/P/Q/T=`da227ad`。
+- `.eprj3` 索引损坏（NUL 名/mojibake）用 `Project.load→ensureBoard→ensurePcb('PCB1')` 重建；DRC 12/12 error=0。
+- 详见 `docs/PROGRESS.md` 的「事故与恢复」表与命令。
+
+### 12.2 交付物刷新（已提交）
+
+- 12 板 `out/{pcb.png,sch.png,shots/}` 全部重拍；`docs/images/{boards-12,sch-boards-12}.png` 重建；
+  `PCB工程/<12 目录>/{PCB.png,原理图.png}` 与两份总览已同步。
+- 提交：`8485112`（恢复+截图+PROGRESS）、`bc0507b`（线宽实验记录）、`2c39413`（montage 件数修复）。
+
+### 12.3 视频（线上已双验）
+
+- 页面 https://37ogpuyp8kixvzb7ga.traesite.cn/contest/ = 3,638,637 B；视频同目录 `wish2board-demo.mp4` = 8,675,194 B（4:07，Kokoro 云希，章节导航/字幕条/CTA）。
+- 旧 3:44 版已从交付目录撤下（`docs/demo/wish2board-demo-silent.mp4` 旁注为历史）。
+
+### 12.4 线宽结论（新增证据）
+
+只改 `LINE.width` 再跑 DRC：12/24=84×D001；12/28=105；12/10=3；11/10=3。
+→ **10 mil 已贴净空极限，单纯加宽不可行**；要宽必须重布，而客户端 `pcb_Document.autoRouting()` 不暴露线宽参数（API 键不可枚举）。下一步见 §5.2。
+
+### 12.5 当前状态
+
+- `python agent/selftest.py` → 49/49；工作树干净；HEAD=`2c39413`（已 push）。
+- 用户已发新指令：“继续完成之前的目标，然后边完成边编写md文件”（m21751）——本快照即该指令产物。
+- 未完成仍为 §11.3 的 4 项；其中 ①② 仍依赖用户/下一轮。
+
+### 12.6 下一位开工命令（复制即用）
+
+```bash
+cd F:/嘉立创比赛/wish2board
+python agent/selftest.py                 # 49/49
+node "$SK/scripts/eda.js" doctor         # CLI_CONNECTED 必须 true
+node "$SK/scripts/drc.js" --dir cases/<X>/out --clearance 4 --json
+python tools/make_board_montage.py && python tools/make_sch_montage.py
+```
+
