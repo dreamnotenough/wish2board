@@ -375,7 +375,8 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
         if (blocked) break;
       }
       if (!blocked) {
-        const vr = DIA / 2 + 3;
+        // 客户端 Hole→Hole 要求 r_hole + r_via + 6；只让 3 会留下 0–3 mil 违例
+        const vr = DIA / 2 + (A.stitch.holeGap != null ? A.stitch.holeGap : 6);
         for (const hh of allHoles) {
           if (Math.hypot(cx - hh.x, cy - hh.y) < hh.r + vr) { blocked = true; report.holeVias = (report.holeVias || 0) + 1; break; }
         }

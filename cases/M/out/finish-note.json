@@ -10,7 +10,7 @@
  ],
  "tracks": 456,
  "vias": 207,
- "fills": 3713,
+ "fills": 4123,
  "silks": 6,
  "netcheck": "OK 124 pins",
  "sch_drc": "100/100 placed-only",
@@ -26,7 +26,7 @@
   "丝印：4CH 555 DIMMER / CH1-4 / J1 标注"
  ],
  "fills_outer": 410,
- "fills_inner": 3303,
+ "fills_inner": 3713,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
