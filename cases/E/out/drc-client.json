@@ -23,24 +23,6 @@
    "layer": "Top Layer"
   },
   {
-   "type": "Hole to Hole",
-   "objs": [
-    "db3e54d1c6f3bd9c",
-    "27512abb5050590b"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e18",
-    "(GND): e20"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
    "type": "Fill Region",
    "objs": [
     "ae5e9c330c9e8c05"
@@ -82,7 +64,7 @@
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e74",
+    "(GND): e72",
     null
    ],
    "kinds": [
@@ -109,5 +91,5 @@
    "layer": null
   }
  ],
- "at": "2026-12-12T00:29:22"
+ "at": "2026-12-12T00:39:20"
 }
