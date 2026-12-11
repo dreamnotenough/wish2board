@@ -659,9 +659,16 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
 - 反推：客户端 `errData.position` 是"违例发生点"（焊盘与过孔的中点附近），**不是焊盘中心**。
   我按 `(426,522.6)` 起线，实际焊盘中心不在这里。
 
-顺带把一个 API 事实钉住：`pcb_PrimitivePad.getState_Pad()` 返回的是**数组**
-`[shape, x, y, rotation]`（没有 net、没有孔径），net 要从别处取 —— 所以"离线按坐标加线"这条路
-必须先拿到焊盘的真实中心与网络，否则一定锚偏。
+顺带把两个 API 事实钉住（连错两次，记清楚）：
+
+- `pcb_PrimitivePad.getAll()` 确实返回 54 个焊盘原语，但 `getState_Pad()` 返回的是
+  **`[shape, width, height, rotation]`** —— 只有几何，**没有位置、没有 net**。
+  （先误以为是 `[shape,x,y,rot]`，按尺寸当坐标用了一次，才发现 31.8/34 是宽高。）
+- 文件里 `PAD` 记录也是相对坐标（`centerX/centerY` 相对父元件），且 `PAD` 段在文件前部、
+  `COMPONENT` 段在后部，两者**不在同一段**，靠顺序配对也拿不到绝对位置。
+
+所以"离线按坐标加线"这条路必须先拿到焊盘的真实中心与网络，否则一定锚偏；目前没找到能同时给出
+"绝对位置 + net"的原语接口。
 
 已用 `.bak-copper` 回滚，复测客户端 5 条 / 本地 1 error，无回归。
 下一步只能在客户端里做：`getState_Pad()` 拿 `[shape,x,y,rot]`、用 pad 的 net 接口确认 `GND`，
