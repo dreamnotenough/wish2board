@@ -1,6 +1,6 @@
 # 进度与状态（边做边更新）
 
-> 最后更新：2026-12-11 13:10（本机时间）
+> 最后更新：2026-12-11 13:50（本机时间）
 > 唯一交接准绳：`HANDOFF.md`；本文件只记录“现在到哪一步、下一步做什么”。
 
 ## 1. 总目标
@@ -16,22 +16,22 @@
 
 | 板 | 层 | 顶层覆铜 | 底层覆铜 | DRC | epcb 来源 commit |
 |---|---|---|---|---|---|
-| A | 2 | 80.4% | 92.9% | 0 error / 2 warn | 7aa7efb |
-| B | 2 | 80.3% | 92.9% | 0 / 2 | 7aa7efb |
-| D | 4 | 79.9% | 93.6% | 0 / 4 | 7aa7efb |
-| E | 6 | 84.9% | 93.7% | 0 / 1 | 7aa7efb |
-| K | 2·16P | 78.4% | 92.3% | 0 / 7 | c5d2758 + 修 1 条空 LINE |
-| L | 2·3 通道 | 92.7% | 97.4% | 0 / 1 | da227ad |
-| M | 2·4 通道 | 90.8% | 97.2% | 0 / 1 | da227ad |
-| N | 2·16P | 74.9% | 91.4% | 0 / 7 | 44ceb5c（N5 件） |
-| P | 2·TB6612 | 86.9% | 88.5% | 0 / 1 | da227ad |
-| Q | 2·STM32 | 82.6% | 93.0% | 0 / 2 | da227ad |
-| R | 2·双路电源 | 87.5% | 94.7% | 0 / 1 | 7aa7efb |
-| T | 2·DCDC | 90.0% | 94.2% | 0 / 1 | da227ad |
+| A | 2 | 80.4% | 92.9% | 94 分 / 0 error / 2 warn | 7aa7efb |
+| B | 2 | 80.3% | 92.9% | 94 分 / 0 error / 2 warn | 7aa7efb |
+| D | 4 | 79.9% | 93.6% | 90 分 / 0 error / 4 warn | 7aa7efb |
+| E | 6 | 84.9% | 93.7% | 98 分 / 0 error / 1 warn | 7aa7efb |
+| K | 2·16P | 78.4% | 92.3% | 94 分 / 0 error / 2 warn | c5d2758 + 修 1 条空 LINE |
+| L | 2·3 通道 | 92.7% | 97.4% | 98 分 / 0 error / 1 warn | da227ad |
+| M | 2·4 通道 | 90.8% | 97.2% | 98 分 / 0 error / 1 warn | da227ad |
+| N | 2·16P | 74.9% | 91.4% | 94 分 / 0 error / 2 warn | 44ceb5c（N5 件） |
+| P | 2·TB6612 | 86.9% | 88.5% | 96 分 / 0 error / 1 warn | da227ad |
+| Q | 2·STM32 | 82.6% | 93.0% | 94 分 / 0 error / 2 warn | da227ad |
+| R | 2·双路电源 | 87.5% | 94.7% | 96 分 / 0 error / 1 warn | 7aa7efb |
+| T | 2·DCDC | 90.0% | 94.2% | 96 分 / 0 error / 1 warn | da227ad |
 
 - 覆铜口径：净空 6 mil、栅格 5 mil、缝合过孔 100 mil（`tools/finish_generic.sh`）。
-- DRC 口径：`skills/easyeda-eprj3/scripts/drc.js --clearance 4`，断言只看 **error**；warn 主要是 D006（无 POUR 多边形，本项目用 FILL 填充）、D007（测试点/NC 脚无网络）。
-- 截图已过期：`cases/<id>/out/pcb.png`、`sch.png` 是恢复前旧图，本轮正在按恢复后的 epcb 重拍。
+- DRC 口径：`skills/easyeda-eprj3/scripts/drc.js --clearance 4 --json`（客户端规则），断言只看 **error**；score 90–98，warn 主要是 D006（铺铜探测器误报，本项目是 FILL）、D007（NC 脚）、D010（16P 槽孔环宽，已修）、D011（丝印压盘，已修）。
+- 截图：已按恢复后的 epcb 重拍 12 板 `pcb.png` 与 `sch.png`；总览 `docs/images/boards-12.png`（2,850×1,615）与 `sch-boards-12.png`（3,600×1,680）已重建并镜像到 `PCB工程/`。
 
 ## 3. 事故与恢复（12-11 上午）
 
@@ -95,18 +95,18 @@ bash tools/finish_generic.sh A "555 BLINKER"
 
 | 板 | 分 | error | warn 代码 |
 |---|---|---|---|
-| A | 94 | 0 | D006, D007 |
-| B | 94 | 0 | D006, D007 |
-| D | 90 | 0 | D006, D007, D011×2 |
-| E | 98 | 0 | D007 |
-| K | 80 | 0 | D006, D007, D010×4, D011 |
-| L | 98 | 0 | D007 |
-| M | 98 | 0 | D007 |
-| N | 80 | 0 | 同 K |
-| P | 96 | 0 | D006 |
-| Q | 94 | 0 | D006, D007 |
-| R | 96 | 0 | D006 |
-| T | 96 | 0 | D006 |
+| A | 94 | 0 | D006, D007 | 94 分 / 0 error / 2 warn 
+| B | 94 | 0 | D006, D007 | 94 分 / 0 error / 2 warn 
+| D | 90 | 0 | D006, D007, D011×2 | 90 分 / 0 error / 4 warn 
+| E | 98 | 0 | D007 | 98 分 / 0 error / 1 warn 
+| K | 80 | 0 | D006, D007, D010×4, D011 | 94 分 / 0 error / 2 warn 
+| L | 98 | 0 | D007 | 98 分 / 0 error / 1 warn 
+| M | 98 | 0 | D007 | 98 分 / 0 error / 1 warn 
+| N | 80 | 0 | 同 K | 94 分 / 0 error / 2 warn 
+| P | 96 | 0 | D006 | 96 分 / 0 error / 1 warn 
+| Q | 94 | 0 | D006, D007 | 94 分 / 0 error / 2 warn 
+| R | 96 | 0 | D006 | 96 分 / 0 error / 1 warn 
+| T | 96 | 0 | D006 | 96 分 / 0 error / 1 warn 
 
 - D006：检测器没看到 FILL 记录（我们用的是 free polygon 铺铜；渲染有铜、DFM 检测器不认）。若要求检测器认可，需 `pour_fill` 产出 FILL 记录或文档标注“已用多边形铺铜”。
 - D010：铺铜/丝印压焊盘 4 处，均在 K/N 的 16P 底座丝印框（真 DFM 问题，下一轮可删该框两段丝印）。
