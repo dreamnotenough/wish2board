@@ -127,7 +127,8 @@ def build() -> str:
             secs = num(row["seconds"])
             stats = [
                 (f"{secs:.0f}s" if secs else "—", "端到端"),
-                (f'{row["drc_errors"]} / {row["drc_warnings"]}', "DRC 错误 / 警告"),
+                (f'{row["drc_errors"]} / {row["drc_warnings"]}', "本地 DRC 错误 / 警告"),
+                (f'{row.get("client_errors", "—")}', "客户端 DRC 违例"),
                 (f'{num(row["gerber_bytes"])/1024:.1f} KB', "Gerber 包"),
             ]
         link = (f'cases/{cid}/out/report.html' if (ROOT / f"cases/{cid}/out/report.html").exists()

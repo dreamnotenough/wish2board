@@ -1014,3 +1014,21 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 **结果**：`blog/contest/index.html` 重建为 2,879,180 B，截图核过标题、三案例表、12 板图与
 两张原理图；`blog/wish2board-retro.md` 的 A 行同步改成实测值（54 焊盘 / Gerber 34.4 KB / BOM 7.1 KB）。
+
+### 3.40 站点：本地与客户端 DRC 分列，修掉"把错误列表当数字"（2026-12-12）
+
+**症状**：`index.html` 里 E 卡片的"DRC 错误/警告"位置印出一整串 Python 列表
+`[{'type': 'SMD Pad to Via', ...}]`，K 卡同款；其余卡的"客户端 DG"一栏是空的。
+
+**根因**：`tools/make_dataset.py` 两处都把 `drc-client.json["errors"]` 当成计数用
+（它其实是**对象列表**），且覆盖循环把**客户端**结果写进了 `drc_errors`
+（模板里这一栏是**本地** DRC）。另外 `drc-client.json` 里的 `count` 字段是旧的、不可信
+（N 存 0 但实际 0 条；E 存 2 但实际 5 条）。
+
+**改法**：
+- 本地数取 `finish-note.json` 的 `errors / warnings / score`（`refresh_stats` 已保证与现跑一致）；
+- 客户端数一律 `len(drc-client.json["errors"])`，不再用 `count`；
+- `make_dashboard.py` 卡片新增一栏"客户端 DRC 违例"，与"本地 DRC 错误/警告"并列。
+
+**结果**（现跑截图核对）：A 0/2·0、B 0/2·0、D 0/4·0、E 1/2·**5**、K 0/2·**3**、
+L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.html` 重建为 33,497 B。

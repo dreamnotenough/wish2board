@@ -117,9 +117,10 @@ def write_cases() -> int:
                 model="", contract=design.get("name", ""),
                 frequency_hz="", layers=n.get("layers", ""),
                 netcheck="OK",
-                drc_errors=dcj.get("errors", n.get("drc_local", {}).get("errors", "")),
-                drc_warnings=dcj.get("warnings", n.get("drc_local", {}).get("warnings", "")),
-                drc_score=dcj.get("score", n.get("drc_local", {}).get("score", "")),
+                drc_errors=n.get("errors", ""),
+                drc_warnings=n.get("warnings", ""),
+                drc_score=n.get("score", ""),
+                client_errors=len(dcj.get("errors") or []),
                 gerber_bytes=gz[0].stat().st_size if gz else n.get("gerber_bytes", ""),
                 bom_bytes=bx[0].stat().st_size if bx else n.get("bom_bytes", ""),
                 refusal_reasons="", alternatives="",
@@ -147,6 +148,7 @@ def write_cases() -> int:
             drc_errors=local.get("errors", ""),
             drc_warnings=local.get("warnings", ""),
             drc_score=local.get("score", ""),
+            client_errors="",
             gerber_bytes=next((v for k, v in (exp.get("files") or {}).items() if "gerber" in k), ""),
             bom_bytes=next((v for k, v in (exp.get("files") or {}).items() if "bom" in k), ""),
             refusal_reasons=len(ver.get("reasons", []) or []),
@@ -159,11 +161,16 @@ def write_cases() -> int:
             continue
         base = ROOT / "cases" / cid / "out"
         dc = base / "drc-client.json"
+        note = base / "finish-note.json"
+        if note.exists():
+            n = json.loads(note.read_text(encoding="utf-8"))
+            if n.get("errors") is not None:
+                row["drc_errors"] = n["errors"]
+                row["drc_warnings"] = n.get("warnings", "")
+                row["drc_score"] = n.get("score", "")
         if dc.exists():
             d = json.loads(dc.read_text(encoding="utf-8"))
-            row["drc_errors"] = d.get("errors", row.get("drc_errors"))
-            row["drc_warnings"] = d.get("warnings", row.get("drc_warnings"))
-            row["drc_score"] = d.get("score", row.get("drc_score"))
+            row["client_errors"] = len(d.get("errors") or [])
         gz = list((base / "manufacture").glob("*gerber.zip")) if (base / "manufacture").exists() else []
         bx = list((base / "manufacture").glob("*bom.xlsx")) if (base / "manufacture").exists() else []
         if gz:
