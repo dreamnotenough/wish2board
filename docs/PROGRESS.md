@@ -703,3 +703,35 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
 与文件字段不是一一对应）。要补这两脚，必须在客户端里用 `pcb_PrimitiveTrack.add` 之类 API 建线，
 让连接关系由编辑器自己维护。文件级改铜只适合"改已有线的宽度/位置"，不适合"新建连接"。
 已用 `.bak-copper` 回滚，复测：本地 1 error / 客户端 5 条，与改动前一致。
+
+## 3.26 E 板：客户端 API 建线也救不了，根因落在封装内部（2026-12-12）
+
+第 21 轮改了思路——不再离线写文件，改用客户端 API 建线：
+
+```js
+// pad 位置与网络从客户端读，确认无误
+padsFound = [{x:174, y:522.6, net:"GND"}, {x:426, y:522.6, net:"GND"}]
+await eda.pcb_PrimitiveLine.create("GND", 1, 174, 522.6, 174, 574.6, 10)
+await eda.pcb_PrimitiveLine.create("GND", 1, 426, 522.6, 426, 574.6, 10)
+```
+
+线确实写进了文件（两条 `LINE`，`layerId:1`、`netName:GND`、`width:10`），**但客户端 DRC 把它们判成孤立对象**：
+
+| 报错 | 对象 | 含义 |
+|---|---|---|
+| `Track to Track 0.0` | `e95(VBUS)` ↔ `e164(GND)` | x=426 这条桩横穿了 VBUS 走线 |
+| `Track to Via 5.0` | `e164(GND)` ↔ `e10(VBUS)` | 同上，离 VBUS 孔 5.0 < 6 |
+| `Track`（单对象） | `e164(GND)` | **新线没有连到任何东西** |
+| `SMD Pad to Via 5.2` | `J1_B1A12(GND)` ↔ `e10(VBUS)` | 上轮就有的那条 |
+
+两条关键事实：
+
+1. `eda.pcb_PrimitiveVia.getAll()` 只有 **79** 个过孔，`(426,522.6)` 12 mil 内**一个都没有**；
+   焊盘里也没有带孔的（E 只有 J2 两个 SLOT）——客户端却报了一个 `Via e10 (VBUS)`。
+   也就是说 **e10 是 J1 封装内部的孔**，板级 API 与文件级 PAD/LINE 都看不到它。
+2. `FILL` 记录里 `netName:""`、`layerId:49`、`path:[["CIRCLE",...]]`、坐标是相对父元件的——
+   这类填充是**封装自带图形**。K/N 报的 `Fill Region` 违例（`e6e55/e6e56` 在文件里查不到）就是这一类。
+
+**结论**：E 的 5 条与 K/N 的 14 条同源——**转换来的封装内部几何越界**，板级改铜改不了。
+可行的只有换封装（或自己重画 16P USB-C / TP4056 封装）后重建。
+本轮改动已全部回滚（`pcb` 与 HEAD 字节一致），本地 DRC 1 error、客户端 5 条，与改前一致。

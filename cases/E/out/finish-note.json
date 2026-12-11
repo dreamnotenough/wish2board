@@ -9,8 +9,8 @@
   2150,
   1250
  ],
- "tracks": 163,
- "vias": 81,
+ "tracks": 165,
+ "vias": 79,
  "fills_outer": 156,
  "fills_inner": 8,
  "silks": 4,
@@ -72,7 +72,7 @@
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e1798",
+     "(GND): e106",
      null
     ],
     "kinds": [
@@ -137,12 +137,12 @@
  },
  "drc_local": {
   "clearance_mil": 4,
-  "errors": 1,
+  "errors": 2,
   "warnings": 2,
-  "score": 82
+  "score": 70
  },
- "score": 82,
- "errors": 1,
+ "score": 70,
+ "errors": 2,
  "warnings": 2,
  "drc_client": {
   "passed": false,
