@@ -363,10 +363,10 @@ python tools/update_delivery_table.py && python tools/make_board_montage.py
 3. 封装类（5.1a）先与用户确认是否允许换封装。
 4. 视频只差用户确认后上传；站点重部署需用户在 Trae 点一次。
 
-## 13. 最新状态（第 24 轮，2026-12-12）
+## 13. 最新状态（第 38 轮，2026-12-12 03:53）
 
 - 12 块板全部可开、可导出、可交付；`tools/check_delivery.py` = **ALL OK**，`agent/selftest.py` = **49/49**。
-- 客户端 DRC（`JLCPCB Capability(Two Layers Board)`，间距 6 mil）：**9 块零违例**（A B D L M P Q R T），
+- 客户端 DRC（`JLCPCB Capability(Two Layers Board)`，间距 6 mil）：**10 块零违例**（A B D L M N P Q R T），
   合计剩余 **8 条**：E 5、K 3。
 - 8 条的定性（已用四类实验排除非封装原因）：**转换来的封装内部几何**
   - E：TP4056/J1 封装内 `Via e10` 与 GND 焊盘 5.2 mil；另有 1 个孤立填充 + 1 个孤立过孔 + 2 个未连通焊盘
