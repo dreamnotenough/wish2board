@@ -22,8 +22,11 @@
 
 ## 归类
 
-- **封装内部几何**（E 5 / K 7 / N 7）：锁定/槽形焊盘与封装自带填充之间的距离，板级改铜改不了，需换封装。
-- 其余 9 块（A B D L M P Q R T）：0 条。
+- **逐板剩余**：E 5、K 3。
+- **零违例**：A、B、D、L、M、N、P、Q、R、T。
+- **违例类型**：Fill Region、Fill Region to Slot Region、SMD Pad、SMD Pad to Via、Via。
+- **性质**：E 的 pad-via + GND 未连通、K 的封装槽与 GND 填充接触，
+  都是转换封装的内部几何，板级改铜改不动，需换封装或挖空连接器下方铺铜。
 
 ## 已做过的排除实验
 

@@ -31,6 +31,26 @@ def main() -> None:
             detail.append(f"{e.get('type')}{extra}：{suf}")
         rows.append(f"| {c} | {len(errs)} | " + "<br>".join(detail) + " |")
 
+    # 归类按实测生成：封装内部几何 vs 其它
+    bad = [r.split("|")[1].strip() + " " + r.split("|")[2].strip()
+           for r in rows if "| 0 |" not in r]
+    zero = [r.split("|")[1].strip() for r in rows if "| 0 |" in r]
+    cls_lines = []
+    if bad:
+        cls_lines.append("- **逐板剩余**：" + "、".join(bad) + "。")
+    cls_lines.append("- **零违例**：" + ("、".join(zero) if zero else "无") + "。")
+    kinds = set()
+    for c in CASES:
+        p2 = ROOT / "cases" / c / "out" / "drc-client.json"
+        if not p2.exists():
+            continue
+        for e in (json.loads(p2.read_text(encoding="utf-8")).get("errors") or []):
+            kinds.add(str(e.get("type")))
+    if kinds:
+        cls_lines.append("- **违例类型**：" + "、".join(sorted(kinds)) + "。")
+    cls_lines.append("- **性质**：E 的 pad-via + GND 未连通、K 的封装槽与 GND 填充接触，")
+    cls_lines.append("  都是转换封装的内部几何，板级改铜改不动，需换封装或挖空连接器下方铺铜。")
+
     md = [
         "# 已知问题清单（客户端 DRC）",
         "",
@@ -45,8 +65,7 @@ def main() -> None:
         "",
         "## 归类",
         "",
-        "- **封装内部几何**（E 5 / K 7 / N 7）：锁定/槽形焊盘与封装自带填充之间的距离，板级改铜改不了，需换封装。",
-        "- 其余 9 块（A B D L M P Q R T）：0 条。",
+        *cls_lines,
         "",
         "## 已做过的排除实验",
         "",

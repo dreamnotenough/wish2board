@@ -110,4 +110,4 @@
 
 各板剩余违例（客户端 DRC）逐条列在 [`docs/KNOWN_ISSUES.md`](#docs/KNOWN_ISSUES.md)，
 由 `python tools/gen_known_issues.py` 从 `cases/<id>/out/drc-client.json` 生成，
-与交付目录每块板的 `数据.json` 同源。当前合计 **19 条**，集中在 E(5) / K(7) / N(7)，全部是封装内部几何。
+与交付目录每块板的 `数据.json` 同源。当前合计 **8 条**（E 5 / K 3），全部是转换封装的内部几何；12 块里 10 块客户端零违例。

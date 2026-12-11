@@ -359,4 +359,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 已知问题清单
 
-12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 19 条，集中在 E/K/N 的封装内部几何）。
+12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 8 条：E 5 / K 3，均为转换封装内部几何；10/12 块零违例）。
