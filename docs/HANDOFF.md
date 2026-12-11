@@ -265,36 +265,39 @@ python tools/make_sch_montage.py
 
 ---
 
-## 11. 最终收尾记录（2026-12-11 10:40，会话结束前）
+## 11. 当前状态与下一步（2026-12-12 03:52 刷新）
 
-用户指令：**"剩下的目标做一个收尾给下一个agent完成，现在你不用再创造新的东西了"** —— 本节即最终收尾，本轮之后不再做新实验。
+> 本节取代 12-11 10:40 那版的收尾记录；那版的数字（HEAD `10e1796`、12 板全 0 error、
+> 视频 4:07/22 MB、`CLEAR=6 / GRID=5 / STITCH=120`）都已过期，不要再当依据。
 
-### 11.1 收尾时的确切状态
+### 11.1 确切状态
 
-- 仓库：`wish2board` HEAD = `10e1796`（含本文件 `docs/HANDOFF.md`），工作树干净；远端已 push。
-- 12 板：A/B/D/E/K/L/M/N/P/Q/R/T 全部 `0 error`，Gerber/BOM/CPL/报告齐全；交付目录 `F:\嘉立创比赛\PCB工程\` 与总览图已同步。
-- 原理图：12 板均为「红色虚线分区框 + 红色区块标题 + A4 图签」；A/B/D/E 三框模板，K/N 16P 专项已修（图签不压器件），L/M 为 `00 + 01..04` 通道框。
-- 铺铜：统一 `CLEAR=6 / GRID=5 / STITCH=120`；覆盖率见 §3.2（K/N 78.3–78.4% 最低，L/M 92–97% 最高）。
-- 视频：4:07 / 1080p 22 MB，Kokoro `zm_yunxi` 音色，已上线 720p 8,675,194 B（页面 3,638,637 B 与本地一致）。
-- 参考板规范：已从 `参考/Gerber_*.zip` 反推（12 mil 信号 / 28–40 mil 电源 / 12 mil 过孔），见 §3.5。
+- **仓库**：HEAD `0f40378`，工作树干净，远端已 push。
+- **12 块板**：合计 **2218 走线 / 1195 过孔**。本地 DRC **11/12 零 error**（E 1 条：J1 两个同网焊盘短桩）。
+- **客户端 DRC**（`JLCPCB Capability(Two Layers Board)`，6 mil）：**A/B/D/L/M/N/P/Q/R/T 10 块零违例**；
+  **E 5、K 3**（合计 8，全部是"封装配图 / 布线器选孔"类，见 `docs/KNOWN_ISSUES.md`）。
+- **交付目录** `F:\嘉立创比赛\PCB工程\`：12 板整份工程（`.eprj3 + pcb/ + sch/`）+ 制造文件 + 截图
+  已同步，`tools/check_delivery.py` 输出 `ALL OK`；`数据.json` 与仓库一致。
+- **视频**：`docs/demo/wish2board-demo.mp4` 4:23.8、1080p、24.73 MB，音色 `zh-CN-XiaoxiaoNeural`；
+  720p 版 8.62 MB 供站点用。**尚未重新上传 B 站 / 未重部署 Trae 站点**（需用户操作）。
+- **文档自更新**：`tools/update_delivery_table.py`（DELIVERY §2 表 + DRC 汇总）、
+  `tools/update_readme_table.py`（README 12 板表）、`tools/make_dataset.py` + `make_dashboard.py`
+  （`index.html`）、`tools/write_delivery_readme.py`（交付目录 README）——改板后按顺序跑一遍即可。
 
-### 11.2 本轮最后尝试（已收尾，无副作用）
+### 11.2 还剩什么（都需要用户点头或操作）
 
-- 尝试直接读取用户本机 EDA 工程：`D:\lceda-pro\lceda-pro.exe --headless` **不被当前版本支持**（返回 `UNKNOWN_FLAG: Unknown flag: --headless`）；改为正常启动 GUI 后，90 s 内 `http://127.0.0.1:52968/health` 始终未就绪（可能停在登录/许可界面）。已确认进程已退出、端口无监听，**未留下后台进程或新文件**。
-- 结论：在线读用户工程需用户手动打开 EDA 客户端并登录后，由下一位 agent 按 §5.5 执行；在此之前规范以 §3.5 的 Gerber 反推数值为准。
+1. **换掉有缺陷的封装**：16P USB-C（K 3 条 `Fill Region to Slot Region`）、TP4056（E 4 条叠孔/pad-via）。
+   三条替代路线（改铜、切槽、补桩）都试过并回滚，见 `PROGRESS §3.22/§3.33/§3.36`。
+2. **重新上传视频 + Trae 重部署**（文件都已就位，只差点击）。
+3. **G2 的一句话愿望**：用户给文本即可跑对应分支（`agent/pipeline.py --wish`）。
 
-### 11.3 下一位 Agent 的起点（按顺序）
+### 11.3 复现与自查（不需要用户）
 
-1. 读本文档 §9 自查清单；
-2. 从 **§5.1（K/N/P 铺铜）** 开始，其次 **§5.2（12/28 mil 线宽）**；
-3. 用户确认 §6 的三件事后，执行 §5.4（音色锁版重部署）与 §5.5（EDA 实读规范）；
-4. 全部完成后按 §5.7 更新文档与总览，再更新本文件状态。
-
-### 11.4 本轮未创建任何新板 / 新视频 / 新实验
-
-只新增了：本交接文档（工作目录 + `docs/HANDOFF.md`）与其提交 `10e1796`。其余均为此前已完成产物。
-
----
+```bash
+python agent/selftest.py            # 49/49
+python tools/check_delivery.py      # ALL OK
+python tools/refresh_stats.py       # 12 板现数
+```
 
 ## 12. 状态快照（2026-12-12 03:05，本轮结束）
 
