@@ -1,10 +1,10 @@
 {
   "name": "锂电呼吸灯-16P-N",
-  "owner_uuid": "2906564b4e2a4cf26e31f8a1d6d6780a",
-  "creator_uuid": "2906564b4e2a4cf26e31f8a1d6d6780a",
-  "created_at": "2026-12-11 07:05:40",
-  "updated_at": "2026-12-11 07:05:40",
-  "modifier_uuid": "2906564b4e2a4cf26e31f8a1d6d6780a",
+  "owner_uuid": "63a61549788d151f0b0719543fcc1d9b",
+  "creator_uuid": "63a61549788d151f0b0719543fcc1d9b",
+  "created_at": "2026-12-11 08:55:54",
+  "updated_at": "2026-12-11 08:55:54",
+  "modifier_uuid": "63a61549788d151f0b0719543fcc1d9b",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -15,52 +15,42 @@
   "block_symbol_attrs_groups": {},
   "default_sheet": "",
   "branch_uuid": "",
-  "pcb_count": 1,
+  "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "bc366f5cf9da0b61": {
-        "uuid": "bc366f5cf9da0b61",
+      "8b25661929ab5707": {
+        "uuid": "8b25661929ab5707",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "e06bc3696d144e5a": {
-        "uuid": "e06bc3696d144e5a",
+      "bcc1461ae5877e83": {
+        "uuid": "bcc1461ae5877e83",
         "name": "Schematic1",
-        "board": "bc366f5cf9da0b61",
+        "board": "8b25661929ab5707",
         "source": "",
-        "version": "1796943990071",
-        "updateTime": 1796943990071
+        "version": "1796950567579",
+        "updateTime": 1796950567579
       }
     },
     "sheets": {
-      "60d40b0b57477e02": {
-        "uuid": "60d40b0b57477e02",
+      "b6d1fee3a4fb520a": {
+        "uuid": "b6d1fee3a4fb520a",
         "title": "P1",
-        "schematic_uuid": "e06bc3696d144e5a",
+        "schematic_uuid": "bcc1461ae5877e83",
         "zIndex": 1,
         "source": "",
-        "version": "1796943990071",
-        "updateTime": 1796943990071
+        "version": "1796950567579",
+        "updateTime": 1796950567579
       }
     },
-    "pcbs": {
-      "40021855c1b016dd": {
-        "uuid": "40021855c1b016dd",
-        "title": "PCB1",
-        "board": "bc366f5cf9da0b61",
-        "parent_uuid": "",
-        "source": "",
-        "version": "1796943984561",
-        "updateTime": 1796943984561
-      }
-    },
+    "pcbs": {},
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "2906564b4e2a4cf26e31f8a1d6d6780a"
+      "uuid": "63a61549788d151f0b0719543fcc1d9b"
     },
     "simSchematics": {},
     "simulations": {}

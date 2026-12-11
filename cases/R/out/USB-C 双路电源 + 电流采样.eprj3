@@ -1,10 +1,10 @@
 {
   "name": "USB-C 双路电源 + 电流采样",
-  "owner_uuid": "160763c40512215625c700d1a7f0279e",
-  "creator_uuid": "160763c40512215625c700d1a7f0279e",
-  "created_at": "2026-12-10 14:01:54",
-  "updated_at": "2026-12-10 14:05:05",
-  "modifier_uuid": "160763c40512215625c700d1a7f0279e",
+  "owner_uuid": "fefd47d7e536b2b845fdad27ee537266",
+  "creator_uuid": "fefd47d7e536b2b845fdad27ee537266",
+  "created_at": "2026-12-11 08:48:14",
+  "updated_at": "2026-12-11 08:48:14",
+  "modifier_uuid": "fefd47d7e536b2b845fdad27ee537266",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -15,62 +15,42 @@
   "block_symbol_attrs_groups": {},
   "default_sheet": "",
   "branch_uuid": "",
-  "pcb_count": 1,
+  "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "768ffbc0a168ad90": {
-        "uuid": "768ffbc0a168ad90",
+      "d05812b1c8d072e1": {
+        "uuid": "d05812b1c8d072e1",
         "title": "Board1",
         "zIndex": 1
-      },
-      "e5c1dabf19a4d481": {
-        "uuid": "e5c1dabf19a4d481",
-        "title": "Board2",
-        "zIndex": 2
-      },
-      "a1e9b1bf1da1b2ec": {
-        "uuid": "a1e9b1bf1da1b2ec",
-        "title": "Board3",
-        "zIndex": 3
       }
     },
     "schematics": {
-      "8efbfde3ba0e3890": {
-        "uuid": "8efbfde3ba0e3890",
+      "c4f3fe9a1d11674f": {
+        "uuid": "c4f3fe9a1d11674f",
         "name": "Schematic1",
-        "board": "a1e9b1bf1da1b2ec",
+        "board": "d05812b1c8d072e1",
         "source": "",
-        "version": "1796922748828",
-        "updateTime": 1796922748828
+        "version": "1796950104256",
+        "updateTime": 1796950104256
       }
     },
     "sheets": {
-      "647c18ebf0a14f85": {
-        "uuid": "647c18ebf0a14f85",
+      "0a2bd16bda91ffb2": {
+        "uuid": "0a2bd16bda91ffb2",
         "title": "P1",
-        "schematic_uuid": "8efbfde3ba0e3890",
+        "schematic_uuid": "c4f3fe9a1d11674f",
         "zIndex": 1,
         "source": "",
-        "version": "1796922748828",
-        "updateTime": 1796922748828
+        "version": "1796950104256",
+        "updateTime": 1796950104256
       }
     },
-    "pcbs": {
-      "b91a4e70c11333b9": {
-        "uuid": "b91a4e70c11333b9",
-        "title": "PCB1",
-        "board": "768ffbc0a168ad90",
-        "parent_uuid": "",
-        "source": "",
-        "version": "1796934093313",
-        "updateTime": 1796934093313
-      }
-    },
+    "pcbs": {},
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "160763c40512215625c700d1a7f0279e"
+      "uuid": "fefd47d7e536b2b845fdad27ee537266"
     },
     "simSchematics": {},
     "simulations": {}

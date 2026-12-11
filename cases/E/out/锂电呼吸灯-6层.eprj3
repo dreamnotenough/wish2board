@@ -1,10 +1,10 @@
 {
   "name": "锂电呼吸灯-6层",
-  "owner_uuid": "4eb8792920df760d3be0bf203212a8d2",
-  "creator_uuid": "4eb8792920df760d3be0bf203212a8d2",
-  "created_at": "2026-12-11 03:31:49",
-  "updated_at": "2026-12-11 03:31:49",
-  "modifier_uuid": "4eb8792920df760d3be0bf203212a8d2",
+  "owner_uuid": "82b6450d4eb0300dd243e6ef35125a2f",
+  "creator_uuid": "82b6450d4eb0300dd243e6ef35125a2f",
+  "created_at": "2026-12-11 08:44:21",
+  "updated_at": "2026-12-11 08:44:21",
+  "modifier_uuid": "82b6450d4eb0300dd243e6ef35125a2f",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -15,52 +15,42 @@
   "block_symbol_attrs_groups": {},
   "default_sheet": "",
   "branch_uuid": "",
-  "pcb_count": 1,
+  "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "231a89e7d63f331c": {
-        "uuid": "231a89e7d63f331c",
+      "18157d43f1e60e1b": {
+        "uuid": "18157d43f1e60e1b",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "088896ca8f50cefb": {
-        "uuid": "088896ca8f50cefb",
+      "ab4ab8e3b82b5879": {
+        "uuid": "ab4ab8e3b82b5879",
         "name": "Schematic1",
-        "board": "231a89e7d63f331c",
+        "board": "18157d43f1e60e1b",
         "source": "",
-        "version": "1796931157034",
-        "updateTime": 1796931157034
+        "version": "1796949876000",
+        "updateTime": 1796949876000
       }
     },
     "sheets": {
-      "f39a1d2af4892f7c": {
-        "uuid": "f39a1d2af4892f7c",
+      "2017bd7140fb2a45": {
+        "uuid": "2017bd7140fb2a45",
         "title": "P1",
-        "schematic_uuid": "088896ca8f50cefb",
+        "schematic_uuid": "ab4ab8e3b82b5879",
         "zIndex": 1,
         "source": "",
-        "version": "1796931157034",
-        "updateTime": 1796931157034
+        "version": "1796949876000",
+        "updateTime": 1796949876000
       }
     },
-    "pcbs": {
-      "c4d05eb7e4f38383": {
-        "uuid": "c4d05eb7e4f38383",
-        "title": "PCB1",
-        "board": "231a89e7d63f331c",
-        "parent_uuid": "",
-        "source": "",
-        "version": "1796934762204",
-        "updateTime": 1796934762204
-      }
-    },
+    "pcbs": {},
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "4eb8792920df760d3be0bf203212a8d2"
+      "uuid": "82b6450d4eb0300dd243e6ef35125a2f"
     },
     "simSchematics": {},
     "simulations": {}
