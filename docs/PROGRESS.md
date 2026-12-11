@@ -878,3 +878,22 @@ if ((p.getState_Net ? p.getState_Net() : '') === NET) continue;   // 同网焊�
 
 以后要清这 3 条，只剩两条路：换 16P USB-C 封装，或把该连接器下方的 GND 铺铜整块挖空（会牺牲
 连接器焊盘的 GND 直连，需要用户确认）。
+
+### 3.34 原理图"框包住标签"没做成：只调框边距会把框撑坏
+
+L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外，原因是
+`lib/authored-layout.js` 的 `autoFrames` 只按**器件 extent** 加边距（`autoFrameMargin` 默认 40），
+不看导线端点/标签宽度。
+
+试过给 L/M 加 `sch.autoFrameMargin = 110`：
+
+| 板 | 结果 |
+|---|---|
+| L | 通道框被撑大：`03 通道 3` 的框右边界扩到 x≈1490，与 `00 电源入口`（740–940）重叠；图幅仍 A2 但留白更多 |
+| M | 同样外扩，框间关系变差 |
+
+已把 `autoFrameMargin` 从两板 `design.json` 删掉并重建，重建产物与已交付版本视觉一致；
+`.esch2/.ecfg/PNG` 全部从 HEAD 还原（重建会重排 ticket，产生无意义 diff）。
+
+结论：要真正"框包住标签"，得改 `authored-layout.js` 让 bbox 纳入 wire 端点与标签宽度
+（属生成器改动，影响所有板），或缩短 00 块的引出线；当前先保持交付版本。
