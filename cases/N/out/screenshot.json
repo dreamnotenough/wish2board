@@ -1,7 +1,12 @@
 {
-  "ok": false,
-  "error": {
-    "code": "INVOKE_FAILED",
-    "message": "invoke failed: {\"code\":\"EXECUTION_ERROR\",\"message\":\"PCB list unavailable (project not loaded?)\",\"cause\":{\"name\":\"Error\"}}"
+  "ok": true,
+  "value": {
+    "dir": "F:\\嘉立创比赛\\wish2board\\cases\\N\\out\\shots",
+    "files": [
+      {
+        "file": "F:\\嘉立创比赛\\wish2board\\cases\\N\\out\\shots\\pcb.png",
+        "size": 150606
+      }
+    ]
   }
 }

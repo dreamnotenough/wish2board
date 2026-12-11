@@ -9,8 +9,8 @@
   1760
  ],
  "tracks": 345,
- "vias": 216,
- "fills": 2532,
+ "vias": 213,
+ "fills": 2834,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -19,7 +19,7 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 46141,
+ "gerber_bytes": 46023,
  "bom_bytes": 7230,
  "notes": [
   "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
@@ -27,7 +27,7 @@
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
  "fills_outer": 302,
- "fills_inner": 2230,
+ "fills_inner": 2532,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
@@ -141,10 +141,10 @@
  "warnings": 1,
  "drc_client": {
   "passed": false,
-  "count": 5,
+  "count": 2,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
-   "Hole to Hole": 5
+   "Hole to Hole": 2
   }
  }
 }

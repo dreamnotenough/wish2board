@@ -97,42 +97,6 @@
   {
    "type": "Hole to Hole",
    "objs": [
-    "7936988393dbc98b",
-    "164f02821809c55a"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e39",
-    "(GND): e41"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "c670beaae7daff30",
-    "9e9bb91ce057cbb8"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e51",
-    "(GND): e49"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
     "fc9dab346a9c0014e16",
     "bd24c36787d3213b"
    ],
@@ -149,5 +113,5 @@
    "layer": "Multi-Layer"
   }
  ],
- "at": "2026-12-11T23:31:31"
+ "at": "2026-12-12T00:30:28"
 }

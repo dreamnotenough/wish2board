@@ -7,68 +7,14 @@
   {
    "type": "Hole to Hole",
    "objs": [
-    "ddc20f4dd3fd0811",
-    "c367e8529005c182"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(VBAT): e12",
-    "(VBAT): e11"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "48117da7deba6262",
-    "21486eb660cab073"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(VBAT): e19",
-    "(VBAT): e18"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
     "b39f498171cb8ea7",
     "80948a07f2024067"
    ],
    "minDist": 0.0,
    "clearance": 11.8,
    "suffix": [
-    "(VBAT): e21",
-    "(VBAT): e22"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "a4387c10658892b8",
-    "a071b8d077f52723"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e36",
-    "(GND): e34"
+    "(VBAT): e19",
+    "(VBAT): e20"
    ],
    "kinds": [
     "Hole",
@@ -86,7 +32,7 @@
    "clearance": 11.8,
    "suffix": [
     "(VBAT): J2_1",
-    "(VBAT): e20"
+    "(VBAT): e18"
    ],
    "kinds": [
     "Hole",
@@ -95,5 +41,5 @@
    "layer": "Multi-Layer"
   }
  ],
- "at": "2026-12-11T23:28:50"
+ "at": "2026-12-12T00:30:07"
 }

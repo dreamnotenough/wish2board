@@ -25,68 +25,14 @@
   {
    "type": "Hole to Hole",
    "objs": [
-    "a5b284e63a2ffbac",
-    "5195dfc57ec85a33"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e13",
-    "(GND): e14"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "a75d72fc6d91bcec",
-    "a5b284e63a2ffbac"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e16",
-    "(GND): e13"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "a75d72fc6d91bcec",
-    "5195dfc57ec85a33"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(GND): e16",
-    "(GND): e14"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  },
-  {
-   "type": "Hole to Hole",
-   "objs": [
     "db3e54d1c6f3bd9c",
     "27512abb5050590b"
    ],
    "minDist": 0.0,
    "clearance": 11.8,
    "suffix": [
-    "(GND): e20",
-    "(GND): e22"
+    "(GND): e18",
+    "(GND): e20"
    ],
    "kinds": [
     "Hole",
@@ -97,12 +43,12 @@
   {
    "type": "Fill Region",
    "objs": [
-    "184221e24ce31465"
+    "ae5e9c330c9e8c05"
    ],
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e1642",
+    "(GND): e1798",
     null
    ],
    "kinds": [
@@ -136,7 +82,7 @@
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e76",
+    "(GND): e74",
     null
    ],
    "kinds": [
@@ -163,5 +109,5 @@
    "layer": null
   }
  ],
- "at": "2026-12-11T23:52:23"
+ "at": "2026-12-12T00:29:22"
 }

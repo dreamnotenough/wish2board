@@ -4,7 +4,7 @@
  "vias": 67,
  "stitch_vias": 33,
  "fills_outer": 264,
- "gerber_bytes": 30281,
+ "gerber_bytes": 30256,
  "bom_bytes": 7288,
  "drc_local": {
   "clearance_mil": 4,
@@ -19,13 +19,13 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 5105,
+ "fills": 5369,
  "components": 19,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
  "pads": 54,
- "fills_inner": 4841,
+ "fills_inner": 5105,
  "drc": {
   "mode": "routed",
   "errors": [],

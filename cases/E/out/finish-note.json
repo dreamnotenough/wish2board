@@ -10,9 +10,9 @@
   1250
  ],
  "tracks": 163,
- "vias": 83,
- "fills_outer": 157,
- "fills_inner": 1543,
+ "vias": 81,
+ "fills_outer": 156,
+ "fills_inner": 1700,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -21,17 +21,17 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 36997,
+ "gerber_bytes": 36862,
  "notes": [
   "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 1700,
+ "fills": 1856,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
- "bom_bytes": 7249,
+ "bom_bytes": 7248,
  "drc": {
   "mode": "routed",
   "errors": [
@@ -210,11 +210,11 @@
  "warnings": 2,
  "drc_client": {
   "passed": false,
-  "count": 9,
+  "count": 6,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
    "SMD Pad to Via": 1,
-   "Hole to Hole": 4,
+   "Hole to Hole": 1,
    "Fill Region": 1,
    "SMD Pad": 2,
    "Via": 1

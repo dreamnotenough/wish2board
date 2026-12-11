@@ -61,7 +61,10 @@ function buildObstacles(NET, layer) {
     const lay = p.getState_Layer();
     if (!hole && lay !== layer) continue;
     const { w, h } = padBox(p);
-    const half = Math.max(w, h) / 2 + CLEAR;
+    // 槽孔（SLOT）焊盘的铜体往往比 getState_Pad 给出的尺寸大：getState_Hole() 返回
+    // ["SLOT", w, h]，把它并进包围盒，否则铺铜会压进槽（客户端报 Fill Region to Slot Region）。
+    const hs = hole && Array.isArray(hole) ? Math.max(hole[1] || 0, hole[2] || 0) : 0;
+    const half = Math.max(w, h, hs) / 2 + CLEAR;
     const x = p.getState_X(), y = p.getState_Y();
     boxes.push({ x1: x - half, x2: x + half, y1: y - half, y2: y + half });
   }
@@ -316,6 +319,21 @@ for (const { layer, net } of targets) {
 }
 
 // 缝合过孔：两层都必须安全（通孔影响 1/2 层）
+// 缝合孔要避开「所有」孔（含同网通孔与已存在的缝合孔），否则客户端报 Hole to Hole：
+// 同网孔不进 buildObstacles，只能在这里单独挡。
+const allHoles = [];
+for (const p of pads) {
+  const hs = p.getState_Hole ? p.getState_Hole() : null;
+  if (hs) {
+    const d = Array.isArray(hs) ? Math.max(hs[1] || 0, hs[2] || 0) : 0;
+    if (d) allHoles.push({ x: p.getState_X(), y: p.getState_Y(), r: d / 2 });
+  }
+}
+for (const v of vias) {
+  const d = v.getState_HoleDiameter ? (v.getState_HoleDiameter() || 0) : 0;
+  if (d) allHoles.push({ x: v.getState_X(), y: v.getState_Y(), r: d / 2 });
+}
+
 if (A.stitch && !DRY && keeps[1] && keeps[2]) {
   const SP = A.stitch.spacing || 260;
   const DR = A.stitch.drill || 12;
@@ -346,6 +364,12 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
         if (!blocked) for (const sg of obs.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) < sg.r + rad) { blocked = true; break; }
         if (!blocked) for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) < c.r + rad) { blocked = true; break; }
         if (blocked) break;
+      }
+      if (!blocked) {
+        const vr = DIA / 2 + 3;
+        for (const hh of allHoles) {
+          if (Math.hypot(cx - hh.x, cy - hh.y) < hh.r + vr) { blocked = true; report.holeVias = (report.holeVias || 0) + 1; break; }
+        }
       }
       if (!blocked && inKeep(cx, cy)) { blocked = true; report.keepoutVias = (report.keepoutVias || 0) + 1; }
       if (blocked) { report.skippedVias = (report.skippedVias || 0) + 1; continue; }

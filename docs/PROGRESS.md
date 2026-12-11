@@ -528,15 +528,15 @@ Gerber 因钻孔变少缩小（A 43,497 → 34,180 B），12 块全部重导并�
 
 ### 结果（clear=16 重铺 + 逐条收窄后）
 
-- 客户端：**A/B/D/P 通过**；E 9、K 7、L 5、M 8、N 7、Q 4、R 9、T 11。
+- 客户端：**A/B/D/P 通过**；E 6、K 7、L 2、M 6、N 7、Q 10、R 9、T 11（共 56 条）。
 - 本地 `drc.js --clearance 4`：**11/12 板 0 error**，E 1 error（§3.18 的 D004）。
 - 残留分三类，根因各不相同：
 
 | 类型 | 出现在 | 根因 | 下一步 |
 |---|---|---|---|
-| `Hole to Hole` | E 4 / L 5 / M 8（P 曾 66 条） | 缝合孔落在同网/异网通孔与焊盘孔径内（`pour_fill.js` 的缝合孔只避异网几何，没避**孔**本身） | 缝合孔候选点增加「到任一同网/异网孔的孔边距 ≥ 孔径和 + 0.3 mm」的过滤 |
-| `Fill Region to Slot Region` | K 3 / N 3 | `buildObstacles` 只建 PAD/LINE/VIA，不建**模板框开槽**（Slot/Region 对象） | 把 `SLOT/REGION` 记录当作障碍加入 |
-| `Fill Region to SMD Pad` | Q 4 / R 9 / T 11 | 0–3 mil，集中在 QFP 引脚与电感相邻焊盘：铺铜外扩 1 mil + 栅格取整压到焊盘 | 焊盘障碍按「实际间隙 < 1.5 mil 时整格屏蔽」加严，或对 QFP/电感区域局部用 5 mil 栅格（Q 试过：错 24→4） |
+| `Hole to Hole` | E 6 / L 2 / M 6（P 曾 66 条） | ①多轮重铺把缝合孔叠在同一位置；②候选点只避异网几何、不避**孔**本身 | 已修 ①②：新增 `allHoles` 过滤（`getState_Hole()` = `["SLOT",w,h]`）+ `tools/epcb_dedupe_vias.py`；残留集中在缝合孔与大通孔（1.0–1.6 mm）的孔边距 8.6/3.8 mil |
+| `Fill Region to Slot Region` | K 3 / N 3 | 槽孔焊盘的铜体比 `getState_Pad()` 尺寸大，包围盒漏掉槽的宽度 | 已把 `getState_Hole()` 的 `["SLOT",w,h]` 并进包围盒；K/N 仍各 7 条，说明槽是由 `POLY` 画的异形焊盘，需按多边形取 bbox |
+| `Fill Region to SMD Pad` | Q 10 / R 9 / T 11 | 0–3 mil，集中在 QFP 引脚与电感相邻焊盘：铺铜外扩 1 mil + 栅格取整压到焊盘；Q 在清空重铺后由 4 涨到 10，说明与填充分块顺序有关 | 对「间隙 < 1.5 mil」的填充矩形做一次后处理裁边（按焊盘多边形裁剪），或对 QFP/电感区域局部用 5 mil 栅格（Q 试过：错 24→4） |
 
 ### 没做/回滚的
 

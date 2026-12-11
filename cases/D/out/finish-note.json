@@ -12,7 +12,7 @@
  "tracks": 140,
  "vias": 63,
  "fills_outer": 269,
- "fills_inner": 5587,
+ "fills_inner": 5856,
  "silks": 5,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -21,13 +21,13 @@
   "warnings": 4,
   "raw": "drc score 90/100 (0 error(s), 4 warning(s))"
  },
- "gerber_bytes": 39097,
+ "gerber_bytes": 39080,
  "notes": [
   "原理图与 A 同版（三团块：输入+充电 / 555 / 输出）",
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
   "布线 try1 即 0 error；丝印 5 条"
  ],
- "fills": 5856,
+ "fills": 6125,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
