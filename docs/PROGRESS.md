@@ -251,3 +251,26 @@ const thPads = TH ? pads.filter(p => {
 
 - 12 板原理图总览 `docs/images/sch-boards-12.png` 已重生成并同步到 `PCB工程/全部原理图_12块.png`；L/M 交付目录里的 `.eprj3`、`sch/`、`原理图.png` 同步更新。
 - 仍未做：`00 电源入口` 的 J1 六脚标签仍是密排（标签文字伸出虚线框外），根因是三个器件都在同一 x 上、扇出 `FAN=40`；要彻底解决得改生成器的块内布局，不是平移能修的。
+
+---
+
+## §3.9 K/N 的 J1 标签重叠：根因查到了，但这条路走不通（2026-12-11 20:12–20:25）
+
+用户第 2 条诉求里「标签太乱」最扎眼的一处是 K/N 的 USB-C：`GND GND`、`VBUS VBUS`、`SBU2 SBU2` 两两叠字，EH 四脚那一列还叠了四个 `GND`。
+
+### 根因
+1. 这批板是「每脚 NET 标签」风格，**每条导线默认都会画一个网络名**（`lib/authored-layout.js:100`：`label: wire.label !== false`）。
+2. 生成器为了合并同网络的多脚，又画了「引脚 → 竖直干线」的短接头（K 的 EH 四脚：`[165,355]→[190,355]`、`[165,365]→[190,365]`、`[165,375]→[190,375]`、`[165,385]→[190,385]`，加一条干线 `[190,355]→[190,385]`，再加一条挂标签的 `[190,375]→[270,375]`）。这些接头**也各画一个网络名**，于是同一根干线上出现 4 个 `GND`。
+3. `design.json` 里给这些导线写 `"label": false` 是**无效的**：K 板实测静音 23 条，输出 `.esch2` 里 77 个 `NET` 属性仍然全部 `valueVisible: true`。
+
+### 为什么无效（关键）
+`build.js:599` 的 `clientBuild = !rehearsal && usesClient`，而 `usesClient = placements.some(p => p.part.libraryEntry)` —— 只要板子上有客户端系统库器件（K/N 都有 LCSC 器件），导线就由**客户端** `eda.sch_SourcePrimitiveWire.add()` 画出来；`lib/cli-lib.js:377` 之后再尝试用 `sch_PrimitiveAttribute.modify(aid, {valueVisible:false})` 关掉标签，**这步失败时不报错**（代码里就是 `catch (e) { /* label stays visible — the net itself is correct */ }`），所以 design.json 的意图在客户端路径上被吞掉。
+
+### 试过的两种补法（都到不了终点）
+1. 按「短接头」静音（v2 规则：长度 ≤40 mil 且两端都接别处）→ 只抓到 8 条，还漏了「端点搭在线段中间」的那条。
+2. 按「net × 物理连通块」静音（`tools/sch_label_block.py`：并查集 + 点在线段上判定，K 静音 23 条）→ 设计侧正确，但见上，客户端不认。
+3. 直接改生成出来的 `.esch2`（`tools/sch_hide_labels.py`：按导线端点找到 WIRE 的 `lineGroup`，再把它的 `NET` 属性 `valueVisible` 置 false，K 实测 23 个属性确实变成 false）→ **截图里标签照样显示**。`eda.js screenshot` 是从磁盘 headless 打开工程的，所以不是"没重载"，而是客户端画网络名根本不看这个字段。
+
+### 结论 / 下一步
+- 这条路要通，得在客户端里找到真正控制「网络名显示」的开关（可能是 WIRE 自身的显示位，或 `sch_PrimitiveAttribute` 的另一个键），或者让生成器**不要画那些中间接头**（把「四脚并成一条多段线」），从根上少掉标签。
+- 已回滚 K 的 design.json 与 `.esch2`，工作区与 `6796fff` 一致；两个脚本留在 `tools/` 并在文件开头标了 STATUS，别当成品用。
