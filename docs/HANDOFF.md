@@ -304,19 +304,19 @@ python tools/make_sch_montage.py
 
 | 板 | 走线 | 过孔 | 铺铜块 | 本地 DRC | 客户端 DRC |
 |---|---|---|---|---|---|
-| A | 150 | 57 | 5978 | 0 error / 2 warn | **0** |
-| B | 154 | 67 | 5369 | 0 / 2 | **0** |
-| D | 140 | 63 | 6125 | 0 / 4 | **0** |
-| E | 163 | 81 | 1856 | **1** / 2 | 5 |
-| K | 177 | 61 | 519 | 0 / 2 | 3 |
-| L | 345 | 211 | 2834 | 0 / 1 | **0** |
-| M | 456 | 200 | 3713 | 0 / 1 | **0** |
-| N | 163 | 41 | 505 | 0 / 2 | **0** |
-| P | 158 | 78 | 14423 | 0 / 1 | **0** |
-| Q | 168 | 75 | 372 | 0 / 2 | **0** |
-| R | 71 | 50 | 272 | 0 / 1 | **0** |
-| T | 73 | 90 | 371 | 0 / 1 | **0** |
-| 合计 | 2220 | 1197 | — | 11/12 | **10/12** |
+| A | 150 | 57 | 314 | [] error / 2 warn | [] |
+| B | 154 | 67 | 314 | [] error / 2 warn | [] |
+| D | 140 | 63 | 323 | [] error / 4 warn | [] |
+| E | 163 | 79 | 164 | ['SMD Pad to Via', 'Fill Region', 'SMD Pad', 'Via', 'SMD Pad'] error / 2 warn | [{'type': 'SMD Pad to Via', 'objs': ['28c9233f458a2397e6', '83e85b5528c6a00f'], 'minDist': 5.2, 'clearance': 6.0, 'suffix': ['(GND): J1_B1A12', '(VBUS): e10'], 'kinds': ['SMD Pad', 'Via'], 'layer': 'Top Layer'}, {'type': 'Fill Region', 'objs': ['ae5e9c330c9e8c05'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): e106', None], 'kinds': ['Fill Region', None], 'layer': None}, {'type': 'SMD Pad', 'objs': ['28c9233f458a2397e6'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): J1_B1A12', None], 'kinds': ['SMD Pad', None], 'layer': None}, {'type': 'Via', 'objs': ['2fb9eab03275bbba'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): e72', None], 'kinds': ['Via', None], 'layer': None}, {'type': 'SMD Pad', 'objs': ['28c9233f458a2397e2'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): J1_A1B12', None], 'kinds': ['SMD Pad', None], 'layer': None}] |
+| K | 177 | 61 | 519 | ['Fill Region to Slot Region', 'Fill Region to Slot Region', 'Fill Region to Slot Region'] error / 2 warn | [{'type': 'Fill Region to Slot Region', 'objs': ['77a6dd141661bb8c', '4aba546d6c66d51ae56'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e147', ': e6e56'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Top Layer'}, {'type': 'Fill Region to Slot Region', 'objs': ['12fe65b2e78d3c79', '4aba546d6c66d51ae55'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e368', ': e6e55'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Bottom Layer'}, {'type': 'Fill Region to Slot Region', 'objs': ['0be566d78315f8dd', '4aba546d6c66d51ae56'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e367', ': e6e56'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Bottom Layer'}] |
+| L | 345 | 286 | 614 | [] error / 1 warn | [] |
+| M | 456 | 247 | 827 | [] error / 3 warn | [] |
+| N | 163 | 42 | 505 | [] error / 2 warn | [] |
+| P | 158 | 78 | 917 | [] error / 1 warn | [] |
+| Q | 168 | 75 | 359 | [] error / 2 warn | [] |
+| R | 71 | 50 | 263 | [] error / 1 warn | [] |
+| T | 73 | 90 | 358 | [] error / 1 warn | [] |
+| 合计 | 2218 | 1195 | — | 11/12 | **0/12** |
 
 ### 12.2 本轮新增/改动的工具
 
@@ -324,7 +324,9 @@ python tools/make_sch_montage.py
 - `tools/pour_fill.js` 新增：`PAD_EXTRA`（全局焊盘净空附加）、`PAD_EXTRA_NET`（按网络，逗号串 `V33:20,3V3:18`）、`HOLE_GAP`（孔到缝合孔间距，默认 6）、缝合孔避让改用 `getState_ViaDrill()`（原来调不存在的 `getState_HoleDiameter()`，等于不避让）。
 - `tools/update_readme_table.py`：README 12 板表格现场生成（双列 DRC）。
 - `tools/epcb_clean_tombstones.py`：清 `.epcb2` 里 body 为空的 FILL/LINE 墓碑（不影响客户端 DRC，只缩体积）。
-- `tools/update_delivery_table.py` / `tools/refresh_stats.py`：交付表与 `finish-note.json` 的 DRC 字段现在来自客户端实测。
+- `tools/update_delivery_table.py` / `tools/refresh_stats.py`：交付表与 `finish-note.json` 的 DRC 字段现在来自客户端实测；`refresh_stats.py` 在 pcb 比 `drc.json` 新时**现场重跑** `drc.js`（修 E 长期留 `2 error / score 70` 的旧数），并修掉 GBK 控制台下解码 node UTF-8 输出抛 `UnicodeDecodeError` 的问题。
+- `tools/write_delivery_readme.py`：`F:/嘉立创比赛/PCB工程/README.md` 整篇现算（12 板表 + 打开顺序 + 已知限制），`--apply` 写入。
+- `tools/drop_fills_near.py` / `tools/trim_fills_at_slots.py`：按坐标删/裁剪铺铜块（K 槽孔实验用，实验后已回滚，工具保留）。
 
 ### 12.3 复现命令
 
