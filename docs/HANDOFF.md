@@ -1,10 +1,8 @@
-> 2026-12-11 17:40 起：优先读 `docs/HANDOFF_NEXT.md`（本轮交接与进行中的回滚/重做说明）。
-
 # DreamEDA 许愿台 · 会话交接文档（给下一个 AI Agent）
 
-> 生成时间：2026-12-11 10:30（Asia/Shanghai）
+> 生成时间：2026-12-11 10:30，**最后更新 2026-12-12 01:45**（Asia/Shanghai）
 > 交接来源：DSH 会话「Analyze reference attachments for goal」root agent `lead`
-> 仓库 HEAD：`fdfb552`（wish2board，工作树干净）
+> 仓库 HEAD：`aa39f33`（wish2board，工作树干净；本轮 12-12 01:45 更新）
 > 本文档保留：用户原始目标、已完成工作与证据、关键决策/教训、**未完成目标的可执行拆解**、环境与命令速查、待用户确认事项。
 > 阅读顺序建议：§0 → §5（未完成）→ §3（现状）→ §4（教训）→ 其余按需。
 
@@ -12,9 +10,7 @@
 
 ## 0. 一句话交接
 
-12 块板（A/B/D/E/K/L/M/N/P/Q/R/T）已全部「可打开、0 error、有 Gerber/BOM/CPL/体检报告」，原理图统一为「红色虚线分区框 + 大号红色区块标题 + 右下 A4 图签」的 A/B/D/E 风格；演示视频已换成 Kokoro 开源真人音色（zm_yunxi）并减为 4:07，已部署上线。**仍未完成**：K/N/P 铺铜覆盖率与碎铜、按参考板 12/28 mil 线宽改造、L/M 原理图框内布局、用户音色确认、以及在线读取用户 EDA 工程做最终规范对齐。
-
----
+12 块板（A/B/D/E/K/L/M/N/P/Q/R/T）全部能打开、能导出、过本地 DRC（E 除外 1 条）；铺铜已按「同一 GND + 缝合孔 200 mil」统一重铺、电源线加宽到 24 mil、GND 孤立铜块自动剪除，**客户端（嘉立创规则集）DRC 7/12 块 0 违例**（A/B/D/P/Q/R/T），残余 27 条集中在 E(5)/K(7)/L(2)/M(6)/N(7)，全部是「封装自带缺陷」或「布线器选孔」两类，不再是铺铜参数问题。原理图 L/M 已压到 A2、K/N 连接器标签桩已合并。演示视频已换晓晓音色（4:23.8 / 1080p 24.7 MB / 720p 8.62 MB）并重出片。**仍未完成**：残余 27 条、视频上传与站点重部署、L/M 原理图框内留白。
 
 ## 1. 用户原始目标（逐字）
 
@@ -145,63 +141,36 @@
 
 ## 5. 未完成目标（按优先级，可直接照做）
 
-### 5.1 【P0】K/N 铺铜覆盖率 78% → ≥85%，P 顶层碎铜 563 → <150 块
+### 5.1 【P0】残余 27 条客户端 DRC 违例（E5 / K7 / L2 / M6 / N7）
 
-- 现状：K/N 顶层 78.3–78.4%，P 顶层 563 块矩形（`cases/P/out/pcb.png` 可见碎条）。
-- 目标：K/N ≥85%，P ≤150 块且视觉上连续；所有板保持 0 error。
-- 做法建议：
-  1. K/N 的 J1 16P 区域是大片禁布区，先确认 `pour_fill` 的 `CLEAR` 对 16P 的 clearance 是否过大（可试 `CLEAR=5`，但 DRC 需复核）；同时把 `STITCH=100` 的缝合过孔在 16P 周围加密（`STITCH=80`）。
-  2. P 的碎块来自 TB6612 周围的多路短走线：先 `clear_fills.js`，再 `pour_poly.js --simplify 4`，若仍碎，检查 `pour_poly` 的 `MIN_AREA` 是否过滤掉细条（`tools/pour_poly.js` 内阈值）。
-  3. 每步跑 `tools/measure_copper.js` 量化，写回 `docs/pcb-pour.md` 的表。
-- 验收：上表 3 板达标；`全部板_12块.png` 刷新；`git commit`。
-- 相关文件：`tools/repour_all.sh`、`tools/pour_fill.js`、`tools/pour_poly.js`、`tools/measure_copper.js`、`tools/make_board_montage.py`。
+先用 `python tools/client_drc.py <板>` 复现（判据与嘉立创客户端一致：规则集 `JLCPCB Capability(Two Layers Board)`，`copperThickness1oz` 默认间距 6 mil），再按三类处理：
 
-### 5.2 【P0】线宽按参考板改造（12 mil 信号 / 24–40 mil 电源 / 12 mil 过孔）
+**a) 封装自带缺陷（E 的 5 条、K/N 的 7 条）**
+- 证据：E 的 `e13/e14/e20/e22` 是 `partId` 为 `TP4056_C9900002169.1` 的元件记录、`e16` 是电阻 —— 封装内两个焊盘孔互相重叠 0.0 mil；K/N 是 3 条 `Fill Region to Slot Region` + 4 条无名 `Fill Region`（对象 id 在 `.epcb2` 里查不到）。
+- 关键限制：`.epcb2` 的 `PAD.centerX/centerY` 是**相对父元件**的，文件级改几何会错位；客户端 API 在 E 上只有 J2 的 2 个 SLOT 焊盘能读到 `hole`，J1 壳孔等 20 个孔 API 看不到。
+- 可选做法：① 换官方库封装（改 `design.json` 里的 part 定义后重跑 `build`，再 `route`/`widen`/`pour`）；② 在客户端 GUI 里手改这两个封装；③ 若只是"能过 DRC"，把 K/N 的 slot 图形在封装里删掉（会改封装语义，需用户点头）。
 
-- 现状：路由器默认全 10 mil（K 的 177 段全 10 mil）；参考板为 0.3 mm（12 mil）信号、0.7–1.0 mm（28–40 mil）电源。
-- 目标：A/B/D/E/K/L/M/N/P/Q/R/T 每板信号线 12 mil、电源/地回线 24–40 mil，过孔 12 mil，0 error。
-- 做法建议：
-  1. 在 EDA 技能库找 track 生成处（`lib/intent.js runIntent` → `lib/pcb-*.js`/`design.js` 中 `createTrack`），把默认 width 做成 `design.trackWidths`（按 net class）配置；若路由按 10 mil 通道规划，需同时把 `clearance` 从 6 mil 降到 5 mil 或按「先 12 mil 通道重新 route」执行。
-  2. 先在 K 上做单板试验：`netWidths` 只做 DRC 合同（`lib/drc.js:336`），不是布线宽度；必须改生成器。
-  3. 通过后逐板 `repour_all`，客户端 DRC 用「嘉立创规则集」二次确认（不要只看离线）。
-- 验收：K 板放大图可见 12/28 mil；0 error；更新 `docs/pcb-pour.md`。
-- 风险：20 mil 试验已失败（1107 clearance），12 mil 也可能需要重排通道，务必单板先试。
+**b) 布线器叠孔（L 2 / M 6）**
+- 证据：错误是 `Hole to Hole 0.0`，位于 L1/L2 桥接孔；做过实验：把其中一个 VBAT 孔挪 24 mil 并补 12 mil 跳线 → 本地 `D001`+`D004`、客户端错误翻倍（挪/删/合并都会断网）。
+- 正解：在布线阶段禁止"同坐标换层孔"，或对这几条网络重路由（换层点错开 ≥ 孔间距）。
 
-### 5.3 【P1】L/M 原理图「框内布局」再优化
+**c) E 的 1 条 pad-via**
+- `J1_B1A12(GND)` 焊盘到 `VBUS` 过孔 5.2 < 6.0 mil；把该过孔挪到焊盘另一侧或改走内层。
 
-- 现状：L（3 通道）、M（4 通道）autoFrames 生成的框已存在，但每框内器件贴顶部、框下半部空；A0 图幅留白大。
-- 目标：每通道框内器件垂直居中/两行排布，图签不压器件；A3 或 A2 图幅（当前 A0）。
-- 做法：调 `design.sch.place` 的 y 坐标（通道内 R/C/U 分两行），或给 `authored-layout` 增加「框内垂直居中」选项；改后 `build --schematic-only` + screenshot 复核。
-- 验收：L/M 原理图三视（`cases/L/out/sch.png`、`cases/M/out/sch.png`）无大空白、无压字，同步 `PCB工程/全部原理图_12块.png`。
+验收：`python tools/client_drc.py <板>` 全 12 块 `passed=True`；同步 `drc-client.json` → `refresh_stats.py` → `sync_delivery.py`。
 
-### 5.4 【P1】视频音色定稿 + 英文缩写覆盖复核
+### 5.2 【P1】演示视频定稿与站点重部署（需用户一句话）
 
-- 现状：临时锁 `kokoro:zm_yunxi`；5 条样音待用户选；`SAY_RULES` 已覆盖常用缩写，但需逐句试听复核（尤其 `eprj3`、`Gerber`、`VBAT`、`TP1`）。
-- 做法：用户选定后 `python tools/make_voiced_video.py --voice kokoro:<id>` 重跑 → `qc_video.py` → 更新 `blog/contest/wish2board-demo.mp4` → Trae 重新部署 → HEAD 验证字节数。
-- 验收：线上视频 HEAD 字节 = 本地 720p；`docs/demo/qc-report.json` 五项全过。
+音色已按用户要求换成 `zh-CN-XiaoxiaoNeural`（不是本地 Kokoro），成片 4:23.8 / 1080p 24.73 MB / 720p 8.62 MB，QC 五项全过；`blog/contest/wish2board-demo.mp4` 已是新的 720p。
+剩余：用户确认后上传 B 站；站点若重新部署需在 Trae 里点一次（平台单文件 10 MB 上限，720p 8.62 MB 安全）。
 
-### 5.5 【P1】在线读取用户自己的 EDA 工程，做「规范对齐清单」
+### 5.3 【P1】原理图框内留白（L/M）
 
-- 现状：桥接 `127.0.0.1:52968/health` 连接被拒（客户端未开）；只靠截图 + Gerber 反推。用户明确要求「打开我电脑的嘉立创EDA在线版看看我里面画的板子」。
-- 做法（用户配合）：
-  1. 请用户打开 `D:\lceda-pro\lceda-pro.exe`，只开一个窗口，并打开目标工程（如「电源.Schematic1 / PCB1」）。
-  2. `curl http://127.0.0.1:52968/health` 确认 `ok`；`eda.js call --api eda.dmt_Project.getCurrentProjectInfo` 等读取工程/板层/规则（`eda.dmt_Pcb*`）。
-  3. 输出《用户板规范对照表》：层叠、线宽、过孔、间距、铺铜方式、丝印规则、原理图图框/标题栏；与我们 12 板逐项对比，落到 `docs/sch-guidelines.md` 与 `docs/pcb-pour.md`。
-- 验收：文档里有「用户板 vs 我们」的逐项数值表，且至少一个差异被落到板上（如线宽）。
+L（3 通道）/M（4 通道）已改成 2×2 网格 + 电源块填空位，图幅 A0→A2；但每通道框内器件仍贴顶部、下半空。做法：调 `design.sch.place` 的 y 坐标（通道内 R/C/U 分两行）或给 `authored-layout` 加"框内垂直居中"；改后 `bash tools/rebuild_sch_only.sh <板>` + 截图复核。
 
-### 5.6 【P2】原理图标签密度（K/N 16P、Q 的 16P DIP）
+### 5.4 【P2】文档/总览收尾
 
-- 现状：K/N 16P 的 `CC1/CC2/SBU1/SBU2/D+/D-/VBUS/GND` 标签在 J1 左侧叠两列，仍偏挤（可读但不够清爽）；Q 的 16P DIP 同理。
-- 目标：一列标签 + 引线错位 40 mil 以上；或改为「按网络分组短线 + 网络名放在线端」。
-- 做法：改 `design.sch.labels[].x/y` 与 `sch.wires`；每次 `--schematic-only` 后截图核对。参考 `docs/sch-guidelines.md`。
-
-### 5.7 【P2】文档与总览收尾
-
-- `docs/HANDOFF.md`（本文件可复制进仓库）、`docs/pcb-pour.md` 的覆盖率表更新、`docs/sch-guidelines.md` 的 16P/autoFrames 章节、`README.md` 的「12 板」与「视频 4:07」数字。
-- `PCB工程/全部板_12块.png`、`全部原理图_12块.png`、`全部板_12块_页面.png` 用最新 png 重生成。
-- `python agent/selftest.py` 49 项；`git status` 干净。
-
----
+`python agent/selftest.py`（49 项）→ 全绿；`make_board_montage.py` / `make_sch_montage.py` 重出两张总览并拷到 `F:/嘉立创比赛/PCB工程/`；`docs/PROGRESS.md` 已记到 §3.21。
 
 ## 6. 需要用户确认的 3 件事（不要自行决定）
 
@@ -324,44 +293,56 @@ python tools/make_sch_montage.py
 
 只新增了：本交接文档（工作目录 + `docs/HANDOFF.md`）与其提交 `10e1796`。其余均为此前已完成产物。
 
-## 12. 追加快照（2026-12-11 13:26，恢复与交付重拍完成）
+---
 
-### 12.1 事故与恢复（已闭）
+## 12. 状态快照（2026-12-12 01:45，本轮结束）
 
-- 早前 `rm -rf cases/K/out` + `build --force` 破坏了 10 块板的 `out/pcb/*.epcb2`（pcb/ 未跟踪，git 不保）。
-- 已从 git blob 恢复：A/B/D/E/R=`7aa7efb`，K=`c5d2758`+删 1 条空 LINE，N=`44ceb5c`（N5 件，330366 空白件弃用），L/M/P/Q/T=`da227ad`。
-- `.eprj3` 索引损坏（NUL 名/mojibake）用 `Project.load→ensureBoard→ensurePcb('PCB1')` 重建；DRC 12/12 error=0。
-- 详见 `docs/PROGRESS.md` 的「事故与恢复」表与命令。
+### 12.1 一句话现状
 
-### 12.2 交付物刷新（已提交）
+12 块板都能打开/导出；本地 DRC 11/12 零 error（E 有 1 条 GND 未连通）；**客户端 DRC 7/12 零违例**，残余 27 条全部落在「封装缺陷 / 布线器选孔」两类。
 
-- 12 板 `out/{pcb.png,sch.png,shots/}` 全部重拍；`docs/images/{boards-12,sch-boards-12}.png` 重建；
-  `PCB工程/<12 目录>/{PCB.png,原理图.png}` 与两份总览已同步。
-- 提交：`8485112`（恢复+截图+PROGRESS）、`bc0507b`（线宽实验记录）、`2c39413`（montage 件数修复）。
+| 板 | 走线 | 过孔 | 铺铜块 | 本地 DRC | 客户端 DRC |
+|---|---|---|---|---|---|
+| A | 150 | 57 | 5978 | 0 error / 2 warn | **0** |
+| B | 154 | 67 | 5369 | 0 / 2 | **0** |
+| D | 140 | 63 | 6125 | 0 / 4 | **0** |
+| E | 163 | 81 | 1856 | **1** / 2 | 5 |
+| K | 177 | 61 | 939 | 0 / 2 | 7 |
+| L | 345 | 213 | 2834 | 0 / 1 | 2 |
+| M | 456 | 207 | 3713 | 0 / 1 | 6 |
+| N | 163 | 42 | 521 | 0 / 2 | 7 |
+| P | 158 | 78 | 14423 | 0 / 1 | **0** |
+| Q | 168 | 75 | 372 | 0 / 2 | **0** |
+| R | 71 | 50 | 272 | 0 / 1 | **0** |
+| T | 73 | 90 | 371 | 0 / 1 | **0** |
+| 合计 | 2218 | 1084 | — | 11/12 | **7/12** |
 
-### 12.3 视频（线上已双验）
+### 12.2 本轮新增/改动的工具
 
-- 页面 https://37ogpuyp8kixvzb7ga.traesite.cn/contest/ = 3,638,637 B；视频同目录 `wish2board-demo.mp4` = 8,675,194 B（4:07，Kokoro 云希，章节导航/字幕条/CTA）。
-- 旧 3:44 版已从交付目录撤下（`docs/demo/wish2board-demo-silent.mp4` 旁注为历史）。
+- `tools/client_drc.py`：调客户端按嘉立创规则集跑 DRC，解析 `sample/tree` 的 `explanation.param.minDistance`、`objs`、后缀对象 id，落 `cases/<C>/out/drc-client.json`（`drc-client-raw.json` 留原始返回）。
+- `tools/pour_fill.js` 新增：`PAD_EXTRA`（全局焊盘净空附加）、`PAD_EXTRA_NET`（按网络，逗号串 `V33:20,3V3:18`）、`HOLE_GAP`（孔到缝合孔间距，默认 6）、缝合孔避让改用 `getState_ViaDrill()`（原来调不存在的 `getState_HoleDiameter()`，等于不避让）。
+- `tools/update_readme_table.py`：README 12 板表格现场生成（双列 DRC）。
+- `tools/epcb_clean_tombstones.py`：清 `.epcb2` 里 body 为空的 FILL/LINE 墓碑（不影响客户端 DRC，只缩体积）。
+- `tools/update_delivery_table.py` / `tools/refresh_stats.py`：交付表与 `finish-note.json` 的 DRC 字段现在来自客户端实测。
 
-### 12.4 线宽结论（新增证据）
-
-只改 `LINE.width` 再跑 DRC：12/24=84×D001；12/28=105；12/10=3；11/10=3。
-→ **10 mil 已贴净空极限，单纯加宽不可行**；要宽必须重布，而客户端 `pcb_Document.autoRouting()` 不暴露线宽参数（API 键不可枚举）。下一步见 §5.2。
-
-### 12.5 当前状态
-
-- `python agent/selftest.py` → 49/49；工作树干净；HEAD=`2c39413`（已 push）。
-- 用户已发新指令：“继续完成之前的目标，然后边完成边编写md文件”（m21751）——本快照即该指令产物。
-- 未完成仍为 §11.3 的 4 项；其中 ①② 仍依赖用户/下一轮。
-
-### 12.6 下一位开工命令（复制即用）
+### 12.3 复现命令
 
 ```bash
 cd F:/嘉立创比赛/wish2board
-python agent/selftest.py                 # 49/49
-node "$SK/scripts/eda.js" doctor         # CLI_CONNECTED 必须 true
-node "$SK/scripts/drc.js" --dir cases/<X>/out --clearance 4 --json
-python tools/make_board_montage.py && python tools/make_sch_montage.py
+# 单板重铺（含缝合孔、焊盘附加净空）
+DIRS="$PWD/cases/Q/out" STITCH_SPACING=200 POUR_CLEAR=24 PAD_EXTRA_NET="V33:20" bash tools/repour_all.sh
+# 客户端 DRC（嘉立创规则集）
+python tools/client_drc.py Q && cat cases/Q/out/drc-client.json
+# 导出 → 解码 → 同步交付
+node D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/eda.js run --dir cases/Q/out --file agent/tools/export.js --pcb > cases/Q/out/export.json
+python tools/decode_export.py --case Q
+python tools/sync_delivery.py && python tools/clean_delivery.py
+python tools/update_delivery_table.py && python tools/make_board_montage.py
 ```
 
+### 12.4 下一位开工顺序
+
+1. 读 §5.1，先跑 `python tools/client_drc.py` 全 12 块确认基线（约 3 分钟/块）。
+2. 挑 5.1(b) 的 L/M 叠孔或 5.1(c) 的 E pad-via 做单点修复（不动布局，只挪孔/改层）。
+3. 封装类（5.1a）先与用户确认是否允许换封装。
+4. 视频只差用户确认后上传；站点重部署需用户在 Trae 点一次。
