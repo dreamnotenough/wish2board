@@ -644,3 +644,25 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
    → 说明这些"重合孔"里至少有一个不是 `VIA` 记录，而是封装内部几何。该脚本先保留着，将来换封装后仍有用于去重。
 
 因此 L 2 条 / M 6 条与 K 7 / N 7 / E 5 属同一族：**要换封装或重写布线器选孔**，调铺铜参数已达极限。
+
+## 3.24 E 板救线第二次尝试：坐标锚点不对，已回滚
+
+思路：J1 的 `A1B12/B1A12` 两个 GND 脚在顶层被邻脚挤死，但 E 是 6 层板，**内层 2 应该有空**——
+用 `tools/epcb_add_copper.py` 离线加两条 10 mil、`netName=GND`、`layerId=2` 的折线，连到最近的 GND 过孔
+（`(592,527)` / `(60,580)`），再跑两边 DRC。
+
+结果（证据）：
+
+- 本地 DRC 仍 `D004 GND not fully routed (16 pads in 3 groups)`，只是走线数 163 → 167；
+- 客户端 DRC 的 5 条**换了形状**：原来的 4 条 `ConnectError(SMD Pad)` 变成
+  `Track (GND): e163 / e165` 两条"走线未连通" —— 说明**我加的线自己没搭上焊盘**；
+- 反推：客户端 `errData.position` 是"违例发生点"（焊盘与过孔的中点附近），**不是焊盘中心**。
+  我按 `(426,522.6)` 起线，实际焊盘中心不在这里。
+
+顺带把一个 API 事实钉住：`pcb_PrimitivePad.getState_Pad()` 返回的是**数组**
+`[shape, x, y, rotation]`（没有 net、没有孔径），net 要从别处取 —— 所以"离线按坐标加线"这条路
+必须先拿到焊盘的真实中心与网络，否则一定锚偏。
+
+已用 `.bak-copper` 回滚，复测客户端 5 条 / 本地 1 error，无回归。
+下一步只能在客户端里做：`getState_Pad()` 拿 `[shape,x,y,rot]`、用 pad 的 net 接口确认 `GND`，
+再用 `pcb_PrimitiveTrack.add` 从焊盘中心起线，最后保存并重跑 DRC。
