@@ -19,33 +19,38 @@
   线上：https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/ （页面 3,638,637 B；视频 8,675,194 B）。
 - 用户板规范已量化：`docs/reference/user-board-spec.md`（信号 8–10 mil、电源 0.3/0.5/0.7/0.8/1.0 mm、过孔 0.61 mm）。
 
-## 2. 正在进行的一步（必须先收尾）
+## 2. 热焊盘铺铜实验：**已失败并回滚**（下一轮重做）
 
-**热焊盘铺铜实验**：为让铺铜更像用户板，对 12 板用
-`POUR_CLEAR=10 POUR_THERMAL_RING=16 POUR_THERMAL_SPOKE=10 STITCH_SPACING=100 POUR_GRID=5 bash tools/repour_all.sh`
-重铺（后台跑，日志 `/tmp/repour12.log`）。上一个版本是 `POUR_CLEAR=12 / RING=10 / SPOKE=8 / 260 / 10`。
-
-收尾步骤：
+- 目标：把「实心方块」改成用户板那种「TH 焊盘环 + 4 辐条」，参数 `POUR_CLEAR=10 / RING=16 / SPOKE=10 / STITCH=100 / GRID=5`。
+- 失败原因：批处理跑到一半 **EDA 客户端被关闭**（`cases/*/out/pour.json` 全是 `{"ok":false,"error":{"code":"CLI_NOT_CONNECTED"}}`），`repour_all.sh` 不检查 `.ok`，仍继续跑 `drc.js` 并打印 “drc score … 0 error”，极易误判成功；无涂铜的板可能只剩清空后的残样。
+- 已回滚：`git stash push -u -m "failed-thermal-pour-1738"` 后工作树回到 `3746707`（交付版本仍是 `clear=12 / ring=10 / spoke=8 / stitch=260 / grid=10` 的实心铺铜），12 板 `drc-client.json` 仍 0 error。
+- 重做步骤（**客户端必须已打开并登录**）：
 
 ```bash
 cd /f/嘉立创比赛/wish2board
-tail -3 /tmp/repour12.log          # 每板一行 “drc score … (0 error)”
+node "D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/eda.js" doctor   # 必须 connected:true
+DIRS="$(for c in A B D E K L M N P Q R T; do echo -n "$PWD/cases/$c/out "; done)" \
+  POUR_CLEAR=10 POUR_THERMAL_RING=16 POUR_THERMAL_SPOKE=10 STITCH_SPACING=100 POUR_GRID=5 \
+  nohup bash tools/repour_all.sh > /tmp/repour12.log 2>&1 &
 
-# 1) 每板重新截图（注意：repour_all.sh 里 --out shots 是相对 cwd，会全部写进 repo/shots！）
+# 每板跑完必须验证 ok:true，再谈分数
+for c in A B D E K L M N P Q R T; do
+  python -c "import json,sys;d=json.load(open(f'cases/$c/out/pour.json',encoding='utf-8'));print('$c',d.get('ok'),d.get('createdFills') or d.get('fills'))"
+done
+
+# 逐板截图（绝对 --out！相对路径会全部写进 repo/shots）
 SK="D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
 for c in A B D E K L M N P Q R T; do
   node "$SK/scripts/eda.js" screenshot --dir "$PWD/cases/$c/out" --out "$PWD/cases/$c/out/shots" --doc pcb
   cp "cases/$c/out/shots/pcb.png" "cases/$c/out/pcb.png"
 done
-
 python tools/make_board_montage.py
-cp docs/images/boards-12.png "F:/嘉立创比赛/PCB工程/全部板_12块.png"
-# 再把每块 pcb.png 同步到交付目录（参考 PROGRESS §3.5 的脚本/README 表）
-git add -A && git commit -m "pour: thermal relief (clear10/ring16/spoke10/stitch100/grid5) on 12 boards" && git push
+python tools/sync_delivery.py            # 新增：一键同步 PCB工程/12 目录 + 两张总览
+git add -A && git commit -m "pour: thermal relief rollout (verified ok:true per board)" && git push
 ```
 
-- 若观感更差/DRC 异常：`git stash list` → 恢复上一版本（`git stash pop` 前先 `git reset --hard 83d696e` 会丢实验，建议 `git checkout stash@{0} -- cases` 取回旧图后提交）。
-- 判定标准：TH 焊盘外应看到明显「环 + 4 辐条」；SMD 与铜面不应被掏空；DRC 仍 0 error。
+- 观感判据：TH 焊盘外有明显环+辐条、SMD 不被掏空、DRC 仍 0 error；否则回到 stash / `git stash list` 找回旧图。
+- 建议改进 `tools/repour_all.sh`：`run … | grep -q '"ok": true' || { echo FAIL; exit 1; }`，避免再次误报。
 
 ## 3. 仍未完成（按优先级）
 

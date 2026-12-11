@@ -155,3 +155,11 @@ bash tools/finish_generic.sh A "555 BLINKER"
 ### 观感差异（对照用户板截图）
 用户板：器件密排、顶层几乎整片红铜、丝印满铺、板边贴器件。
 我们板：板幅大于内容、蓝通道多、留白多 → “铺铜不达预期”的主因是**布局密度/热焊盘形态**，不是网格大小（已用 5/10/20 mil 网格对照，肉眼无差别）。
+
+
+## §3.6 热焊盘铺铜尝试（2026-12-11 17:3x，已回滚）
+
+- 参数：clear=10 / thermalRing=16 / thermalSpoke=10 / stitch=100 / grid=5；A 原型（/tmp/Aexp）目检环+辐条成形，DRC 94/0/2。
+- 推广 12 板时客户端断连：`cases/*/out/pour.json` 全部 `ok:false / CLI_NOT_CONNECTED`，但 `repour_all.sh` 未校验仍打印 drc 分数，属**假成功**。
+- 处理：`git stash push -u -m failed-thermal-pour-1738` 回滚到 3746707；交付目录未动，仍是已知可用的实心铺铜版本。
+- 教训：批量铺铜必须在每板 `run` 后校验 JSON `ok:true`；截图 `--out` 必须绝对路径；EDA 客户端关闭时所有 `run/screenshot/export` 都不可用。
