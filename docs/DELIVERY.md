@@ -39,7 +39,7 @@
 > 让铺铜到异网铜的最小边距 ≥6 mil（栅格 10 mil 时最坏边距 = C−7.07−1）；③按客户端 DRC 逐条收窄冲突走线
 > （`tools/client_drc_fix.py`，`--floor 8.2`），P 板为过 hole-to-hole 删掉 66 个缝合孔（过孔 81→15）。
 > 客户端规则集 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）结果：
-> **A/B/D/P 通过（0 条）**；E 6、K 7、L 2、M 6、N 7、Q 10、R 9、T 11 条残留，全部是 `Hole to Hole`
+> **A/B/D/P 通过（0 条）**；E 6、K 7、L 2、M 6、N 7、Q 10、R 9、T 11 条残留（合计 58），全部是 `Hole to Hole`
 > （缝合孔与同/异网孔重叠）、`Fill Region to Slot Region`（模板框开槽未计入障碍）、`Fill Region to SMD Pad`
 > （0–3 mil，集中在 QFP/电感相邻焊盘），根因与下一步见 `docs/PROGRESS.md §3.19`。
 > 本地 6 mil 引擎（`drc.js --clearance 4`）结果：**11/12 板 0 error**，E 1 error
