@@ -331,3 +331,31 @@ const thPads = TH ? pads.filter(p => {
 
 同步校核：12 个交付目录 `lines OK`（与仓库逐字节同源）、每个目录 `eprj3=1 pcb=1`、`sch/Schematic1/P1.esch2` 齐全、
 制造文件一套、`数据.json` 带当前 DRC。`python agent/selftest.py` → 49/49。
+
+
+---
+
+## §3.13 K/N 连接器标签：同网络短接头合并（2026-12-11 20:40）
+
+### 根因回顾（§3.9 已定性）
+客户端路径下每条导线都会画网络名，`valueVisible:false` 被吞；所以「两根引脚各画一根短接头」= 两个一模一样的标签
+（`GND GND`、`VBUS VBUS`、`SBU2 SBU2`…）。
+
+### 本轮做法（生成器侧，不走客户端字段）
+新增 `tools/sch_merge_stubs.py`：把**同一 net、端点完全重合**的导线合并成一条多段线（经过公共点），
+只改 `design.json` 的 `sch.wires`，不动器件与引脚落点。
+- K：77 → 61 根（合并 16 次，其中 2 次是 U 形折返，需 `--max-len 300` 才允许）
+- N：77 → 61 根（同上）
+- 复验：`build.js` 全量构建到临时目录 → `validate: 0 errors`、**`netcheck: OK — schematic ↔ PCB netlists match (62 pins)`**；
+  客户端 DRC 仍是 `177 tracks / 220 vias / 0 error`（K）、`163 tracks / 166 vias / 0 error`（N）；PCB 未动。
+- 出图目检：J1 旁的成对标签消失（GND/VBUS/SBU2 各只剩一个）。
+
+### 仍剩的小事
+`CC1`/`CC2` 的网络名仍与 J1 的焊盘编号文字（`A5`、`B5`）贴在一起（读起来像 `CCA5`），
+因为引脚间距只有 10 mil、标签与焊盘号同排；要进一步干净得改连接器符号的引脚间距或把标签改到引线中段。
+
+### 一个必须记住的坑
+**不要直接对 `cases/<B>/out` 跑 `build.js --force`（哪怕带 `--schematic-only`）**——它会把 `pcb/` 删掉、
+`.eprj3` 里也不再登记 PCB，K 就这么丢过一次（本轮已从 `git show a2c46c4:cases/K/out/pcb/PCB1.epcb2` 恢复，
+`.eprj3` 同源恢复，复核 `177 tracks / 220 vias / 0 error`；交付目录同步已补回）。
+只查 ERC/lint 时请 `--dir` 指向临时目录，或者干脆用 `bash tools/rebuild_sch_only.sh <B>`（它会备份/还原 pcb 与 eprj3）。
