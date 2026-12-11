@@ -23,6 +23,11 @@
         "uuid": "309953ad8b37cd00",
         "title": "Board1",
         "zIndex": 1
+      },
+      "47f544b2e0474d33": {
+        "uuid": "47f544b2e0474d33",
+        "title": "Board2",
+        "zIndex": 2
       }
     },
     "schematics": {
@@ -47,14 +52,14 @@
       }
     },
     "pcbs": {
-      "d259f95a4e2dd875": {
-        "uuid": "d259f95a4e2dd875",
+      "818f186fc9ae7dd7": {
+        "uuid": "818f186fc9ae7dd7",
         "title": "PCB1",
-        "board": "309953ad8b37cd00",
+        "board": "47f544b2e0474d33",
         "parent_uuid": "",
         "source": "",
-        "version": "1796965308359",
-        "updateTime": 1796965308359
+        "version": "1796988804574",
+        "updateTime": 1796988804574
       }
     },
     "panels": {},

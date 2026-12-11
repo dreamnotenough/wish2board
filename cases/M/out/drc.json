@@ -1,0 +1,4 @@
+warn D007: 2 pad(s) have no net: J1.A5 J1.B5
+  fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+drc 126 pads, 456 tracks, 670 vias, 2 pours
+drc score 98/100 (0 error(s), 1 warning(s))

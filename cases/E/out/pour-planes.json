@@ -6,26 +6,18 @@
     "ny": 120,
     "layers": {
       "15:GND": {
-        "freeCells": 25061,
+        "planeFallback": false,
+        "freeCells": 24767,
         "totalCells": 25200,
-        "rects": 9
-      },
-      "16:VBAT": {
-        "freeCells": 24033,
-        "totalCells": 25200,
-        "rects": 180
+        "rects": 82
       },
       "17:GND": {
-        "freeCells": 25061,
+        "planeFallback": false,
+        "freeCells": 24767,
         "totalCells": 25200,
-        "rects": 9
-      },
-      "18:VBAT": {
-        "freeCells": 23708,
-        "totalCells": 25200,
-        "rects": 219
+        "rects": 82
       }
     },
-    "createdFills": 417
+    "createdFills": 164
   }
 }

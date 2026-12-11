@@ -21,7 +21,7 @@
   "counts": {
     "pads": 64,
     "tracks": 177,
-    "vias": 190,
+    "vias": 220,
     "pours": 0
   }
 }

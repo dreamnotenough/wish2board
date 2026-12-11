@@ -1,7 +1,6 @@
 {
-  "ok": false,
-  "error": {
-    "code": "INVOKE_FAILED",
-    "message": "invoke failed: {\"code\":\"EXECUTION_ERROR\",\"message\":\"Cannot read properties of null (reading 'map')\",\"cause\":{\"name\":\"TypeError\"}}"
+  "ok": true,
+  "value": {
+    "removed": 0
   }
 }

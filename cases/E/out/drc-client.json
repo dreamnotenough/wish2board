@@ -1,10 +1,21 @@
 {
-  "mode": "placed-only",
-  "skipped": [
-    "D004",
-    "D006"
-  ],
+  "mode": "routed",
+  "skipped": [],
   "findings": [
+    {
+      "code": "D004",
+      "level": "error",
+      "msg": "net \"GND\" is not fully routed (16 pads in 3 disconnected groups)",
+      "net": "GND",
+      "pads": 16,
+      "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+    },
+    {
+      "code": "D006",
+      "level": "warn",
+      "msg": "no copper pour on the board (expected a ground plane)",
+      "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+    },
     {
       "code": "D007",
       "level": "warn",
@@ -12,13 +23,13 @@
       "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
     }
   ],
-  "errors": 0,
-  "warnings": 1,
-  "score": 98,
+  "errors": 1,
+  "warnings": 2,
+  "score": 82,
   "counts": {
     "pads": 54,
-    "tracks": 0,
-    "vias": 267,
+    "tracks": 163,
+    "vias": 195,
     "pours": 0
   }
 }

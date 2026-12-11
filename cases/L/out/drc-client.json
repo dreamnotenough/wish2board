@@ -1,9 +1,6 @@
 {
-  "mode": "placed-only",
-  "skipped": [
-    "D004",
-    "D006"
-  ],
+  "mode": "routed",
+  "skipped": [],
   "findings": [
     {
       "code": "D007",
@@ -17,8 +14,8 @@
   "score": 98,
   "counts": {
     "pads": 97,
-    "tracks": 0,
-    "vias": 600,
+    "tracks": 345,
+    "vias": 769,
     "pours": 2
   }
 }

@@ -1,7 +1,6 @@
 {
-  "ok": false,
-  "error": {
-    "code": "CLI_NOT_CONNECTED",
-    "message": "the EDA client is not running — start LCEDA Pro / EasyEDA Pro, then retry."
+  "ok": true,
+  "value": {
+    "removed": 0
   }
 }

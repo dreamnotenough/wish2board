@@ -117,11 +117,11 @@ for (const { layer, net } of targets) {
   const TH = A.thermal !== false;
   const TH_RING = A.thermalRing != null ? A.thermalRing : 10;   // 焊盘外留环宽
   const TH_SPOKE = A.thermalSpoke != null ? A.thermalSpoke : 8;  // 辐条半宽
+  // 通孔焊盘在客户端里 layer=12（不是 1/2），所以不能按 layer 过滤，否则热焊盘永远不生效。
   const thPads = TH ? pads.filter(p => {
     if ((p.getState_Net ? p.getState_Net() : '') !== net) return false;
     const hole = p.getState_Hole ? p.getState_Hole() : null;
-    if (!hole) return false;
-    return p.getState_Layer() === layer;
+    return !!hole;
   }).map(p => { const b = padBox(p); return { x: p.getState_X(), y: p.getState_Y(), half: Math.max(b.w, b.h) / 2 }; }) : [];
   const inThermalGap = (cx, cy) => {
     for (const t of thPads) {
@@ -267,7 +267,9 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
       let blocked = false;
       for (const L of [1, 2, 15, 16, 17, 18]) {
         const obs = buildObstacles(net, L);
-        const rad = DIA / 2;
+        // 只加孔半径时，孔中心可以贴到焊盘边上（Q 板 U2.4 实测 0.0 mil）——
+        // 必须再让出 CLEAR，否则 DRC 报 D001
+        const rad = DIA / 2 + CLEAR;
         for (const b of obs.boxes) if (cx > b.x1 - rad && cx < b.x2 + rad && cy > b.y1 - rad && cy < b.y2 + rad) { blocked = true; break; }
         if (!blocked) for (const sg of obs.segs) if (segDist(cx, cy, sg.x1, sg.y1, sg.x2, sg.y2) < sg.r + rad) { blocked = true; break; }
         if (!blocked) for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) < c.r + rad) { blocked = true; break; }

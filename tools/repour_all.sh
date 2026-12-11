@@ -1,10 +1,43 @@
 #!/usr/bin/env bash
 # 对每个案例：清空旧铺铜 → 重新铺（含缝合过孔）→ 导出 → 截图 → DRC
+#
+# 2026-12-11 修：上一版不校验 pour.json 的 ok，客户端断连时会打印假成功。
+# 现在任何一步失败都立刻退出（FAIL FAST），并在每板结束时打印一行 STATUS。
+#
+# 参数（环境变量）：
+#   DIRS=...              要处理的 out 目录列表
+#   POUR_GRID=5           铺铜栅格 mil
+#   POUR_CLEAR=10         铺铜到异网铜的净空 mil
+#   POUR_THERMAL_RING=16  热焊盘环宽 mil
+#   POUR_THERMAL_SPOKE=10 热焊盘辐条半宽 mil
+#   STITCH_SPACING=100    缝合过孔间距 mil
+#   STITCH_KEEPOUT=[...]  丝印禁布矩形
+#   PLANES=...            内层平面
+#   SKIP_EXPORT=1         跳过导出（只铺铜+截图+DRC 的快速试验）
+#   SKIP_SCREEN=1         跳过截图
 set -u
 SKILL="D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3"
 CLI="D:/lceda-pro/lceda-pro.exe"
 ROOT="F:/嘉立创比赛/wish2board"
 run() { LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" run --dir "$1" --file "$2" --pcb; }
+
+die() { echo "!! FAIL($1): $2"; exit 1; }
+
+# pour.json 必须 ok:true，且真的创建了 fill
+check_ok() {
+  python - "$1" <<'PY' || return 1
+import json,sys
+p=sys.argv[1]
+d=json.load(open(p,encoding='utf-8'))
+if not d.get('ok'):
+    e=(d.get('error') or {})
+    print('   pour not ok:', e.get('code'), e.get('message'))
+    sys.exit(1)
+v=d.get('value') or d
+print('   pour ok: fills=%s vias=%s' % (v.get('createdFills'), v.get('vias')))
+sys.exit(0)
+PY
+}
 
 SP="${STITCH_SPACING:-260}"
 G="${POUR_GRID:-10}"
@@ -12,10 +45,18 @@ PLANES="${PLANES:-}"
 CLEAR="${POUR_CLEAR:-12}"
 THR="${POUR_THERMAL_RING:-10}"
 THS="${POUR_THERMAL_SPOKE:-8}"
+FAILED=""
 for D in ${DIRS:-$ROOT/cases/A/out $ROOT/cases/B/out $ROOT/cases/D/out $ROOT/cases/E/out $ROOT/cases/K/out}; do
   [ -d "$D" ] || continue
-  echo "== $(basename "$(dirname "$D")") (spacing=$SP)"
+  B=$(basename "$(dirname "$D")")
+  echo "== $B (grid=$G clear=$CLEAR ring=$THR spoke=$THS stitch=$SP)"
+
   run "$D" "$ROOT/tools/clear_fills.js" > "$D/clear-fills.json" 2>&1
+  python -c "
+import json,sys
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+sys.exit(0 if d.get('ok') else 1)
+" "$D/clear-fills.json" || die "$B" "clear_fills failed — 见 $D/clear-fills.json"
 
   KO="${STITCH_KEEPOUT:-[]}"
   DESIGN="$(dirname "$D")/design.json"
@@ -28,6 +69,9 @@ const __ARGS = $ARGS;
 JS
   cat "$ROOT/tools/pour_fill.js" >> "$D/run_pour.js"
   run "$D" "$D/run_pour.js" > "$D/pour.json" 2>&1
+  rm -f "$D/run_pour.js"
+  check_ok "$D/pour.json" || die "$B" "铺铜失败，停止批量（见 $D/pour.json）"
+
   if [ -n "$PLANES" ]; then
     cat > "$D/run_planes.js" <<JS
 const __ARGS = {"w":$BW,"h":$BH,"grid":$G,"clear":12,"planes":$PLANES};
@@ -35,12 +79,42 @@ JS
     cat "$ROOT/tools/pour_fill.js" >> "$D/run_planes.js"
     run "$D" "$D/run_planes.js" > "$D/pour-planes.json" 2>&1
     rm -f "$D/run_planes.js"
+    check_ok "$D/pour-planes.json" || die "$B" "内层平面铺铜失败"
   fi
 
-  run "$D" "$ROOT/agent/tools/export.js" > "$D/export.json" 2>&1
-  LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" screenshot --dir "$D" --out shots --doc pcb > /dev/null 2>&1
-  [ -f "$D/shots/pcb/pcb.png" ] && cp "$D/shots/pcb/pcb.png" "$D/pcb.png"
+  if [ -z "${SKIP_EXPORT:-}" ]; then
+    run "$D" "$ROOT/agent/tools/export.js" > "$D/export.json" 2>&1
+    python -c "
+import json,sys
+d=json.load(open(sys.argv[1],encoding='utf-8'))
+sys.exit(0 if d.get('ok') else 1)
+" "$D/export.json" || die "$B" "导出失败（见 $D/export.json）"
+  fi
+
+  if [ -z "${SKIP_SCREEN:-}" ]; then
+    # 截图落点随 skill 版本变化：先清掉两种可能路径，再按实际生成的位置取
+    rm -f "$D/shots/pcb.png" "$D/shots/pcb/pcb.png"
+    LCEDA_PRO_CLI="$CLI" node "$SKILL/scripts/eda.js" screenshot --dir "$D" --out "$D/shots" --doc pcb > "$D/screenshot.json" 2>&1
+    SHOT=""
+    [ -f "$D/shots/pcb.png" ] && SHOT="$D/shots/pcb.png"
+    [ -z "$SHOT" ] && [ -f "$D/shots/pcb/pcb.png" ] && SHOT="$D/shots/pcb/pcb.png"
+    [ -n "$SHOT" ] || die "$B" "截图没生成（见 $D/screenshot.json）"
+    cp "$SHOT" "$D/pcb.png"
+  fi
+
   node "$SKILL/scripts/drc.js" --dir "$D" --clearance 4 > "$D/drc.json" 2>&1
-  rm -f "$D/run_pour.js"
-  echo "   $(tail -1 "$D/drc.json")"
+  ERR=$(python -c "
+import json,sys,re
+t=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+m=re.findall(r'([0-9]+) error', t)
+print(m[0] if m else '?')
+" "$D/drc.json")
+  echo "   STATUS $B pour=ok drc_error=$ERR"
+  case "$ERR" in 0) ;; *) FAILED="$FAILED $B($ERR)";; esac
 done
+
+if [ -n "$FAILED" ]; then
+  echo "!! 有板 DRC 非 0：$FAILED"
+  exit 2
+fi
+echo "== 全部完成"

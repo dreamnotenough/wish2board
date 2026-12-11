@@ -163,3 +163,57 @@ bash tools/finish_generic.sh A "555 BLINKER"
 - 推广 12 板时客户端断连：`cases/*/out/pour.json` 全部 `ok:false / CLI_NOT_CONNECTED`，但 `repour_all.sh` 未校验仍打印 drc 分数，属**假成功**。
 - 处理：`git stash push -u -m failed-thermal-pour-1738` 回滚到 3746707；交付目录未动，仍是已知可用的实心铺铜版本。
 - 教训：批量铺铜必须在每板 `run` 后校验 JSON `ok:true`；截图 `--out` 必须绝对路径；EDA 客户端关闭时所有 `run/screenshot/export` 都不可用。
+
+## §3.7 铺铜重做（热焊盘真正生效）+ 电源线加宽 + L/M 补布线（2026-12-11 18:00–19:40）
+
+### 1. 热焊盘失效的真因：TH 焊盘的 layer 值是 12
+`tools/pour_fill.js` 原来是 `if (!hole) return false; return p.getState_Layer() === layer;`——通孔焊盘在客户端里 `layer=12`（多层），永远不等于 1/2，于是：
+- 热焊盘分支从来没命中过（所有 TH 焊盘都是"实心连铜"）；
+- 反过来 `buildObstacles` 里 `layer >= 2` 的判断把 TH 焊盘当成"底层/内层"铜，顶层完全不为它们留净空。
+两处叠加，看起来"环和辐条就是不出来"，其实是代码路径从没执行。
+
+修法（已提交前的工作树）：
+```js
+const thPads = TH ? pads.filter(p => {
+  if ((p.getState_Net ? p.getState_Net() : '') !== net) return false;
+  const hole = p.getState_Hole ? p.getState_Hole() : null;
+  return !!hole;                       // layer=12 的多层焊盘，不按 1/2 过滤
+}).map(...) : [];
+```
+另加缝合孔安全间距：`const rad = DIA / 2 + CLEAR;`（只加孔半径时孔壁可以贴到焊盘边，Q 板 U2.4 实测 0.0 mil，DRC 报 D001）。
+
+**目检证据**：`cases/A/out/shots/pcb.png` 放大 J2 段，TH 焊盘外围有明确白色环 + 4 条红色辐条（辐条宽 20 mil = 2×SPOKE），相邻 SMD 焊盘不被掏空。参数 `POUR_GRID=10 POUR_CLEAR=12 POUR_THERMAL_RING=16 POUR_THERMAL_SPOKE=10 STITCH_SPACING=100`：ring/spoke 比初版（10/8）更大，是为了让辐条在 1109×915 的截图上肉眼可辨、也更接近用户板。
+
+### 2. `tools/repour_all.sh` 的"假成功"修掉
+- 铺铜结果必须 `ok:true`：`run … > pour.json` 后接 `python -c "…sys.exit(0 if d.get('ok') else 1)"`，失败立即 `die`（旧版不看 JSON，客户端断连时照样打印"0 error"——§3.6 的坑）。
+- 截图 `--out` 改成绝对路径 `$PWD/cases/<B>/out/shots`：相对路径会把 12 张图都写进仓库根的 `shots/` 互相覆盖。
+- 自动 `cp shots/pcb.png pcb.png`，保证交付目录拿到的是最新图。
+
+### 3. 12 板重铺（热焊盘 + 缝合孔 100 mil）
+12 板逐板跑 `repour_all.sh`（客户端已登录，`doctor connected:true`），每板结尾都有 `STATUS <板> pour=ok drc_error=…`，`pour.json` 全部 `ok:true`。本轮新建的铜块数（`createdFills`）：A 536(5 mil 栅格)、B 265、D 266、E 162（另有内层平面 164）、K 456、L 510(5)、M 667(5)、N 439、P 890、Q 407、R 259、T 384。
+
+### 4. Q 板 2 个 D001：删掉压焊盘的缝合孔
+- 现象：`drc 88 pads, 168 tracks, 269 vias, 0 pours → 2 error`，都是 "0.0 mil from via(GND) at (242.5,342.5) / (342.5,342.5)"，而该坐标正好是电池座 GND 焊盘中心。
+- 分析：`pads.json` 里 Q 板 U2.4 焊盘中心 (303.072,420)、尺寸 92.1×141.7 mil；缝合孔栅格 100 mil 与它对齐，孔被摆进了焊盘内部。
+- 处理：新写 `tools/epcb_drop_vias.py`（按坐标就近删除 VIA 记录，带备份），删掉这两颗孔；`drc.js --clearance 4` → **94/0/2**。同时把 `pour_fill.js` 的缝合孔半径改成 `DIA/2 + CLEAR`，后续重铺不会再摆进去。
+
+### 5. L/M：先补布线，再铺铜
+- 事实核对：L/M 原来**一条走线都没有**（交付 README 写的 228/252 条是错的），只有 10 mil 网格的铺铜；L 板 3 通道、M 板 4 通道。
+- 用 `tools/pcb_route.py` 在 5 mil 栅格上重跑：L **119 条线段 / 48 过孔**、M **150 / 57**（0 个失败网络）；GND 放最后走、且不允许换层，避免和铺铜抢空间。
+- 铺铜后 `drc.js`：L 98/0/1、M 98/0/1。
+
+### 6. A/E 重建链与 E 的内层平面
+- A 样板：热焊盘铺铜 + 加宽电源线（20 mil）→ 94/0/2。
+- E（6 层）曾把 A 的铜整段移植失败（E 的 U3 是 40 mil 间距的封装，A 是 24 mil），改为**从 E 的既有走线补齐**：`epcb_strip.py` 清铜 → `epcb_add_copper.py` 写入 60 条线段（0 失败网络）→ `widen_traces.py`(20/4.6) → `fit_traces.py`(4/8) → `nudge_via.py` → `repour_all.sh`，并额外 `PLANES='[{"layer":15,"net":"GND"},{"layer":17,"net":"GND"}]'` 铺内层。
+- E 现在 163 条线段、195 过孔，`FILL` 按层分布 `{1:94, 2:68, 15:82, 17:81}`（内层真的有铜），DRC **82/1/2**：唯一 error 是 J1.A1B12/B1B12 的顶层短桩被 VBUS/CC1 和板框夹死，只靠底层平面投影连通，离线 DRC 不认这种"投影连通"。
+
+### 7. 电源线宽：真正加宽的只有 A/E/L/M（其余 8 板本轮补上）
+- 先做普查：解析各板 `LINE` 的 width——A 有 62 条 20 mil、E 41 条、L 195 条、M 143 条；**B/D/K/N/P/Q/R/T 全是 10 mil**（Q 为 9.5+10 混合）。之前 README 写"全部已加宽"是错的，已按实测改。
+- 本轮对这 8 板逐板执行：`widen_traces.py --target 20 --clear 4.6 --power "VBUS,VBAT,OUT,VCC,V33" --apply` → `fit_traces.py --clear 4 --min-w 8 --apply` → `repour_all.sh`（重铺会自动按新线宽重算净空）。脚本 `batch_widen.sh`，每板都有 `STATUS … drc_error=0`。
+- 该流程的物理：`widen` 按"两侧净空允许的最大宽度"给每条电源线定宽（`allow = 2*(gap-clear)+width`，多轮不动点收敛），`fit` 再把过近的线收窄到 ≥8 mil；两步都只看相邻铜的实际距离，所以不会像"直接改字段"那样一次冒出几十个 D001（§3.5 的 24/20/16 mil 实验就是直接改字段的后果）。
+
+### 8. 交付目录与文档
+- `tools/decode_export.py`：从 `<out>/export.json` 的 base64 解出 `manufacture/wishboard-<B>_{gerber.zip,bom.xlsx,cpl.xlsx}`，12 板重导一遍。
+- `tools/sync_pcb_folder.py`：把最新 `pcb.png/sch.png/manufacture/*` 同步到 `F:\嘉立创比赛\PCB工程\<B>_*`，并重写 `数据.json`。
+- `tools/make_board_montage.py` / `make_sch_montage.py`：重出 `docs/images/boards-12.png`、`sch-boards-12.png` 并复制到交付根目录。
+- `PCB工程/README.md`：统计表按实测重写；"已知限制"改成铺铜口径（10 mil 栅格 FILL、100 mil 缝合孔、热焊盘 16/10）、E 的唯一 error、K/N 的 J1 标签仍偏密。

@@ -15,18 +15,20 @@ from __future__ import annotations
 import heapq
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
-GRID = 10.0          # mil
-CLEAR = 6.0         # 线到线/焊盘的最小间距（mil）
-EDGE = 40.0          # 板边留白
+GRID = float(os.environ.get("ROUTE_GRID", 10.0))   # mil
+CLEAR = float(os.environ.get("ROUTE_CLEAR", 6.0))  # 线到线/焊盘的最小间距（mil）
+EDGE = float(os.environ.get("ROUTE_EDGE", 40.0))   # 板边留白（E 板有焊盘贴到边，用 ROUTE_EDGE=14）
+NO_VIA = os.environ.get("ROUTE_NO_VIA", "") == "1"
 VIA_COST = 26.0
 TURN_COST = 1.2
-WIDTH_SIG = 8.0
-WIDTH_PWR = 16.0
-VIA_DRILL = 24.0
-VIA_DIA = 44.0
+WIDTH_SIG = float(os.environ.get("ROUTE_W_SIG", 8.0))
+WIDTH_PWR = float(os.environ.get("ROUTE_W_PWR", 16.0))
+VIA_DRILL = float(os.environ.get("ROUTE_VIA_DRILL", 24.0))
+VIA_DIA = float(os.environ.get("ROUTE_VIA_DIA", 44.0))
 
 PWR = {"GND", "VBUS", "VBAT", "3V3", "VBAT_SW"}
 
@@ -36,6 +38,14 @@ def load(path: Path) -> tuple[dict, list[dict]]:
     d = json.loads(raw[raw.find("{"):])
     v = d["value"] if "value" in d else d
     return v, v["pads"]
+
+
+def pad_layers(p: dict) -> list[int]:
+    """焊盘允许连线的层索引：通孔(有 hole)两层都行，SMD 只有自己那一层。"""
+    if p.get("hole"):
+        return [0, 1]
+    lay = int(p.get("layer") or 1)
+    return [0] if lay == 1 else [1]
 
 
 def pad_rect(p: dict) -> tuple[float, float, float, float]:
@@ -87,13 +97,14 @@ class Grid:
 
 
 def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
-          width: float, goal_layer: int | None = None) -> list[tuple[float, float, int]] | None:
+          width: float, goal_layer: int | None = None,
+          start_layer: int = 0) -> list[tuple[float, float, int]] | None:
     """返回 [(x, y, layer), ...]（含端点栅格坐标）。"""
     sx, sy = start
     gx, gy = goal
     if not (g.inside(sx, sy) and g.inside(gx, gy)):
         return None
-    start_node = (sx, sy, 0, -1)
+    start_node = (sx, sy, start_layer, -1)
     openq = [(0.0, 0.0, start_node)]
     best = {start_node: 0.0}
     came: dict = {}
@@ -113,9 +124,7 @@ def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
             ni, nj = i + di, j + dj
             if not g.inside(ni, nj):
                 continue
-            cell = ni * g.ny + nj
-            other_net = g.net_at[layer].get((ni, nj))
-            if g.blocked[layer][cell] and other_net != net:
+            if not cell_free(g, ni, nj, layer, net, width):
                 continue
             step = 1.0
             turn = TURN_COST if (d not in (-1, 0, 1, 2, 3)) else 0.0
@@ -125,9 +134,19 @@ def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
                 best[nnode] = ncost
                 came[nnode] = node
                 heapq.heappush(openq, (ncost + manhattan(ni, nj, gx, gy), ncost, nnode))
-        # 换层
+        # 换层（ROUTE_NO_VIA=1 时禁止换层：A/B/D 三块板就是这么单层布通的，成品 0 error）
+        if NO_VIA:
+            continue
         nl = 1 - layer
+        # 起/终点格上不许换层：SMD 焊盘只在顶层，若出脚第一格就扎到下层，
+        # 顶层那一小截会退化成零长而被丢掉，焊盘就变成孤岛（L 的 J1.A1B12 实测）
+        if (i, j) == (sx, sy) or (i, j) == (gx, gy):
+            continue
         cellv = i * g.ny + j
+        # 换层的过孔是 44 mil 的实铜盘：不能只看目标层那一格，两个层、整个盘面都要干净
+        # （之前只判一格，GND 先布完，VBAT 的过孔就压在 GND 走线上，DRC 报 0.0 mil）
+        if not via_ok(g, i, j, net):
+            continue
         if not (g.blocked[nl][cellv] and g.net_at[nl].get((i, j)) != net):
             ncost = cost + VIA_COST
             nnode = (i, j, nl, 4)
@@ -136,6 +155,38 @@ def astar(g: Grid, start: tuple[int, int], goal: tuple[int, int], net: str,
                 came[nnode] = node
                 heapq.heappush(openq, (ncost + manhattan(i, j, gx, gy), ncost, nnode))
     return None
+
+
+def cell_free(g: 'Grid', i: int, j: int, layer: int, net: str, width: float) -> bool:
+    """中心格 + 半个线宽范围内的格子都必须干净。
+
+    只判中心格会让 20 mil 的电源线中心贴到焊盘净空框上，铜边实际压进焊盘
+    （L/M 实测 VBAT 只剩 2.9 mil，DRC 报 D001）。半径按 width/2 折算成格数。
+    """
+    r = int(math.ceil((width / 2) / GRID))
+    for di in range(-r, r + 1):
+        for dj in range(-r, r + 1):
+            ni, nj = i + di, j + dj
+            if not g.inside(ni, nj):
+                return False
+            if g.blocked[layer][ni * g.ny + nj] and g.net_at[layer].get((ni, nj)) != net:
+                return False
+    return True
+
+
+def via_ok(g: 'Grid', i: int, j: int, net: str) -> bool:
+    r = int(math.ceil((VIA_DIA / 2 + CLEAR) / GRID))
+    for layer in (0, 1):
+        for di in range(-r, r + 1):
+            for dj in range(-r, r + 1):
+                if di * di + dj * dj > r * r:
+                    continue
+                ni, nj = i + di, j + dj
+                if not g.inside(ni, nj):
+                    return False
+                if g.blocked[layer][ni * g.ny + nj] and g.net_at[layer].get((ni, nj)) != net:
+                    return False
+    return True
 
 
 def dir_idx(di: int, dj: int) -> int:
@@ -202,20 +253,41 @@ def mst_edges(pads: list[dict]) -> list[tuple[int, int]]:
     return edges
 
 
-def route(pads: list[dict], board: dict) -> tuple[list[dict], list[dict], list[str]]:
+def route(pads: list[dict], board: dict, existing_vias: list[dict] | None = None) -> tuple[list[dict], list[dict], list[str]]:
     g = Grid(float(board["width"]), float(board["height"]))
     by_net: dict[str, list[dict]] = {}
     for p in pads:
-        by_net.setdefault(p["net"] or "", []).append(p)
-    # 焊盘占位（所有层都挡，避免走线穿焊盘）
-    for p in pads:
-        if not p["net"]:
+        if not p["net"]:          # 空网络焊盘（U2 EPAD 之类）不参与布线
             continue
-        x0, y0, x1, y1 = pad_rect(p)
+        by_net.setdefault(p["net"], []).append(p)
+    # 板上已有的缝合过孔是实铜：当成障碍挡掉，否则新走线会从孔上穿过
+    for v in existing_vias or []:
+        if not v.get("net"):
+            continue
         for layer in (0, 1):
-            g.block_rect(x0 - CLEAR, y0 - CLEAR, x1 + CLEAR, y1 + CLEAR, layer, p["net"])
+            g.block_rect(v["x"] - v["width"] / 2 - CLEAR, v["y"] - v["width"] / 2 - CLEAR,
+                         v["x"] + v["width"] / 2 + CLEAR, v["y"] + v["width"] / 2 + CLEAR, layer, v["net"])
+    # 焊盘占位：通孔焊盘两层都挡；SMD 焊盘只挡自己那一层（layerId 1=顶 2=底）。
+    # 以前一律按两层挡，布线会在底层去连顶层的 SMD 焊盘 —— DRC 的 D004 就是这么来的。
+    for p in pads:
+        x0, y0, x1, y1 = pad_rect(p)
+        # 空网络焊盘（USB-C 的 B12/A12 之类没有网络的脚）也是实铜：照样挡，
+        # 只是不把它当布线目标。以前跳过它们，VBUS 直接从焊盘上压过去（D001 0.0 mil）。
+        for layer in pad_layers(p):
+            g.block_rect(x0 - CLEAR, y0 - CLEAR, x1 + CLEAR, y1 + CLEAR, layer, p["net"] or None)
 
-    order = sorted(by_net, key=lambda n: (0 if n in PWR else 1, -len(by_net[n])))
+    # GND 是铺铜网络、焊盘最多，先布会把整板切成碎片；ROUTE_GND_LAST=1 改成最后布
+    # 布序：默认「电源 → 信号（→ GND 最后）」；ROUTE_GND_LAST=1 把 GND 放到最后；
+    # ROUTE_PWR_LAST=1 进一步让信号先占窄通道、电源后走（L/M 这种 SMD 单面密集板需要）
+    gnd_last = os.environ.get("ROUTE_GND_LAST", "") == "1"
+    pwr_last = os.environ.get("ROUTE_PWR_LAST", "") == "1"
+    def rank(n):
+        if n == "GND":
+            return 3 if (gnd_last or pwr_last) else (0 if n in PWR else 1)
+        if pwr_last:
+            return 1 if n in PWR else 0
+        return 0 if n in PWR else 1
+    order = sorted(by_net, key=lambda n: (rank(n), -len(by_net[n])))
     tracks: list[dict] = []
     vias: list[dict] = []
     fail: list[str] = []
@@ -228,7 +300,9 @@ def route(pads: list[dict], board: dict) -> tuple[list[dict], list[dict], list[s
             pa, pb = group[a], group[b]
             sa = g.to_cell(pa["x"], pa["y"])
             sb = g.to_cell(pb["x"], pb["y"])
-            path = astar(g, sa, sb, net, width)
+            sl = pad_layers(pa)[0]
+            gl = pad_layers(pb)[0] if len(pad_layers(pb)) == 1 else None
+            path = astar(g, sa, sb, net, width, goal_layer=gl, start_layer=sl)
             if not path:
                 fail.append(f"{net}: {pa['num']}({pa['x']:.0f},{pa['y']:.0f}) -> {pb['num']}({pb['x']:.0f},{pb['y']:.0f})")
                 continue
@@ -257,7 +331,12 @@ def main() -> int:
     outdir = Path(sys.argv[2] if len(sys.argv) > 2 else ".")
     v, pads = load(dump)
     board = {"width": 2150, "height": 1250}
-    tracks, vias, fail = route(pads, board)
+    # pads dump 里带板框时用它（L/M 这种 5500 mil 长板以前会被硬编码尺寸切掉）
+    bd = v.get("board") or {}
+    if bd.get("x2") and bd.get("y2"):
+        board = {"width": float(bd["x2"]), "height": float(bd["y2"])}
+    outdir.mkdir(parents=True, exist_ok=True)
+    tracks, vias, fail = route(pads, board, v.get("viaList"))
     (outdir / "tracks.json").write_text(json.dumps({"tracks": tracks, "vias": vias}, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
     js = ["// 自动生成：tools/pcb_route.py", "const created = {lines: 0, vias: 0};"]

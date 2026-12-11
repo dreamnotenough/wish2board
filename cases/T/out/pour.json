@@ -1,23 +1,23 @@
 {
   "ok": true,
   "value": {
-    "grid": 5,
-    "nx": 590,
-    "ny": 330,
+    "grid": 10,
+    "nx": 295,
+    "ny": 165,
     "layers": {
       "1:GND": {
         "planeFallback": false,
-        "freeCells": 182532,
-        "totalCells": 194700,
-        "rects": 372
+        "freeCells": 44259,
+        "totalCells": 48675,
+        "rects": 197
       },
       "2:GND": {
         "planeFallback": false,
-        "freeCells": 191460,
-        "totalCells": 194700,
-        "rects": 357
+        "freeCells": 47240,
+        "totalCells": 48675,
+        "rects": 187
       }
     },
-    "createdFills": 729
+    "createdFills": 384
   }
 }

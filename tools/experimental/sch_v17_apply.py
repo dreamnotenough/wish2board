@@ -260,8 +260,16 @@ def spread_clusters(place, factor=1.8):
         x_cursor += (gx - xs) + int(140 * factor)
     return out
 
-def fanout_connector_merge(ref, pins, place, group_gap=44, lab_pitch=64, stub=40, lab_off=40, all_pins=None):
-    """连接器画法：同网合并成 1 根竖干 + 1 个标签（16 脚 8 网 -> 8 标签）。"""
+def fanout_connector_merge(ref, pins, place, group_gap=None, lab_pitch=None, stub=None, lab_off=None, all_pins=None):
+    """连接器画法：同网合并成 1 根竖干 + 1 个标签（16 脚 8 网 -> 8 标签）。
+
+    四个间距都可用环境变量覆盖（K/N 的 16 脚 Type-C 太挤，标签会压到脚名上）：
+      CONN_GAP / CONN_PITCH / CONN_STUB / CONN_LOFF
+    """
+    group_gap = int(os.environ.get("CONN_GAP", "44")) if group_gap is None else group_gap
+    lab_pitch = int(os.environ.get("CONN_PITCH", "64")) if lab_pitch is None else lab_pitch
+    stub = int(os.environ.get("CONN_STUB", "40")) if stub is None else stub
+    lab_off = int(os.environ.get("CONN_LOFF", "40")) if lab_off is None else lab_off
     cx = place[ref][0]
     L = [p for p in pins if p["x"] < cx]
     R = [p for p in pins if p["x"] >= cx]
