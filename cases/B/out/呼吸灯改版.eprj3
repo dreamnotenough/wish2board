@@ -3,7 +3,7 @@
   "owner_uuid": "139758dee06ac65a1bd36342d8540635",
   "creator_uuid": "139758dee06ac65a1bd36342d8540635",
   "created_at": "2026-12-11 08:43:03",
-  "updated_at": "2026-12-11 08:43:03",
+  "updated_at": "2026-12-11 13:01:48",
   "modifier_uuid": "139758dee06ac65a1bd36342d8540635",
   "content": "",
   "archive": false,
@@ -15,7 +15,7 @@
   "block_symbol_attrs_groups": {},
   "default_sheet": "",
   "branch_uuid": "",
-  "pcb_count": 0,
+  "pcb_count": 1,
   "format": "folder",
   "profile": {
     "boards": {
@@ -46,7 +46,17 @@
         "updateTime": 1796949797295
       }
     },
-    "pcbs": {},
+    "pcbs": {
+      "e1c4fecd75e5a0bc": {
+        "uuid": "e1c4fecd75e5a0bc",
+        "title": "PCB1",
+        "board": "28af1a65af523c98",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796965308351",
+        "updateTime": 1796965308351
+      }
+    },
     "panels": {},
     "blockSymbols": {},
     "owner": {
