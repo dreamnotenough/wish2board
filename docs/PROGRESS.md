@@ -952,3 +952,25 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 3. 顺带把 `repour_all.sh` 的 `STITCH_SPACING` 默认从 260 改成 **200**（交付口径，260 会让过孔数少一半），
    并加 `POST=1` 钩子（铺完自动 `decode_export.py` + `refresh_stats.py`），这样一条命令能产出与交付一致的数据文件。
+
+### 3.37 铺铜几何不是"参数可复现"的 —— 交付的 `.epcb2` 才是唯一源
+
+上一节留下一个悬念：profile 铺完 R 是 3 条，交付里是 0 条。本轮把能想到的路都试了，全部失败：
+
+| 做法 | R 的客户端违例 |
+|---|---|
+| `finalize_case.sh R`（profile 铺 + `client_drc`） | 3 |
+| 再 `client_drc_fix.py --passes 3 --no-via-delete` | **3**（`no narrowable tracks left`，3 条不是线宽问题） |
+| 再 `client_drc_fix.py --passes 3`（允许删缝合孔） | **3**（删孔也不动这 3 条） |
+| 本地 DRC 同时复查 | 0 error（本地一直干净） |
+
+说明交付里 R 的 0 违例来自**早期某次特定铺铜 + 多轮收线宽叠加出来的几何**，用当前脚本复现不出来。
+结论（已写进 `tools/finalize_case.sh` 头部警告）：
+
+- **已交付的 `pcb/PCB1.epcb2` 是唯一源**，不要在已交付板上重跑铺铜；
+- `finalize_case.sh` 只用于**新建板**的收尾（铺铜 → 客户端 DRC → 收线宽 → 统计），
+  它能把 A/B/D 这类"铺完就是 0"的板跑通，但对 R 这种靠历史叠加的板回不去；
+- 想重做某块板的铺铜，等于放弃它当前的 0 违例状态，需重新走一遍"人工调参 + 多轮 fix"。
+
+顺带修了 `finalize_case.sh` 的退出码 bug（heredoc 里 `$?` 取不到，改成 `cnt_client()` 函数返回条数再判断），
+`bash -n` 通过。

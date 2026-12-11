@@ -43,7 +43,7 @@
     "type": "Fill Region to SMD Pad",
     "objs": [
      "aecd8737920ea241e11",
-     "52844c83ecf2a077"
+     "e69030db3b70426b"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
@@ -61,7 +61,7 @@
     "type": "Fill Region to SMD Pad",
     "objs": [
      "aecd8737920ea241e11",
-     "4edb7896494266a4"
+     "cab3b54d1faadd60"
     ],
     "minDist": 3.1,
     "clearance": 6.0,
@@ -79,7 +79,7 @@
     "type": "Fill Region to SMD Pad",
     "objs": [
      "aecd8737920ea241e11",
-     "982b152ecb95f2ea"
+     "b68796e9da891c18"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
