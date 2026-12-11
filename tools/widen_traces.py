@@ -129,6 +129,8 @@ def main():
     ap.add_argument("--target", type=float, default=20.0)
     ap.add_argument("--clear", type=float, default=4.6)
     ap.add_argument("--power", default=DEFAULT_POWER)
+    ap.add_argument("--signal-target", type=float, default=0.0,
+                    help="非电源网络的加宽目标（mil）；0=不动信号线。用户板的信号线实测 0.3mm≈11.8mil")
     ap.add_argument("--min-gain", type=float, default=0.5)
     ap.add_argument("--passes", type=int, default=6)
     ap.add_argument("--apply", action="store_true")
@@ -139,14 +141,19 @@ def main():
     pads = load_pads(Path(args.pads_json))
     epcb = Path(args.epcb)
     lines, tracks, vias = load_epcb(epcb)
+    # 电源网络按 --target；信号网络（--signal-target>0 时）按该目标
     cand = [t for t in tracks if t["net"] in power]
+    if args.signal_target > 0:
+        cand += [t for t in tracks if t["net"] not in power]
+        cand.sort(key=lambda t: (t["net"] not in power, t["net"]))
     widths = {t["id"]: t["w"] for t in tracks}
 
     for _ in range(args.passes):
         moved = 0
         for t in cand:
             gap = gap_of(t, widths, tracks, pads, vias)
-            allow = args.target if gap == float("inf") else min(args.target, 2 * (gap - args.clear) + widths[t["id"]])
+            tgt = args.target if t["net"] in power else args.signal_target
+            allow = tgt if gap == float("inf") else min(tgt, 2 * (gap - args.clear) + widths[t["id"]])
             allow = max(t["w"], math.floor(allow * 100) / 100)  # 不窄于原宽
             if abs(allow - widths[t["id"]]) > 0.1:
                 widths[t["id"]] = allow

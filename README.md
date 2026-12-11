@@ -136,6 +136,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | D 四层愿望 | 同一块呼吸灯，改成 4 层板 | ✅ 生成通过、内层平面**已由脚本填出** | 铜层 `1/2/15/16` 启用；GND@15 = 116 块填充、VBAT@16 = 84 块（`tools/pour_fill.js` 生成，`FILL` 记录可复核）；本地 DRC 0 error / 2 warn；24 个缝合孔（异网避让后落位）、200 块铺铜；Gerber 42,580 B |
 | K 16P 取电 | 同一块呼吸灯，J1 换成 16 pin USB-C（D+/D-、SBU、CC1/2、全部 VBUS/GND） | ✅ 16 针全连通 | 网表 `62 pins` 一致；壳孔 4 个接地并在板外扇出；`145 tracks / 7 vias`；铺铜后本地 DRC（4 mil）**0 error** / 6 warn；Gerber 48,368 B；BOM 7,279 B |
 
+> 上表是 12-05 首跑 / 12-08 板子重做时的记录；**12-11 之后的当前数字**（12 块板、逐板 DRC、铜块/过孔/Gerber 字节）见 `docs/DELIVERY.md §2` 与 `docs/PROGRESS.md §3.7`。
+
 各案例目录里有 `wish.md`（人写）、`contract.json`（解析结果+耗时）、`design.json`、`diff.json`、`report.json`、`out/`（工程、Gerber、BOM、截图、两份 DRC 原始输出）。C 没有 `out/`，这是设计意图。
 
 ![2 层 / 4 层 / 6 层：同一份 placement，只改叠层](docs/images/boards-8.png)
