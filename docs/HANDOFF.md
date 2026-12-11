@@ -304,19 +304,19 @@ python tools/make_sch_montage.py
 
 | 板 | 走线 | 过孔 | 铺铜块 | 本地 DRC | 客户端 DRC |
 |---|---|---|---|---|---|
-| A | 150 | 57 | 314 | [] error / 2 warn | [] |
-| B | 154 | 67 | 314 | [] error / 2 warn | [] |
-| D | 140 | 63 | 323 | [] error / 4 warn | [] |
-| E | 163 | 79 | 164 | ['SMD Pad to Via', 'Fill Region', 'SMD Pad', 'Via', 'SMD Pad'] error / 2 warn | [{'type': 'SMD Pad to Via', 'objs': ['28c9233f458a2397e6', '83e85b5528c6a00f'], 'minDist': 5.2, 'clearance': 6.0, 'suffix': ['(GND): J1_B1A12', '(VBUS): e10'], 'kinds': ['SMD Pad', 'Via'], 'layer': 'Top Layer'}, {'type': 'Fill Region', 'objs': ['ae5e9c330c9e8c05'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): e106', None], 'kinds': ['Fill Region', None], 'layer': None}, {'type': 'SMD Pad', 'objs': ['28c9233f458a2397e6'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): J1_B1A12', None], 'kinds': ['SMD Pad', None], 'layer': None}, {'type': 'Via', 'objs': ['2fb9eab03275bbba'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): e72', None], 'kinds': ['Via', None], 'layer': None}, {'type': 'SMD Pad', 'objs': ['28c9233f458a2397e2'], 'minDist': None, 'clearance': None, 'suffix': ['(GND): J1_A1B12', None], 'kinds': ['SMD Pad', None], 'layer': None}] |
-| K | 177 | 61 | 519 | ['Fill Region to Slot Region', 'Fill Region to Slot Region', 'Fill Region to Slot Region'] error / 2 warn | [{'type': 'Fill Region to Slot Region', 'objs': ['77a6dd141661bb8c', '4aba546d6c66d51ae56'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e147', ': e6e56'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Top Layer'}, {'type': 'Fill Region to Slot Region', 'objs': ['12fe65b2e78d3c79', '4aba546d6c66d51ae55'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e368', ': e6e55'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Bottom Layer'}, {'type': 'Fill Region to Slot Region', 'objs': ['0be566d78315f8dd', '4aba546d6c66d51ae56'], 'minDist': 0.0, 'clearance': 6.0, 'suffix': ['(GND): e367', ': e6e56'], 'kinds': ['Fill Region', 'Slot Region'], 'layer': 'Bottom Layer'}] |
-| L | 345 | 286 | 614 | [] error / 1 warn | [] |
-| M | 456 | 247 | 827 | [] error / 3 warn | [] |
-| N | 163 | 42 | 505 | [] error / 2 warn | [] |
-| P | 158 | 78 | 917 | [] error / 1 warn | [] |
-| Q | 168 | 75 | 359 | [] error / 2 warn | [] |
-| R | 71 | 50 | 263 | [] error / 1 warn | [] |
-| T | 73 | 90 | 358 | [] error / 1 warn | [] |
-| 合计 | 2218 | 1195 | — | 11/12 | **0/12** |
+| A | 150 | 57 | 314 | 0 error / 2 warn | **0** |
+| B | 154 | 67 | 314 | 0 error / 2 warn | **0** |
+| D | 140 | 63 | 323 | 0 error / 4 warn | **0** |
+| E | 163 | 79 | 164 | 1 error / 2 warn | 5 |
+| K | 177 | 61 | 519 | 0 error / 2 warn | 3 |
+| L | 345 | 286 | 614 | 0 error / 1 warn | **0** |
+| M | 456 | 247 | 827 | 0 error / 3 warn | **0** |
+| N | 163 | 42 | 505 | 0 error / 2 warn | **0** |
+| P | 158 | 78 | 917 | 0 error / 1 warn | **0** |
+| Q | 168 | 75 | 359 | 0 error / 2 warn | **0** |
+| R | 71 | 50 | 263 | 0 error / 1 warn | **0** |
+| T | 73 | 90 | 358 | 0 error / 1 warn | **0** |
+| 合计 | 2218 | 1195 | — | 1 error（11/12 零） | **10/12**（残余 8） |
 
 ### 12.2 本轮新增/改动的工具
 
