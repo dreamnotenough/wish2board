@@ -1046,3 +1046,15 @@ L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.ht
 
 现跑汇总：客户端 **A/B/D/L/M/N/P/Q/R/T 10/12 零违例**，E 5、K 3（合计 8）；
 本地 11/12 零 error（E 1）。
+
+### 3.42 交付目录的 R 板 `数据.json` 落后于仓库（2026-12-12）
+
+`tools/check_delivery.py` 逐板打印 `client_err` 时暴露：交付目录 `R_2层_USB-C双路电源/数据.json`
+里仍记着 **3 条**客户端违例，而仓库 `cases/R/out/drc-client.json` 已是 **0 条**——R 板在通过
+客户端 DRC 之后改过铺铜/走线，但那次只同步了部分文件，`数据.json` 没跟上。
+
+处理：`refresh_stats.py`（全 12 板）→ `sync_delivery.py` → `clean_delivery.py` → `check_delivery.py`，
+现在 12 板 `数据.json` 与仓库一致：A/B/D/L/M/N/P/Q/R/T 0、E 5、K 3，`ALL OK`。
+
+教训：**改了板必须跑"refresh → sync → check"三步**，交付目录里的 `数据.json` 是独立副本，
+不会自动跟随；`check_delivery.py` 现在会直接把两边数字打出来，漂了就能看见。

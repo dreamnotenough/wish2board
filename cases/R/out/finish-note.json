@@ -29,71 +29,12 @@
  "bom_bytes": 7143,
  "drc": {
   "mode": "client",
-  "errors": [
-   "Fill Region to SMD Pad",
-   "Fill Region to SMD Pad",
-   "Fill Region to SMD Pad"
-  ],
+  "errors": [],
   "warnings": 1,
   "pads": 30,
   "tracks": 71,
   "vias": 50,
-  "error_details": [
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "aecd8737920ea241e11",
-     "e69030db3b70426b"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(3V3): U1_4",
-     "(GND): e179"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "aecd8737920ea241e11",
-     "cab3b54d1faadd60"
-    ],
-    "minDist": 3.1,
-    "clearance": 6.0,
-    "suffix": [
-     "(3V3): U1_4",
-     "(GND): e80"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to SMD Pad",
-    "objs": [
-     "aecd8737920ea241e11",
-     "b68796e9da891c18"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(3V3): U1_4",
-     "(GND): e138"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Fill Region"
-    ],
-    "layer": "Top Layer"
-   }
-  ],
+  "error_details": [],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
@@ -106,11 +47,9 @@
  "errors": 0,
  "warnings": 1,
  "drc_client": {
-  "passed": false,
-  "count": 3,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Fill Region to SMD Pad": 3
-  }
+  "error_types": {}
  }
 }
