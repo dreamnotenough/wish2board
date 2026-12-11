@@ -33,33 +33,12 @@
  "bom_bytes": 7253,
  "drc": {
   "mode": "client",
-  "errors": [
-   "Hole to Hole"
-  ],
+  "errors": [],
   "warnings": 3,
   "pads": 126,
   "tracks": 456,
   "vias": 209,
-  "error_details": [
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "fc9dab346a9c0014e16",
-     "bd24c36787d3213b"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(VBAT): J2_1",
-     "(VBAT): e8"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   }
-  ],
+  "error_details": [],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
@@ -72,11 +51,9 @@
  "errors": 0,
  "warnings": 3,
  "drc_client": {
-  "passed": false,
-  "count": 1,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Hole to Hole": 1
-  }
+  "error_types": {}
  }
 }

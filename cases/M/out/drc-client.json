@@ -1,27 +1,8 @@
 {
  "ok": true,
- "passed": false,
- "count": 1,
+ "passed": true,
+ "count": null,
  "rule": "JLCPCB Capability(Two Layers Board)",
- "errors": [
-  {
-   "type": "Hole to Hole",
-   "objs": [
-    "fc9dab346a9c0014e16",
-    "bd24c36787d3213b"
-   ],
-   "minDist": 0.0,
-   "clearance": 11.8,
-   "suffix": [
-    "(VBAT): J2_1",
-    "(VBAT): e8"
-   ],
-   "kinds": [
-    "Hole",
-    "Hole"
-   ],
-   "layer": "Multi-Layer"
-  }
- ],
- "at": "2026-12-12T02:32:59"
+ "errors": [],
+ "at": "2026-12-12T02:34:34"
 }
