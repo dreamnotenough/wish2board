@@ -1,0 +1,21 @@
+{
+  "wish": "",
+  "model": "hand-authored (design.json)",
+  "trace": [],
+  "contract": {
+    "name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
+    "summary": "?x? mil，? 层，18 个器件",
+    "blocks": [
+      null,
+      null,
+      null
+    ],
+    "outputs": [],
+    "frequency_hz": null,
+    "max_size_mm": null,
+    "budget_cny": null,
+    "layers": null,
+    "lock": [],
+    "changes": []
+  }
+}

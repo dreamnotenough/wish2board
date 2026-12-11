@@ -974,3 +974,26 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 顺带修了 `finalize_case.sh` 的退出码 bug（heredoc 里 `$?` 取不到，改成 `cnt_client()` 函数返回条数再判断），
 `bash -n` 通过。
+
+### 3.38 站点上 19 个链接原本是 404
+
+给评审点开的页面做死链检查（解析 `index.html` 里所有 `href/src`，逐个判断文件是否存在），发现 19 处打不开：
+
+| 类别 | 缺的文件 | 影响 |
+|---|---|---|
+| 体检报告 | `cases/{A,E,K,L,M,N,P,Q,R,T}/out/report.html` | 卡片下方"体检报告"点开 404；只有 B/C/D 有真 `report.html`（由 `agent/report_html.py` 从 `report.json` 渲染） |
+| 契约 | `cases/{K,L,M,N,P,Q,R,T}/contract.json` | "契约"链接 404；这 8 块是手工 `design.json`，没有走 LLM 解析，本来就没有 contract |
+
+补法（不伪造 LLM 痕迹）：
+
+1. `tools/gen_contract.py`：对没有 `contract.json` 的案例，从 `design.json` 生成
+   `{wish, model:"hand-authored (design.json)", trace:[], contract:{name, blocks, layers, frequency_hz, max_size_mm, ...}}`；
+2. `tools/make_case_report.py`：对没有 `report.json` 的案例，用 `finish-note.json` + `design.json` + `drc-client.json`
+   （外加 `shots/pcb.png`）生成一页离线报告，页面标题下明确写"不含 LLM 解析过程"。
+
+修完再查：`index.html` 的 49 个本地引用 **0 缺失**；13 个案例全部 `report.html + contract.json` 齐备。
+`K` 的报告实测渲染正常（2200×1250 mil / 2 层 / 64 焊盘 / 177 走线 / 61 过孔 / 519 铺铜块，
+本地 0 error 2 warn，客户端 3 条 Fill Region to Slot Region）。
+
+顺手纠正 `make_case_report.py` 的字段名：`design.json` 的板框是 `board.width/height`（不是 `w/h`），
+层数是 `board.layers`，先前两格是空的。

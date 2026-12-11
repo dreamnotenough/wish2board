@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>锂电呼吸灯-16P-N · 体检报告</title>
+<style>
+:root{--navy:#17456E;--line:#E3E8EF;--ink:#1F2937;--mute:#6B7280}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 48px 64px;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);max-width:980px}
+h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:15px;margin:30px 0 8px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:12.5px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
+tr:nth-child(even) td{background:#FAFBFC}
+.ok{color:#1E7B45;font-weight:600}.bad{color:#B42318;font-weight:600}
+img{max-width:100%;border:1px solid var(--line);margin-top:10px}
+.note{color:var(--mute);font-size:12.5px;margin-top:8px}
+</style>
+<h1>锂电呼吸灯-16P-N</h1>
+<div class="sub">案例 N · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
+<h2>板参数</h2><table><tbody><tr><td>板框</td><td>2200 x 1250 mil</td></tr><tr><td>层数</td><td>2</td></tr><tr><td>器件</td><td>18</td></tr><tr><td>焊盘 / 走线 / 过孔</td><td>64 / 163 / 42</td></tr><tr><td>铺铜块</td><td>505</td></tr></tbody></table>
+<h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody><tr><td>本地 DRC（4 mil 复核）</td><td class='ok'>0 error / 2 warn</td></tr><tr><td>客户端 DRC（JLCPCB 6 mil）</td><td class='ok'>0 违例</td></tr></tbody></table>
+<h2>客户端剩余违例类型</h2><ul><li>无</li></ul>
+<div class="note">规则集 JLCPCB Capability(Two Layers Board)；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。</div>
+<h2>PCB</h2><img src="shots/pcb.png" alt="PCB">
+</html>
