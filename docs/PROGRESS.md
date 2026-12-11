@@ -907,3 +907,26 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 结论：**autoFrames 只按器件 extent 加边距（默认 40/70），框不住导线标签**；要框住标签就得写显式 frames，
 或改 `lib/authored-layout.js` 让 bbox 纳入 wire 端点（属生成器改动，影响所有板，本次没动）。
+
+### 3.35 交付目录的 README 改为现算，并修掉本地 DRC 统计"吃旧数"的 bug
+
+`F:/嘉立创比赛/PCB工程/README.md` 是用户点开交付目录看到的第一份文档，之前是手抄的：
+开头写"每块都通过客户端 DRC（0 error）"（实际 10/12）、表格里的过孔/铺铜数停在旧版本、
+还指向一个与 `全部PCB_12块.png` 完全相同的重复文件。
+
+两条修复：
+
+1. 新增 `tools/write_delivery_readme.py`：从各板 `finish-note.json` / `drc-client.json` / `manufacture`
+   现算整张表（层/器件/焊盘/走线/过孔/铜块/本地 DRC/客户端违例/Gerber 大小），并生成"打开顺序"
+   与"已知限制"两节；数字漂移不再靠人记。
+2. `tools/refresh_stats.py` 的本地 DRC 统计改为**现场重跑**：以前它只读 `out/drc.json`，
+   而那是一次命令输出重定向，重铺/改线后不会更新——E 的 `数据.json` 因此长期留着 `2 error / score 70`，
+   实际已是 `1 error / 82`。另外修掉 `subprocess.run(text=True)` 在 GBK 控制台下解码 node 的 UTF-8
+   输出会抛 `UnicodeDecodeError`（导致 `drc.json` 只写进半截）。
+
+修完跑 `refresh_stats.py`（12 板）→ `write_delivery_readme.py --apply` → `sync_delivery.py` →
+`check_delivery.py`：`ALL OK`，README 与 `数据.json`、`drc.js` 三者一致（合计 2218 走线 / 1195 过孔，
+10/12 零违例，E 1 error/2 warn、客户端 5 条）。
+
+另外删掉交付根目录里重复的 `全部板_12块.png`（与 `全部PCB_12块.png` 同 md5），
+并把两张 `原理图示例_*.png` 换成当前版本。

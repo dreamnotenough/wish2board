@@ -25,8 +25,41 @@ def read_json(p: Path) -> dict:
         return {}
 
 
+DRC_JS = Path("D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/drc.js")
+
+
+def run_local_drc(base: Path) -> None:
+    """pcb 比 drc.json 新（或没有 drc.json）时，现场跑一遍本地 DRC 并落盘。
+
+    以前这里直接读 out/drc.json，那份是某次命令输出重定向，重铺/改线后不会自动更新，
+    统计就会拿旧分数（E 曾在 note 里留 2 error，而实际已是 1）。
+    """
+    if not DRC_JS.exists():
+        return
+    epcb = base / "pcb" / "PCB1.epcb2"
+    f = base / "drc.json"
+    if f.exists():
+        old = f.read_text(encoding="utf-8", errors="replace")
+        fresh = epcb.exists() and f.stat().st_mtime >= epcb.stat().st_mtime
+        if fresh and "drc score" in old and "pads," in old:
+            return
+    import subprocess
+    try:
+        r = subprocess.run(["node", str(DRC_JS), "--dir", str(base), "--clearance", "4"],
+                           capture_output=True, timeout=180)
+        # node 输出是 UTF-8；父进程 locale 可能是 GBK，必须自己解码，否则 text=True 会抛异常
+        so = (r.stdout or b"").decode("utf-8", "replace")
+        se = (r.stderr or b"").decode("utf-8", "replace")
+        txt = so + se
+    except Exception as exc:  # noqa: BLE001
+        print("  drc failed:", exc)
+        return
+    f.write_text(txt, encoding="utf-8")
+
+
 def drc_counts(base: Path) -> dict:
     """优先用本地 DRC 的解析结果（它展开封装实例，PAD 数才是板上真实焊盘数）。"""
+    run_local_drc(base)
     f = base / "drc.json"
     if not f.exists():
         return {}

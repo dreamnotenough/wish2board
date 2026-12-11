@@ -9,7 +9,7 @@
   2150,
   1250
  ],
- "tracks": 165,
+ "tracks": 163,
  "vias": 79,
  "fills_outer": 156,
  "fills_inner": 8,
@@ -137,12 +137,12 @@
  },
  "drc_local": {
   "clearance_mil": 4,
-  "errors": 2,
+  "errors": 1,
   "warnings": 2,
-  "score": 70
+  "score": 82
  },
- "score": 70,
- "errors": 2,
+ "score": 82,
+ "errors": 1,
  "warnings": 2,
  "drc_client": {
   "passed": false,
