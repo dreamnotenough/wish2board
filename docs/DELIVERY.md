@@ -30,24 +30,19 @@
 | N | 2 | 18 | 163 | 42 | 505 | 53,706 |
 | P | 2 | 13 | 158 | 78 | 917 | 43,961 |
 | Q | 2 | 18 | 168 | 75 | 359 | 35,079 |
-| R | 2 | 14 | 71 | 50 | 280 | 27,700 |
+| R | 2 | 14 | 71 | 50 | 263 | 27,700 |
 | T | 2 | 13 | 73 | 90 | 358 | 35,155 |
 
 > 本表由 `cases/<id>/out/pcb/PCB1.epcb2` 直接统计（LINE/VIA/FILL 记录数），2026-12-11 23:39 最后一次
 > 「收窄达标 + clear=16 重铺 + 重导 Gerber」之后复核，生成脚本 `tools/update_delivery_table.py`（数据源 `finish-note.json`）。
-> 本轮三件事：①**电源网络 24 mil**（用户板规格 24–40 mil 的下沿，信号保持 8–10 mil）；②`POUR_CLEAR=16`，
-> 让铺铜到异网铜的最小边距 ≥6 mil（栅格 10 mil 时最坏边距 = C−7.07−1）；③按客户端 DRC 逐条收窄冲突走线
-> （`tools/client_drc_fix.py`，`--floor 8.2`），P 板为过 hole-to-hole 删掉 66 个缝合孔（过孔 81→15）。
-> 客户端规则集 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）结果：
-> **A/B/D/P 通过（0 条）**；E 6、K 7、L 2、M 6、N 7、Q 10、R 9、T 11 条残留（合计 58），全部是 `Hole to Hole`
-> （缝合孔与同/异网孔重叠）、`Fill Region to Slot Region`（模板框开槽未计入障碍）、`Fill Region to SMD Pad`
-> （0–3 mil，集中在 QFP/电感相邻焊盘），根因与下一步见 `docs/PROGRESS.md §3.19`。
-> 本地 6 mil 引擎（`drc.js --clearance 4`）结果：**11/12 板 0 error**，E 1 error
-> （J1 的 A1B12/B1B12 两个同网络焊盘的 2 mil 短桩，属布局级，`§3.7`/`§3.18`）。
-> 本轮同时修了三个铺铜/缝合的根因：①缝合孔候选点避开**所有**孔（含同网通孔、已存在的缝合孔，
-> `getState_Hole()` 返回 `["SLOT", w, h]`）；②槽孔焊盘的包围盒并进孔尺寸，避免铺铜压进槽；
-> ③新增 `tools/epcb_dedupe_vias.py` 去掉多轮重铺叠出的重复缝合孔（E/L/M 各 2–3 个，
-> hole-to-hole 从 9/5/8 降到 6/2/6）。逐板原始输出见 `cases/<id>/out/drc.json`（本地）与 `drc-client.json`（客户端）。
+> 计数口径：上表按 `.epcb2` 里**有 body 的 LINE/VIA/FILL 记录**数（含并到内层平面上的缝合孔）；
+> `drc.js` 打印的 `vias` 只数它参与检查的外层铜对象，两者会差几十个（L：记录 286 / DRC 213），都以记录数为准。
+> 铺铜/收线口径：电源网络 24 mil（用户板规格 24–40 mil 的下沿）、信号 8–10 mil；`POUR_CLEAR=16`（栅格 10 mil 时最坏边距 = C−7.07−1 ≥ 6）；冲突走线按客户端 DRC 逐条收窄（`tools/client_drc_fix.py`）。逐板当前值见下表与 `cases/<id>/out/drc-client.json`。
+> 客户端规则集 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）现跑：
+> **A/B/D/L/M/N/P/Q/R/T 通过（0 条）**；其余 E 5、K 3（合计 8 条），
+> 均为封装配图或布线器选孔类，根因与下一步见 `docs/KNOWN_ISSUES.md`。
+> 本地 6 mil 引擎（`drc.js --clearance 4`）：**11/12 板 0 error**
+> （E 非零；E 为 J1 两个同网络焊盘的短桩）。
 
 - 每块板一个案例目录：`cases/<id>/out/` = 工程（`.eprj3` + `pcb/` + `sch/`）+ Gerber/BOM/CPL + 截图 + `drc-client.json`。
 - 原理图画法：A/B/D/E 统一「三团块 + 每脚 NET 标签 + 模块外框」；K/N 为 16P 连接器（连接器旁标签挤，见 `docs/sch-guidelines.md`）；

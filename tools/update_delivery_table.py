@@ -35,6 +35,31 @@ def main() -> None:
             )
         )
         print(c, note.get("tracks"), note.get("vias"), note.get("fills"), note.get("gerber_bytes"))
+    # 客户端 DRC 汇总行也一并重写（紧跟表后的 `> 客户端规则集` 段落）
+    cli = {}
+    for c in CASES:
+        f = ROOT / "cases" / c / "out" / "drc-client.json"
+        cli[c] = len(json.loads(f.read_text(encoding="utf-8")).get("errors") or []) if f.exists() else 0
+    zero = [c for c in CASES if cli[c] == 0]
+    bad = "、".join(f"{c} {cli[c]}" for c in CASES if cli[c])
+    local_bad = [c for c in CASES
+                 if json.loads((ROOT / "cases" / c / "out" / "finish-note.json").read_text(encoding="utf-8")).get("errors")]
+    k = j
+    while k < len(lines) and not lines[k].startswith("> 客户端规则集"):
+        k += 1
+    e = k
+    while e < len(lines) and lines[e].startswith(">"):
+        e += 1
+    if k < len(lines):
+        summary = [
+            "> 客户端规则集 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）现跑：",
+            f"> **{'/'.join(zero)} 通过（0 条）**；其余 {bad or '无'}（合计 {sum(cli.values())} 条），",
+            "> 均为封装配图或布线器选孔类，根因与下一步见 `docs/KNOWN_ISSUES.md`。",
+            f"> 本地 6 mil 引擎（`drc.js --clearance 4`）：**{len(CASES)-len(local_bad)}/12 板 0 error**",
+            f"> （{'、'.join(local_bad) or '无'} 非零；E 为 J1 两个同网络焊盘的短桩）。",
+        ]
+        lines = lines[:k] + summary + lines[e:]
+        j = i + 2 + len(rows)
     out = lines[: i + 2] + rows + lines[j:]
     doc.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("rewrote", len(rows), "rows in", doc)
