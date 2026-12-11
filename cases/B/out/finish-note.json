@@ -4,7 +4,7 @@
  "vias": 67,
  "stitch_vias": 33,
  "fills_outer": 264,
- "gerber_bytes": 30256,
+ "gerber_bytes": 30278,
  "bom_bytes": 7288,
  "drc_local": {
   "clearance_mil": 4,

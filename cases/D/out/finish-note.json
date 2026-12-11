@@ -21,7 +21,7 @@
   "warnings": 4,
   "raw": "drc score 90/100 (0 error(s), 4 warning(s))"
  },
- "gerber_bytes": 39080,
+ "gerber_bytes": 39098,
  "notes": [
   "原理图与 A 同版（三团块：输入+充电 / 555 / 输出）",
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",

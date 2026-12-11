@@ -50,6 +50,15 @@ function padBox(p) {
     }
   }
   if (!w || !h) { w = 80; h = 80; } // 异形焊盘兜底，宁可多留
+  // 旋转焊盘：padBox 只拿到本体的 w×h，轴对齐包围盒要按旋转角放大，
+  // 否则斜放（45°/90°）焊盘的角会伸到障碍框外，铺铜压上去（Q/R/T 的 Fill→SMD Pad 就是这条）。
+  const rot = (() => { try { return Number(p.getState_Rotation()) || 0; } catch (e) { return 0; } })();
+  if (rot) {
+    const th = (rot * Math.PI) / 180;
+    const c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
+    const W = w * c + h * s, H = w * s + h * c;
+    return { w: W, h: H };
+  }
   return { w, h };
 }
 

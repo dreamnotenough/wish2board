@@ -19,7 +19,7 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 46023,
+ "gerber_bytes": 46045,
  "bom_bytes": 7230,
  "notes": [
   "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",

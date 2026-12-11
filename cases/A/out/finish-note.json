@@ -5,8 +5,8 @@
  "vias": 57,
  "fills_outer": 260,
  "fills_inner": 5718,
- "gerber_bytes": 34388,
- "bom_bytes": 7248,
+ "gerber_bytes": 34395,
+ "bom_bytes": 7247,
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,

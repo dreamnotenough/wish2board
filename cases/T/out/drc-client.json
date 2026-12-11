@@ -8,13 +8,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e5",
-    "e8e6195e30417eca"
+    "5c9b9513d7309130"
    ],
    "minDist": 1.3,
    "clearance": 6.0,
    "suffix": [
     "(SW): L1_1",
-    "(GND): e5760"
+    "(GND): e15"
    ],
    "kinds": [
     "SMD Pad",
@@ -26,13 +26,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e5",
-    "9e2a8e192ee5e225"
+    "3b1872274aa8992c"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(SW): L1_1",
-    "(GND): e5834"
+    "(GND): e87"
    ],
    "kinds": [
     "SMD Pad",
@@ -44,13 +44,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e5",
-    "e2645d765e98662e"
+    "d50d1b41b6d6eee5"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(SW): L1_1",
-    "(GND): e5807"
+    "(GND): e55"
    ],
    "kinds": [
     "SMD Pad",
@@ -62,31 +62,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e5",
-    "383d3f967a2ddc48"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(SW): L1_1",
-    "(GND): e5803"
-   ],
-   "kinds": [
-    "SMD Pad",
-    "Fill Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to SMD Pad",
-   "objs": [
-    "19643ff274466cc6e5",
-    "886eafdafa50eb6e"
+    "7d377374c818357f"
    ],
    "minDist": 1.2,
    "clearance": 6.0,
    "suffix": [
     "(SW): L1_1",
-    "(GND): e5800"
+    "(GND): e52"
    ],
    "kinds": [
     "SMD Pad",
@@ -98,13 +80,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e5",
-    "3226be72e506225a"
+    "20a107fd600a6760"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(SW): L1_1",
-    "(GND): e5835"
+    "(GND): e88"
    ],
    "kinds": [
     "SMD Pad",
@@ -116,13 +98,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e6",
-    "884d06008c7b15a4"
+    "dd591a6993598dde"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(V33): L1_2",
-    "(GND): e5808"
+    "(GND): e56"
    ],
    "kinds": [
     "SMD Pad",
@@ -134,13 +116,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e6",
-    "5c9a6403b3eea320"
+    "20a107fd600a6760"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(V33): L1_2",
-    "(GND): e5804"
+    "(GND): e88"
    ],
    "kinds": [
     "SMD Pad",
@@ -152,13 +134,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e6",
-    "3226be72e506225a"
+    "d402f79821a665b8"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(V33): L1_2",
-    "(GND): e5835"
+    "(GND): e53"
    ],
    "kinds": [
     "SMD Pad",
@@ -170,31 +152,13 @@
    "type": "Fill Region to SMD Pad",
    "objs": [
     "19643ff274466cc6e6",
-    "52a8791bc36dccfd"
+    "315d019721a1fd48"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
     "(V33): L1_2",
-    "(GND): e5801"
-   ],
-   "kinds": [
-    "SMD Pad",
-    "Fill Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to SMD Pad",
-   "objs": [
-    "19643ff274466cc6e6",
-    "0f0d349a470fb293"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(V33): L1_2",
-    "(GND): e5797"
+    "(GND): e49"
    ],
    "kinds": [
     "SMD Pad",
@@ -203,5 +167,5 @@
    "layer": "Top Layer"
   }
  ],
- "at": "2026-12-12T00:32:16"
+ "at": "2026-12-12T01:17:59"
 }
