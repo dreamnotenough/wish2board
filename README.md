@@ -80,7 +80,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | [`docs/video-script.md`](docs/video-script.md) | 录制者 | 3–5 分钟分镜、旁白、录制清单；含已渲染的图文版说明 |
 
 > 成片结构：开场卡（赛事/标题）→ 15 页实录（旁白 + 章节卡 + xfade）→ 结束卡（仓库 / 展厅 / 复现命令）。 720p 部署版 `docs/demo/wish2board-demo-720p.mp4`（8.2 MB，站点 10 MB 单文件上限内）。
-| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 33 秒 / 20.7 MB（转场版），旁白 edge-tts、字幕按旁白文本排，QC 五项全过 |
+| [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 07 秒 / 21.1 MB（转场版），旁白 Kokoro v1.0（zm_yunxi 云希，Apache-2.0、可商用）、字幕按旁白文本排，QC 五项全过；720p 版 8.7 MB 用于线上 |
 | [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 20.7 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 字幕维护者 | 13 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/jianying-project.md`](docs/jianying-project.md) | 后期编辑者 | **剪映可编辑工程**：13 段画面 + 11 个原生转场 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
@@ -323,7 +323,7 @@ MIT，见 [LICENSE](LICENSE)。
 - 判定逻辑回归：`python agent/selftest.py` → **49/49 通过**（契约校验、拒单规则、频率换算、lock 比对、电源核算、证据完整性 7 条、换件判定 3 条）
 - 提交对照表：`docs/submit-checklist.md`（赛规逐条 → 证据 → 待办）
 - 演示脚本：`docs/video-script.md`；放映页：`docs/demo-slides.html`（`python tools/make_slides.py` 从真实 report.json 重新生成）
-- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，4 分 33 秒，20.7 MB，配音 + 硬字幕；画面为控制台 HUD 风格，页间 xfade 转场、底部实时进度条），重建命令 `python tools/make_voiced_video.py`（无头 Edge 逐页截图 → edge-tts 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
+- 演示视频：`docs/demo/wish2board-demo.mp4`（1920×1080，4 分 07 秒，21.1 MB，配音 + 硬字幕；画面为控制台 HUD 风格，页间 xfade 转场、底部实时进度条），重建命令 `KOKORO_PY=<kokoro venv python> KOKORO_VOICE=zm_yunxi python tools/make_voiced_video.py`（无头 Edge 逐页截图 → Kokoro 配音 → 按旁白排字幕 → ffmpeg 合成），质检 `python tools/qc_video.py` 输出 `docs/demo/qc-report.json` 与接触表；静帧无配音版另存 `docs/demo/wish2board-demo-silent.mp4`；画面里的每个数字都来自 `cases/*/report.json`
 - 视频怎么发：直接把上面这个 MP4 传到 B 站 / 小红书 / 视频号，**发布信息里原样带上 `#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛`**，把链接填回提交页即可
 | `docs/official-checklist.md` | 评审 | 对照官方四层板教程的验收清单：DRC/叠层/外形/BOM/导出三件套逐项打勾 |
 | `docs/scope-v2.md` | 评审 | 选题收敛：从「任意板」到「MCU + 工业接口子板」，含参考工程分析与边界声明 |

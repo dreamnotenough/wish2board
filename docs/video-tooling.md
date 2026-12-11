@@ -8,7 +8,7 @@
 | 环节 | 用的什么 | 状态 |
 | --- | --- | --- |
 | 画面 | `docs/demo-slides.html` 11 页 → 无头 Edge 截图 1920×1080 | 已用，可重建 |
-| 配音 | `edge-tts`（微软 Edge TTS，`zh-CN-XiaoxiaoNeural`，语速 +6%） | 已用，11 段 179.6 s |
+| 配音 | Kokoro v1.0（`zm_yunxi` 云希，Apache-2.0）+ edge-tts 备选 | 已用；样音 `docs/demo/voice-samples/` |
 | 字幕 | 按旁白原文切句 + 实测配音时长排轴（**不用语音识别**） | 已用，53 条 |
 | 合成 | `ffmpeg` 7.1（`imageio_ffmpeg` 自带）+ `loudnorm -16 LUFS` | 已用，QC 五项全过 |
 | 剪辑宿主 | **剪映专业版 11.6 + `jianying-tool` 0.5.0** 生成可编辑草稿 | 草稿已建，导出需人工点一次 |

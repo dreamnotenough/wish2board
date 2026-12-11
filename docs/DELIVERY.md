@@ -9,7 +9,7 @@
 | --- | --- |
 | 1080p 成片 | `docs/demo/wish2board-demo.mp4` — 1920×1080 / 30 fps / **4 分 32.9 秒** / 20.7 MB |
 | 720p 部署版 | `docs/demo/wish2board-demo-720p.mp4` — 8.2 MB（站点单文件上限 10 MB） |
-| 音色 | `zh-CN-XiaoxiaoNeural`（edge-tts，开放可用）；四音色样本在 `docs/demo/voice-samples/` |
+| 音色 | `zm_yunxi`（Kokoro v1.0 开源 TTS，Apache-2.0，可商用）；五音色样音在 `docs/demo/voice-samples/kokoro-*.mp3` |
 | 结构 | 2.6 s 开场卡 + 15 页主片（18 种 xfade、章节角标、落版提亮、漂浮运镜）+ 3.2 s 结束卡 |
 | 读音 | 旁白里的 8 个拉丁词全部走 `TTS_FIX` 映射（USB-C / DRC / BOM / EDA / Gerber / PD / datasets / Agent） |
 | 质检 | `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4` → 五项全过，报告 `docs/demo/qc-report.json` |

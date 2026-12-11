@@ -7,12 +7,12 @@
   "audio_codec": "aac",
   "audio_rate": 48000,
   "audio_channels": "mono",
-  "bytes": 22746323,
-  "mb": 21.69,
+  "bytes": 22124489,
+  "mb": 21.1,
   "loudness": {
     "input_i": -16.35,
-    "input_tp": -1.18,
-    "input_lra": 11.4,
+    "input_tp": -1.05,
+    "input_lra": 11.3,
     "input_thresh": -27.29
   },
   "black_segments": [],

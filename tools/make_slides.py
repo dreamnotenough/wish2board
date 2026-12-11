@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from pathlib import Path
 
 import sys as _sys
@@ -343,7 +344,7 @@ def build() -> Path:
 """
 
     slides = slides.replace('<section class="slide on">', '<section class="slide">', 1)
-    vdur = video_meta(ROOT / 'docs' / 'demo' / 'wish2board-demo.mp4')['duration_text']
+    vdur = os.environ.get('VDUR') or video_meta(ROOT / 'docs' / 'demo' / 'wish2board-demo.mp4')['duration_text']
     slides = INTRO_HTML.replace('__VDUR__', vdur) + slides
     boundary = '<section class="slide">\n  <h2>边界与下一步</h2>'
     slides = slides.replace(boundary, EXTRA_HTML + boundary, 1)
