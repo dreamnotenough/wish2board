@@ -681,11 +681,25 @@ Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 
   （`x/y/angle` + `attrs.Footprint` 指向模板），每个实例后面跟一串 `PAD_NET`（按模板焊盘顺序给网）。
 - 关键线索：`COMPONENT` 头里的 `id` 是 `f61ab0d0a98bd64a`，其子原语 id 都以它加后缀（`f61ab0d0a98bd64ae14`、`...e15`），
   且 body 里有 `footprintPrimitives: true`，理论上"绝对坐标 = `COMPONENT.x/y/angle` + 模板 `PAD.centerX/centerY`"。
-- **但这套配对还没坐实（本轮试到一半）**：按 `COMPONENT` 后面紧跟的 `PAD_NET` 序列统计，只有一处是 6 个网络
-  `['VBUS','GND','CC1','CC2','VBUS','GND']`（正是 USB-C PWR 6 脚封装该有的），但它落在 `x=2090,y=720`，
-  与截图上 USB-C 在左侧不符；而且 `Designator` 字段与 `PAD_NET` 的相对顺序不稳定，解析结果整体**错位了一位**
-  （把 USB-C 标成了 `D3`）。所以"按 PAD_NET 顺序对齐"不可靠，得先解决 designator/序号对齐与坐标单位，
-  才能用来起线。这是下一轮的第一件事。
-- 同时验证了"删掉挡道的 VBUS 过孔"这条路不通：`(400,564)` 那个孔是**四路交汇点**
-  （层 1 三条、层 2 一条，宽 11.79–24 mil 的 VBUS 走线都收在这里），删孔会直接断 VBUS。
-  要修 pad-via 只能**移孔 + 补四段短线**，而移孔方向依赖焊盘真实坐标 —— 又回到上一条的解析工作。
+- **配对规则已坐实**：`.epcb2` 是一个"文档包"，按 `DOCHEAD` 分段：8 个 `SYMBOL`、8 个 `FOOTPRINT`、
+  18 个 `DEVICE`、最后 1 个 `PCB`。`COMPONENT` 自身不带 Footprint，靠紧随的
+  `ATTR(key="Footprint", value="<uuid>")` 指到某个 `FOOTPRINT` 文档；该文档里的 `PAD` 就是这块板的焊盘模板，
+  其后的 `PAD_NET` 按模板顺序给网。
+- **实测换算通过**：E 的 `J1` 在 `(300,620)`，用 6 脚 USB-C 封装
+  （`A4B9/A1B12/A5/B5/B4A9/B1A12`，相对坐标 `-94.5..126, -97.4`），于是
+  `A1B12` 绝对坐标 = `(174, 522.6)`、`B1A12` = `(426, 522.6)` —— **与客户端 DRC 报的坐标完全一致**，
+  证明"坐标换算"这一环没问题。两个脚都是 **SMD**（`hole:null`），只在第 1 层。
+
+### 3.25.1 第三次尝试：按正确坐标加第 1 层 GND 短桩 → 失败（已回滚）
+
+用 `tools/epcb_add_copper.py` 加两条 10 mil、`netName=GND`、`layerId=1` 的短线：
+`(426,522.6)→(426,575)`、`(174,522.6)→(174,575)`，再重铺。结果：
+
+- 本地 DRC 由 `1 error` **变成 2**：新增 `D001 track(GND) 0.0 mil from track(VBUS) at [546,563]`；
+- `D004 GND not fully routed (16 pads in 3 groups)` **一点没降** —— 说明这两条线在文件层面**没有被当成接上焊盘**；
+- 客户端仍是 5 条。
+
+结论：**离线往 `.epcb2` 追加 `LINE` 不能让焊盘"连上"**（客户端/本地 DRC 对网络归属、连接关系的判定
+与文件字段不是一一对应）。要补这两脚，必须在客户端里用 `pcb_PrimitiveTrack.add` 之类 API 建线，
+让连接关系由编辑器自己维护。文件级改铜只适合"改已有线的宽度/位置"，不适合"新建连接"。
+已用 `.bak-copper` 回滚，复测：本地 1 error / 客户端 5 条，与改动前一致。
