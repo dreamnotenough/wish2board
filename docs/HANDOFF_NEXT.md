@@ -38,7 +38,7 @@
 
 ### P0 原理图排版与标签（用户第 2 条的另一半）
 - **L/M 已重排（2026-12-11 20:10）**：`tools/relayout_sch.py` 按 `build.js --geometry` 的引脚落点判导线归属、整块平移；L 3380×940/A0 → 1810×1120/**A2**，M 4424×963/A0 → 1940×1090/**A2**，构建 0 error、ERC 4 warn（改前就有）。细节见 `docs/PROGRESS.md §3.8`。
-- K/N：16P 竖排 J1 的扇出标签互相压（`GND GND`、`SBU2 SBU2` 重叠），需「三列错位 + 列内 20 mil 间距」，或把重复网络（GND/VBUS 各 2 脚）合并成一个标签 + 短跳线。
+- K/N：16P 竖排 J1 的扇出标签互相压（`GND GND`、`SBU2 SBU2` 重叠）。**根因已查清（见 PROGRESS §3.9）**：每条导线默认画网络名，生成器又给「引脚→竖直干线」的短接头各画一个，所以四脚 GND 叠 4 个；`design.json` 的 `label:false` 无效，因为 `build.js` 在有 LCSC 器件时走 `clientBuild`，导线由客户端 `sch_SourcePrimitiveWire.add()` 画、`cli-lib.js` 的 `valueVisible:false` 兜底失败且被 catch 吞掉。改 `.esch2` 的 `valueVisible` 也不行（客户端渲染不认，实测 23 个属性已置 false 但截图照显）。可行的下一步只有两条：①在客户端找到真正控制网络名显示的字段；②让生成器别画中间接头（四脚并成一条多段线），从根上少掉标签。
 - L/M 残留：`00 电源入口` 三个器件同 x、扇出 `FAN=40`，J1 六脚标签密排且伸出虚线框；块级平移修不了，要改块内布局生成器。
 - 落点：`cases/<id>/design.json` 的 `sch.place / sch.wires / sch.flags / sch.autoFrames` 是**作者数据**，`build.js --schematic-only` 渲染；改完必须 `netcheck`（62/62 pins 一致），并重出 `sch.png` + 交付 `原理图.png`。
 - 已知边界：`autoFrames` 的框按「块内器件 extent 并集 ±40」算，相邻块矩形重叠时会按中线互相切边；**不要用 `--move-ref` 在块内拉器件**（试过拉开 `00` 的三个器件，`00/03` 的框被切成竖条）。只做块级平移。
