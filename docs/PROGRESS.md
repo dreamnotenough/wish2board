@@ -829,3 +829,23 @@ await eda.pcb_PrimitiveLine.create("GND", 1, 426, 522.6, 426, 574.6, 10)
 少了这个 flag，`dmt_Pcb.getAllPcbsInfo()` 就是空数组（本次踩坑浪费了十几分钟）。
 
 现状：**10/12 客户端零违例**（A B D L M N P Q R T），剩 E 5、K 3，合计 8 条，全部是封装内部几何。
+
+## 3.32 试过并回滚：让铺铜避让同网槽孔焊盘（2026-12-12）
+
+K 剩的 3 条 `Fill Region to Slot Region 0.0` 看起来像是"铺铜盖到了 GND 自己的槽孔焊盘上"，
+于是改 `buildObstacles()`：同网焊盘通常允许直连，但 **SLOT 焊盘一律避让**（加 6 mil），重铺验证。
+
+| 板 | 改前 | 改后 | 填充数 |
+|---|---|---|---|
+| K | 3 | **7**（新增 Fill→Track 类） | 519 → 365 |
+| N | 0 | **7** | 505 → 370 |
+
+两块板都变差：避让槽孔让填充被切得更碎，碎边反而贴近了走线。两端都已还原
+（`K_pre_slotfix.epcb2`/`N_pre_slotfix.epcb2`），`tools/pour_fill.js` 从 HEAD 恢复，K/N 客户端回到 3 / 0。
+
+同时记两条 API 事实（本轮排障时吃到的）：
+- `eda.pcb_PrimitiveVia.getAll()` / `PrimitivePad.getAll()` 返回的是 **Promise**，必须 `await`；不 await 会拿到 `undefined.length`，看起来像"0 个对象"。
+- `await` 之后数组元素是**扁平状态对象**（`{x,y,net,hole,padNumber,...}`），不是带 `getState()` 的包装器——直接读字段即可。
+  焊盘孔是数组形式：`["SLOT", 31.5, 59.1]`，这就是 16P USB-C 的机械槽。
+
+结论不变：K 的 3 条要换 16P USB-C 封装（或者把 GND 铺铜在该连接器下整块挖空），不是调铺铜参数能解决的。

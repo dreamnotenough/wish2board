@@ -20,7 +20,7 @@
   "warnings": 7,
   "raw": "drc score 80/100 (0 error(s), 7 warning(s))"
  },
- "gerber_bytes": 54534,
+ "gerber_bytes": 54531,
  "notes": [
   "新画法 16P 板：54 标签 / 0 电源符号，J1 分组扇出",
   "摆位采用 N 的链式布局；布线连跑 9 次，第 9 次取到 0 error",
@@ -30,7 +30,7 @@
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
- "bom_bytes": 7279,
+ "bom_bytes": 7278,
  "drc": {
   "mode": "client",
   "errors": [
