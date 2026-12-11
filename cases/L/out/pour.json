@@ -13,13 +13,14 @@
       },
       "2:GND": {
         "planeFallback": false,
-        "freeCells": 93837,
+        "freeCells": 93842,
         "totalCells": 98325,
-        "rects": 117
+        "rects": 119
       }
     },
-    "createdFills": 302,
+    "createdFills": 304,
     "groups": 3,
-    "prunedGroups": 0
+    "prunedGroups": 0,
+    "vias": 75
   }
 }

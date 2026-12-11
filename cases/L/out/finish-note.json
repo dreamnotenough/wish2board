@@ -9,8 +9,8 @@
   1760
  ],
  "tracks": 345,
- "vias": 213,
- "fills": 310,
+ "vias": 287,
+ "fills": 614,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -26,15 +26,14 @@
   "铺铜 200 mil 缝合 190 孔、466 块铜皮",
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
- "fills_outer": 302,
- "fills_inner": 8,
+ "fills_outer": 304,
+ "fills_inner": 310,
  "pour_grid": 10,
  "thermal": true,
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
  "drc": {
   "mode": "client",
   "errors": [
-   "Hole to Hole",
    "Hole to Hole"
   ],
   "warnings": 1,
@@ -42,24 +41,6 @@
   "tracks": 345,
   "vias": 216,
   "error_details": [
-   {
-    "type": "Hole to Hole",
-    "objs": [
-     "b39f498171cb8ea7",
-     "80948a07f2024067"
-    ],
-    "minDist": 0.0,
-    "clearance": 11.8,
-    "suffix": [
-     "(VBAT): e19",
-     "(VBAT): e20"
-    ],
-    "kinds": [
-     "Hole",
-     "Hole"
-    ],
-    "layer": "Multi-Layer"
-   },
    {
     "type": "Hole to Hole",
     "objs": [
@@ -92,10 +73,10 @@
  "warnings": 1,
  "drc_client": {
   "passed": false,
-  "count": 2,
+  "count": 1,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
-   "Hole to Hole": 2
+   "Hole to Hole": 1
   }
  }
 }
