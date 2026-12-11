@@ -34,9 +34,36 @@ def models() -> list[dict]:
     return rows
 
 
+def case_a_numbers() -> str:
+    """A 行数字现算，避免页面写死旧值。"""
+    import json
+
+    note = json.loads((ROOT / "cases" / "A" / "out" / "finish-note.json").read_text(encoding="utf-8"))
+    gz = list((ROOT / "cases" / "A" / "out" / "manufacture").glob("*gerber.zip"))
+    kb = gz[0].stat().st_size / 1024 if gz else 0
+    cli = json.loads((ROOT / "cases" / "A" / "out" / "drc-client.json").read_text(encoding="utf-8"))
+    nerr = len(cli.get("errors") or [])
+    return (f"{note.get('pads')} pads · 本地 DRC {note.get('errors')} error · "
+            f"客户端 DRC {'0 违例' if nerr == 0 else str(nerr) + ' 条'} · Gerber {kb:.1f} KB")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rows = models()
+    A_NUM = case_a_numbers()
+    import json as _json
+
+    _notes = {}
+    for _c in "ABDEKLMNPQRT":
+        _f = ROOT / "cases" / _c / "out" / "finish-note.json"
+        if _f.exists():
+            _notes[_c] = _json.loads(_f.read_text(encoding="utf-8"))
+    N_BOARDS = len(_notes)
+    _mix = {}
+    for _n in _notes.values():
+        _mix[_n.get("layers")] = _mix.get(_n.get("layers"), 0) + 1
+    LAYER_MIX = "、".join(f"{k} 层 {v} 块" for k, v in sorted(_mix.items()))
+    PADS_A = _notes.get("A", {}).get("pads", "—")
     api = [r for r in rows if r["host"].startswith("API")]
     host = [r for r in rows if not r["host"].startswith("API")]
 
@@ -120,7 +147,7 @@ def main() -> None:
     <a class="btn" href="#cases">三个案例的真实数字</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>8</b><span>个可跑案例</span><em>生成 / 改版 / 拒单 / 4·6 层 / 16 针 / 3·4 通道</em></div>
+    <div class="stat"><b>{N_BOARDS}</b><span>块可跑板</span><em>13 个愿望（含 1 个拒单）· {LAYER_MIX}</em></div>
     <div class="stat"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div>
     <div class="stat"><b>11</b><span>个模型实测</span><em>7 家厂商，全部通过</em></div>
     <div class="stat"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
@@ -145,7 +172,7 @@ def main() -> None:
   <table>
     <tr><th>案例</th><th>输入</th><th>结果</th><th>关键数字</th></tr>
     <tr><td><b>A 合规愿望</b></td><td>锂电供电、Type-C 充电的 555 呼吸灯板，1 Hz</td><td>生成并导出</td>
-        <td class="mono">52 pins · 本地 DRC 0 error · 客户端 DRC 0 error/2 warn · Gerber 42.5 KB · BOM 7 KB · CPL 8 KB</td></tr>
+        <td class="mono">{A_NUM}</td></tr>
     <tr><td><b>B 带改动愿望</b></td><td>频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动</td><td>只改该改的</td>
         <td class="mono">C5 4.7µF→10µF · 新增 TP1 · 53 pins · lock 0 违规 · 整板像素差异 304 px</td></tr>
     <tr><td><b>C 不可行愿望</b></td><td>5 元以内做 4 层板、带 PD 100W 与 3.3V 降压</td><td>拒单，不生成坏板</td>
@@ -157,8 +184,8 @@ def main() -> None:
   <h2><i>03</i>同一份设计，2 / 4 / 6 层都跑通</h2>
   <p class="sub">换层数不改设计：同一套 placement、同一批库件，内层平面由脚本自动铺。</p>
   <figure>
-    <img src="{b64('docs/images/boards-8.png')}" alt="十二块板：2 层 / 4 层 / 6 层 / 16P">
-    <figcaption>左到右：案例 A（2 层）、D（4 层，Inner1 GND / Inner2 VBAT）、E（6 层，Inner1–4 全部启用）。外层与内层 GND 均已铺铜。</figcaption>
+    <img src="{b64('docs/images/boards-12.png')}" alt="十二块板：2 层 / 4 层 / 6 层 / 16P">
+    <figcaption>{N_BOARDS} 块板一览（4 列 × 3 行）：A/B/D/E/K/L/M/N/P/Q/R/T，{LAYER_MIX}；外层 Fill 铺铜 + 缝合过孔，4/6 层的内层平面同样已填。</figcaption>
   </figure>
 </div></section>
 
@@ -167,7 +194,7 @@ def main() -> None:
   <p class="sub">每块框图都带标题与一句话说明（生成器原生支持 blocks + frames），电源与信号一律用 NET 标签，连接器处按引脚分组扇出；不靠人工画线，也不靠模型自由发挥。</p>
   <figure>
     <img src="{b64('docs/images/sch-A.png')}" alt="A 板原理图：输入与充电 / 555 定时 / 输出与指示">
-    <figcaption>A（2 层）：三块带框模块，52 pins 全部有 NET 标签；B/D/E 同款版式。</figcaption>
+    <figcaption>A（2 层）：三块带框模块，{PADS_A} 个焊盘全部有 NET 标签；B/D/E 同款版式。</figcaption>
   </figure>
   <figure style="margin-top:18px">
     <img src="{b64('docs/images/sch-L.png')}" alt="L 板原理图：电源入口 + 三通道">

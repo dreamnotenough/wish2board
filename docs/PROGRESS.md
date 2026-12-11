@@ -997,3 +997,20 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 
 顺手纠正 `make_case_report.py` 的字段名：`design.json` 的板框是 `board.width/height`（不是 `w/h`），
 层数是 `board.layers`，先前两格是空的。
+
+### 3.39 参赛专题页与回顾文换成当前数据（2026-12-12）
+
+**问题**：`tools/make_contest_page.py` 里写死过一批旧数字——stat 卡"8 个可跑案例"、A 行
+"52 pins · Gerber 42.5 KB"、图注"左到右 A/D/E"、`docs/images/boards-8.png`（8 块板的老拼图）。
+页面是评审第一眼看到的东西，这些数字必须跟仓库一致。
+
+**改法**：
+- `case_a_numbers()` 现算 A 行：pads / 本地 error / 客户端违例 / Gerber KB 全部来自
+  `finish-note.json` + `drc-client.json` + `manufacture/`；
+- stat 卡的"12 块可跑板 + 13 个愿望（含 1 个拒单）"和层数分布（2 层 10、4 层 1、6 层 1）
+  从 12 份 `finish-note.json` 统计出来；
+- 拼图换 `boards-12.png`，图注改成"12 块板一览（4 列 × 3 行）"；
+- `docs/images/sch-A.png`、`sch-L.png` 用当前 `cases/{A,L}/out/sch.png` 覆盖。
+
+**结果**：`blog/contest/index.html` 重建为 2,879,180 B，截图核过标题、三案例表、12 板图与
+两张原理图；`blog/wish2board-retro.md` 的 A 行同步改成实测值（54 焊盘 / Gerber 34.4 KB / BOM 7.1 KB）。
