@@ -35,8 +35,12 @@ def meta(c: str) -> str:
         try:
             d = json.loads((ROOT / f"cases/{c}/design.json").read_text(encoding="utf-8"))
             b = d.get("board") or {}
-            layers = layers if layers is not None else b.get("layers")
-            parts = parts if parts is not None else len(d.get("parts") or [])
+            if layers is None:
+                layers = b.get("layers") or (len((b.get("stackup") or {}).get("copper") or []) or None)
+            if parts is None:
+                parts = b.get("parts") or len(d.get("parts") or {}) or None
+            if parts is None:
+                parts = sum(len(x.get("parts") or []) for x in (d.get("blocks") or [])) or None
         except Exception:
             pass
     bits = [c]
