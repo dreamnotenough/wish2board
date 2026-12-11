@@ -623,3 +623,24 @@ K 7733、L 2524、M 3295、N 3779、P 13506、Q 7820、R 3872、T 6081 条；清
 找 120 mil 内最近的同网过孔，补一条 10 mil 走线（两端各带 10 mil 焊盘半径圆弧），再重铺。实测救援脚本（环形搜索 20–80 mil、逐点 10 mil / 逐段 8 mil 净空）在 E 上**找不到任何落孔点**：
 J1 这两个 GND 焊盘被同连接器的邻网焊盘以 <10 mil 的距离围死，80 mil 半径内没有空位。
 → 只能改版图：把 J1 往板边挪 10–15 mil 腾出走线走廊，或把这两个 GND 脚就近改接内层平面（需要 6 层板允许盲孔）。
+
+## 3.23 残余 27 条的逐条定性（客户端详情版）
+
+`pcb_Drc.check(true,false,true)` 的原始返回（`examples/01-blink555/drc_client.js` 只用 `sample`，会丢掉
+`errorObjType` 之外的字段）比 `drc-client.json` 完整得多。把 L 板的原始 JSON 打出来后，两条残余是：
+
+```
+Hole to Hole  obj1=Hole (VBAT): e19      obj2=Hole (VBAT): e20      minDistance 0  shouldBe >= 11.8mil  pos(149.3mm, 29.7mm)  layerIds [12]
+Hole to Hole  obj1=Hole (VBAT): J2_1     obj2=Hole (VBAT): e18      minDistance 0  shouldBe >= 11.8mil  pos(169.8mm, 97.7mm)  layerIds [12]
+```
+
+结论：
+
+1. **全部同网（VBAT）**，不是跨网短路风险；`layerIds [12]` 是 Multi-Layer（过孔）。
+2. 位置换算：设计坐标 1487,297 处确实有一个 VBAT `VIA`；报错点 1493,297 比它大 6 —— 与 `e18/e19/e20`
+   这种 `e` 前缀 id 一致（`e` 是元件内元素编号，见 §3.21 的 TP4056），**不是我能从文件里按 id 命中的对象**。
+3. 第二对的 `J2_1` 是 XH2.54 的针脚孔，`e18` 与它重合 → **过孔打在插件焊盘孔上**，属布线器选孔位置问题。
+4. 用 `tools/epcb_dedupe_near_vias.py`（本轮新增）扫全部 `VIA` 记录：L/M/E 在 8 mil 内**一对都没有**
+   → 说明这些"重合孔"里至少有一个不是 `VIA` 记录，而是封装内部几何。该脚本先保留着，将来换封装后仍有用于去重。
+
+因此 L 2 条 / M 6 条与 K 7 / N 7 / E 5 属同一族：**要换封装或重写布线器选孔**，调铺铜参数已达极限。
