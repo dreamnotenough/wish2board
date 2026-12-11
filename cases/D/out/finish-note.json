@@ -4,15 +4,15 @@
  "variant": "v20-blocks",
  "layers": 4,
  "components": 18,
- "pads": 54,
+ "pads": 34,
  "board_mil": [
   2200,
   1250
  ],
- "tracks": 171,
- "vias": 43,
- "fills_outer": 257,
- "fills_inner": 269,
+ "tracks": 140,
+ "vias": 45,
+ "fills_outer": 266,
+ "fills_inner": 4255,
  "silks": 5,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
@@ -21,14 +21,29 @@
   "warnings": 4,
   "raw": "drc score 90/100 (0 error(s), 4 warning(s))"
  },
- "gerber_bytes": 42949,
+ "gerber_bytes": 38196,
  "notes": [
   "原理图与 A 同版（三团块：输入+充电 / 555 / 输出）",
   "内层 L15 GND 75 块 + L16 VBAT 199 块 = 274",
   "布线 try1 即 0 error；丝印 5 条"
  ],
- "fills": 526,
+ "fills": 4521,
  "pour_grid": 10,
  "thermal": true,
- "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)"
+ "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
+ "bom_bytes": 7247,
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 4,
+  "pads": 34,
+  "tracks": 140,
+  "vias": 45
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 4,
+  "score": 90
+ }
 }

@@ -7,17 +7,18 @@
     "layers": {
       "1:GND": {
         "planeFallback": false,
-        "freeCells": 19963,
+        "freeCells": 20034,
         "totalCells": 25800,
-        "rects": 299
+        "rects": 300
       },
       "2:GND": {
         "planeFallback": false,
-        "freeCells": 24791,
+        "freeCells": 24873,
         "totalCells": 25800,
-        "rects": 140
+        "rects": 137
       }
     },
-    "createdFills": 439
+    "createdFills": 437,
+    "vias": 36
   }
 }

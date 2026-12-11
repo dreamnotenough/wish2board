@@ -9,17 +9,36 @@
   1600
  ],
  "netcheck": "OK 32 pins",
- "fills": 256,
- "vias": 55,
+ "fills": 2577,
+ "vias": 50,
  "local_drc": {
   "errors": 0,
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 27679,
+ "gerber_bytes": 24906,
  "notes": [
   "第二版摆位：U1 居中、去耦贴脚、连接器贴边；一次布线即 0 error",
   "USB-C 5V 进 → 5V 直通（J2）+ AMS1117-3.3 出 3V3（J3），TP1/TP2 测试点",
   "铺铜 180+ 块 + 缝合孔由脚本落"
- ]
+ ],
+ "tracks": 71,
+ "pads": 19,
+ "fills_outer": 259,
+ "fills_inner": 2318,
+ "bom_bytes": 7142,
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 1,
+  "pads": 19,
+  "tracks": 71,
+  "vias": 50
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 96
+ }
 }

@@ -31,19 +31,19 @@ https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2b
 
 | 板 | 层 | 器件(焊盘) | 走线 | 过孔 | 铺铜 | 客户端 DRC |
 | --- | --- | --- | --- | --- | --- | --- |
-| A 单板呼吸灯 | 2 | 54 | 150 | 261 | — | 0 error / 2 warn · 94 |
-| B 增量改版 | 2 | 54 | 154 | 276 | — | 0 error / 2 warn · 94 |
-| D 四层 | 4 | 54 | 140 | 274 | 内层 2 面 | 0 error / 4 warn · 90 |
-| E 六层 | 6 | 54 | 163 | 195 | 内层 4 面 | 1 error / 2 warn · 82 |
-| K 16P 取电 | 2 | 64 | 177 | 220 | — | 0 error / 2 warn · 94 |
-| L 三通道 | 2 | 97 | 345 | 769 | 2 | 0 error / 1 warn · 98 |
-| M 四通道 | 2 | 126 | 456 | 670 | 2 | 0 error / 1 warn · 98 |
-| N 16P 小座 | 2 | 64 | 163 | 166 | — | 0 error / 2 warn · 94 |
-| P 直插版 | 2 | 48 | 158 | 433 | — | 0 error / 1 warn · 96 |
-| Q STM32 双控 | 2 | 88 | 168 | 272 | — | 0 error / 2 warn · 94 |
-| R 双路电源 | 2 | 30 | 71 | 329 | — | 0 error / 1 warn · 96 |
-| T 呼吸灯 V2 | 2 | 31 | 73 | 597 | — | 0 error / 1 warn · 96 |
-| **合计** | | | **2218** | **4462** | | **11/12 零 error** |
+| A 单板呼吸灯 | 2 | 54 | 150 | 42 | — | 0 error / 2 warn · 94 |
+| B 增量改版 | 2 | 54 | 154 | 55 | — | 0 error / 2 warn · 94 |
+| D 四层 | 4 | 54 | 140 | 45 | 内层 2 面 | 0 error / 4 warn · 90 |
+| E 六层 | 6 | 54 | 163 | 68 | 内层 4 面 | 1 error / 2 warn · 82 |
+| K 16P 取电 | 2 | 64 | 177 | 45 | — | 0 error / 2 warn · 94 |
+| L 三通道 | 2 | 97 | 345 | 216 | 2 | 0 error / 1 warn · 98 |
+| M 四通道 | 2 | 126 | 456 | 209 | 2 | 0 error / 1 warn · 98 |
+| N 16P 小座 | 2 | 64 | 163 | 42 | — | 0 error / 2 warn · 94 |
+| P 直插版 | 2 | 48 | 158 | 81 | — | 0 error / 1 warn · 96 |
+| Q STM32 双控 | 2 | 88 | 168 | 70 | — | 0 error / 2 warn · 94 |
+| R 双路电源 | 2 | 30 | 71 | 50 | — | 0 error / 1 warn · 96 |
+| T 呼吸灯 V2 | 2 | 31 | 73 | 90 | — | 0 error / 1 warn · 96 |
+| **合计** | | | **2218** | **1013** | | **11/12 零 error** |
 
 > 数字取自每块板 `cases/<id>/out/drc-client.json`（客户端 `JLCPCB Capability` 规则集，`--clearance 4`）；
 > E 的唯一 error 是 6 层板 GND 平面在客户端口径下「16 个焊盘分 3 组未连通」，其余 11 块 0 error。逐板明细见 [docs/DELIVERY.md §2](docs/DELIVERY.md)。

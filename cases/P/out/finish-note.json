@@ -4,14 +4,14 @@
  "status": "OK",
  "layers": 2,
  "components": 13,
- "pads": 48,
+ "pads": 30,
  "board_mil": [
   2800,
   1600
  ],
- "tracks": 152,
- "vias": 79,
- "fills": 851,
+ "tracks": 158,
+ "vias": 81,
+ "fills": 10984,
  "netcheck": "OK 48 pins",
  "sch": "v18-style, 50 wires / 48 labels, 3 blocks",
  "local_drc": {
@@ -19,10 +19,27 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 43564,
+ "gerber_bytes": 34663,
  "notes": [
   "connectors: XH2.54-2PIN straight (JLC ic) + TB6612FNG (C88224 / SSOP-24)",
   "1600x900 overlapped 8 XH connectors; enlarged to 2800x1600 and nudged U1 by 12/-12 mil -> route 0 error",
   "router is non-deterministic: same design may leave 1 near-miss; loop route->DRC until 0"
- ]
+ ],
+ "fills_outer": 868,
+ "fills_inner": 10116,
+ "bom_bytes": 6985,
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 1,
+  "pads": 30,
+  "tracks": 158,
+  "vias": 81
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 96
+ }
 }

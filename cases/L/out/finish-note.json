@@ -3,14 +3,14 @@
  "status": "OK",
  "layers": 2,
  "components": 36,
- "pads": 97,
+ "pads": 25,
  "board_mil": [
   5800,
   1760
  ],
- "tracks": 228,
- "vias": 192,
- "fills": 876,
+ "tracks": 345,
+ "vias": 216,
+ "fills": 1282,
  "silks": 10,
  "netcheck": "OK 95 pins",
  "sch_drc": "100/100 placed-only",
@@ -19,16 +19,30 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 51106,
- "bom_bytes": 7231,
+ "gerber_bytes": 46244,
+ "bom_bytes": 7230,
  "notes": [
   "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
   "铺铜 200 mil 缝合 190 孔、466 块铜皮",
   "丝印：标题/通道号/OUT 号/J1 标注"
  ],
- "fills_outer": 466,
- "fills_inner": 0,
+ "fills_outer": 323,
+ "fills_inner": 959,
  "pour_grid": 10,
  "thermal": true,
- "sch": "blocks with titled frames: 00 电源入口 + 每通道一块"
+ "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 1,
+  "pads": 25,
+  "tracks": 345,
+  "vias": 216
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ }
 }

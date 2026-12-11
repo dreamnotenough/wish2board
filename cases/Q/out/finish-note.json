@@ -4,14 +4,14 @@
  "variant": "v1-minimal-system",
  "layers": 2,
  "components": 18,
- "pads": 88,
+ "pads": 66,
  "board": [
   2400,
   1600
  ],
  "tracks": 168,
- "vias": 13,
- "fills": 168,
+ "vias": 70,
+ "fills": 4711,
  "stitch_vias": 67,
  "netcheck": "OK 59 pins",
  "local_drc": {
@@ -19,10 +19,27 @@
   "warnings": 2,
   "score": 94
  },
- "gerber_bytes": 30841,
+ "gerber_bytes": 29786,
  "notes": [
   "STM32F103C8T6(LQFP-48) + 8MHz 晶振 + AMS1117-3.3 + 复位/BOOT0 + 去耦",
   "J1=5V 输入 2P、J2=SWD 4P、J3=UART 4P（内联排针符号）",
   "29 个 NC 焊盘无网络（D007 warning），不影响下单"
- ]
+ ],
+ "fills_outer": 365,
+ "fills_inner": 4346,
+ "bom_bytes": 7232,
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 2,
+  "pads": 66,
+  "tracks": 168,
+  "vias": 70
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 2,
+  "score": 94
+ }
 }

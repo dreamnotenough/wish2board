@@ -12,12 +12,13 @@
         "rects": 258
       },
       "2:GND": {
-        "planeFallback": false,
+        "planeFallback": true,
         "freeCells": 31175,
         "totalCells": 31175,
         "rects": 1
       }
     },
-    "createdFills": 259
+    "createdFills": 259,
+    "vias": 50
   }
 }

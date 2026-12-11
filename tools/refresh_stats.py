@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""按当前 .epcb2 / 制造文件 / DRC 结果刷新 finish-note.json 与交付目录的 数据.json。
+
+背景：finish-note.json 是出图那一刻的快照，重铺/重导之后再不改就会出现
+「数据.json 写 261 个过孔、实际板子只有 42 个」这种自相矛盾。此脚本只做统计刷新，
+不改几何、不跑客户端。
+
+  python tools/refresh_stats.py                 # 全部 12 块
+  python tools/refresh_stats.py A K             # 指定板
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DST = Path("F:/嘉立创比赛/PCB工程")
+
+
+def read_json(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def count_records(path: Path) -> dict:
+    out = {"tracks": 0, "vias": 0, "pads": 0, "fills": 0, "fills_outer": 0, "fills_inner": 0}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        head = line.split("||")[0]
+        if head.startswith('{"type":"LINE"'):
+            out["tracks"] += 1
+        elif head.startswith('{"type":"VIA"'):
+            out["vias"] += 1
+        elif head.startswith('{"type":"PAD"'):
+            out["pads"] += 1
+        elif head.startswith('{"type":"FILL"'):
+            out["fills"] += 1
+            body = line.split("||", 1)[1] if "||" in line else ""
+            try:
+                b = json.loads(body.rstrip("|"))
+            except Exception:
+                b = {}
+            if b.get("layerId") in (1, 2):
+                out["fills_outer"] += 1
+            else:
+                out["fills_inner"] += 1
+    return out
+
+
+def target(c: str) -> Path | None:
+    hits = [p for p in DST.glob(f"{c}_*") if p.is_dir() and not p.name.startswith("_")]
+    return hits[0] if hits else None
+
+
+def main() -> None:
+    cases = [a.upper() for a in sys.argv[1:]] or list("ABDEKLMNPQRT")
+    for c in cases:
+        out = ROOT / "cases" / c / "out"
+        epcb = out / "pcb" / "PCB1.epcb2"
+        if not epcb.exists():
+            print(c, "no pcb")
+            continue
+        note = read_json(out / "finish-note.json")
+        note.update(count_records(epcb))
+        man = out / "manufacture"
+        gz = sorted(man.glob("*gerber.zip")) if man.exists() else []
+        bx = sorted(man.glob("*bom.xlsx")) if man.exists() else []
+        if gz:
+            note["gerber_bytes"] = gz[0].stat().st_size
+        if bx:
+            note["bom_bytes"] = bx[0].stat().st_size
+        dc = read_json(out / "drc-client.json")
+        if dc:
+            note["drc"] = {
+                "mode": dc.get("mode", "routed"),
+                "errors": dc.get("errors"),
+                "warnings": dc.get("warnings"),
+                "pads": dc.get("pads", note.get("pads")),
+                "tracks": dc.get("tracks", note.get("tracks")),
+                "vias": dc.get("vias", note.get("vias")),
+            }
+            note["drc_local"] = {
+                "clearance_mil": dc.get("clearance_mil", 4),
+                "errors": dc.get("errors"),
+                "warnings": dc.get("warnings"),
+                "score": dc.get("score"),
+            }
+        (out / "finish-note.json").write_text(json.dumps(note, ensure_ascii=False, indent=1), encoding="utf-8")
+        d = target(c)
+        if d:
+            (d / "数据.json").write_text(json.dumps(note, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{c}: tracks={note.get('tracks')} vias={note.get('vias')} fills={note.get('fills')} "
+              f"drc={note.get('drc_local', {}).get('errors')}/{note.get('drc_local', {}).get('warnings')}")
+
+
+if __name__ == "__main__":
+    main()

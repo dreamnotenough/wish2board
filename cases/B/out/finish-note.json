@@ -1,11 +1,11 @@
 {
  "layers": 2,
  "tracks": 154,
- "vias": 73,
+ "vias": 55,
  "stitch_vias": 33,
- "fills_outer": 241,
- "gerber_bytes": 31893,
- "bom_bytes": 7289,
+ "fills_outer": 244,
+ "gerber_bytes": 29474,
+ "bom_bytes": 7287,
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
@@ -19,9 +19,19 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 270,
+ "fills": 3770,
  "components": 19,
  "pour_grid": 10,
  "thermal": true,
- "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)"
+ "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
+ "pads": 35,
+ "fills_inner": 3526,
+ "drc": {
+  "mode": "routed",
+  "errors": 0,
+  "warnings": 2,
+  "pads": 35,
+  "tracks": 154,
+  "vias": 55
+ }
 }
