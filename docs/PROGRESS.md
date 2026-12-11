@@ -359,3 +359,28 @@ const thPads = TH ? pads.filter(p => {
 `.eprj3` 里也不再登记 PCB，K 就这么丢过一次（本轮已从 `git show a2c46c4:cases/K/out/pcb/PCB1.epcb2` 恢复，
 `.eprj3` 同源恢复，复核 `177 tracks / 220 vias / 0 error`；交付目录同步已补回）。
 只查 ERC/lint 时请 `--dir` 指向临时目录，或者干脆用 `bash tools/rebuild_sch_only.sh <B>`（它会备份/还原 pcb 与 eprj3）。
+
+
+---
+
+## §3.14 演示视频重出（2026-12-11 20:45）
+
+### 为什么必须重出
+`docs/demo-slides.html` 里两张图的路径是 `../cases/A/out/shots/sch/P1.png` 与 `../cases/A/out/shots/pcb/pcb.png`，
+这两个路径**早就不存在**（shots 目录下现在是 `P1.png` 和 `pcb.png` 平铺），所以「13/15 产物」那一页的 PCB 图是空的；
+而且 12-10 那版视频里的板子图还是补布线、加铺铜、改原理图之前的旧档。
+
+### 这轮做的
+1. 修正 slides 的两处 img 路径；`Gerber 22.5 KB` → `42.5 KB`（A 板加了铺铜后 Gerber 由 22.5 KB 涨到 43,497 B）。
+2. `python tools/make_voiced_video.py --voice kokoro:zm_yunxi` 重出 → `docs/demo/wish2board-demo.mp4`
+   **263.83 s / 24.73 MB / 1080p**；`tools/qc_video.py` 五项全过（1080p、≥150 s、有音轨、−16±2 LUFS、无黑场）。
+3. 720p：`imageio-ffmpeg` 自带 ffmpeg（`F:\Python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe`，
+   **系统 PATH 里没有 ffmpeg**）压 `-crf 32 -maxrate 850k -b:a 112k` → **8.62 MB**（第一版 crf 30 出来 10.56 MB，超平台 10 MB 上限，重压）。
+4. 参赛页素材换成当前渲染：`docs/images/boards-8.png` ← `boards-12.png`（12 板总览）、`sch-A.png` ← `cases/A/out/shots/P1.png`、
+   `sch-L.png` ← `cases/L/out/shots/sch.png`；`make_contest_page.py` 里「八块板」改「十二块板」、`Gerber 33 KB` 改 `42.5 KB`、
+   客户端 DRC 文案改 `0 error/2 warn`。
+5. `python tools/make_contest_page.py` 重出 `blog/contest/index.html`（3,472,062 B，页面报 `video_mb: 8.22`），
+   `blog/contest/wish2board-demo.mp4` 换成本次 720p（8,616,667 B）。
+
+### 还没做的
+页面上线要通过 Trae 的「我的站点」重新部署（本机没有可用的部署 API），部署后需复核 `index.html` 与视频的实际字节数。

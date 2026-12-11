@@ -13,7 +13,7 @@
 | 结构 | 2.6 s 开场卡 + 15 页主片（18 种 xfade、章节角标、落版提亮、漂浮运镜）+ 3.2 s 结束卡 |
 | 读音 | 旁白里的 8 个拉丁词全部走 `TTS_FIX` 映射（USB-C / DRC / BOM / EDA / Gerber / PD / datasets / Agent） |
 | 质检 | `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4` → 五项全过，报告 `docs/demo/qc-report.json` |
-| 重建 | `python tools/make_voiced_video.py --voice zh-CN-XiaoxiaoNeural`（约 6 分钟） |
+| 重建 | `python tools/make_voiced_video.py --voice kokoro:zm_yunxi`（约 6 分钟；出 1080p 后再用 imageio-ffmpeg 自带 ffmpeg 压 720p，须 <10 MB） |
 | 静音版 | `docs/demo/wish2board-demo-silent.mp4`（给需要后期配音的场合） |
 
 ## 2. 十二块板（仓库内工程与交付目录一致，DRC 见 PER 板）

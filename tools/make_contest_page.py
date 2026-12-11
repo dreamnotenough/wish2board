@@ -145,7 +145,7 @@ def main() -> None:
   <table>
     <tr><th>案例</th><th>输入</th><th>结果</th><th>关键数字</th></tr>
     <tr><td><b>A 合规愿望</b></td><td>锂电供电、Type-C 充电的 555 呼吸灯板，1 Hz</td><td>生成并导出</td>
-        <td class="mono">52 pins · 本地 DRC 0 error · 客户端 DRC passed · Gerber 33 KB · BOM 7 KB · CPL 8 KB</td></tr>
+        <td class="mono">52 pins · 本地 DRC 0 error · 客户端 DRC 0 error/2 warn · Gerber 42.5 KB · BOM 7 KB · CPL 8 KB</td></tr>
     <tr><td><b>B 带改动愿望</b></td><td>频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动</td><td>只改该改的</td>
         <td class="mono">C5 4.7µF→10µF · 新增 TP1 · 53 pins · lock 0 违规 · 整板像素差异 304 px</td></tr>
     <tr><td><b>C 不可行愿望</b></td><td>5 元以内做 4 层板、带 PD 100W 与 3.3V 降压</td><td>拒单，不生成坏板</td>
@@ -157,7 +157,7 @@ def main() -> None:
   <h2><i>03</i>同一份设计，2 / 4 / 6 层都跑通</h2>
   <p class="sub">换层数不改设计：同一套 placement、同一批库件，内层平面由脚本自动铺。</p>
   <figure>
-    <img src="{b64('docs/images/boards-8.png')}" alt="八块板：2 层 / 4 层 / 6 层 / 16P">
+    <img src="{b64('docs/images/boards-8.png')}" alt="十二块板：2 层 / 4 层 / 6 层 / 16P">
     <figcaption>左到右：案例 A（2 层）、D（4 层，Inner1 GND / Inner2 VBAT）、E（6 层，Inner1–4 全部启用）。外层与内层 GND 均已铺铜。</figcaption>
   </figure>
 </div></section>
