@@ -350,7 +350,8 @@ for (const p of pads) {
   }
 }
 for (const v of vias) {
-  const d = v.getState_HoleDiameter ? (v.getState_HoleDiameter() || 0) : 0;
+  // 注意：没有 getState_HoleDiameter()，孔径要用 getState_ViaDrill()
+  const d = (v.getState_ViaDrill ? v.getState_ViaDrill() : 0) || 0;
   if (d) allHoles.push({ x: v.getState_X(), y: v.getState_Y(), r: d / 2 });
 }
 
