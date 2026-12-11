@@ -35,15 +35,15 @@ https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2b
 | B 增量改版 | 2 | 54 | 154 | 67 | — | 0 error / 2 warn | **0** |
 | D 四层 | 4 | 54 | 140 | 63 | — | 0 error / 4 warn | **0** |
 | E 六层 | 6 | 54 | 165 | 79 | — | 1 error / 2 warn | 5 |
-| K 16P 取电 | 2 | 64 | 177 | 61 | — | 0 error / 2 warn | 7 |
+| K 16P 取电 | 2 | 64 | 177 | 61 | — | 0 error / 2 warn | 3 |
 | L 三通道 | 2 | 97 | 345 | 287 | 内层 2 面 | 0 error / 1 warn | **0** |
 | M 四通道 | 2 | 126 | 456 | 248 | 内层 2 面 | 0 error / 3 warn | **0** |
-| N 16P 小座 | 2 | 64 | 163 | 42 | — | 0 error / 2 warn | 7 |
+| N 16P 小座 | 2 | 64 | 163 | 42 | — | 0 error / 2 warn | **0** |
 | P 直插版 | 2 | 48 | 158 | 78 | — | 0 error / 1 warn | **0** |
 | Q STM32 双控 | 2 | 88 | 168 | 75 | — | 0 error / 2 warn | **0** |
 | R 双路电源 | 2 | 30 | 71 | 50 | — | 0 error / 1 warn | **0** |
 | T 呼吸灯 V2 | 2 | 31 | 73 | 90 | — | 0 error / 1 warn | **0** |
-| **合计** | | | **2220** | **1197** | | | **9/12 零违例** |
+| **合计** | | | **2220** | **1197** | | | **10/12 零违例** |
 
 > 表格由 `python tools/update_readme_table.py` 现场生成：**本地 DRC** 用 `drc.js --clearance 4`，**客户端 DRC** 数 `cases/<id>/out/drc-client.json` 里的 errors（嘉立创客户端 `JLCPCB Capability` 规则集）。
 > 客户端 0 违例的是 A/B/D/P/Q/R/T 七块；其余五块的残余均为**封装配图或布线器**带来的，不是铺铜设置问题，逐条根因见 [docs/PROGRESS.md §3.20](docs/PROGRESS.md)。

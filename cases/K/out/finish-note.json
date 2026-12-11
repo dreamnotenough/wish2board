@@ -11,7 +11,7 @@
  ],
  "tracks": 177,
  "vias": 61,
- "fills": 523,
+ "fills": 519,
  "silks": 4,
  "netcheck": "OK 62 pins",
  "sch_drc": "88/100 placed-only",
@@ -20,27 +20,23 @@
   "warnings": 7,
   "raw": "drc score 80/100 (0 error(s), 7 warning(s))"
  },
- "gerber_bytes": 54434,
+ "gerber_bytes": 54534,
  "notes": [
   "新画法 16P 板：54 标签 / 0 电源符号，J1 分组扇出",
   "摆位采用 N 的链式布局；布线连跑 9 次，第 9 次取到 0 error",
   "铺铜 200 mil 缝合 44 孔 / 362 块铜皮"
  ],
- "fills_outer": 433,
+ "fills_outer": 429,
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
- "bom_bytes": 7278,
+ "bom_bytes": 7279,
  "drc": {
   "mode": "client",
   "errors": [
    "Fill Region to Slot Region",
    "Fill Region to Slot Region",
-   "Fill Region to Slot Region",
-   "Fill Region",
-   "Fill Region",
-   "Fill Region",
-   "Fill Region"
+   "Fill Region to Slot Region"
   ],
   "warnings": 2,
   "pads": 64,
@@ -56,7 +52,7 @@
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e149",
+     "(GND): e147",
      ": e6e56"
     ],
     "kinds": [
@@ -74,7 +70,7 @@
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e372",
+     "(GND): e368",
      ": e6e55"
     ],
     "kinds": [
@@ -92,7 +88,7 @@
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e371",
+     "(GND): e367",
      ": e6e56"
     ],
     "kinds": [
@@ -100,74 +96,6 @@
      "Slot Region"
     ],
     "layer": "Bottom Layer"
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "d481c07119e7abb1"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e354",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "13b0748cec038b01"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e111",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "caca257fa44def35"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e112",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "4c864e4f1727a95c"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e355",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
    }
   ],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
@@ -183,11 +111,10 @@
  "warnings": 2,
  "drc_client": {
   "passed": false,
-  "count": 7,
+  "count": 3,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
-   "Fill Region to Slot Region": 3,
-   "Fill Region": 4
+   "Fill Region to Slot Region": 3
   }
  }
 }

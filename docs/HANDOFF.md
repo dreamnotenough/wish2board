@@ -126,7 +126,7 @@
 1. **EDA 导出必须带 `--pcb`**：`eda.js run --code-file tools/export.js` 不带 `--pcb` 会报 `工程内没有 PCB`；导出只发生在当前打开的 PCB 文档上。
 2. **`.eprj3` 未被 git 跟踪**：只回滚 `*.epcb2` 而不回滚 `*.eprj3` 会导致「焊盘为空/孤岛误删/DRC 全错」（K 曾出现 1107 条 DRC，就是覆铜/走线不一致）；要回滚就同一提交一起回滚，或干脆从 `design.json` 重建。
 3. **L/M 旧板无法修补**：旧 `PCB1.epcb2` 有 null 焊盘，`pcb_PrimitivePad.getAll()` 抛 `TypeError: Cannot read properties of null (reading 'map')`（pro-api 0.3.99 `api.js:38:138724`）。正确做法：`design.json → finish_generic.sh` 整体重建（build 需冷启动重试，首跑偶尔 exit 5）。
-4. **客户端 DRC ≠ 离线 DRC**：客户端 JLC 规则包会把我们 5 mil 填充判 clearance（连 A 板也 `passed:false`），离线 `drc.js` 却 0 error。验收用「离线 DRC + 网表 + 嘉立创规则集跑通」为主，客户端报错先看是不是规则档位差异，不要盲目回滚板子。
+4. **客户端 DRC：10/12 零违例（A B D L M N P Q R T），剩 E 5 + K 3 = 8 条，全是封装内部几何（见 KNOWN_ISSUES）
 5. **加宽线宽不能只改数**：K 把 109 条线 10→20 mil 后，路由器按 10 mil 通道排布，客户端报 **1107 条 Clearance**；结论是「先改通道规划/规则表，再改线宽」。
 6. **原理图三框不要手算坐标**：design 的 y 轴方向与渲染 y 轴相反，手填三框两轮都错位；用 `sch.autoFrames=true` 自动求 bbox。
 7. **图签压器件**：把 `blocks[].sch.place` 整体 `dy=+180`、把单框 `y2` 加到 880（K/N 的 16P 面积大）即可；做前先备份 `/tmp/<B>_before.json`。

@@ -1,7 +1,7 @@
 {
  "ok": true,
  "passed": false,
- "count": 2,
+ "count": 1,
  "rule": "JLCPCB Capability(Two Layers Board)",
  "errors": [
   {
@@ -13,7 +13,7 @@
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e149",
+    "(GND): e147",
     ": e6e56"
    ],
    "kinds": [
@@ -31,7 +31,7 @@
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e372",
+    "(GND): e368",
     ": e6e55"
    ],
    "kinds": [
@@ -49,7 +49,7 @@
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e371",
+    "(GND): e367",
     ": e6e56"
    ],
    "kinds": [
@@ -57,75 +57,7 @@
     "Slot Region"
    ],
    "layer": "Bottom Layer"
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "d481c07119e7abb1"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e354",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "13b0748cec038b01"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e111",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "caca257fa44def35"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e112",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "4c864e4f1727a95c"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e355",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
   }
  ],
- "at": "2026-12-12T02:05:01"
+ "at": "2026-12-12T02:42:06"
 }
