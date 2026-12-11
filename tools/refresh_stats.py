@@ -65,8 +65,12 @@ def main() -> None:
         note = read_json(out / "finish-note.json")
         note.update(count_records(epcb))
         man = out / "manufacture"
-        gz = sorted(man.glob("*gerber.zip")) if man.exists() else []
-        bx = sorted(man.glob("*bom.xlsx")) if man.exists() else []
+        def newest(pat):
+            fs = [f for f in man.glob(pat)] if man.exists() else []
+            return max(fs, key=lambda f: f.stat().st_mtime) if fs else None
+
+        gz = [newest("*gerber.zip")] if newest("*gerber.zip") else []
+        bx = [newest("*bom.xlsx")] if newest("*bom.xlsx") else []
         if gz:
             note["gerber_bytes"] = gz[0].stat().st_size
         if bx:

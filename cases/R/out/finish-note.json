@@ -16,7 +16,7 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 24906,
+ "gerber_bytes": 27794,
  "notes": [
   "第二版摆位：U1 居中、去耦贴脚、连接器贴边；一次布线即 0 error",
   "USB-C 5V 进 → 5V 直通（J2）+ AMS1117-3.3 出 3V3（J3），TP1/TP2 测试点",

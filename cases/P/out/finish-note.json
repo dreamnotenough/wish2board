@@ -19,7 +19,7 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 34663,
+ "gerber_bytes": 43886,
  "notes": [
   "connectors: XH2.54-2PIN straight (JLC ic) + TB6612FNG (C88224 / SSOP-24)",
   "1600x900 overlapped 8 XH connectors; enlarged to 2800x1600 and nudged U1 by 12/-12 mil -> route 0 error",
@@ -27,7 +27,7 @@
  ],
  "fills_outer": 868,
  "fills_inner": 10116,
- "bom_bytes": 6985,
+ "bom_bytes": 6984,
  "drc": {
   "mode": "routed",
   "errors": 0,

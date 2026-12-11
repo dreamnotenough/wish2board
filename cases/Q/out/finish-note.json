@@ -19,7 +19,7 @@
   "warnings": 2,
   "score": 94
  },
- "gerber_bytes": 29786,
+ "gerber_bytes": 34669,
  "notes": [
   "STM32F103C8T6(LQFP-48) + 8MHz 晶振 + AMS1117-3.3 + 复位/BOOT0 + 去耦",
   "J1=5V 输入 2P、J2=SWD 4P、J3=UART 4P（内联排针符号）",
@@ -27,7 +27,7 @@
  ],
  "fills_outer": 365,
  "fills_inner": 4346,
- "bom_bytes": 7232,
+ "bom_bytes": 7231,
  "drc": {
   "mode": "routed",
   "errors": 0,
