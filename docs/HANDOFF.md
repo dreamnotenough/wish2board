@@ -1,3 +1,5 @@
+> 2026-12-11 17:40 起：优先读 `docs/HANDOFF_NEXT.md`（本轮交接与进行中的回滚/重做说明）。
+
 # DreamEDA 许愿台 · 会话交接文档（给下一个 AI Agent）
 
 > 生成时间：2026-12-11 10:30（Asia/Shanghai）
