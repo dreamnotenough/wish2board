@@ -27,3 +27,6 @@ blog/contest/wish2board-demo.mp4
 
 # 临时截图目录（每轮抽帧会重置）
 /shots*/
+
+# 铜/孔级手术的自动备份（每轮重跑会重新生成）
+*.epcb2.bak-*
