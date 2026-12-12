@@ -1053,3 +1053,21 @@ L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.ht
 
 交付：L/M 的 `design.json`、`P1.esch2`、`sch.png` 已重建，`tools/sync_delivery.py` 同步到
 `F:/嘉立创比赛/PCB工程/<板>/`，`docs/images/sch-boards-12.png` 已重排；PCB 未动（本地 DRC 0 error）。
+
+### 3.42 泪滴（teardrop）试做：客户端 API 这条路不通
+
+目标：给每个出线焊盘加"肩部"加宽，提升可制造性（参考用户 Gerber 的做法）。`tools/teardrops.js` 已实现：
+读 `pcb_PrimitivePad.getAll()` + `pcb_PrimitiveLine.getAll()`，对落在焊盘上的线端按出线方向加一段加宽短线。
+
+实测结论（A 板）：
+
+- **`pcb_PrimitiveLine.create(net, layer, x1, y1, x2, y2, width)` 参数顺序是对的**（探针：写一条 1000,1000→1100,1000 宽 20，
+  读回 `net=GND / w=20` 完全一致）；
+- 但**客户端新建的铜不绑定网络**（或绑定丢失）：加 76 个泪滴后本地 DRC 从 0 涨到 **127 error**，线数从 150 涨到 372
+  （每条 create 被拆成多段）；
+- 于是改宽（`wadd=4 / wmul=1.1 / wcap=18`）仍不过 —— 问题不在宽度，而在**网络归属**。
+
+**下一步正解**（未做）：在 `.epcb2` 层直接追加 `LINE` 记录并写 `netName`，但 PAD 的 `centerX/centerY` 是**相对元件**的，
+需要先建"元件世界坐标 + 旋转"的偏移表（`ATTR Designator` 能取到 parent 元件，但 PAD 记录本身没有 parentId 字段）。
+
+A 板已按 `HEAD` 恢复（150 走线 / 0 error），交付目录复检 `ALL OK`。
