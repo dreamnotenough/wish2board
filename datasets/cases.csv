@@ -1,14 +1,14 @@
 case,status,seconds,model,contract,frequency_hz,layers,netcheck,drc_errors,drc_warnings,drc_score,client_errors,gerber_bytes,bom_bytes,refusal_reasons,alternatives
-A,ok,181.2,Qwen3.8-Flash (0.52x),锂电呼吸灯,1.0,2,OK — schematic ↔ PCB netlists match (52 pins),0,2,94,0,34395,7247,0,0
-B,ok,190.8,Qwen3.8-Flash (0.52x),呼吸灯改版,0.5,2,OK — schematic ↔ PCB netlists match (53 pins),0,2,94,0,30278,7288,0,0
+A,ok,181.2,Qwen3.8-Flash (0.52x),锂电呼吸灯,1.0,2,OK — schematic ↔ PCB netlists match (52 pins),0,1,97,0,50289,7248,0,0
+B,ok,190.8,Qwen3.8-Flash (0.52x),呼吸灯改版,0.5,2,OK — schematic ↔ PCB netlists match (53 pins),0,1,97,0,44983,7288,0,0
 C,refused,12.4,Qwen3.8-Flash (0.52x),百瓦PD降压板,1.0,4,—,,,,,,,4,3
-D,ok,182.5,Qwen3.8-Flash (0.52x),四层呼吸灯,1.0,4,OK — schematic ↔ PCB netlists match (52 pins),0,4,90,0,39098,7248,0,0
-E,finished,,,锂电呼吸灯-6层,,6,OK,1,2,82,5,36662,7247,,
-K,finished,,,锂电呼吸灯-16P-v2,,2,OK,0,2,94,3,54531,7278,,
-L,finished,,,L-3ch-555,,2,OK,0,1,98,0,46023,7230,,
-M,finished,,,L-4ch-555,,2,OK,0,3,94,0,51435,7253,,
-N,finished,,,锂电呼吸灯-16P-N,,2,OK,0,2,94,0,53706,7278,,
-P,finished,,,TB6612 双路电机驱动模块,,2,OK,0,1,96,0,43961,6984,,
-Q,finished,,,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,,2,OK,0,2,94,0,35079,7231,,
-R,finished,,,USB-C 双路电源 + 电流采样,,2,OK,0,1,96,0,27700,7143,,
-T,finished,,,5V-3V3-DCDC-buck,,2,OK,0,1,96,0,35155,7164,,
+D,ok,182.5,Qwen3.8-Flash (0.52x),四层呼吸灯,1.0,4,OK — schematic ↔ PCB netlists match (52 pins),0,1,97,0,56866,7248,0,0
+E,finished,,,锂电呼吸灯-6层,,6,OK,1,1,91,5,61136,7248,,
+K,finished,,,锂电呼吸灯-16P-v2,,2,OK,0,1,97,7,71378,7278,,
+L,finished,,,L-3ch-555,,2,OK,0,1,98,0,64316,7230,,
+M,finished,,,L-4ch-555,,2,OK,0,1,98,0,66774,7254,,
+N,finished,,,锂电呼吸灯-16P-N,,2,OK,0,1,97,7,69974,7279,,
+P,finished,,,TB6612 双路电机驱动模块,,2,OK,0,0,100,0,70081,6984,,
+Q,finished,,,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,,2,OK,0,1,97,0,66630,7232,,
+R,finished,,,USB-C 双路电源 + 电流采样,,2,OK,0,0,100,0,51685,7143,,
+T,finished,,,5V-3V3-DCDC-buck,,2,OK,0,0,100,0,55046,7164,,
