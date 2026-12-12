@@ -62,3 +62,25 @@ python tools/client_drc.py K
 代价是重路由后整板走线全变、需要重新目检与重新导出。
 如果重路由后出现新的 `D004/D012` 警告或走线明显变绕，**应保留现板**并把这条写进 KNOWN_ISSUES，
 而不是为了数字好看换一块更差的板。
+
+## 6. 本轮追加探明（2026-12-12 09:5x）
+
+1. **`lib_Footprint.getGeometry(uuid)` 必须带系统库 UUID**，否则返回 `false`（不报错，静默失败）：
+   ```js
+   const sys = await eda.lib_LibrariesList.getSystemLibraryUuid();   // 0819f05c4eef4c71ace90d822a990e87
+   await eda.lib_LibrariesList.getAllLibrariesList().catch(() => {});
+   const g = await eda.lib_Footprint.getGeometry('df7632fb0448484f967db7b1199b5f84', sys);
+   ```
+   实测 `USB-TYPE-C-SMD_TYPE-C-SMT-16P`：**16 个焊盘、`hole` 全为 null、无 SLOT**
+   （24×51 mil 与 12×51 mil 两种尺寸）——正是要的形状。
+2. `lib_Footprint.get(uuid)` 只返回元数据（libraryType/uuid/name/classification…），**不含 pads**，别用它取几何。
+3. J1 在 `design.json` 里不是 `footprint` 而是 **`"ic": "TYPE-C-31-M-12"`**（预设名，build.js 展开成
+   `USB-C_SMD-TYPE-C-31-M-12_1`）。换装时把它改成内联 `footprint` 对象，或者换成新预设名。
+4. **关键待解**：内联封装 `pads: [[num,x,y,w,h], …]` 的 `num` 必须等于网表里用到的引脚名
+   （J1 用的是 `A1B12 / A4B9 / A5 / B5 / A6 / B6 / A7 / B7 / A8 / B8 / 1..4`）；而库封装
+   `USB-TYPE-C-SMD_TYPE-C-SMT-16P` 的焊盘编号是 1..16，**需要一张映射表**。
+   最稳的做法：从现板 `cases/K/out/pcb/PCB1.epcb2` 里取 TYPE-C-31-M-12 的 16 个焊盘相对坐标
+   （它天然带我们的引脚名），只把 `SLOT` 形状改 `RECT`，其余几何照抄 —— 这样引脚名天然对齐。
+   文件级解析注意：PAD 记录用 `groupId` 关联父级（不是 `parentId`），几何在
+   `defaultPad = { padType, width, height, radius }` 里，`num` 即引脚名；body 可能是多段 JSON，
+   要用 `json.JSONDecoder().raw_decode` 循环解析。
