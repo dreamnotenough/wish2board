@@ -47,7 +47,14 @@
 - 简介里赛事标签在（`Ctrl+F` 搜「热身赛」）；
 - 封面不是默认灰图。
 
-## 4. 专题页重部署（Trae）
+## 3.5 专题页已上线（我操作 Trae 完成）
+
+- 地址：**https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/**
+- 部署 ID：`dep_6b1cb02e83a32cfad6369398`（2026-12-12 10:23）
+- 复核实测：页面 `HTTP 200 / 2,879,103 B`、视频 `HTTP 200 / 8,620,980 B`，两者 sha256 与仓库内文件**完全一致**；
+  视频支持 Range（`206`），页面里的 `<video src="wish2board-demo.mp4">` 为相对路径（已不再走 jsDelivr 旧版）。
+
+## 4. 专题页重部署（Trae，以后改了内容再来一遍）
 
 1. 打开 Trae CN → 侧栏「我的站点」→ 选中该站点；
 2. 发一条任务：「把 `F:/嘉立创比赛/wish2board/blog/contest/` 整个目录部署到 `/contest/`」；

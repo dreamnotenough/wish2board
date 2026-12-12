@@ -21,7 +21,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from video_meta import video_meta
 
 VDUR = video_meta()["duration_text"]
-VIDEO_SRC = "https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@25a8b32/docs/demo/wish2board-demo-720p.mp4"
+VIDEO_SRC = "wish2board-demo.mp4"  # 与页面同目录部署，避免 CDN 指向旧版本
 
 
 def b64(rel: str) -> str:
