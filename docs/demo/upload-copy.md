@@ -25,4 +25,4 @@ docs/demo/covers/douyin-1080x1440.png（抖音 3:4）
 
 ## 视频文件
 - B 站：docs/demo/wish2board-demo-1080p.mp4（263.8 s / 24.7 MB）
-- 抖音：同上（如超时长限制，可裁 60 s 竖版；当前未做竖版，需另剪）
+- 抖音：`docs/demo/wish2board-demo-vertical.mp4`（1080×1920 / 4 分 24 秒 / 13.5 MB，16:9 内容 + 模糊底，已生成）
