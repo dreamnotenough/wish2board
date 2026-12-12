@@ -43,6 +43,18 @@ def main() -> None:
         if sch.get("frames"):
             sch["frames"] = {k: [int(v[0] + dx), int(v[1] + dy), int(v[2] + dx), int(v[3] + dy)]
                              for k, v in sch["frames"].items()}
+    def calc_frames(pl):
+        fr = {}
+        for bi, blk in enumerate(des["blocks"], start=1):
+            refs = [r for r in blk["parts"] if r in pl]
+            if not refs:
+                continue
+            xs2 = [pl[r][0] for r in refs]
+            ys2 = [pl[r][1] for r in refs]
+            fr[str(bi)] = [int(min(xs2) - PAD_L), int(min(ys2) - PAD_B),
+                           int(max(xs2) + PAD_R), int(max(ys2) + PAD_T)]
+        return fr
+
     frames = {}
     for bi, blk in enumerate(des["blocks"], start=1):
         refs = [r for r in blk["parts"] if r in place]
@@ -82,7 +94,22 @@ def main() -> None:
         if not changed:
             break
 
-    print(json.dumps({"dx": dx, "frames": frames}, ensure_ascii=False))
+    # 标题栏禁带：sheet 高度 = maxY+160，标题栏占底部 ~160；若某框的 x2 已进入右 34%
+    # 且 y1 落进底部 210，就把整页上移到 y1 >= 260（dy 只改坐标，不动电气）
+    needW = max([v[0] for v in place.values()] + [f[2] for f in frames.values()]) + 60
+    risk = [f for f in frames.values() if f[2] > 0.66 * needW and f[1] < 210]
+    dy = 0
+    if risk:
+        dy = 260 - min(f[1] for f in risk)
+        if dy > 0:
+            for r, v in place.items():
+                v[1] += dy
+            for w in sch.get("wires", []):
+                w["points"] = [[p[0], p[1] + dy] for p in w["points"]]
+            for f in sch.get("flags", []) or []:
+                f["at"] = [f["at"][0], f["at"][1] + dy]
+            frames = {k: [v[0], v[1] + dy, v[2], v[3] + dy] for k, v in frames.items()}
+    print(json.dumps({"dx": dx, "dy": dy, "frames": frames}, ensure_ascii=False))
     if args.apply:
         sch["frames"] = frames
         sch["autoFrames"] = False
