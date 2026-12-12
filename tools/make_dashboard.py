@@ -14,6 +14,7 @@ import csv
 import html
 import json
 import sys
+import os
 from pathlib import Path
 
 import sys as _sys
@@ -23,6 +24,7 @@ from video_meta import video_meta
 VDUR = video_meta()["duration_text"]
 
 ROOT = Path(__file__).resolve().parent.parent
+INLINE = os.environ.get("DASH_INLINE") == "1"
 DS = ROOT / "datasets"
 
 
@@ -111,7 +113,12 @@ def build() -> str:
         if shot.exists():
             for cand in (f"cases/{cid}/out/shots/pcb.png", f"cases/{cid}/out/shots/pcb/pcb.png", f"cases/{cid}/out/pcb.png"):
                 if Path(cand).exists():
-                    img = f'<img src="{cand}" alt="案例 {cid} PCB" loading="lazy">'
+                    if INLINE:   # 单文件交付：缩略图内联，部署时只传 index.html
+                        import base64
+                        b64 = base64.b64encode(Path(cand).read_bytes()).decode()
+                        img = f'<img src="data:image/png;base64,{b64}" alt="案例 {cid} PCB" loading="lazy">'
+                    else:
+                        img = f'<img src="{cand}" alt="案例 {cid} PCB" loading="lazy">'
                     break
             else:
                 img = '<div style="display:grid;place-items:center;height:100%;color:#5b6b82;font-size:12px">无截图</div>'

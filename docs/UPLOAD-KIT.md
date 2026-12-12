@@ -54,6 +54,15 @@
 - 复核实测：页面 `HTTP 200 / 2,879,216 B`、视频 `HTTP 200 / 8,620,980 B`，两者 sha256 与仓库内文件**完全一致**；
   视频支持 Range（`206`），页面里的 `<video src="wish2board-demo.mp4">` 为相对路径（已不再走 jsDelivr 旧版）。
 
+
+## 3.6 站点根目录也已更新（在线展厅）
+
+- 根地址：**https://37ogpuyyp8kixvzb7ga.traesite.cn/**
+- 部署 ID：`dep_6b1cb52220faabc483b2266f`（2026-12-12 10:44）
+- 形态：单文件 `index.html`（2,299,543 B），12 张缩略图已 base64 内联，不依赖其它资源；
+  生成命令 `DASH_INLINE=1 python tools/make_dashboard.py`
+- 与 `/contest/` 互不影响（部署时明确未动该目录）。
+
 ## 4. 专题页重部署（Trae，以后改了内容再来一遍）
 
 1. 打开 Trae CN → 侧栏「我的站点」→ 选中该站点；
