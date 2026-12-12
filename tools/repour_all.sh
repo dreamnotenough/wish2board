@@ -51,6 +51,9 @@ PEN="${PAD_EXTRA_NET:-}"
 if [ -n "${POUR_PROFILE:-}" ] && [ -f "$ROOT/tools/pour_tuning.json" ]; then
   PF="$(python "$ROOT/tools/pour_profile.py" "$POUR_PROFILE")"
   [ -n "$PF" ] && eval "$PF"
+  # profile 里的 PAD_EXTRA / PAD_EXTRA_NET 要在这里重新落到 PE/PEN（上面已按环境变量取过值）
+  PE="${PAD_EXTRA:-0}"
+  PEN="${PAD_EXTRA_NET:-}"
   echo "   profile $POUR_PROFILE: clear=$CLEAR extra=$PE extra_net=$PEN"
 fi
 THR="${POUR_THERMAL_RING:-10}"

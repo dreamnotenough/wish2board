@@ -90,7 +90,8 @@
 export LCEDA_PRO_CLI="$LCEDA_PRO_CLI"     # 客户端 CLI 路径
 export EASYEDA_SKILL="D:/<本地 skill 目录>/easyeda-eprj3"
 
-python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"   # 许愿 → 出图（约 3 分钟）
+python agent/pipeline.py --case cases/A
+python tools/reproduce_case.py A --widen   # 一键复现该板全部交付物（含铺铜/丝印/客户端 DRC） --model "Qwen3.8-Flash (0.52x)"   # 许愿 → 出图（约 3 分钟）
 python agent/pipeline.py --case cases/B --model "Qwen3.8-Flash (0.52x)"   # 增量改版 + lock 校验
 python agent/pipeline.py --case cases/C --model "Qwen3.8-Flash (0.52x)"   # 不可行 → 拒单 + 替代方案
 python agent/matrix.py  --case cases/A                                    # 多模型兼容矩阵
@@ -302,7 +303,8 @@ python agent/selftest.py                      # 期望：49/49 通过
 
 | 案例 | 一条命令 | 预期结果（少一项就算失败） |
 | --- | --- | --- |
-| A 合规愿望 | `python agent/pipeline.py --case cases/A --model "<模型>"` | 契约 4 块 / `frequency_hz=1.0`；`netcheck` **52 pins** 一致；本地 6 mil **0 error**；客户端 DRC **passed=true**；导出 **14 个 Gerber + BOM**；总耗时约 3 分钟 |
+| A 合规愿望 | `python agent/pipeline.py --case cases/A
+python tools/reproduce_case.py A --widen   # 一键复现该板全部交付物（含铺铜/丝印/客户端 DRC） --model "<模型>"` | 契约 4 块 / `frequency_hz=1.0`；`netcheck` **52 pins** 一致；本地 6 mil **0 error**；客户端 DRC **passed=true**；导出 **14 个 Gerber + BOM**；总耗时约 3 分钟 |
 | B 增量改版 | `python agent/pipeline.py --case cases/B --model "<模型>"` | `diff.json` 只有两项（`C5 4.7uF→10uF`、新增 `TP1`）；**53 pins**；本地 0 error；客户端 passed；`lock` 三项 **0 违规** |
 | C 不可行愿望 | `python agent/pipeline.py --case cases/C --model "<模型>"` | 12 秒左右返回**拒单**：4 条理由（`NOT_IMPLEMENTED`/`INCOMPLETE_CHAIN`/`LAYERS`/`BUDGET`）+ 3 条替代；**不生成工程**；写 `refusal.json` |
 | D 四层愿望 | `python agent/pipeline.py --case cases/D --model "<模型>"` | `board.layers=4`；铜层 1/2/15/16 启用；**52 pins**、本地 0 error、客户端 passed、导出 Gerber；`out/pour-fill.json` 记录内层填充块数与 `createdFills` |
@@ -330,7 +332,8 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 
 | 维度 | 验收标准 | 实测证据 |
 | --- | --- | --- |
-| 自动化 | 一个案例一条命令产出 `.eprj3` + Gerber + BOM | `python agent/pipeline.py --case cases/A`，约 3 分钟 |
+| 自动化 | 一个案例一条命令产出 `.eprj3` + Gerber + BOM | `python agent/pipeline.py --case cases/A
+python tools/reproduce_case.py A --widen   # 一键复现该板全部交付物（含铺铜/丝印/客户端 DRC）`，约 3 分钟 |
 | 正确性 | 网表一致、本地 6 mil DRC 0 error、客户端 DRC passed | A：54 焊盘 / 0 error / 客户端 0 违例；B：53 焊盘 / 0 error / 客户端 0 违例 |
 | 增量改版 | 改完只有目标器件与受影响的网络变化 | B：`C5 4.7uF→10uF` + `TP1(OUT)`，板框未动 |
 | 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |

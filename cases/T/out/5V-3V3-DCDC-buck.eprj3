@@ -3,7 +3,7 @@
   "owner_uuid": "720bc1915d1a409dc47b3fa3a770a049",
   "creator_uuid": "720bc1915d1a409dc47b3fa3a770a049",
   "created_at": "2026-12-11 08:48:50",
-  "updated_at": "2026-12-12 12:56:39",
+  "updated_at": "2026-12-12 16:43:01",
   "modifier_uuid": "720bc1915d1a409dc47b3fa3a770a049",
   "content": "",
   "archive": false,
@@ -33,27 +33,32 @@
         "uuid": "439545ae6249d9c8",
         "title": "Board3",
         "zIndex": 3
+      },
+      "e3959ea4824d6b1b": {
+        "uuid": "e3959ea4824d6b1b",
+        "title": "Board4",
+        "zIndex": 4
       }
     },
     "schematics": {
-      "4489adb3f84b5559": {
-        "uuid": "4489adb3f84b5559",
+      "ba25791fdadf252a": {
+        "uuid": "ba25791fdadf252a",
         "name": "Schematic1",
-        "board": "439545ae6249d9c8",
+        "board": "e3959ea4824d6b1b",
         "source": "",
-        "version": "1797054517926",
-        "updateTime": 1797054517926
+        "version": "1797063337278",
+        "updateTime": 1797063337278
       }
     },
     "sheets": {
-      "eed71c8c85d61576": {
-        "uuid": "eed71c8c85d61576",
+      "efe5d153c1a64843": {
+        "uuid": "efe5d153c1a64843",
         "title": "P1",
-        "schematic_uuid": "4489adb3f84b5559",
+        "schematic_uuid": "ba25791fdadf252a",
         "zIndex": 1,
         "source": "",
-        "version": "1797054517926",
-        "updateTime": 1797054517926
+        "version": "1797063337278",
+        "updateTime": 1797063337278
       }
     },
     "pcbs": {
@@ -63,8 +68,8 @@
         "board": "7afbaa2304321775",
         "parent_uuid": "",
         "source": "",
-        "version": "1797059442744",
-        "updateTime": 1797059442744
+        "version": "1797064897880",
+        "updateTime": 1797064897880
       }
     },
     "panels": {},

@@ -1164,3 +1164,30 @@ Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.j
 实测：P `dy=140`、Q `dy=120`、T `dy=60`，三块重建后框全部落在标题栏上方；R 判定 `y1=240` 无需移动。
 K/N 的 J1 扇出标签、A/B/D/E 的块框均保持在 §3.48 的形态。
 已知残留：P 的 U1（24 脚）、Q 的 U1（48 脚）扇出标签仍密（这是生成器扇出策略问题，不是框的问题）。
+
+### 3.50 一键复现单板全部交付物 + repour_all.sh 的 profile bug
+
+**新工具 `tools/reproduce_case.py`**：把「生成 → 加宽 → 铺铜 → 去重 → 客户端 DRC → 收窄 → 丝印 → 原理图注释 → 统计/报告/同步」串成一条命令：
+
+```
+python tools/reproduce_case.py A          # 单块（默认不加宽）
+python tools/reproduce_case.py T --widen  # 含电源线 24 mil 加宽
+python tools/reproduce_case.py --all      # 12 块
+```
+
+- A/B/C/D/E 有 `wish.md`，会先跑 `agent/pipeline.py --skip-llm`（离线、不碰大模型，产物写 `cases/<id>/replay/`）；
+- K–T 没有 `wish.md`（脚本直接给 `design.json`），复现链从已有 `out/` 开始；
+- Q/R/T 会自动带 `POUR_PROFILE=<id>` 读 `tools/pour_tuning.json`。
+
+**修掉一个真 bug**：`tools/repour_all.sh` 里 `PE`/`PEN` 在 `eval "$PF"` **之前**就从环境变量取值，
+导致 profile 里的 `PAD_EXTRA` / `PAD_EXTRA_NET` 永远不生效（日志会打印 `extra=0`）。
+后果：T 用 profile 重铺后客户端仍报 **9 条**，修好后 **0 条**。已在 eval 之后重新赋值。
+
+**实测复现（2026-12-12）**：
+
+| 案例 | 结果 | 客户端 DRC | 交付自检 |
+|---|---|---|---|
+| A（`--widen`） | tracks 150 / vias 57 / pads 54 / local 0 error / score 94 | passed=true（1 轮收窄 33 条） | ALL OK |
+| T（`--widen`） | tracks 73 / vias 90 / pads 31 / local 0 error / score 96 | passed=true | ALL OK |
+
+判据固定为「走线数 / 过孔数 / 焊盘数 / 本地 DRC / 客户端 DRC」五项；铺铜块数随算法版本变化，不作判据。

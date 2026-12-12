@@ -3,7 +3,7 @@
  "parts": 18,
  "tracks": 150,
  "vias": 57,
- "fills_outer": 260,
+ "fills_outer": 263,
  "fills_inner": 54,
  "gerber_bytes": 34395,
  "bom_bytes": 7247,
@@ -18,25 +18,809 @@
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
  "pads": 54,
- "fills": 314,
+ "fills": 317,
  "drc": {
   "mode": "client",
-  "errors": [],
+  "errors": [
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "SMD Pad to Track",
+   "TH Pad to Track",
+   "TH Pad to Track"
+  ],
   "warnings": 2,
   "pads": 54,
   "tracks": 150,
   "vias": 57,
-  "error_details": [],
+  "error_details": [
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "5e9a305bdae85a66",
+     "f1f68945782e29fae3"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e6",
+     "(CC1): J1_A5"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "5e9a305bdae85a66",
+     "f1f68945782e29fae4"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e6",
+     "(CC2): J1_B5"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "38a347160b0558e9",
+     "f1f68945782e29fae6"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e14",
+     "(GND): J1_B1A12"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "5e5cda84de5e7b04",
+     "d76e79ba6983d4ebe14"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e56",
+     "(GND): C4_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ebf9abd24fc9f031",
+     "d76e79ba6983d4ebe14"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e57",
+     "(GND): C4_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "1a13ec69fafc85c2",
+     "6dcc63c04637d3c4e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e58",
+     "(RC): C6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ba9682ade30f229a",
+     "6dcc63c04637d3c4e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e59",
+     "(RC): C6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "441a3f82a502d5ad",
+     "6dcc63c04637d3c4e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e60",
+     "(RC): C6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "dce029866124ae19",
+     "6dcc63c04637d3c4e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e61",
+     "(RC): C6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "dce029866124ae19",
+     "6dcc63c04637d3c4e14"
+    ],
+    "minDist": 5.5,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e61",
+     "(GND): C6_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "331bee2e5be9f9e1",
+     "334d56f49f9cd5c7e14"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e64",
+     "(GND): C2_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "e20023d9b8090555",
+     "d76e79ba6983d4ebe15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e78",
+     "(CTRL): C4_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "771765a8e59c18ca",
+     "71cdf5433298c6f9e12"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e81",
+     "(PROG): U2_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "e49bca0d234e621f",
+     "71cdf5433298c6f9e12"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e82",
+     "(PROG): U2_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "da6a901c92476f3c",
+     "334d56f49f9cd5c7e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e85",
+     "(VBAT): C2_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "c85e35c7f075a7fd",
+     "334d56f49f9cd5c7e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e86",
+     "(VBAT): C2_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "0dde3a129b851a11",
+     "915a5f3c10995d79e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e88",
+     "(THRS): C5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "e2cdf4f11bc1d4b1",
+     "915a5f3c10995d79e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e89",
+     "(THRS): C5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "d6ef23d922d1a4a2",
+     "915a5f3c10995d79e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e90",
+     "(THRS): C5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "66c6621eb2bf54a8",
+     "915a5f3c10995d79e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e91",
+     "(THRS): C5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "44472880a0dd0afa",
+     "915a5f3c10995d79e15"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e92",
+     "(THRS): C5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "e81d2d16e84655aa",
+     "71cdf5433298c6f9e17"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e96",
+     ": U2_7"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "a4a169804d8c8ca9",
+     "71cdf5433298c6f9e17"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e97",
+     ": U2_7"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "79e2b511fa746574",
+     "fddc48ee38cdb710e8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e103",
+     "(PROG): R3_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "f39ccf2f114cecce",
+     "fddc48ee38cdb710e8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e104",
+     "(PROG): R3_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "4e4c20507f762ec9",
+     "fddc48ee38cdb710e8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e105",
+     "(PROG): R3_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "9911f35a3c0f30af",
+     "71cdf5433298c6f9e18"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e107",
+     "(VBUS): U2_8"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "e4cce43ef7e2968b",
+     "84980083dc849edfe14"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e131",
+     "(GND): C1_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "796e7fbe377eb271",
+     "1cb95a4b708b42cce7"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e136",
+     "(GND): R1_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "b70aacec82409186",
+     "1cb95a4b708b42cce8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e137",
+     "(CC1): R1_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "b70aacec82409186",
+     "1cb95a4b708b42cce7"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBUS): e137",
+     "(GND): R1_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "11876a7f0145b1a5",
+     "b56d0f5e87b0eef6e8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e139",
+     "(VBAT): R5_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "11876a7f0145b1a5",
+     "b56d0f5e87b0eef6e7"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e139",
+     "(DISCH): R5_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "11876a7f0145b1a5",
+     "1b92813f24fef83ce8"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e139",
+     "(DISCH): R6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "79f4cb346b95d493",
+     "1b92813f24fef83ce7"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e140",
+     "(THRS): R6_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ba93c1d22d2c0149",
+     "1b92813f24fef83ce8"
+    ],
+    "minDist": 4.7,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e143",
+     "(DISCH): R6_1"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ba93c1d22d2c0149",
+     "2a382f2c05a58f47e30"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e143",
+     "(DISCH): U3_7"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ba93c1d22d2c0149",
+     "2a382f2c05a58f47e31"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e143",
+     "(THRS): U3_6"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "SMD Pad to Track",
+    "objs": [
+     "ba93c1d22d2c0149",
+     "1b92813f24fef83ce7"
+    ],
+    "minDist": 4.7,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e143",
+     "(THRS): R6_2"
+    ],
+    "kinds": [
+     "Track",
+     "SMD Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "TH Pad to Track",
+    "objs": [
+     "4f9ae74e89e55177",
+     "f8608ba76a9d1043e17"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(VBAT): e48",
+     "(GND): J2_2"
+    ],
+    "kinds": [
+     "Track",
+     "TH Pad"
+    ],
+    "layer": "Top Layer"
+   },
+   {
+    "type": "TH Pad to Track",
+    "objs": [
+     "e7142ce09326a941",
+     "f8608ba76a9d1043e16"
+    ],
+    "minDist": 4.6,
+    "clearance": 6.0,
+    "suffix": [
+     "(GND): e147",
+     "(VBAT): J2_1"
+    ],
+    "kinds": [
+     "Track",
+     "TH Pad"
+    ],
+    "layer": "Bottom Layer"
+   }
+  ],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "score": 94,
  "errors": 0,
  "warnings": 2,
  "drc_client": {
-  "passed": true,
-  "count": 0,
+  "passed": false,
+  "count": 41,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "error_types": {
+   "SMD Pad to Track": 39,
+   "TH Pad to Track": 2
+  }
  },
  "components": 18,
  "board_name": "锂电呼吸灯-布局A",
