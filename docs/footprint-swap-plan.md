@@ -71,8 +71,11 @@ python tools/client_drc.py K
    await eda.lib_LibrariesList.getAllLibrariesList().catch(() => {});
    const g = await eda.lib_Footprint.getGeometry('df7632fb0448484f967db7b1199b5f84', sys);
    ```
-   实测 `USB-TYPE-C-SMD_TYPE-C-SMT-16P`：**16 个焊盘、`hole` 全为 null、无 SLOT**
-   （24×51 mil 与 12×51 mil 两种尺寸）——正是要的形状。
+   实测 `USB-TYPE-C-SMD_TYPE-C-SMT-16P`：16 个焊盘（23.6×51.2 与 11.8×51.2 mil），
+   **注意：`getGeometry` 返回的 pad 对象里根本没有 `hole` 字段**（键只有 padId/padNumber/shape/
+   type/plated/x/y/rotation/width/height/layerIds/bbox），所以"无 SLOT"不能从这个接口判断——
+   要判断 TH/SLOT 必须**把封装放到板上**，读 `pcb_PrimitivePad.getState_Hole()`
+   （K 的 J1 就是这样读出 `['SLOT', 31.5, 59.06]` 的）。
 2. `lib_Footprint.get(uuid)` 只返回元数据（libraryType/uuid/name/classification…），**不含 pads**，别用它取几何。
 3. J1 在 `design.json` 里不是 `footprint` 而是 **`"ic": "TYPE-C-31-M-12"`**（预设名，build.js 展开成
    `USB-C_SMD-TYPE-C-31-M-12_1`）。换装时把它改成内联 `footprint` 对象，或者换成新预设名。
@@ -106,3 +109,12 @@ python tools/client_drc.py K
   代价是符号几何变了、整张原理图要重排（L/M 用 `relayout_sch.py` 那套流程）。
 
 判断标准不变：客户端 0 违例 + 目检通过才同步回 `cases/K`；否则保留现板。
+
+## 8. 扫描结论的修正（2026-12-12 10:0x）
+
+用 `lib_Footprint.search('TYPE-C', sys)` 扫到 10 个候选（每次固定返回 10 条），
+其中名字看着像 TH 的有 `USB-C-TH_LAIL-TYPE-C-16PIN-02Y-ZC`（20 焊盘）、
+`TYPE-C-TH_NS-USB-A01094`（20 焊盘）、`TYPE-C-TH_918-468K2028Y10000`（8 焊盘）。
+**但无法用 getGeometry 判断它们是不是 TH/有没有槽孔**，只能逐个放进临时板再读 `getState_Hole()`。
+下一步验证顺序：先试这三个 "TH" 候选，若有 20 焊盘且壳脚是 ROUND 孔，就优先换它
+（装配方式不变，最稳妥）；都不合适再回到 SMD 换装方案。
