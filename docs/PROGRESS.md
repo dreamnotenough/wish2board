@@ -1124,3 +1124,16 @@ Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.j
 
 结论：标题栏「板子」保持 `Board4` 不变；板名由图纸中央的大字标题（= `design.json` 的 `name`）和页脚的「PCB 布线红线」注释块承担，
 两者都可控。此条同时写进 `docs/schematic-style.md` 的“做不到”一节。
+
+### 3.47 丝印压焊盘（D011）清理：D 板两处已移开
+
+`tools/fix_silk_overlaps.js`（新）：按文本找 `pcb_PrimitiveString`，用 `setState_X/Y` + `done()` + `pcb_Document.save()` 平移，
+候选位移按 `±k × 1.15 × fontSize` 递增，取第一个与所有焊盘框不相交的位置。
+
+- D 板：`TP4056` y 760 → **792**；`J2 BAT 3.7V` y 505 → **431**；
+- 重跑 DRC：`0 error(s), 2 warning(s)`、score **90 → 94**，`D011` 归零；
+- 剩下 `D006`（FILL 铺铜不算 POLY，口径问题）与 `D007`（U2.6/U2.7 为 NC 脚）；
+- 其余 11 块无 D011。
+
+注意：`setState_X/Y` + `done()` 能改位置，但**不能改 alignMode**（`create` 也只吃 7 个位置参数），
+所以平移后文字锚点仍是原来的对齐方式——只有当原串本身是居中对齐（对齐值 5）时视觉才不会偏。
