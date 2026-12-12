@@ -22,3 +22,13 @@ jobs:
         run: python selftest.py
       - name: 案例 C 拒单可离线复现
         run: python agent/pipeline.py --case cases/C --skip-llm --no-verify
+
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: agent/ 与 tools/ 语法检查
+        run: python -m compileall -q agent tools

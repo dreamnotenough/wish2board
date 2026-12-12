@@ -1,16 +1,29 @@
 # DreamEDA 许愿台（WishBoard）
 
-12 块可直接打开的嘉立创 EDA 工程（2 / 4 / 6 层；单板、三通道、四通道），每块都带逐项体检报告：`F:\嘉立创比赛\PCB工程\`
+12 块可直接打开的嘉立创 EDA 工程（2 / 4 / 6 层；单板、三通道、四通道），每块都带逐项体检报告与可下单的 Gerber/BOM。
 
-在线展厅（公网，随时可看）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
-
-参赛专题页（单页、无需登录，直接打开）：
-https://htmlpreview.github.io/?https://cdn.jsdelivr.net/gh/dreamnotenough/wish2board@c1a6496/blog/contest/index.html
+| 入口 | 地址 |
+|---|---|
+| 在线展厅（12 块板总览） | https://37ogpuyyp8kixvzb7ga.traesite.cn/ |
+| 参赛专题页（单页、无需登录） | https://37ogpuyyp8kixvzb7ga.traesite.cn/contest/ |
+| 演示视频（4:23，1080p 配音字幕） | [docs/demo/wish2board-demo.mp4](docs/demo/wish2board-demo.mp4) |
+| 交付清单（逐板文件与校验） | [docs/DELIVERY.md](docs/DELIVERY.md) |
 
 [![selftest](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml/badge.svg)](https://github.com/dreamnotenough/wish2board/actions/workflows/selftest.yml)
 [![演示视频](https://img.shields.io/badge/演示视频-4:23_配音字幕_1080p_开场结束卡-2C7AC0)](docs/demo/wish2board-demo.mp4)
 [![案例](https://img.shields.io/badge/案例-12_可复跑-5FD08A)](cases)
 
+
+## 当前状态（2026-12-12）
+
+| 指标 | 数值 | 复核方式 |
+|---|---|---|
+| 可打开工程 | **12 块**（2 层 10 / 4 层 1 / 6 层 1） | `cases/<id>/out/*.eprj3` |
+| 走线 / 过孔 | **2,218 / 1,195** | `python tools/check_delivery.py` |
+| 本地 DRC（6 mil 规则） | **11/12 零 error**（E 1 条） | `drc.js --dir cases/<id>/out --clearance 4` |
+| 客户端 DRC（JLC 规则集） | **10/12 零违例**（E 5 条、K 3 条） | `python tools/client_drc.py <id>` |
+| 判定规则 / 自检 | **38 条 / 49 项** | `python agent/selftest.py` |
+| 已知 8 条残余 | 性质与处置见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | 已判为「接受不修」，含打样检查项 |
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
 > 报名项目名：**DreamEDA 许愿台：把愿望变成工程**；仓库名 `wish2board`，代码里的产品名是 WishBoard。
@@ -150,7 +163,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 ![案例 A 体检报告](docs/images/case-A-report.png)
 
-## 五个案例的真实结果（2026-12-05 首跑 / 2026-12-08 板子重做后复跑）
+## 六个案例的真实结果（2026-12-05 首跑 / 2026-12-08 板子重做后复跑）
 
 | 案例 | 许愿 | 结果 | 关键证据 |
 | --- | --- | --- | --- |
@@ -233,15 +246,15 @@ agent/
 ## 已知限制（不吹）
 
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
-2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。客户端布线器按约 3.9–4.2 mil 走线，本地 4 mil 校验 0 error，按 5 mil 校验会剩 3–4 处近失，已写在 [docs/pcb-layout.md](docs/pcb-layout.md)。
-3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（`POUR_CLEAR=16` mil、只保留与同网铜几何相交的连通块，热焊盘 10 mil 环 / 4×8 mil 辐条）。12 板合计 6 万余块填充，Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节与 [docs/PROGRESS.md](docs/PROGRESS.md) §3.19。
+2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。布线器按 10 mil 栅格取障碍、净空按 6 mil 预留；本地 6 mil 规则复核 **11/12 板 0 error**（E 1 条），客户端规则 **10/12 零违例**（E 5、K 3）。见 [docs/pcb-layout.md](docs/pcb-layout.md) 与 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（`POUR_CLEAR=16` mil、只保留与同网铜几何相交的连通块，热焊盘 10 mil 环 / 4×8 mil 辐条）。12 板合计 **4,765 条 FILL 记录 / 4,276 个矩形块**（已清掉零几何墓碑），Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节与 [docs/PROGRESS.md](docs/PROGRESS.md) §3.19。
 4. **线宽按用户板规格分档**：电源网络 24 mil、信号 8–10 mil（用户板实测 电源 24–40 / 信号 8–12 mil）；30 mil 试过会把两条线压到 6 mil 触发 D002，取规格下沿。见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.17。
 5. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
 6. **内层平面上的走线还在**：客户端布线器会把 6 段（E）/14 段（D）走到内层。我用 `tools/experimental/patch_inner.py` 试过「删内层 + 外层重连」，能把内层清零，但重连后的过孔占位不合格（D001×9）且 VBAT 未全连通（D004），所以**没有并入案例**——宁可留内层线，也不交 DRC 红的板。内层线不影响缝合：`pour_fill.js` 的缝合孔会逐层避让异网铜皮，D/E 均已 0 error。详见 [docs/plane-cuts.md](docs/plane-cuts.md)。
 7. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
 8. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
 9. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
-10. **客户端规则集只过 4/12 板**：用客户端自己的 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）复核，A/B/D/P 通过，其余 7 板残留 4–11 条——`Hole to Hole`（缝合孔落在孔里）、`Fill Region to Slot Region`（模板框开槽未计入障碍）、`Fill Region to SMD Pad`（0–3 mil，QFP/电感相邻焊盘）。三类根因与下一步写在 [docs/PROGRESS.md](docs/PROGRESS.md) §3.19；本地 6 mil 引擎（`drc.js --clearance 4`）是 11/12 板 0 error、E 1 error。
+10. **客户端规则集：10/12 板零违例**：用客户端自己的 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）复核，A/B/D/L/M/N/P/Q/R/T 全过；残留 **E 5 条、K 3 条**。K 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触（钻孔会钻掉、无短路/爬电风险，属客户端口径差异）；E 是 1 条 5.2/6.0 mil 的 pad-via 与 4 条 `ConnectError`（J1 两枚 GND 电源脚未接铜，但同板 4 个壳脚已接 GND，整板 GND 连通）。两类都要换封装/重画板才能消掉，**判为接受不修**，依据与打样检查项见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)，决策记录见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.45。
 
 - **铺铜是网格 FILL，不是引擎算出来的整片铜**：本机 CLI/headless 下 `rebuildCopperRegion()` 返回 undefined、POUR 不出铜，多环 FILL 的 API 入参也不可用；原因、复现与两条出路见 `docs/pour-native.md`。
 

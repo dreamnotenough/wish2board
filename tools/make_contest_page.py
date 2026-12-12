@@ -219,7 +219,10 @@ def main() -> None:
 <section id="video"><div class="wrap">
   <h2><i>05</i>{VDUR}演示</h2>
   <p class="sub">配音 + 字幕，含一次拒单与一次改版；片尾是复现命令。</p>
-  <video controls preload="metadata" src="{VIDEO_SRC}"></video>
+  <video controls preload="metadata">
+    <source src="wish2board-demo.mp4" type="video/mp4">
+    <source src="../../docs/demo/wish2board-demo-720p.mp4" type="video/mp4">
+  </video>
   <figcaption style="color:var(--dim);font-size:13px;margin-top:10px">
     若视频未加载，可直接看仓库里的 <a href="{REPO}/blob/main/docs/demo/wish2board-demo.mp4">docs/demo/wish2board-demo.mp4</a>。
   </figcaption>
