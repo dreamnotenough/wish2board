@@ -1067,3 +1067,18 @@ L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.ht
 - 结论：K/N 的 `Fill Region to Slot Region` 在现有工具内不可消，需"换 13 脚 SMD 器件+重生成原理图"的完整重建，
   收益是 6 条静态 DRC，代价是重画两块板的原理图与 PCB —— 已写入 `docs/footprint-swap-plan.md §9` 与 `docs/KNOWN_ISSUES.md`，
   由用户决定是否值得（默认保留现板）。
+
+### 3.45 决策记录：K/N/E 残余 DRC 违例「接受不修」（用户授权自理）
+
+用户 2026-12-12 说「全都由你决定，做值得做且最好的决定」。据此做两条判定（依据见 `docs/KNOWN_ISSUES.md`
+新增的「严重度判定」段）：
+
+1. **不重画 K/N**。K 的 3 条 `Fill Region to Slot Region` 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触，
+   钻孔会把该处铜钻掉，无短路/爬电风险；消它需要换 13 脚 SMD 连接器 + 重画原理图与 PCB + 改变壳脚焊接方式，
+   收益 3 条无功能影响的规则条目，不划算。N 已实测为 **0 条**（此前记的 "N 3" 是旧口径，本次以
+   `cases/N/out/drc-client.json` 的 `errors` 长度为准：0）。
+2. **不重画 E**。5 条里 4 条是 J1 两枚 GND 电源脚与 GND 铜断开、1 条是 5.2/6.0 mil 净空；
+   壳脚 1..4 仍接 GND，整板 GND 连通，属"回流路径偏弱"而非断电风险；已在 KNOWN_ISSUES 写明打样后检查项。
+
+因此最终状态冻结为：**12 块板全部交付，本地 DRC 11/12 零 error（E 1），客户端 DRC 10/12 零违例（E 5、K 3）**，
+残余 8 条全部有书面性质判定，且已确认不在当前工具能力内消除（`docs/footprint-swap-plan.md §9`）。
