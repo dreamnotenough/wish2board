@@ -188,6 +188,37 @@ def build() -> str:
         "vendors": len(vendors),
     }, ensure_ascii=False)
 
+
+    def _img(path: str, alt: str) -> str:
+        pp = ROOT / path
+        if not pp.exists():
+            return '<div class="ph">' + alt + '（缺图）</div>'
+        if INLINE:
+            import base64
+            b64 = base64.b64encode(pp.read_bytes()).decode()
+            return '<img src="data:image/png;base64,' + b64 + '" alt="' + alt + '" loading="lazy">'
+        return '<img src="' + path + '" alt="' + alt + '" loading="lazy">'
+
+    cmp_items = [
+        ("L · 三通道调光", "L",
+         "重排前：A0 图幅、三块横排、块内长走线",
+         "重排后：A2 图幅、2×2 网格、每脚 40 mil 扇出 + 电源/地符号"),
+        ("M · 四通道调光", "M",
+         "重排前：A0 图幅、四块横排",
+         "重排后：A2 图幅、2×2 网格 + 00 电源入口独立块"),
+    ]
+    cmp_html = ""
+    for _t, _k, _b, _a in cmp_items:
+        before = "docs/images/cmp-" + _k + "-before.jpg"
+        after = "docs/images/cmp-" + _k + "-after.jpg"
+        cmp_html += ('<figure class="cmpfig">'
+                     '<figcaption><b>' + _t + '</b></figcaption>'
+                     '<div class="cmprow">' + _img(before, _t + ' 重排前') +
+                     '<div class="caphint">' + _b + '</div></div>'
+                     '<div class="cmprow">' + _img(after, _t + ' 重排后') +
+                     '<div class="caphint capafter">' + _a + '</div></div>'
+                     '</figure>')
+
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -239,6 +270,14 @@ border:1px solid var(--line);color:var(--ink);background:var(--card);transition:
 .kpi b{{display:block;font:600 30px var(--mono);color:var(--amber)}}
 .kpi span{{display:block;font-size:13px;color:#b9c8da;margin-top:2px}}
 .kpi em{{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:6px}}
+/* 原理图前后对照 */
+.cmpfig{{margin:0 0 30px;padding:16px 16px 6px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}}
+.cmpfig figcaption{{font-weight:600;color:var(--fg);margin:0 0 10px;font-size:15px}}
+.cmprow{{margin:0 0 12px}}
+.cmprow img{{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}}
+.caphint{{font-size:12.5px;color:var(--dim);margin-top:6px}}
+.capafter{{color:#f0b862}}
+.ph{{padding:40px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:8px}}
 /* sections */
 section{{padding:44px 0;border-top:1px solid #0f1c2b}}
 h2{{font-size:24px;margin:0 0 6px;letter-spacing:.3px}}
@@ -379,6 +418,12 @@ main{{counter-reset:sec}}
   <h2>{len(cards)-1} 块板 + 1 个拒单 <small>2 层单板 / 三通道 / 四通道 / 4 层 / 6 层 / 16P</small></h2>
   <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
   <div class="cards">{''.join(cards)}</div>
+</section>
+
+<section id="rsch">
+  <h2>原理图排版 <small>同一批器件，重排前后</small></h2>
+  <p class="sec-lead">块级重排 + 每脚扇出（长线朝图外）+ 电源/地符号 + 页脚红线清单：图幅 A0 → A2，块与块之间留出通道，标题栏不再被压。</p>
+  <div class="cmp">{cmp_html}</div>
 </section>
 
 <section id="models">
