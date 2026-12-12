@@ -12,16 +12,15 @@
         "rects": 140
       },
       "2:GND": {
-        "planeFallback": true,
-        "freeCells": 0,
+        "planeFallback": false,
+        "freeCells": 34395,
         "totalCells": 36425,
-        "rects": 0
+        "rects": 182
       }
     },
-    "createdFills": 140,
+    "createdFills": 322,
     "groups": 5,
-    "prunedGroups": 182,
-    "prunedRects": 182,
-    "vias": 94
+    "prunedGroups": 0,
+    "vias": 28
   }
 }
