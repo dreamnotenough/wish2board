@@ -123,7 +123,11 @@ for (const l of lines) {
         const pts = polyFor(hit.x, hit.y, hit.r, ux, uy, L, w, bw);
         const txs = [], tys = [];
         for (let i = 0; i < pts.length; i += 2) { txs.push(pts[i]); tys.push(pts[i + 1]); }
-        const bb = [Math.min(...txs), Math.min(...tys), Math.max(...txs), Math.max(...tys)];
+        // 障碍用「外接正方形（焊盘中心 ± 最大顶点距离）」而不是 bbox：
+        // 斜置四边形按 bbox 在某个轴向会算窄，导致铺铜漏挖（L 板单条 Fill→Fill 的成因）。
+        let rad = 0;
+        for (let i = 0; i < txs.length; i++) rad = Math.max(rad, Math.hypot(txs[i] - hit.x, tys[i] - hit.y));
+        const bb = [hit.x - rad, hit.y - rad, hit.x + rad, hit.y + rad];
         // 与已放泪滴保持 ≥6 mil（客户端规则），否则跳过
         let clash = false;
         for (const q of placed) {
@@ -138,8 +142,8 @@ for (const l of lines) {
           report.created++;
           const xs = [], ys = [];
           for (let i = 0; i < pts.length; i += 2) { xs.push(pts[i]); ys.push(pts[i + 1]); }
-          report.boxes.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), layer]);
-          placed.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
+          report.boxes.push([bb[0], bb[1], bb[2], bb[3], layer]);
+          placed.push(bb);
         } else report.skipped++;
       } catch (e) { report.skipped++; }
     }
