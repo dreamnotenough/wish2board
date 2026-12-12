@@ -9,151 +9,53 @@
   2150,
   1250
  ],
- "tracks": 163,
- "vias": 184,
- "fills_outer": 156,
+ "tracks": 168,
+ "vias": 186,
+ "fills_outer": 155,
  "fills_inner": 320,
  "silks": 4,
  "netcheck": "OK 52 pins",
  "sch_drc": "100/100 placed-only",
  "local_drc": {
   "errors": 0,
-  "warnings": 3,
-  "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
+  "warnings": 2,
+  "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "gerber_bytes": 61136,
+ "gerber_bytes": 61500,
  "notes": [
-  "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
-  "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
-  "布线 174 段 / 45 孔；丝印 4 条"
+  "USB-C 两个地脚分别引出过孔，底层连通。VBUS 过孔外径 26 mil，钻孔 12 mil。",
+  "内层 15 至 18 为地平面。客户端当前为双层规则，六层制造规则待核验。",
+  "本地 D006 未识别 FILL，D007 涉及 U2 的 6、7 脚。单节锂电供电与 NE555 规格不匹配，暂勿下单。"
  ],
- "fills": 476,
+ "fills": 475,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
  "bom_bytes": 7248,
  "drc": {
   "mode": "client",
-  "errors": [
-   "SMD Pad to Via",
-   "Fill Region",
-   "SMD Pad",
-   "Via",
-   "SMD Pad"
-  ],
-  "warnings": 1,
+  "errors": [],
+  "warnings": 2,
   "pads": 54,
-  "tracks": 163,
-  "vias": 83,
-  "error_details": [
-   {
-    "type": "SMD Pad to Via",
-    "objs": [
-     "28c9233f458a2397e6",
-     "83e85b5528c6a00f"
-    ],
-    "minDist": 5.2,
-    "clearance": 6.0,
-    "suffix": [
-     "(GND): J1_B1A12",
-     "(VBUS): e10"
-    ],
-    "kinds": [
-     "SMD Pad",
-     "Via"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "484f78886e31832d"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e982",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "SMD Pad",
-    "objs": [
-     "28c9233f458a2397e6"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): J1_B1A12",
-     null
-    ],
-    "kinds": [
-     "SMD Pad",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Via",
-    "objs": [
-     "9500230bb87ebb1f"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e90",
-     null
-    ],
-    "kinds": [
-     "Via",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "SMD Pad",
-    "objs": [
-     "28c9233f458a2397e2"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): J1_A1B12",
-     null
-    ],
-    "kinds": [
-     "SMD Pad",
-     null
-    ],
-    "layer": null
-   }
-  ],
+  "tracks": 168,
+  "vias": 186,
+  "error_details": [],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
   "clearance_mil": 4,
-  "errors": 1,
-  "warnings": 1,
-  "score": 91
+  "errors": 0,
+  "warnings": 2,
+  "score": 94
  },
- "score": 91,
- "errors": 1,
- "warnings": 1,
+ "score": 94,
+ "errors": 0,
+ "warnings": 2,
  "drc_client": {
-  "passed": false,
-  "count": 5,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "SMD Pad to Via": 1,
-   "Fill Region": 1,
-   "SMD Pad": 2,
-   "Via": 1
-  }
+  "error_types": {}
  },
  "board_name": "锂电呼吸灯-6层",
  "project_name": "锂电呼吸灯-6层",
