@@ -45,8 +45,18 @@ def regions(txt: str):
             continue
         if cur is not None:
             for x, y in re.findall(r"X(-?\d+)Y(-?\d+)", s):
-                cur.append((int(x) / 100.0, int(y) / 100.0))
+                cur.append((int(x) / 100000.0, int(y) / 100000.0))  # 4 整数 + 5 小数，单位 mm
     return polys
+
+
+def area(poly):
+    s = 0.0
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        s += x1 * y2 - x2 * y1
+    return abs(s) / 2.0
 
 
 def inside(pt, poly):
@@ -59,6 +69,41 @@ def inside(pt, poly):
         if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1):
             c = not c
     return c
+
+
+def outer_cover(case: str):
+    """外层 GND 铺铜覆盖率：直接累加 epcb2 里 R 形 FILL 的矩形面积（同网矩形互不重叠）。"""
+    mm2 = {1: 0.0, 2: 0.0}
+    for line in (ROOT / "cases" / case / "out" / "pcb" / "PCB1.epcb2").read_text(encoding="utf-8", errors="replace").splitlines():
+        if '"type":"FILL"' not in line or "||" not in line:
+            continue
+        body = line.split("||", 1)[1].rstrip("|")
+        if not body.strip():
+            continue
+        try:
+            d = json.loads(body)
+        except Exception:
+            continue
+        if (d.get("netName") or "").upper() != "GND":
+            continue
+        p0 = (d.get("path") or [[]])[0]
+        if not (isinstance(p0, list) and p0 and p0[0] == "R"):
+            continue
+        lay = d.get("layerId")
+        if lay in mm2:
+            mm2[lay] += (p0[3] * 0.0254) * (p0[4] * 0.0254)
+    bw, bh = board_mm(case)
+    tot = bw * bh
+    return {k: (100.0 * v / tot if tot else 0.0) for k, v in mm2.items()}
+
+
+def board_mm(case: str):
+    try:
+        d = json.loads((ROOT / "cases" / case / "design.json").read_text(encoding="utf-8"))
+        b = d.get("board") or {}
+        return (b.get("width") or 0) * 0.0254, (b.get("height") or 0) * 0.0254
+    except Exception:
+        return 0, 0
 
 
 def check(case: str) -> tuple[bool, str]:
@@ -79,9 +124,16 @@ def check(case: str) -> tuple[bool, str]:
             for net, x, y in vs:
                 if inside((x * 0.0254, y * 0.0254), p):
                     hit.add(net)
-        msgs.append(f"{n.split('.')[0]} 区域 {len(polys)}，异网孔落入 {len(hit)}")
+        a = sum(area(p) for p in polys)
+        bw, bh = board_mm(case)
+        cov = 100.0 * a / (bw * bh) if bw and bh else 0.0
+        msgs.append(f"{n.split('.')[0]} 区域 {len(polys)}，异网孔落入 {len(hit)}，覆盖 {cov:.0f}%")
+        if cov < 80:
+            ok = False
         if len(polys) == 0 or hit:
             ok = False
+    oc = outer_cover(case)
+    msgs.append(f"外层覆盖 L1 {oc.get(1,0):.0f}% / L2 {oc.get(2,0):.0f}%")
     return ok, "；".join(msgs)
 
 
