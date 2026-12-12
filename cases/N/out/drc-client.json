@@ -1,44 +1,9 @@
 {
  "ok": true,
- "passed": false,
- "count": 2,
- "client_count": 1,
+ "passed": true,
+ "count": 0,
+ "client_count": null,
  "rule": "JLCPCB Capability(Two Layers Board)",
- "errors": [
-  {
-   "type": "Via",
-   "objs": [
-    "414cc6d838ef03aa"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e75",
-    null
-   ],
-   "kinds": [
-    "Via",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "9131beda4d3fcdae"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e323",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  }
- ],
- "at": "2026-12-13T00:49:07"
+ "errors": [],
+ "at": "2026-12-13T00:59:05"
 }

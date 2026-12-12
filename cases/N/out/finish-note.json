@@ -9,8 +9,8 @@
   1250
  ],
  "tracks": 163,
- "vias": 137,
- "fills": 471,
+ "vias": 136,
+ "fills": 470,
  "silks": 4,
  "netcheck": "OK 62 pins",
  "sch_drc": "88/100 placed-only（3 ERC 警告）",
@@ -25,57 +25,19 @@
   "布线非确定性：同一设计连跑 5 次得 1/1/2/3/0 error，第 5 次取到 0",
   "铺铜 200 mil 缝合 39 孔 / 375 块铜皮"
  ],
- "fills_outer": 381,
+ "fills_outer": 380,
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
  "bom_bytes": 7279,
  "drc": {
   "mode": "client",
-  "errors": [
-   "Via",
-   "Fill Region"
-  ],
+  "errors": [],
   "warnings": 1,
   "pads": 64,
   "tracks": 163,
   "vias": 42,
-  "error_details": [
-   {
-    "type": "Via",
-    "objs": [
-     "414cc6d838ef03aa"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e75",
-     null
-    ],
-    "kinds": [
-     "Via",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "9131beda4d3fcdae"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e323",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   }
-  ],
+  "error_details": [],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
@@ -88,13 +50,10 @@
  "errors": 0,
  "warnings": 1,
  "drc_client": {
-  "passed": false,
-  "count": 2,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Via": 1,
-   "Fill Region": 1
-  }
+  "error_types": {}
  },
  "board_name": "锂电呼吸灯-16P-N",
  "project_name": "锂电呼吸灯-16P-N",
