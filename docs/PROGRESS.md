@@ -1058,3 +1058,12 @@ L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.ht
 
 教训：**改了板必须跑"refresh → sync → check"三步**，交付目录里的 `数据.json` 是独立副本，
 不会自动跟随；`check_delivery.py` 现在会直接把两边数字打出来，漂了就能看见。
+
+### 3.44 换封装路线全部判定不可行（K/N 残余记入已知限制）
+
+- 内联封装：builder 不允许 `ic`+`footprint` 并存；自建 symbol 是自动两列布局，导线对不上。
+- 换 `ic` 同族器件（`TYPE-C-31-M-12A`）：**13 脚 vs 我们 16 脚**，net 分配直接报"pin 不存在"。
+- 建后焊盘手术：`pcb_PrimitivePad` 只文档化 `getAll`，无 add/delete；`lib_Footprint.copy` 实测报错。
+- 结论：K/N 的 `Fill Region to Slot Region` 在现有工具内不可消，需"换 13 脚 SMD 器件+重生成原理图"的完整重建，
+  收益是 6 条静态 DRC，代价是重画两块板的原理图与 PCB —— 已写入 `docs/footprint-swap-plan.md §9` 与 `docs/KNOWN_ISSUES.md`，
+  由用户决定是否值得（默认保留现板）。
