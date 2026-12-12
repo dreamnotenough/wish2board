@@ -19,6 +19,7 @@ if (A.padExtraNetRaw) String(A.padExtraNetRaw).split(",").forEach(s => {
   if (i > 0) { const k = s.slice(0, i).trim(); const v = parseFloat(s.slice(i + 1)); if (k && !isNaN(v)) NET_EXTRA[k] = v; }
 }); // 15 − 半格对角 7.07 ≈ 8 mil 净空，稳过 6 mil 规则
 const DRY = !!A.dryRun;
+const FILL_KO = A.keepout || (A.stitch && A.stitch.keepout) || [];
 try { // diag
 
 const targets = A.planes
@@ -130,6 +131,8 @@ const created = [];
 for (const { layer, net } of targets) {
   const obs = buildObstacles(net, layer);
   const blocked = (cx, cy) => {
+    // 顶层铺铜禁区（连接器封装内部的 slot 区无法从 API 取几何，用矩形整体回避，见 PROGRESS §3.53）
+    for (const r of FILL_KO) if (cx >= r[0] && cx <= r[2] && cy >= r[1] && cy <= r[3]) return true;
     for (const o of obs.boxes) if (cx >= o.x1 && cx <= o.x2 && cy >= o.y1 && cy <= o.y2) return true;
     for (const s of obs.segs) if (segDist(cx, cy, s.x1, s.y1, s.x2, s.y2) <= s.r) return true;
     for (const c of obs.circles) if (Math.hypot(cx - c.x, cy - c.y) <= c.r) return true;

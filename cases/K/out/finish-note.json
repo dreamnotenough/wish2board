@@ -40,7 +40,9 @@
    "Fill Region",
    "Fill Region",
    "Fill Region",
-   "Fill Region"
+   "Fill Region",
+   "Fill Region",
+   "Via"
   ],
   "warnings": 2,
   "pads": 64,
@@ -50,7 +52,7 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "fe81e4b9fc998b58",
+     "b2dce350c1b20b3a",
      "4aba546d6c66d51ae56"
     ],
     "minDist": 0.0,
@@ -68,13 +70,13 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "7fc49cc60ad378eb",
+     "18245825d5225f81",
      "4aba546d6c66d51ae55"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e370",
+     "(GND): e368",
      ": e6e55"
     ],
     "kinds": [
@@ -86,13 +88,13 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "9011e60bdfc70952",
+     "3bbc06fac8dd05b9",
      "4aba546d6c66d51ae56"
     ],
     "minDist": 0.0,
     "clearance": 6.0,
     "suffix": [
-     "(GND): e369",
+     "(GND): e367",
      ": e6e56"
     ],
     "kinds": [
@@ -104,7 +106,7 @@
    {
     "type": "Fill Region",
     "objs": [
-     "61249ebdc759ab6d"
+     "3d87eeee4643cbd0"
     ],
     "minDist": null,
     "clearance": null,
@@ -121,12 +123,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "f2c18cbeca237aa9"
+     "3c578a91d071c288"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e347",
+     "(GND): e345",
      null
     ],
     "kinds": [
@@ -138,7 +140,7 @@
    {
     "type": "Fill Region",
     "objs": [
-     "93aeb02c223ead79"
+     "8201bbb87dbb6d70"
     ],
     "minDist": null,
     "clearance": null,
@@ -155,16 +157,50 @@
    {
     "type": "Fill Region",
     "objs": [
-     "61f195bd3610f6ac"
+     "9792cdb20ccd9ab9"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e348",
+     "(GND): e346",
      null
     ],
     "kinds": [
      "Fill Region",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "Fill Region",
+    "objs": [
+     "6efbc36a19f22cda"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): e191",
+     null
+    ],
+    "kinds": [
+     "Fill Region",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "Via",
+    "objs": [
+     "fc62a60e49a811dc"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): e30",
+     null
+    ],
+    "kinds": [
+     "Via",
      null
     ],
     "layer": null
@@ -183,11 +219,12 @@
  "warnings": 2,
  "drc_client": {
   "passed": false,
-  "count": 7,
+  "count": 9,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
    "Fill Region to Slot Region": 3,
-   "Fill Region": 4
+   "Fill Region": 5,
+   "Via": 1
   }
  },
  "board_name": "锂电呼吸灯-16P-v2",

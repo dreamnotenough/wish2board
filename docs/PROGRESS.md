@@ -1242,3 +1242,21 @@ python tools/reproduce_case.py --all      # 12 块
 而我们用 FILL 矩形铺铜、never 生成 plane 对象，所以 4/6 层板一律返回 `status: planes-unfilled`
 （pipeline 退出 1）。这是机审口径问题，不是板子问题——D 的 PCB 阶段复现后本地 0/客户端 0，
 E 与上面的已知缺陷一致。已把该 flag 与原因写进文档，避免下一位误以为 D/E 不可复现。
+
+### 3.53 K/N 的 slot 违例：试过铺铜禁区，代价比收益大（已回退）
+
+思路：连接器 J1 的 slot 区不是 PAD 记录（API 里 `pcb_PrimitivePad` 取不到、`pcb_PrimitivePin` 在 PCB 侧不存在），
+只能在铺铜时整块回避。于是给 `tools/pour_fill.js` 加了 `keepout`（顶层参数，与缝合孔 keepout 共用 `STITCH_KEEPOUT`），
+`blocked()` 里先判禁区，`tools/repour_all.sh` 把 `keepout` 同时写进顶层与 `stitch`。
+
+实测（K 板，J1 在 (420,620)，16 脚 bbox x 385–455 / y 565–675）：
+
+| 禁区 | 铺铜 | 本地 DRC | 客户端 |
+|---|---|---|---|
+| `[[365,565,475,675]]` | 421 块 | 0 | **9**（3 slot + 5 孤岛 fill + 1 孤岛 via） |
+| `[[370,550,515,700]]` | 418 块 | 0 | **9**（slot 移到 Bottom Layer，孤岛依旧） |
+| 原始（无禁区） | 509 块 | 0 | **7**（全 slot） |
+
+结论：禁区把 GND 平面切成孤岛，孤岛数(6) > 消掉的 slot 数(3)，而且 slot 贯穿两层、边界比 bbox 更大。
+**保持原状**（7 条，已知缺陷），代码保留 `keepout` 能力（默认 `[]` 关闭）供将来配合封装修正使用。
+真正的解法只有换掉连接器封装、或在封装里把 slot 焊盘改小/挪位——需要改库，不在生成侧能力范围。
