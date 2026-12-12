@@ -1,77 +1,24 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<title>WishBoard 体检报告 · 案例 D</title><style>
-:root { --navy:#17456E; --blue:#1B5A8C; --line:#E3E8EF; --ink:#1F2937; --mute:#6B7280; }
-* { box-sizing:border-box; }
-body { margin:0; padding:40px 48px 64px; font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-       color:var(--ink); background:#fff; max-width:980px; }
-h1 { font-size:26px; margin:0 0 6px; color:var(--navy); letter-spacing:.5px; }
-.sub { color:var(--mute); font-size:13px; margin-bottom:22px; }
-h2 { font-size:15px; margin:34px 0 10px; color:var(--navy); padding-bottom:6px; border-bottom:2px solid var(--line);
-     break-after:avoid; page-break-after:avoid; }
-table { width:100%; border-collapse:collapse; margin:8px 0 4px; }
-th { background:var(--navy); color:#fff; font-weight:600; text-align:left; padding:8px 10px; font-size:12.5px; }
-td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px; }
-tr:nth-child(even) td { background:#FAFBFC; }
-.badge { display:inline-block; padding:2px 9px; border-radius:10px; font-size:12px; font-weight:600; }
-.ok { background:#E7F5EC; color:#1E7B45; }
-.warn { background:#FDF3E3; color:#9A6209; }
-.bad { background:#FBEAEA; color:#A32020; }
-.cards { display:flex; gap:12px; margin:14px 0 6px; flex-wrap:wrap; }
-.card { flex:1 1 200px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-.card .k { color:var(--mute); font-size:12px; }
-.card .v { font-size:19px; font-weight:700; margin-top:2px; }
-.mono { font-family:Consolas,"Courier New",monospace; font-size:12.5px; }
-.muted { color:var(--mute); }
-.grid { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; break-inside:avoid; page-break-inside:avoid; }
-.grid figure { margin:0; flex:1 1 440px; }
-.grid img { width:100%; border:1px solid var(--line); border-radius:6px; }
-figcaption { color:var(--mute); font-size:12px; margin-top:6px; }
-pre { background:#F5F7FA; border:1px solid var(--line); border-radius:6px; padding:12px 14px;
-      font-family:Consolas,"Courier New",monospace; font-size:12.5px; overflow:auto; }
-.foot { margin-top:36px; color:var(--mute); font-size:12px; border-top:1px solid var(--line); padding-top:10px; }
-</style></head><body>
-<h1>WishBoard 体检报告 · 案例 D</h1>
-<div class="sub">项目 四层呼吸灯　·　模型 <span class="mono">Qwen3.8-Flash (0.52x)</span>
-　·　状态 <span class="badge ok">生成通过</span>（内层已填）</div>
-
-<h2>一句话结论</h2>
-<p>四道闸门全部通过；内层平面已由脚本填出，Gerber/BOM 齐备。</p>
-
-<h2>内层平面（4/6 层）</h2><table><tr><th>网络</th><th>层</th><th>填充</th></tr><tr><td class='mono'>GND</td><td class='mono'>内层 15</td><td>已填充 <span class='mono'>116</span> 块</td></tr><tr><td class='mono'>VBAT</td><td class='mono'>内层 16</td><td>已填充 <span class='mono'>84</span> 块</td></tr></table><p class='muted'>tools/pour_fill.js 直接生成 FILL 几何，不依赖客户端重建。</p>
-<h2>闸门</h2>
-<table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
-<th style="width:48%">明细</th><th>耗时</th></tr><tr><td>生成工程<br><span class='muted'>netcheck / lint / drc / validate</span></td><td><span class="badge ok">通过</span></td><td><span class="mono">netcheck</span>: OK — schematic ↔ PCB netlists match (52 pins)<br><span class="mono">lint</span>: 52<br><span class="mono">drc</span>: 96<br><span class="mono">validate</span>: 0 errors, 0 warnings</td><td class='mono'>62.9 s</td></tr><tr><td>本地 DRC（6 mil）<br><span class='muted'>规则引擎逐条复核</span></td><td><span class="badge ok">通过</span></td><td>0 error / 1 warning<br>评分 <span class="mono">98/100</span></td><td class='mono'>0.1 s</td></tr><tr><td>客户端 DRC<br><span class='muted'>嘉立创工艺规则集</span></td><td><span class="badge ok">通过</span></td><td>规则集 <span class="mono">JLCPCB Capability(Two Layers Board)</span></td><td class='mono'>18.5 s</td></tr><tr><td>导出制造文件<br><span class='muted'>Gerber / BOM</span></td><td><span class="badge ok">通过</span></td><td>wishboard-D_gerber.zip · 23.9 KB<br>wishboard-D_bom.xlsx · 7.1 KB</td><td class='mono'>17.3 s</td></tr><tr><td>内层铺铜（4 层）<br><span class='muted'>内层平面：边界 / 填充</span></td><td><span class="badge ok">通过</span></td><td>GND @ 内层 15：只有边界，未填充<br>VBAT @ 内层 16：只有边界，未填充</td><td class='mono'>None s</td></tr></table>
-
-<h2>愿望解析</h2>
-<table><tr><th style="width:24%">字段</th><th>值</th></tr><tr><td>项目名</td><td class='mono'>四层呼吸灯</td></tr><tr><td>一句话</td><td class='mono'>四层板实现的 Type-C 充电锂电池供电 555 呼吸灯</td></tr><tr><td>功能块</td><td class='mono'>[&#x27;usb-c-sink&#x27;, &#x27;li-charger&#x27;, &#x27;timer-555&#x27;, &#x27;led-driver&#x27;]</td></tr><tr><td>频率 Hz</td><td class='mono'>1.0</td></tr><tr><td>板框上限 mm</td><td class='mono'>[60, 40]</td></tr><tr><td>预算 元</td><td class='mono'>20</td></tr><tr><td>层数</td><td class='mono'>4</td></tr><tr><td>锁定项</td><td class='mono'>[]</td></tr></table>
-<p class="muted">解析耗时 <span class="mono">7.3 s</span>，
-消耗 <span class="mono">1662</span> tokens，尝试 <span class="mono">1</span> 次。</p>
-
-<h2>改版差异</h2>
-<p class='muted'>这是新建工程，没有改版差异（案例 B 才有）。</p>
-
-<h2>锁定项校验</h2>
-<p class='muted'>本案例没有声明锁定项。</p>
-
-<h2>电源与偏置核算</h2>
-<table><tr><th style='width:16%'>项目</th><th style='width:30%'>设计值</th><th style='width:24%'>限值</th><th style='width:8%'>结论</th><th>算式</th></tr><tr><td>LED 工作电流</td><td class='mono'>5.7 mA（R8=220Ω，3.3V 最坏情况）</td><td class='mono'>3–15 mA</td><td><span class="badge ok">通过</span></td><td class='mono'>I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220</td></tr><tr><td>R8 功耗</td><td class='mono'>7.1 mW</td><td class='mono'>≤50 mW（0603 0.1W 的 50% 降额）</td><td><span class="badge ok">通过</span></td><td class='mono'>P=I²R</td></tr><tr><td>555 振荡频率</td><td class='mono'>1.021 Hz（R5=100k, R6=100k, C5=4.7µF）</td><td class='mono'>契约 1 Hz，偏差 ≤8%</td><td><span class="badge ok">通过</span></td><td class='mono'>f=1.44/((R5+2R6)·C5)</td></tr><tr><td>充电电流</td><td class='mono'>600 mA（R3=2kΩ）</td><td class='mono'>100–1000 mA</td><td><span class="badge ok">通过</span></td><td class='mono'>Ibat(mA)=1200/Rprog(kΩ)</td></tr><tr><td>R3 功耗</td><td class='mono'>0.72 mW</td><td class='mono'>≤50 mW</td><td><span class="badge ok">通过</span></td><td class='mono'>P=Vprog²/R，Vprog≈1.2V</td></tr><tr><td>VBUS 去耦</td><td class='mono'>10.0 µF</td><td class='mono'>至少 1 µF</td><td><span class="badge ok">通过</span></td><td class='mono'>C1</td></tr><tr><td>VBAT 去耦</td><td class='mono'>10.0 µF</td><td class='mono'>至少 1 µF</td><td><span class="badge ok">通过</span></td><td class='mono'>C2</td></tr><tr><td>CTRL 去耦</td><td class='mono'>100 nF</td><td class='mono'>至少 100 nF</td><td><span class="badge ok">通过</span></td><td class='mono'>C4</td></tr><tr><td>整板电流预算</td><td class='mono'>11.5 mA（LED+555+充电芯片静态）</td><td class='mono'>参考：500 mAh 电池约 43 h</td><td><span class="badge ok">通过</span></td><td class='mono'>信息项，不参与判定</td></tr></table><p class='muted'>全部在规格内　·　由 <span class='mono'>agent/power.py</span> 用确定性公式算出，不调模型</p>
-
-<h2>检查明细</h2>
-<table><tr><th style='width:9%'>规则</th><th style='width:9%'>级别</th><th style='width:46%'>现象</th><th>建议</th></tr><tr><td class='mono'>D007</td><td><span class='badge warn'>warn</span></td><td>2 pad(s) have no net: U2.6 U2.7</td><td class='muted'>re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry</td></tr></table>
-
-<h2>产物</h2>
-<div class="grid">
-  <figure><img src="shots/sch/P1.png" alt="原理图"></figure>
-  <figure><img src="shots/pcb/pcb.png" alt="PCB"></figure>
-</div>
-<p class="muted">完整文件在 <span class="mono">cases/D/out/</span>：
-工程 <span class="mono">*.eprj3</span>、<span class="mono">manufacture/</span>（Gerber、BOM）、
-<span class="mono">build.json</span> / <span class="mono">drc-local.json</span> / <span class="mono">drc-client.json</span> / <span class="mono">export.json</span>。</p>
-
-<h2>复现</h2>
-<pre>python agent/pipeline.py --case cases/D --model "Qwen3.8-Flash (0.52x)"</pre>
-
-<div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 report.json 自动生成；
-数字与 cases/D/report.json 一致，没有人工修改。</div>
-</body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>锂电呼吸灯-4层 · 体检报告</title>
+<style>
+:root{--navy:#17456E;--line:#E3E8EF;--ink:#1F2937;--mute:#6B7280}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 48px 64px;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);max-width:980px}
+h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute);font-size:13px;margin-bottom:20px}
+h2{font-size:15px;margin:30px 0 8px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:12.5px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
+tr:nth-child(even) td{background:#FAFBFC}
+.ok{color:#1E7B45;font-weight:600}.bad{color:#B42318;font-weight:600}
+img{max-width:100%;border:1px solid var(--line);margin-top:10px}
+.note{color:var(--mute);font-size:12.5px;margin-top:8px}
+</style>
+<h1>锂电呼吸灯-4层</h1>
+<div class="sub">案例 D · 版本 v1.0 · 生成日期 2026-12-12 · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
+<h2>板参数</h2><table><tbody><tr><td>板框</td><td>2200 x 1250 mil</td></tr><tr><td>层数</td><td>4</td></tr><tr><td>器件</td><td>18</td></tr><tr><td>焊盘 / 走线 / 过孔</td><td>54 / 140 / 63</td></tr><tr><td>铺铜块</td><td>323</td></tr></tbody></table>
+<h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody><tr><td>本地 DRC（4 mil 复核）</td><td class='ok'>0 error / 4 warn</td></tr><tr><td>客户端 DRC（JLCPCB 6 mil）</td><td class='ok'>0 违例</td></tr></tbody></table>
+<h2>客户端剩余违例类型</h2><ul><li>无</li></ul>
+<div class="note">规则集 JLCPCB Capability(Two Layers Board)；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。<br>数字来源：走线/过孔/铺铜取自 <code>pcb/PCB1.epcb2</code> 的 LINE/VIA/FILL 记录；本地 DRC 取自 <code>drc.json</code>；客户端 DRC 取自 <code>drc-client.json</code>；Gerber 字节取自 <code>manufacture/</code>。</div>
+<h2>PCB</h2><img src="shots/pcb.png" alt="PCB">
+</html>

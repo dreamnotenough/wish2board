@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +120,16 @@ def main() -> None:
         note = read_json(out / "finish-note.json")
         note.update(count_records(epcb))
         note.update(drc_counts(out))
+
+        # 板名 / 版本 / 日期：让 finish-note 与数据.json 自带可追溯信息
+        try:
+            des = read_json(ROOT / "cases" / c / "design.json")
+            note["board_name"] = des.get("name") or c
+            note["project_name"] = des.get("title") or des.get("name") or c
+        except Exception:
+            note["board_name"] = c
+        note["version"] = note.get("version") or "v1.0"
+        note["build_date"] = date.today().isoformat()
         man = out / "manufacture"
         def newest(pat):
             fs = [f for f in man.glob(pat)] if man.exists() else []

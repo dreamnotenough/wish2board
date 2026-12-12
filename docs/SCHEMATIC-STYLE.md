@@ -59,3 +59,12 @@
 - 每块板都有 **PCB / Gerber / BOM / CPL / 客户端 DRC** 闭环与逐条证据，图里只有原理图；
 - 原理图由**生成器**产出（可复现），不是一次性手绘；
 - 100% 离线自检（38 规则 / 49 项）+ CI。
+
+## 8. 做不到 / 别浪费时间
+
+- **标题栏「板子」字段改不动**：`modifySchematicPageTitleBlock` 写 `"@Board Name"` 返回 `ok:true` 但不生效（只读，跟随 schematic 的 `parentBoardName`）。
+  真实的板名请靠图纸中央大标题（`design.json` 的 `name`）和页脚注释块表达。
+- **`pcb_PrimitiveString.create()` 只吃 7 个位置参数**（layer, x, y, text, fontFamily, fontSize, lineWidth），
+  再往后传会报 `Cannot read properties of undefined (reading 'primitiveId')`。
+- **脚距 10 mil 的连接器（16 pin USB-C）不能整侧扇出**：扇出的竖线段必然与相邻脚相交，报 `wire VBUS touches GND`；
+  要重排就得改成“长短交替的梳状走线”或让该块保持原图。

@@ -44,5 +44,9 @@
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {}
- }
+ },
+ "board_name": "呼吸灯改版",
+ "project_name": "呼吸灯改版",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }

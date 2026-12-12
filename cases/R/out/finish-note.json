@@ -51,5 +51,9 @@
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {}
- }
+ },
+ "board_name": "USB-C 双路电源 + 电流采样",
+ "project_name": "USB-C 双路电源 + 电流采样",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }

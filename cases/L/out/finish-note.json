@@ -43,17 +43,21 @@
  },
  "drc_local": {
   "clearance_mil": 4,
-  "errors": 0,
+  "errors": 1,
   "warnings": 1,
-  "score": 98
+  "score": 90
  },
- "score": 98,
- "errors": 0,
+ "score": 90,
+ "errors": 1,
  "warnings": 1,
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {}
- }
+ },
+ "board_name": "L-3ch-555",
+ "project_name": "L-3ch-555",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }

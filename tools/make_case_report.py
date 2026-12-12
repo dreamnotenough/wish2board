@@ -84,11 +84,11 @@ def main() -> int:
         body = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>{esc(name)} · 体检报告</title>
 <style>{CSS}</style>
 <h1>{esc(name)}</h1>
-<div class="sub">案例 {esc(cid)} · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
+<div class="sub">案例 {esc(cid)} · 版本 {esc(note.get("version") or "v1.0")} · 生成日期 {esc(note.get("build_date") or "-")} · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
 <h2>板参数</h2><table><tbody>{tr}</tbody></table>
 <h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody>{tg}</tbody></table>
 <h2>客户端剩余违例类型</h2><ul>{kl}</ul>
-<div class="note">规则集 {esc(cli.get('rule_set') or 'JLCPCB Capability(Two Layers Board)')}；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。</div>
+<div class="note">规则集 {esc(cli.get('rule_set') or 'JLCPCB Capability(Two Layers Board)')}；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。<br>数字来源：走线/过孔/铺铜取自 <code>pcb/PCB1.epcb2</code> 的 LINE/VIA/FILL 记录；本地 DRC 取自 <code>drc.json</code>；客户端 DRC 取自 <code>drc-client.json</code>；Gerber 字节取自 <code>manufacture/</code>。</div>
 {shot}
 </html>"""
         p.write_text(body, encoding="utf-8")

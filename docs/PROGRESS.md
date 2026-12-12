@@ -1110,3 +1110,17 @@ Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.j
   可用 `--args {"force":"bottom-left|bottom-right|top-right"}` 强制位置；幂等：位置差 >2 mil 则先 `delete` 再 `create`。
 - 12 块全部写入；`drc.js --clearance 4` 复核：A 0 error/2 warn、E 1 error/2 warn，与加字前完全一致（丝印不影响铜层规则）。
 - 重截图后 `docs/images/boards-12.png`、交付目录各板 `PCB.png` 已更新。
+
+### 3.46 原理图标题栏「板子」字段：试过，改不动（已记录）
+
+想把它从默认的 `Board4` 改成真实板名，查到官方 API 并逐项验证：
+
+- `eda.dmt_Schematic.modifySchematicPageTitleBlock(true, {...})` 确实存在且返回 `ok:true`；
+- `titleBlockData` 的真实键是 `"@Board Name"` / `"@Page Name"` / `"@Schematic Name"` / `"@Create Time"` / `"Device"`（`Drawing-Symbol_A3`）等，
+  写 `"@Board Name": {showTitle:true, showValue:true, value:"锂电池呼吸灯-16P"}` 后**保存并重开，标题栏仍显示 Board4** —— 该字段只读（跟随 schematic 的 `parentBoardName`）；
+- `"Name"` / `"Description"` / `"Part Number"` 可写（不写 `showTitle` + `showValue` 两个布尔会报 `INVALID_PARAM`），但**不上标题栏**，已复位为空；
+- 注意：`eda.js run` 不带 `--pcb` 时不会打开文档，`getCurrentSchematicInfo()` 返回空对象；要先
+  `const pages = await pagesOf(); await eda.dmt_EditorControl.openDocument(pages[0].uuid);` 再取信息。
+
+结论：标题栏「板子」保持 `Board4` 不变；板名由图纸中央的大字标题（= `design.json` 的 `name`）和页脚的「PCB 布线红线」注释块承担，
+两者都可控。此条同时写进 `docs/schematic-style.md` 的“做不到”一节。

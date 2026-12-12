@@ -15,10 +15,10 @@ img{max-width:100%;border:1px solid var(--line);margin-top:10px}
 .note{color:var(--mute);font-size:12.5px;margin-top:8px}
 </style>
 <h1>L-4ch-555</h1>
-<div class="sub">案例 M · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
+<div class="sub">案例 M · 版本 v1.0 · 生成日期 2026-12-12 · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
 <h2>板参数</h2><table><tbody><tr><td>板框</td><td>3940 x 2450 mil</td></tr><tr><td>层数</td><td>2</td></tr><tr><td>器件</td><td>47</td></tr><tr><td>焊盘 / 走线 / 过孔</td><td>126 / 456 / 247</td></tr><tr><td>铺铜块</td><td>417</td></tr></tbody></table>
-<h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody><tr><td>本地 DRC（4 mil 复核）</td><td class='ok'>0 error / 3 warn</td></tr><tr><td>客户端 DRC（JLCPCB 6 mil）</td><td class='ok'>0 违例</td></tr></tbody></table>
+<h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody><tr><td>本地 DRC（4 mil 复核）</td><td class='bad'>1 error / 3 warn</td></tr><tr><td>客户端 DRC（JLCPCB 6 mil）</td><td class='ok'>0 违例</td></tr></tbody></table>
 <h2>客户端剩余违例类型</h2><ul><li>无</li></ul>
-<div class="note">规则集 JLCPCB Capability(Two Layers Board)；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。</div>
+<div class="note">规则集 JLCPCB Capability(Two Layers Board)；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。<br>数字来源：走线/过孔/铺铜取自 <code>pcb/PCB1.epcb2</code> 的 LINE/VIA/FILL 记录；本地 DRC 取自 <code>drc.json</code>；客户端 DRC 取自 <code>drc-client.json</code>；Gerber 字节取自 <code>manufacture/</code>。</div>
 <h2>PCB</h2><img src="shots/pcb.png" alt="PCB">
 </html>

@@ -38,5 +38,9 @@
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {}
  },
- "components": 18
+ "components": 18,
+ "board_name": "锂电呼吸灯-布局A",
+ "project_name": "锂电呼吸灯-布局A",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }

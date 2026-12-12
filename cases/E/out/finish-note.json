@@ -154,5 +154,9 @@
    "SMD Pad": 2,
    "Via": 1
   }
- }
+ },
+ "board_name": "锂电呼吸灯-6层",
+ "project_name": "锂电呼吸灯-6层",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }

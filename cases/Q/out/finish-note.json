@@ -52,5 +52,9 @@
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {}
- }
+ },
+ "board_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
+ "project_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
+ "version": "v1.0",
+ "build_date": "2026-12-12"
 }
