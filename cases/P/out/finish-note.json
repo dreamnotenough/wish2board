@@ -11,7 +11,7 @@
  ],
  "tracks": 158,
  "vias": 232,
- "fills": 917,
+ "fills": 949,
  "netcheck": "OK 48 pins",
  "sch": "v18-style, 50 wires / 48 labels, 3 blocks",
  "local_drc": {
@@ -25,7 +25,7 @@
   "1600x900 overlapped 8 XH connectors; enlarged to 2800x1600 and nudged U1 by 12/-12 mil -> route 0 error",
   "router is non-deterministic: same design may leave 1 near-miss; loop route->DRC until 0"
  ],
- "fills_outer": 856,
+ "fills_outer": 888,
  "fills_inner": 61,
  "bom_bytes": 6984,
  "drc": {

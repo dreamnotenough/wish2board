@@ -3,7 +3,7 @@
  "tracks": 154,
  "vias": 160,
  "stitch_vias": 33,
- "fills_outer": 245,
+ "fills_outer": 290,
  "gerber_bytes": 44983,
  "bom_bytes": 7288,
  "drc_local": {
@@ -19,7 +19,7 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 295,
+ "fills": 340,
  "components": 19,
  "pour_grid": 10,
  "thermal": true,

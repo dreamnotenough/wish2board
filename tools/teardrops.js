@@ -50,13 +50,11 @@ function segDistP(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
 
-function polyFor(cx, cy, r, ux, uy, segLen, w) {
-  const L = Math.min(Math.max(r * LF, MINL), Math.max(4, segLen * 0.6));
+function polyFor(cx, cy, r, ux, uy, L, w, bw) {
   const px = -uy, py = ux;                 // 垂直方向
   const bx = cx + ux * r * 0.9, by = cy + uy * r * 0.9;
   const tx = cx + ux * (r + L), ty = cy + uy * (r + L);
   const half = w / 2 + 1;
-  const bw = r * 0.55;                     // 底边只取焊盘宽度的 0.55，避免贴到邻网
   const pts = [
     bx + bw * px, by + bw * py,
     'L', tx + half * px, ty + half * py,
@@ -108,14 +106,19 @@ for (const l of lines) {
         const d2 = segDistP(hit.x, hit.y, l.getState_StartX(), l.getState_StartY(), l.getState_EndX(), l.getState_EndY());
         near = Math.min(near, d2 - (l.getState_LineWidth() || 10) / 2);
       }
-      if (near < hit.r + 10) { report.skipped++; continue; }
+      // 动态闸门：可用余量 = 到邻网铜的距离 − 焊盘半径 − 6 mil 规则 − 1 mil 余量
+      const allowed = near - hit.r - 7;
+      if (allowed < 5) { report.skipped++; continue; }
+      const L = Math.min(Math.min(Math.max(hit.r * LF, MINL), len * 0.6), allowed * 0.8);
+      const bw = Math.min(hit.r * 0.55, Math.max(4, allowed * 0.45));
+      if (L < 4 || bw < 3) { report.skipped++; continue; }
       if (report.samples.length < 6) report.samples.push({
         pad: [Math.round(hit.x), Math.round(hit.y)], r: Math.round(hit.r),
         net: net, layer: layer, w: w, end: [Math.round(jx), Math.round(jy)], other: [Math.round(ox), Math.round(oy)]
       });
       if (DRY) { report.created++; continue; }
       try {
-        const pts = polyFor(hit.x, hit.y, hit.r, ux, uy, len, w);
+        const pts = polyFor(hit.x, hit.y, hit.r, ux, uy, L, w, bw);
         const poly = eda.pcb_MathPolygon.createPolygon(pts);
         const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
         if (f) {

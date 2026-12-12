@@ -11,7 +11,7 @@
  ],
  "tracks": 163,
  "vias": 165,
- "fills_outer": 156,
+ "fills_outer": 185,
  "fills_inner": 8,
  "silks": 4,
  "netcheck": "OK 52 pins",
@@ -27,7 +27,7 @@
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
   "布线 174 段 / 45 孔；丝印 4 条"
  ],
- "fills": 164,
+ "fills": 193,
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
@@ -67,12 +67,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "d12c946ce516bf3c"
+     "65fa2cae93e582f6"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e106",
+     "(GND): e291",
      null
     ],
     "kinds": [

@@ -10,8 +10,8 @@
   1600
  ],
  "tracks": 168,
- "vias": 135,
- "fills": 330,
+ "vias": 160,
+ "fills": 359,
  "stitch_vias": 67,
  "netcheck": "OK 59 pins",
  "local_drc": {
@@ -25,7 +25,7 @@
   "J1=5V 输入 2P、J2=SWD 4P、J3=UART 4P（内联排针符号）",
   "29 个 NC 焊盘无网络（D007 warning），不影响下单"
  ],
- "fills_outer": 322,
+ "fills_outer": 351,
  "fills_inner": 8,
  "bom_bytes": 7232,
  "drc": {
