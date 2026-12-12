@@ -33,33 +33,12 @@
  "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
  "drc": {
   "mode": "client",
-  "errors": [
-   "Fill Region to Fill Region"
-  ],
+  "errors": [],
   "warnings": 1,
   "pads": 97,
   "tracks": 345,
   "vias": 216,
-  "error_details": [
-   {
-    "type": "Fill Region to Fill Region",
-    "objs": [
-     "8fe10a40ea724ebe",
-     "78bdd60e049f78e7"
-    ],
-    "minDist": 5.2,
-    "clearance": 6.0,
-    "suffix": [
-     "(GND): e566",
-     "(VBAT): e337"
-    ],
-    "kinds": [
-     "Fill Region",
-     "Fill Region"
-    ],
-    "layer": "Bottom Layer"
-   }
-  ],
+  "error_details": [],
   "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
  "drc_local": {
@@ -72,15 +51,13 @@
  "errors": 0,
  "warnings": 1,
  "drc_client": {
-  "passed": false,
-  "count": 1,
+  "passed": true,
+  "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {
-   "Fill Region to Fill Region": 1
-  }
+  "error_types": {}
  },
  "board_name": "L-3ch-555",
  "project_name": "L-3ch-555",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

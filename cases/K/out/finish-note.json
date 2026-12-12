@@ -42,7 +42,7 @@
    "Fill Region",
    "Fill Region"
   ],
-  "warnings": 2,
+  "warnings": 1,
   "pads": 64,
   "tracks": 177,
   "vias": 61,
@@ -175,12 +175,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 2,
-  "score": 94
+  "warnings": 1,
+  "score": 97
  },
- "score": 94,
+ "score": 97,
  "errors": 0,
- "warnings": 2,
+ "warnings": 1,
  "drc_client": {
   "passed": false,
   "count": 7,
@@ -193,5 +193,5 @@
  "board_name": "锂电呼吸灯-16P-v2",
  "project_name": "锂电呼吸灯-16P-v2",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

@@ -31,7 +31,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 1,
+  "warnings": 0,
   "pads": 48,
   "tracks": 158,
   "vias": 15,
@@ -41,12 +41,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 1,
-  "score": 96
+  "warnings": 0,
+  "score": 100
  },
- "score": 96,
+ "score": 100,
  "errors": 0,
- "warnings": 1,
+ "warnings": 0,
  "drc_client": {
   "passed": true,
   "count": 0,
@@ -56,5 +56,5 @@
  "board_name": "TB6612 双路电机驱动模块",
  "project_name": "TB6612 双路电机驱动模块",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

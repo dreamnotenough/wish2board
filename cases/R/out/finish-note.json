@@ -30,7 +30,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 1,
+  "warnings": 0,
   "pads": 30,
   "tracks": 71,
   "vias": 50,
@@ -40,12 +40,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 1,
-  "score": 96
+  "warnings": 0,
+  "score": 100
  },
- "score": 96,
+ "score": 100,
  "errors": 0,
- "warnings": 1,
+ "warnings": 0,
  "drc_client": {
   "passed": true,
   "count": 0,
@@ -55,5 +55,5 @@
  "board_name": "USB-C 双路电源 + 电流采样",
  "project_name": "USB-C 双路电源 + 电流采样",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

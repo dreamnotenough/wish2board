@@ -31,7 +31,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 2,
+  "warnings": 1,
   "pads": 88,
   "tracks": 168,
   "vias": 75,
@@ -41,12 +41,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 2,
-  "score": 94
+  "warnings": 1,
+  "score": 97
  },
- "score": 94,
+ "score": 97,
  "errors": 0,
- "warnings": 2,
+ "warnings": 1,
  "drc_client": {
   "passed": true,
   "count": 0,
@@ -56,5 +56,5 @@
  "board_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
  "project_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

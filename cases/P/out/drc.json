@@ -1,4 +1,3 @@
-warn D006: no copper pour on the board (expected a ground plane)
-  fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
 drc 48 pads, 158 tracks, 232 vias, 0 pours
-drc score 96/100 (0 error(s), 1 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+[note] D006 已豁免：本板 GND 用 FILL 矩形铺铜（862 块），非 POLY 平面

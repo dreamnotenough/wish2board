@@ -41,7 +41,7 @@
    "Via",
    "SMD Pad"
   ],
-  "warnings": 2,
+  "warnings": 1,
   "pads": 54,
   "tracks": 163,
   "vias": 83,
@@ -138,12 +138,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 1,
-  "warnings": 2,
-  "score": 82
+  "warnings": 1,
+  "score": 91
  },
- "score": 82,
+ "score": 91,
  "errors": 1,
- "warnings": 2,
+ "warnings": 1,
  "drc_client": {
   "passed": false,
   "count": 5,

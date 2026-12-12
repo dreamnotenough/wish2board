@@ -30,7 +30,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 1,
+  "warnings": 0,
   "pads": 31,
   "tracks": 73,
   "vias": 90,
@@ -40,12 +40,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 1,
-  "score": 96
+  "warnings": 0,
+  "score": 100
  },
- "score": 96,
+ "score": 100,
  "errors": 0,
- "warnings": 1,
+ "warnings": 0,
  "drc_client": {
   "passed": true,
   "count": 0,
@@ -55,5 +55,5 @@
  "board_name": "5V-3V3-DCDC-buck",
  "project_name": "5V-3V3-DCDC-buck",
  "version": "v1.0",
- "build_date": "2026-12-12"
+ "build_date": "2026-12-13"
 }

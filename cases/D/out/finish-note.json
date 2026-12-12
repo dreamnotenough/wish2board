@@ -35,7 +35,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 2,
+  "warnings": 1,
   "pads": 54,
   "tracks": 140,
   "vias": 63,
@@ -45,12 +45,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 2,
-  "score": 94
+  "warnings": 1,
+  "score": 97
  },
- "score": 94,
+ "score": 97,
  "errors": 0,
- "warnings": 2,
+ "warnings": 1,
  "drc_client": {
   "passed": true,
   "count": 0,
