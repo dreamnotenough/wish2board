@@ -9,7 +9,7 @@
   1760
  ],
  "tracks": 345,
- "vias": 286,
+ "vias": 285,
  "fills": 312,
  "silks": 10,
  "netcheck": "OK 95 pins",
@@ -43,12 +43,12 @@
  },
  "drc_local": {
   "clearance_mil": 4,
-  "errors": 1,
+  "errors": 0,
   "warnings": 1,
-  "score": 90
+  "score": 98
  },
- "score": 90,
- "errors": 1,
+ "score": 98,
+ "errors": 0,
  "warnings": 1,
  "drc_client": {
   "passed": true,

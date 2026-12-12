@@ -1191,3 +1191,22 @@ python tools/reproduce_case.py --all      # 12 块
 | T（`--widen`） | tracks 73 / vias 90 / pads 31 / local 0 error / score 96 | passed=true | ALL OK |
 
 判据固定为「走线数 / 过孔数 / 焊盘数 / 本地 DRC / 客户端 DRC」五项；铺铜块数随算法版本变化，不作判据。
+
+### 3.51 空壳 VIA（tombstone）才是 L/M 那条 D003 的真凶
+
+排查过程里最有用的一条记录：
+
+- 本地 DRC 报 `error D003: via crosses the board outline`，但 JSON 里 `at: [null, null]` —— 没有坐标；
+- 逐条扫 `.epcb2` 发现一条畸形记录：
+  `{"type":"VIA","ticket":6414,"id":"5fe59cff19d31821"}|||`（body 为空，是我的正则和 `epcb_clean_tombstones.py` 都会漏掉/晚于它生成的形态）；
+- 规则拿不到 `centerX/centerY` → `rect` 全 null → 判「孔压板框」。
+
+修法：先 `epcb_clean_tombstones.py` 全量清（12 块各清 11–12 条），再 `refresh_stats`。
+**结果：L 98/100（0 error / 1 warn）、M 94/100（0 error / 3 warn），12 块里 11 块本地 0 error（只剩 E 的 D004）。**
+
+顺带纠正两个文档口径：
+- README 12 板表由 `tools/update_readme_table.py` 现场重算：`tracks=2218 / vias=1193 / 客户端零违例 10/12`；
+- `docs/DELIVERY.md` 12 行同步重写。
+
+**教训**：`repour_all.sh` 里的清墓碑发生在 `client_drc_fix` **之前**，而 `client_drc_fix` 删过孔又会留新墓碑；
+清墓碑必须放在整条链的**最后**（或至少在最后一次删孔之后）。

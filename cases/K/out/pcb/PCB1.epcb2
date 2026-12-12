@@ -17,10 +17,6 @@
 {"type":"POLY","ticket":15,"id":"e42"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":10,"points":[{"x":10,"y":0},{"x":2,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":16,"id":"e43"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":11,"points":[{"x":2,"y":8},{"x":2,"y":-8}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":17,"id":"e44"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":12,"points":[{"x":-2,"y":0},{"x":-10,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
-{"type":"ATTR","ticket":22,"id":"de6d691d5986b006"}|||
-{"type":"ATTR","ticket":23,"id":"0bac99d9ef1268fc"}|||
-{"type":"ATTR","ticket":24,"id":"bbb5882da96f28de"}|||
-{"type":"ATTR","ticket":25,"id":"8df366b08df4c827"}|||
 {"type":"DOCHEAD","ticket":1}||{"docType":"SYMBOL","client":"720caee57419bea3","uuid":"bf65bd99e2012fff","updateTime":1788933120347,"version":"1788933120347","editVersion":"2.3.0","user":{}}|
 {"type":"META","ticket":1,"id":"META"}||{"title":"LED","description":"Light-emitting diode, pin1=A(anode) pin2=K(cathode)","tags":["LED","二极管"],"docType":2,"source":"b0ef5f3c5b1f66a48aa21fa3c3c615c8|1a4010d03b7b8fde443bd3b657826e99"}|
 {"type":"CANVAS","ticket":2,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -57,10 +53,6 @@
 {"type":"ATTR","ticket":12,"id":"e30"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":7,"parentId":"e29","key":"Pin Name","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":13,"id":"e33"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":8,"parentId":"e29","key":"Pin Number","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"RIGHT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":14,"id":"e38"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":9,"parentId":"e29","key":"Pin Type","value":"IN","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":null,"italic":null,"fontWeight":null,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
-{"type":"ATTR","ticket":19,"id":"5e1acae23546c1b3"}|||
-{"type":"ATTR","ticket":20,"id":"56e6d8d59c3f919c"}|||
-{"type":"ATTR","ticket":21,"id":"7d59e4cb665261ea"}|||
-{"type":"ATTR","ticket":22,"id":"786a1f713cead457"}|||
 {"type":"DOCHEAD","ticket":1536}||{"docType":"SYMBOL","client":"c0e483ae2a57db10","uuid":"b53e17b9bbb3e0de","updateTime":1796846121483,"version":"1757297676000","editVersion":"4.1.126","user":{}}|
 {"type":"META","ticket":1536,"id":"META"}||{"title":"TYPE-C-31-M-12","description":"","tags":["连接器","USB连接器"],"docType":2,"source":"8de51be61d8845edaaae6c1109a76c83|0819f05c4eef4c71ace90d822a990e87"}|
 {"type":"CANVAS","ticket":1,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -1838,8 +1830,4 @@
 {"type":"FILL","ticket":13640,"id":"40bccc0859cb2d4d"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1134,1226,102,262,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
 {"type":"FILL","ticket":13641,"id":"aa4c5d62eb5c495d"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1124,1226,12,252,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
 {"type":"FILL","ticket":13642,"id":"16d39add5ff1e8b2"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1074,1226,12,242,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
-{"type":"FILL","ticket":13643,"id":"3046ac1f9a8e95bb"}|||
-{"type":"STRING","ticket":13646,"id":"0f0bea78a11a5b0f"}|||
-{"type":"STRING","ticket":13651,"id":"db521a12b5e4d50a"}|||
-{"type":"STRING","ticket":13656,"id":"0d4c89bb5d7aeae4"}|||
 {"type":"STRING","ticket":13660,"id":"957e796135d7db2e"}||{"partitionId":"","groupId":0,"layerId":3,"x":1408,"y":1168,"text":"锂电呼吸灯-16P-v2 · 2L · v1.0","fontFamily":"Microsoft YaHei","fontSize":48,"strokeWidth":7,"bold":0,"italic":0,"origin":"LEFT_BOTTOM","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1,"specialColor":null}

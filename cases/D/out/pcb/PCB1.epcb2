@@ -17,10 +17,6 @@
 {"type":"POLY","ticket":15,"id":"e42"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":10,"points":[{"x":10,"y":0},{"x":2,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":16,"id":"e43"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":11,"points":[{"x":2,"y":8},{"x":2,"y":-8}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":17,"id":"e44"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":12,"points":[{"x":-2,"y":0},{"x":-10,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
-{"type":"ATTR","ticket":22,"id":"de6d691d5986b006"}|||
-{"type":"ATTR","ticket":23,"id":"0bac99d9ef1268fc"}|||
-{"type":"ATTR","ticket":24,"id":"bbb5882da96f28de"}|||
-{"type":"ATTR","ticket":25,"id":"8df366b08df4c827"}|||
 {"type":"DOCHEAD","ticket":1}||{"docType":"SYMBOL","client":"b4a0f72b17451451","uuid":"9528feafe0c4abed","updateTime":1796852090123,"version":"1796852090123","editVersion":"2.3.0","user":{}}|
 {"type":"META","ticket":1,"id":"META"}||{"title":"USB_C_PWR","description":"","tags":[],"docType":2,"source":"8bea5ffae9265d7c8dec9ae78a48ab16|88ebbe14cf97375fdbc89df118f4410d"}|
 {"type":"CANVAS","ticket":2,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -88,10 +84,6 @@
 {"type":"ATTR","ticket":12,"id":"e30"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":7,"parentId":"e29","key":"Pin Name","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":13,"id":"e33"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":8,"parentId":"e29","key":"Pin Number","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"RIGHT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":14,"id":"e38"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":9,"parentId":"e29","key":"Pin Type","value":"IN","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":null,"italic":null,"fontWeight":null,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
-{"type":"ATTR","ticket":19,"id":"5e1acae23546c1b3"}|||
-{"type":"ATTR","ticket":20,"id":"56e6d8d59c3f919c"}|||
-{"type":"ATTR","ticket":21,"id":"7d59e4cb665261ea"}|||
-{"type":"ATTR","ticket":22,"id":"786a1f713cead457"}|||
 {"type":"DOCHEAD","ticket":1537}||{"docType":"SYMBOL","client":"9951b91974385e8a","uuid":"5188dd1ba77d2d90","updateTime":1796852100404,"version":"1712167514000","editVersion":"4.1.126","user":{}}|
 {"type":"META","ticket":1536,"id":"META"}||{"title":"TP4056_C9900002169","description":"","tags":[],"docType":2,"source":"589ca6f8c9994f1e995f44c63b6ab938|0819f05c4eef4c71ace90d822a990e87"}|
 {"type":"CANVAS","ticket":1,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -1435,7 +1427,4 @@
 {"type":"FILL","ticket":8794,"id":"f0c428ef4d2c562a"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1434,1226,12,292,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
 {"type":"FILL","ticket":8795,"id":"8c383613c0548fde"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1464,1226,12,292,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
 {"type":"FILL","ticket":8796,"id":"cadee64af0b7c988"}||{"partitionId":"","groupId":0,"netName":"GND","layerId":2,"width":0.2,"fillStyle":"SOLID","path":[["R",1444,1226,22,282,0,0]],"locked":false,"zIndex":-1,"isBridgingCopper":false,"networkList":[],"preNet":"","refs":[null],"specialColor":null}|
-{"type":"STRING","ticket":8799,"id":"d7eb6df12baa13e4"}|||
-{"type":"STRING","ticket":8805,"id":"637ee950fdc3b86a"}|||
-{"type":"STRING","ticket":8810,"id":"d1b41cce54ed0ef4"}|||
 {"type":"STRING","ticket":8814,"id":"89d6e75a0f90b3cf"}||{"partitionId":"","groupId":0,"layerId":3,"x":1492,"y":1168,"text":"锂电呼吸灯-4层 · 4L · v1.0","fontFamily":"Microsoft YaHei","fontSize":48,"strokeWidth":7,"bold":0,"italic":0,"origin":"LEFT_BOTTOM","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1,"specialColor":null}

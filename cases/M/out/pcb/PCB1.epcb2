@@ -48,10 +48,6 @@
 {"type":"POLY","ticket":15,"id":"e42"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":10,"points":[{"x":10,"y":0},{"x":2,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":16,"id":"e43"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":11,"points":[{"x":2,"y":8},{"x":2,"y":-8}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
 {"type":"POLY","ticket":17,"id":"e44"}||{"partId":"CapAcitance.1","groupId":"","locked":false,"zIndex":12,"points":[{"x":-2,"y":0},{"x":-10,"y":0}],"closed":false,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
-{"type":"ATTR","ticket":22,"id":"de6d691d5986b006"}|||
-{"type":"ATTR","ticket":23,"id":"0bac99d9ef1268fc"}|||
-{"type":"ATTR","ticket":24,"id":"bbb5882da96f28de"}|||
-{"type":"ATTR","ticket":25,"id":"8df366b08df4c827"}|||
 {"type":"DOCHEAD","ticket":1}||{"docType":"SYMBOL","client":"2f4fa31c288eb134","uuid":"bf65bd99e2012fff","updateTime":1788933120347,"version":"1788933120347","editVersion":"2.3.0","user":{}}|
 {"type":"META","ticket":1,"id":"META"}||{"title":"LED","description":"Light-emitting diode, pin1=A(anode) pin2=K(cathode)","tags":["LED","二极管"],"docType":2,"source":"b0ef5f3c5b1f66a48aa21fa3c3c615c8|1a4010d03b7b8fde443bd3b657826e99"}|
 {"type":"CANVAS","ticket":2,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -88,10 +84,6 @@
 {"type":"ATTR","ticket":12,"id":"e30"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":7,"parentId":"e29","key":"Pin Name","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":13,"id":"e33"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":8,"parentId":"e29","key":"Pin Number","value":"1","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":false,"italic":false,"fontWeight":false,"align":"RIGHT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
 {"type":"ATTR","ticket":14,"id":"e38"}||{"partId":"电阻.1","groupId":"","locked":false,"zIndex":9,"parentId":"e29","key":"Pin Type","value":"IN","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"strikeout":null,"underline":null,"italic":null,"fontWeight":null,"align":"LEFT_BOTTOM","version":"2.0","yAxisDirection":"up"}|
-{"type":"ATTR","ticket":19,"id":"5e1acae23546c1b3"}|||
-{"type":"ATTR","ticket":20,"id":"56e6d8d59c3f919c"}|||
-{"type":"ATTR","ticket":21,"id":"7d59e4cb665261ea"}|||
-{"type":"ATTR","ticket":22,"id":"786a1f713cead457"}|||
 {"type":"DOCHEAD","ticket":1537}||{"docType":"SYMBOL","client":"625931c2f8b35e70","uuid":"48343eb94b7d1540","updateTime":1796938233528,"version":"1706805215000","editVersion":"4.1.126","user":{}}|
 {"type":"META","ticket":1536,"id":"META"}||{"title":"NE555","description":"","tags":[],"docType":2,"source":"51b1598e82924db880217657cce65915|0819f05c4eef4c71ace90d822a990e87"}|
 {"type":"CANVAS","ticket":1,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
@@ -2170,8 +2162,4 @@
 {"type":"VIA","ticket":7814,"id":"4db0a80b654f6ddb"}||{"partitionId":"","groupId":0,"netName":"GND","ruleName":"","centerX":1880,"centerY":2140,"holeDiameter":12,"viaDiameter":24,"viaType":"NORMAL","topSolderExpansion":null,"bottomSolderExpansion":null,"locked":false,"unusedInnerLayers":[],"propagationDelay":0}|
 {"type":"VIA","ticket":7815,"id":"c7c56c3ea120cc4a"}||{"partitionId":"","groupId":0,"netName":"GND","ruleName":"","centerX":2140,"centerY":2140,"holeDiameter":12,"viaDiameter":24,"viaType":"NORMAL","topSolderExpansion":null,"bottomSolderExpansion":null,"locked":false,"unusedInnerLayers":[],"propagationDelay":0}|
 {"type":"VIA","ticket":7816,"id":"7566fa9e25ef8336"}||{"partitionId":"","groupId":0,"netName":"GND","ruleName":"","centerX":2400,"centerY":2140,"holeDiameter":12,"viaDiameter":24,"viaType":"NORMAL","topSolderExpansion":null,"bottomSolderExpansion":null,"locked":false,"unusedInnerLayers":[],"propagationDelay":0}|
-{"type":"VIA","ticket":7817,"id":"281e82c0681fa5b7"}|||
-{"type":"STRING","ticket":7820,"id":"d5687ecb15f67222"}|||
-{"type":"STRING","ticket":7826,"id":"efee8abd7cde2e76"}|||
-{"type":"STRING","ticket":7831,"id":"9828e4b79d09c327"}|||
 {"type":"STRING","ticket":7834,"id":"a96360815312d6f6"}||{"partitionId":"","groupId":0,"layerId":3,"x":98,"y":2290,"text":"L-4ch-555 · 2L · v1.0","fontFamily":"Microsoft YaHei","fontSize":94,"strokeWidth":13,"bold":0,"italic":0,"origin":"LEFT_BOTTOM","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1,"specialColor":null}
