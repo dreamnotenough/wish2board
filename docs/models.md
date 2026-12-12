@@ -66,3 +66,26 @@ DeepSeek-V4.1-Flash、Deepseek-V4-Pro、GLM-5.3、GLM-5.3-Flash、GLM-5.3-FlashX
 **6 家厂商 / 7 个模型，宿主侧 7/7 通过**。2026-12-12 的 5 条由 `tools/trae_multimodel.py` 脚本化完成
 （CDP 驱动 Trae 切模型 → 同一句提示词 → 等契约文件落盘 → 计时），日志在 `cases/trae/run-log.json`。
 两条记录的文件在 `cases/trae/`，复跑步骤见 [`trae-validation.md`](trae-validation.md)。判定口径与本页 API 侧完全一致——**换宿主不换判定**。
+
+## 本地侧（Ollama，离线、零额度）
+
+赛题强调「不要联网也能跑」——本项目把同一份 schema + 同一个 `agent/contract.py::validate()` 搬到本地模型上跑：
+
+```bash
+python agent/matrix_local.py --all        # 逐个模型跑同一句愿望，写 datasets/local-models.csv
+```
+
+| 模型 | 首答耗时 | 尝试 | tokens | 校验 |
+| --- | --- | --- | --- | --- |
+| `gemma3:4b` | 1.88 s | 1 | 108 | PASS |
+| `ministral-3:8b` | 17.22 s | 1 | 155 | PASS |
+| `qwen3:8b` | 20.60 s | 1 | 102 | PASS |
+| `qwen3.5:9b-q4_K_M` | 22.87 s | 1 | 98 | PASS |
+| `glm4:9b` | 35.66 s | 1 | 136 | PASS |
+| `deepseek-r1:8b` | 64.42 s | 1 | 2132 | PASS |
+
+**6 个本地模型全部一次通过**（判定与云端同一份 `contract.validate()`：字段齐全 + 取值为给定集合），
+Ollama 端点是 `POST http://127.0.0.1:11434/api/chat`，`format:"json"` 强约束输出。
+
+> 两条 404 是模型名写错（`minitral-3:8b`、`qwen3.5:9b` 实际 tag 是 `qwen3.5:9b-q4_K_M`），不计入通过率。
+> 复跑：`python agent/matrix_local.py --all`；结果文件 `datasets/local-models.csv`。
