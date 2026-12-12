@@ -21,7 +21,7 @@
 | 可打开工程 | **12 块**（2 层 10 / 4 层 1 / 6 层 1） | `cases/<id>/out/*.eprj3` |
 | 走线 / 过孔 | **2,218 / 1,195** | `python tools/check_delivery.py` |
 | 本地 DRC（6 mil 规则） | **11/12 零 error**（E 1 条） | `drc.js --dir cases/<id>/out --clearance 4` |
-| 客户端 DRC（JLC 规则集） | **9/12 零违例**（E 5 条、K 7 条、N 7 条） | `python tools/client_drc.py <id>` |
+| 客户端 DRC（JLC 规则集） | **9/12 零违例**（E 5 条、K 2 条、N 2 条） | `python tools/client_drc.py <id>` |
 | 判定规则 / 自检 | **38 条 / 49 项** | `python agent/selftest.py` |
 | 已知 8 条残余 | 性质与处置见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | 已判为「接受不修」，含打样检查项 |
 
@@ -52,10 +52,10 @@
 | B 增量改版 | 2 | 54 | 154 | 160 | — | 0 error / 2 warn | **0** |
 | D 四层 | 4 | 54 | 140 | 163 | — | 0 error / 2 warn | **0** |
 | E 六层 | 6 | 54 | 163 | 184 | — | 1 error / 2 warn | 5 |
-| K 16P 取电 | 2 | 64 | 177 | 142 | — | 0 error / 2 warn | 7 |
+| K 16P 取电 | 2 | 64 | 177 | 142 | — | 0 error / 2 warn | 2 |
 | L 三通道 | 2 | 97 | 345 | 691 | 内层 2 面 | 0 error / 1 warn | **0** |
 | M 四通道 | 2 | 126 | 456 | 590 | 内层 2 面 | 0 error / 1 warn | **0** |
-| N 16P 小座 | 2 | 64 | 163 | 137 | — | 0 error / 2 warn | 7 |
+| N 16P 小座 | 2 | 64 | 163 | 137 | — | 0 error / 2 warn | 2 |
 | P 直插版 | 2 | 48 | 158 | 232 | — | 0 error / 1 warn | **0** |
 | Q STM32 双控 | 2 | 88 | 168 | 160 | — | 0 error / 2 warn | **0** |
 | R 双路电源 | 2 | 30 | 71 | 163 | — | 0 error / 1 warn | **0** |
@@ -252,7 +252,7 @@ agent/
 ## 已知限制（不吹）
 
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
-2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。布线器按 10 mil 栅格取障碍、净空按 6 mil 预留；本地 6 mil 规则复核 **11/12 板 0 error**（E 1 条），客户端规则 **9/12 零违例**（E 5、K 7、N 7）。见 [docs/pcb-layout.md](docs/pcb-layout.md) 与 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。布线器按 10 mil 栅格取障碍、净空按 6 mil 预留；本地 6 mil 规则复核 **11/12 板 0 error**（E 1 条），客户端规则 **9/12 零违例**（E 5、K 2、N 2）。见 [docs/pcb-layout.md](docs/pcb-layout.md) 与 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
 3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（`POUR_CLEAR=16` mil、只保留与同网铜几何相交的连通块，热焊盘 10 mil 环 / 4×8 mil 辐条）。12 板合计 **4,765 条 FILL 记录 / 4,276 个矩形块**（已清掉零几何墓碑），Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节与 [docs/PROGRESS.md](docs/PROGRESS.md) §3.19。
 4. **线宽按用户板规格分档**：电源网络 24 mil、信号 8–10 mil（用户板实测 电源 24–40 / 信号 8–12 mil）；30 mil 试过会把两条线压到 6 mil 触发 D002，取规格下沿。见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.17。
 5. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
@@ -260,7 +260,7 @@ agent/
 7. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
 8. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
 9. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
-10. **客户端规则集：9/12 板零违例**：用客户端自己的 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）复核，A/B/D/L/M/P/Q/R/T 全过；残留 **E 5 条、K 7 条、N 7 条**。K/N 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触（钻孔会钻掉、无短路/爬电风险，属客户端口径差异）；E 是 1 条 5.2/6.0 mil 的 pad-via 与 4 条 `ConnectError`（J1 两枚 GND 电源脚未接铜，但同板 4 个壳脚已接 GND，整板 GND 连通）。两类都要换封装/重画板才能消掉，**判为接受不修**，依据与打样检查项见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)，决策记录见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.45。
+10. **客户端规则集：9/12 板零违例**：用客户端自己的 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）复核，A/B/D/L/M/P/Q/R/T 全过；残留 **E 5 条、K 2 条、N 2 条**。K/N 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触（钻孔会钻掉、无短路/爬电风险，属客户端口径差异）；E 是 1 条 5.2/6.0 mil 的 pad-via 与 4 条 `ConnectError`（J1 两枚 GND 电源脚未接铜，但同板 4 个壳脚已接 GND，整板 GND 连通）。两类都要换封装/重画板才能消掉，**判为接受不修**，依据与打样检查项见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)，决策记录见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.45。
 
 - **铺铜是网格 FILL，不是引擎算出来的整片铜**：本机 CLI/headless 下 `rebuildCopperRegion()` 返回 undefined、POUR 不出铜，多环 FILL 的 API 入参也不可用；原因、复现与两条出路见 `docs/pour-native.md`。
 
@@ -380,4 +380,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 已知问题清单
 
-12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 19 条：E 5 / K 7 / N 7，均为转换封装内部几何；9/12 块零违例）。
+12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 9 条：E 5 / K 2 / N 2，均为转换封装内部几何或孤岛铜；9/12 块零违例）。

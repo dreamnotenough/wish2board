@@ -10,7 +10,7 @@
  ],
  "tracks": 163,
  "vias": 137,
- "fills": 512,
+ "fills": 471,
  "silks": 4,
  "netcheck": "OK 62 pins",
  "sch_drc": "88/100 placed-only（3 ERC 警告）",
@@ -25,7 +25,7 @@
   "布线非确定性：同一设计连跑 5 次得 1/1/2/3/0 error，第 5 次取到 0",
   "铺铜 200 mil 缝合 39 孔 / 375 块铜皮"
  ],
- "fills_outer": 422,
+ "fills_outer": 381,
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
@@ -33,12 +33,7 @@
  "drc": {
   "mode": "client",
   "errors": [
-   "Fill Region to Slot Region",
-   "Fill Region to Slot Region",
-   "Fill Region to Slot Region",
-   "Fill Region",
-   "Fill Region",
-   "Fill Region",
+   "Via",
    "Fill Region"
   ],
   "warnings": 1,
@@ -47,72 +42,18 @@
   "vias": 42,
   "error_details": [
    {
-    "type": "Fill Region to Slot Region",
+    "type": "Via",
     "objs": [
-     "862c944b9f1b961f",
-     "85da9eee570096b6e56"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(GND): e125",
-     ": e6e56"
-    ],
-    "kinds": [
-     "Fill Region",
-     "Slot Region"
-    ],
-    "layer": "Top Layer"
-   },
-   {
-    "type": "Fill Region to Slot Region",
-    "objs": [
-     "312a565330dd0e9b",
-     "85da9eee570096b6e55"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(GND): e320",
-     ": e6e55"
-    ],
-    "kinds": [
-     "Fill Region",
-     "Slot Region"
-    ],
-    "layer": "Bottom Layer"
-   },
-   {
-    "type": "Fill Region to Slot Region",
-    "objs": [
-     "90ae66ac439d9328",
-     "85da9eee570096b6e56"
-    ],
-    "minDist": 0.0,
-    "clearance": 6.0,
-    "suffix": [
-     "(GND): e319",
-     ": e6e56"
-    ],
-    "kinds": [
-     "Fill Region",
-     "Slot Region"
-    ],
-    "layer": "Bottom Layer"
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "10d2b80a9a5c30e1"
+     "414cc6d838ef03aa"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e89",
+     "(GND): e75",
      null
     ],
     "kinds": [
-     "Fill Region",
+     "Via",
      null
     ],
     "layer": null
@@ -120,46 +61,12 @@
    {
     "type": "Fill Region",
     "objs": [
-     "55bf5c2ecaa9d595"
+     "9131beda4d3fcdae"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e295",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "1c881f514e009acb"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e90",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "b9ea2f875218bbe9"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e296",
+     "(GND): e323",
      null
     ],
     "kinds": [
@@ -182,11 +89,11 @@
  "warnings": 1,
  "drc_client": {
   "passed": false,
-  "count": 7,
+  "count": 2,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "error_types": {
-   "Fill Region to Slot Region": 3,
-   "Fill Region": 4
+   "Via": 1,
+   "Fill Region": 1
   }
  },
  "board_name": "锂电呼吸灯-16P-N",

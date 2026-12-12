@@ -1,77 +1,23 @@
 {
  "ok": true,
  "passed": false,
- "count": 7,
- "client_count": 2,
+ "count": 2,
+ "client_count": 1,
  "rule": "JLCPCB Capability(Two Layers Board)",
  "errors": [
   {
-   "type": "Fill Region to Slot Region",
+   "type": "Via",
    "objs": [
-    "a8e02ac4f99a0d1a",
-    "4aba546d6c66d51ae56"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e604",
-    ": e6e56"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to Slot Region",
-   "objs": [
-    "18081c3c1a45d6cb",
-    "4aba546d6c66d51ae55"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e835",
-    ": e6e55"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Bottom Layer"
-  },
-  {
-   "type": "Fill Region to Slot Region",
-   "objs": [
-    "ee13a2d407de43d9",
-    "4aba546d6c66d51ae56"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e834",
-    ": e6e56"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Bottom Layer"
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "eab6235231518a56"
+    "fc62a60e49a811dc"
    ],
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e561",
+    "(GND): e30",
     null
    ],
    "kinds": [
-    "Fill Region",
+    "Via",
     null
    ],
    "layer": null
@@ -79,46 +25,12 @@
   {
    "type": "Fill Region",
    "objs": [
-    "37758e3e233865dd"
+    "8654932b9e9386d8"
    ],
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e812",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "f1c2e62a9716256f"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e562",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "bdaa7648026746a0"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e813",
+    "(GND): e366",
     null
    ],
    "kinds": [
@@ -128,5 +40,5 @@
    "layer": null
   }
  ],
- "at": "2026-12-12T22:38:22"
+ "at": "2026-12-13T00:46:54"
 }

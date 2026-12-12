@@ -24,6 +24,8 @@ def main() -> int:
         out.append(f"PAD_EXTRA={p['extra']}")
     if p.get("extra_net"):
         out.append(f"PAD_EXTRA_NET={p['extra_net']}")
+    if p.get("keepout"):
+        out.append("STITCH_KEEPOUT='" + json.dumps(p["keepout"]) + "'")
     print(" ".join(out))
     return 0
 

@@ -2,4 +2,4 @@ warn D007: 2 pad(s) have no net: U2.6 U2.7
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
 drc 64 pads, 177 tracks, 142 vias, 0 pours
 drc score 97/100 (0 error(s), 1 warning(s))
-[note] D006 已豁免：本板 GND 用 FILL 矩形铺铜（446 块），非 POLY 平面
+[note] D006 已豁免：本板 GND 用 FILL 矩形铺铜（386 块），非 POLY 平面

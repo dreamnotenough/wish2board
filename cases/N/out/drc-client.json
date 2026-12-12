@@ -1,77 +1,23 @@
 {
  "ok": true,
  "passed": false,
- "count": 7,
- "client_count": 2,
+ "count": 2,
+ "client_count": 1,
  "rule": "JLCPCB Capability(Two Layers Board)",
  "errors": [
   {
-   "type": "Fill Region to Slot Region",
+   "type": "Via",
    "objs": [
-    "862c944b9f1b961f",
-    "85da9eee570096b6e56"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e125",
-    ": e6e56"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Top Layer"
-  },
-  {
-   "type": "Fill Region to Slot Region",
-   "objs": [
-    "312a565330dd0e9b",
-    "85da9eee570096b6e55"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e320",
-    ": e6e55"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Bottom Layer"
-  },
-  {
-   "type": "Fill Region to Slot Region",
-   "objs": [
-    "90ae66ac439d9328",
-    "85da9eee570096b6e56"
-   ],
-   "minDist": 0.0,
-   "clearance": 6.0,
-   "suffix": [
-    "(GND): e319",
-    ": e6e56"
-   ],
-   "kinds": [
-    "Fill Region",
-    "Slot Region"
-   ],
-   "layer": "Bottom Layer"
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "10d2b80a9a5c30e1"
+    "414cc6d838ef03aa"
    ],
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e89",
+    "(GND): e75",
     null
    ],
    "kinds": [
-    "Fill Region",
+    "Via",
     null
    ],
    "layer": null
@@ -79,46 +25,12 @@
   {
    "type": "Fill Region",
    "objs": [
-    "55bf5c2ecaa9d595"
+    "9131beda4d3fcdae"
    ],
    "minDist": null,
    "clearance": null,
    "suffix": [
-    "(GND): e295",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "1c881f514e009acb"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e90",
-    null
-   ],
-   "kinds": [
-    "Fill Region",
-    null
-   ],
-   "layer": null
-  },
-  {
-   "type": "Fill Region",
-   "objs": [
-    "b9ea2f875218bbe9"
-   ],
-   "minDist": null,
-   "clearance": null,
-   "suffix": [
-    "(GND): e296",
+    "(GND): e323",
     null
    ],
    "kinds": [
@@ -128,5 +40,5 @@
    "layer": null
   }
  ],
- "at": "2026-12-12T23:29:58"
+ "at": "2026-12-13T00:49:07"
 }

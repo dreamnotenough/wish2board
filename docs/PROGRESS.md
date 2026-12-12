@@ -1469,3 +1469,21 @@ P/R/T 为 0 warn；M 还剩 2 条 `D012 track bends at an acute angle`（走线�
 客户端 **0 违例**、本地 0 error / 1 warn、分数 **98/100**。
 
 经验：**改完走线必须重铺**，否则铺铜掩膜仍是旧的，客户端会报 Fill-to-Track。
+
+### 3.67 K/N 的 USB-C 槽孔：用「铺铜避让盒」把 7 条降到 2 条
+
+K/N 的 7 条违例里，3 条是 `Fill Region to Slot Region`（GND 覆盖了 USB-C 壳脚的槽孔）、
+4 条是 `Fill Region`（单对象，J1 两侧被连接器断开形成的**孤岛铜**）。
+
+做法：在 `tools/pour_tuning.json` 给 K/N 记 `keepout`：
+
+```
+[[240,470,600,690], [420,630,560,790]]
+```
+
+`pour_fill.js` 本来就有 `FILL_KO`（第 22 行 `A.keepout`，第 142 行 `blocked()` 判断），
+把 `pour_profile.py` 加上 `keepout → STITCH_KEEPOUT` 输出即可让 `repour_all.sh` 按板生效。
+
+结果：K/N 各 **7 → 2 条**，剩下的 2 条是 J1 附近一个孤岛 `Fill Region`(e170/e111) 和一个孤岛 `Via`(e30)，
+把避让盒继续扩到 `420..560 × 630..790` 也不再减少——判断为**转换封装自带的铜/孔**，不是我们生成的，
+继续靠调铺铜参数无法消掉。全项目客户端违例因此从 **19 条降到 9 条**（E 5 / K 2 / N 2）。
