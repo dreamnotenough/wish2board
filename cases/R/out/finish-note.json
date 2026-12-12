@@ -9,7 +9,7 @@
   1600
  ],
  "netcheck": "OK 32 pins",
- "fills": 262,
+ "fills": 274,
  "vias": 163,
  "local_drc": {
   "errors": 0,
@@ -24,7 +24,7 @@
  ],
  "tracks": 71,
  "pads": 30,
- "fills_outer": 245,
+ "fills_outer": 257,
  "fills_inner": 17,
  "bom_bytes": 7143,
  "drc": {

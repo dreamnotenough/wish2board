@@ -23,8 +23,8 @@
  "tracks": 73,
  "vias": 320,
  "pads": 31,
- "fills": 358,
- "fills_outer": 317,
+ "fills": 400,
+ "fills_outer": 359,
  "fills_inner": 41,
  "bom_bytes": 7164,
  "drc": {

@@ -3,7 +3,7 @@
  "parts": 18,
  "tracks": 150,
  "vias": 139,
- "fills_outer": 262,
+ "fills_outer": 273,
  "fills_inner": 54,
  "gerber_bytes": 50289,
  "bom_bytes": 7248,
@@ -18,7 +18,7 @@
  "copper_top_pct": 80.6,
  "copper_bottom_pct": 98.0,
  "pads": 54,
- "fills": 316,
+ "fills": 327,
  "drc": {
   "mode": "client",
   "errors": [],

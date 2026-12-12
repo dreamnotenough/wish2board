@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "value": {
+    "grid": 10,
+    "nx": 210,
+    "ny": 120,
+    "layers": {
+      "1:GND": {
+        "planeFallback": false,
+        "freeCells": 19805,
+        "totalCells": 25200,
+        "rects": 199
+      },
+      "2:GND": {
+        "planeFallback": false,
+        "freeCells": 24512,
+        "totalCells": 25200,
+        "rects": 63
+      }
+    },
+    "createdFills": 262,
+    "prunedRects": 3,
+    "groups": 6,
+    "prunedGroups": 3
+  }
+}

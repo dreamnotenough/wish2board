@@ -16,7 +16,7 @@ const DRY = !!A.dry;
 const pads = ((await eda.pcb_PrimitivePad.getAll()) || []);
 const vias = ((await eda.pcb_PrimitiveVia.getAll()) || []);
 const lines = ((await eda.pcb_PrimitiveLine.getAll()) || []);
-const report = { ok: true, created: 0, skipped: 0, pairs: 0, samples: [] };
+const report = { ok: true, created: 0, skipped: 0, pairs: 0, samples: [], boxes: [] };
 
 function padInfo(p) {
   let st = {};
@@ -42,18 +42,27 @@ function targetsFor(net, layer) {
   return out;
 }
 
+function segDistP(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L2 = dx * dx + dy * dy;
+  let t = L2 > 0 ? ((px - x1) * dx + (py - y1) * dy) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
 function polyFor(cx, cy, r, ux, uy, segLen, w) {
   const L = Math.min(Math.max(r * LF, MINL), Math.max(4, segLen * 0.6));
   const px = -uy, py = ux;                 // 垂直方向
   const bx = cx + ux * r * 0.9, by = cy + uy * r * 0.9;
   const tx = cx + ux * (r + L), ty = cy + uy * (r + L);
   const half = w / 2 + 1;
+  const bw = r * 0.55;                     // 底边只取焊盘宽度的 0.55，避免贴到邻网
   const pts = [
-    bx + r * px * 0.9, by + r * py * 0.9,
+    bx + bw * px, by + bw * py,
     'L', tx + half * px, ty + half * py,
     tx - half * px, ty - half * py,
-    bx - r * px * 0.9, by - r * py * 0.9,
-    bx + r * px * 0.9, by + r * py * 0.9,
+    bx - bw * px, by - bw * py,
+    bx + bw * px, by + bw * py,
   ];
   return pts;
 }
@@ -83,18 +92,42 @@ for (const l of lines) {
       const len = Math.hypot(dx, dy) || 1;
       const ux = dx / len, uy = dy / len;
       if (len < hit.r * 1.2) { report.skipped++; continue; }
+      // 邻网（同层）距离必须大于 焊盘半径 + 10 mil，否则不做泪滴，免得压到旁边的线/焊盘
+      let near = 1e9;
+      for (const q of padList) {
+        if (q.net === net || (q.layer !== layer && !q.hole)) continue;
+        near = Math.min(near, Math.hypot(q.x - hit.x, q.y - hit.y) - q.r);
+      }
+      for (const v of viaList) {
+        if (v.net === net) continue;
+        near = Math.min(near, Math.hypot(v.x - hit.x, v.y - hit.y) - v.r);
+      }
+      for (const l of lines) {
+        if ((l.getState_Net ? l.getState_Net() : '') === net) continue;
+        if (l.getState_Layer() !== layer) continue;
+        const d2 = segDistP(hit.x, hit.y, l.getState_StartX(), l.getState_StartY(), l.getState_EndX(), l.getState_EndY());
+        near = Math.min(near, d2 - (l.getState_LineWidth() || 10) / 2);
+      }
+      if (near < hit.r + 10) { report.skipped++; continue; }
       if (report.samples.length < 6) report.samples.push({
         pad: [Math.round(hit.x), Math.round(hit.y)], r: Math.round(hit.r),
         net: net, layer: layer, w: w, end: [Math.round(jx), Math.round(jy)], other: [Math.round(ox), Math.round(oy)]
       });
       if (DRY) { report.created++; continue; }
       try {
-        const poly = eda.pcb_MathPolygon.createPolygon(polyFor(hit.x, hit.y, hit.r, ux, uy, len, w));
+        const pts = polyFor(hit.x, hit.y, hit.r, ux, uy, len, w);
+        const poly = eda.pcb_MathPolygon.createPolygon(pts);
         const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
-        if (f) report.created++; else report.skipped++;
+        if (f) {
+          report.created++;
+          const xs = [], ys = [];
+          for (let i = 0; i < pts.length; i += 2) { xs.push(pts[i]); ys.push(pts[i + 1]); }
+          report.boxes.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), layer]);
+        } else report.skipped++;
       } catch (e) { report.skipped++; }
     }
   }
 }
 if (!DRY) await eda.pcb_Document.save();
+if (typeof console !== 'undefined') console.log('BOXES=' + JSON.stringify(report.boxes || []));
 return report;

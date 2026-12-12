@@ -101,6 +101,13 @@ function buildObstacles(NET, layer) {
     circles.push({ x: v.getState_X(), y: v.getState_Y(),
                    r: (v.getState_Diameter() || 24) / 2 + CLEAR });
   }
+  // 泪滴等「后加的异网铜」：由 teardrops.js 以 bbox 形式传进来（A.tearBoxes），
+  // 铺铜必须为它们让出净空，否则客户端会报 Fill Region to Fill Region。
+  for (const b of (A.tearBoxes || [])) {
+    if (!Array.isArray(b) || b.length < 5) continue;
+    if (Number(b[4]) !== layer) continue;
+    boxes.push({ x1: b[0] - CLEAR, y1: b[1] - CLEAR, x2: b[2] + CLEAR, y2: b[3] + CLEAR });
+  }
   return { boxes, segs, circles };
 }
 
