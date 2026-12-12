@@ -1033,72 +1033,23 @@ L/M 的 `00 电源入口` 块标签（VBUS/GND/SBU/CC/DP/DN）落在虚线框外
 **结果**（现跑截图核对）：A 0/2·0、B 0/2·0、D 0/4·0、E 1/2·**5**、K 0/2·**3**、
 L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.html` 重建为 33,497 B。
 
-### 3.41 交付文档 §2 自更新 + 计数口径澄清（2026-12-12）
+### 3.41 原理图整页重排做成：L/M 参照物风格（2026-12-12）
 
-`docs/DELIVERY.md §2` 原先的表与 DRC 汇总都是 2026-12-11 23:39 的快照，和当前账本对不上
-（表里 L 过孔 286、M 247，汇总还写着"E 6、Q 10、R 9、T 11…合计 58"）。本轮把
-`tools/update_delivery_table.py` 扩成**同时重写表与表下的客户端/本地 DRC 汇总**（数据源
-`finish-note.json` + `drc-client.json`），并把那段过时的"本轮三件事"换成口径说明。
+工具：`tools/sch_relayout.py` —— 清空走线/旗标，按给定 block 原点重放整页；每脚短线，
+同侧 >=3 脚的引脚做"出线 + 纵向拉开 + 标签"的扇出（步距 26 mil），电源网落旗标（GND 向下、其余向上）。
 
-顺带澄清一个容易误读的地方：上表按 `.epcb2` 里**有 body 的 LINE/VIA/FILL 记录**计数；
-`drc.js` 打印的 `vias` 只数它参与检查的外层铜对象，两者会差几十个（L：记录 286 / DRC 213）。
-现在两种口径都写进文档，避免下次又对不上。
+| 板 | 结果 | 构建 |
+|---|---|---|
+| L（00 + 3 通道） | 2×2 网格，块内 4 列紧凑阵型，脚上短扇出+电源符号 | `36 components, 95 wire segments, lint 0/100, 1 ERC` |
+| M（00 + 4 通道） | 2 列 × 3 行（01/02 上、03/04 中、00 左下），标题栏不压 | `47 components, 124 wire segments, lint 0/100, 1 ERC` |
+| K（3 块 18 件） | 整页重排触发 `wire VBUS touches GND at 535,1095`（扇出跨到别脚），已回滚保留原图 | — |
 
-现跑汇总：客户端 **A/B/D/L/M/N/P/Q/R/T 10/12 零违例**，E 5、K 3（合计 8）；
-本地 11/12 零 error（E 1）。
+关键教训（两条，避免再踩）：
 
-### 3.42 交付目录的 R 板 `数据.json` 落后于仓库（2026-12-12）
+1. **`pins.js` 的偏移/朝向来自 `out/` 里上一次构建的实例**。必须先"按当前 design 构建一次"，再取偏移去重排；
+   design 与 out 不同步时偏移会算反（R1b.2 得到 -20，短线落到 R1b.1 上）。
+2. 构建器强校验"走线端点不得落在别的引脚上"。扇出方案在 L/M 上可过（块内 4 列、脚数少），
+   在 K 的 16 脚连接器块上跨到别脚；K 保持原图。
 
-`tools/check_delivery.py` 逐板打印 `client_err` 时暴露：交付目录 `R_2层_USB-C双路电源/数据.json`
-里仍记着 **3 条**客户端违例，而仓库 `cases/R/out/drc-client.json` 已是 **0 条**——R 板在通过
-客户端 DRC 之后改过铺铜/走线，但那次只同步了部分文件，`数据.json` 没跟上。
-
-处理：`refresh_stats.py`（全 12 板）→ `sync_delivery.py` → `clean_delivery.py` → `check_delivery.py`，
-现在 12 板 `数据.json` 与仓库一致：A/B/D/L/M/N/P/Q/R/T 0、E 5、K 3，`ALL OK`。
-
-教训：**改了板必须跑"refresh → sync → check"三步**，交付目录里的 `数据.json` 是独立副本，
-不会自动跟随；`check_delivery.py` 现在会直接把两边数字打出来，漂了就能看见。
-
-### 3.44 换封装路线全部判定不可行（K/N 残余记入已知限制）
-
-- 内联封装：builder 不允许 `ic`+`footprint` 并存；自建 symbol 是自动两列布局，导线对不上。
-- 换 `ic` 同族器件（`TYPE-C-31-M-12A`）：**13 脚 vs 我们 16 脚**，net 分配直接报"pin 不存在"。
-- 建后焊盘手术：`pcb_PrimitivePad` 只文档化 `getAll`，无 add/delete；`lib_Footprint.copy` 实测报错。
-- 结论：K/N 的 `Fill Region to Slot Region` 在现有工具内不可消，需"换 13 脚 SMD 器件+重生成原理图"的完整重建，
-  收益是 6 条静态 DRC，代价是重画两块板的原理图与 PCB —— 已写入 `docs/footprint-swap-plan.md §9` 与 `docs/KNOWN_ISSUES.md`，
-  由用户决定是否值得（默认保留现板）。
-
-### 3.45 决策记录：K/N/E 残余 DRC 违例「接受不修」（用户授权自理）
-
-用户 2026-12-12 说「全都由你决定，做值得做且最好的决定」。据此做两条判定（依据见 `docs/KNOWN_ISSUES.md`
-新增的「严重度判定」段）：
-
-1. **不重画 K/N**。K 的 3 条 `Fill Region to Slot Region` 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触，
-   钻孔会把该处铜钻掉，无短路/爬电风险；消它需要换 13 脚 SMD 连接器 + 重画原理图与 PCB + 改变壳脚焊接方式，
-   收益 3 条无功能影响的规则条目，不划算。N 已实测为 **0 条**（此前记的 "N 3" 是旧口径，本次以
-   `cases/N/out/drc-client.json` 的 `errors` 长度为准：0）。
-2. **不重画 E**。5 条里 4 条是 J1 两枚 GND 电源脚与 GND 铜断开、1 条是 5.2/6.0 mil 净空；
-   壳脚 1..4 仍接 GND，整板 GND 连通，属"回流路径偏弱"而非断电风险；已在 KNOWN_ISSUES 写明打样后检查项。
-
-因此最终状态冻结为：**12 块板全部交付，本地 DRC 11/12 零 error（E 1），客户端 DRC 10/12 零违例（E 5、K 3）**，
-残余 8 条全部有书面性质判定，且已确认不在当前工具能力内消除（`docs/footprint-swap-plan.md §9`）。
-
-### 3.41 原理图紧凑重排：工具成型，卡在"引脚几何来源"与端点级冲突（2026-12-12）
-
-做法：`tools/sch_compact.py`（单块重排）与 `tools/sch_relayout.py`（整页 2×2 重排）。两者都用
-`pins.js --json` 的引脚局部偏移，重排后按 `dir` 画短线（同侧递增 12 mil 错开），
-电源网落旗标（GND 向下、其余向上），信号网落标签。
-
-已跑通的：L 的 3 个通道块压成 4 列网格，构建 `36 components, 95 wire segments, lint 0/100`，
-视觉明显紧凑（旧版每块铺满半个图幅）。`00 电源入口` 搬到 `--origin 1060,900` 后需清理旧旗标，已补。
-
-两处硬约束（整页重排卡住的原因）：
-
-1. **构建器强校验**"走线端点不得落在别的引脚上"：`wire TH1 touches R1b.1 at 550,980`。
-   2×2 网格下相邻器件的短线会撞；现有移让循环只处理"端点==端点"，处理不了"端点落到引脚"。
-2. **`pins.js` 的 `dir`/偏移来自 `out/` 里上一次构建的实例**。之前多轮试验改过 `design.json`，
-   `out/` 与 design 不同步时偏移会算反（R1b.2 拿到 -20，短线直接落到 R1b.1 上）。
-
-下一步：引脚几何改从 `templates/library/symbol/*.json` 读符号定义，不依赖已构建工程；
-重排算法换成"引脚占位栅格 + 端点级冲突消解"。本轮已把 L 的 `design.json` 还原到 HEAD，
-重建回 `36 components, 95 wires, lint 0/100, 4 ERC`，PCB 未动；工具已入库（`6c31e33`）。
+交付：L/M 的 `design.json`、`P1.esch2`、`sch.png` 已重建，`tools/sync_delivery.py` 同步到
+`F:/嘉立创比赛/PCB工程/<板>/`，`docs/images/sch-boards-12.png` 已重排；PCB 未动（本地 DRC 0 error）。

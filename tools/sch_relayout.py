@@ -10,7 +10,7 @@ from pathlib import Path
 POWER = {"GND", "VBUS", "VBAT"}
 DIRV = {"left": (-1, 0), "right": (1, 0), "up": (0, 1), "down": (0, -1)}
 PINS_JS = Path("D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/pins.js")
-COLS, PITCH_X, PITCH_Y, STUB, STAGGER = 4, 210, 130, 35, 12
+COLS, PITCH_X, PITCH_Y, STUB, STAGGER = 4, 210, 150, 40, 24
 
 
 def pins_of(out: Path) -> dict:
@@ -28,6 +28,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--design", required=True)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--origins", help="按 block 顺序给 x,y;x,y;…（不给则用内置 2×2 网格）")
     a = ap.parse_args()
     dp = Path(a.design)
     des = json.loads(dp.read_text(encoding="utf-8"))
@@ -47,6 +48,9 @@ def main() -> None:
 
     # 2×2 网格：01 左上、02 右上、03 左下、00 右下
     origins = {1: (150, 980), 2: (1120, 980), 3: (150, 400), 0: (1120, 400)}
+    if a.origins:
+        pairs = [[float(v) for v in s.split(",")] for s in a.origins.split(";") if s.strip()]
+        origins = {i: (pairs[i][0], pairs[i][1]) for i in range(len(pairs))}
     order_all = {}
     for blk in des["blocks"]:
         refs = blk["parts"]
@@ -71,27 +75,45 @@ def main() -> None:
                         continue
                     tips[(round(place[r][0] + dx, 2), round(place[r][1] + dy, 2))] = r
         bad = set()
+
+        def emit(r, net, pts, label):
+            wires.append({"net": net, "points": pts, "label": label})
+            x2, y2 = pts[-1]
+            if (round(x2, 2), round(y2, 2)) in ends and ends[(round(x2, 2), round(y2, 2))] != r:
+                bad.add(r)
+            ends[(round(x2, 2), round(y2, 2))] = r
+            if net in POWER:
+                flags.append({"net": net, "at": [x2, y2],
+                              "kind": "down" if net == "GND" else "up"})
+
         for _bi, order, _x, _y in block_order:
             for r in order:
-                side_idx = {}
+                sides = {}
                 for pin, net, dx, dy, d in local[r]:
-                    if not net or net.startswith("NC"):
-                        continue
-                    tx, ty = place[r][0] + dx, place[r][1] + dy
-                    vx, vy = DIRV[d]
-                    side_idx[d] = side_idx.get(d, -1) + 1
-                    ln = STUB + side_idx[d] * STAGGER
-                    ex, ey = round(tx + vx * ln, 2), round(ty + vy * ln, 2)
-                    owner = tips.get((ex, ey))
-                    if owner and owner != r:
-                        bad.add(r)
-                    if (ex, ey) in ends and ends[(ex, ey)] != r:
-                        bad.add(r)
-                    ends[(ex, ey)] = r
-                    wires.append({"net": net, "points": [[tx, ty], [ex, ey]], "label": net not in POWER})
-                    if net in POWER:
-                        flags.append({"net": net, "at": [ex, ey],
-                                      "kind": "down" if net == "GND" else "up"})
+                    if net and not net.startswith("NC"):
+                        sides.setdefault(d, []).append((pin, net, dx, dy, d))
+                for d, gpins in sides.items():
+                    gpins.sort(key=lambda g: g[3] if d in ("left", "right") else g[2])
+                    n = len(gpins)
+                    fan = n >= 3 and all(g[1] not in POWER for g in gpins)
+                    for i, (pin, net, dx, dy, d2) in enumerate(gpins):
+                        tx, ty = round(place[r][0] + dx, 2), round(place[r][1] + dy, 2)
+                        vx, vy = DIRV[d2]
+                        if fan:
+                            l1 = 40 + i * 12
+                            spread = (i - (n - 1) / 2) * 26
+                            x1, y1 = round(tx + vx * l1, 2), round(ty + vy * l1, 2)
+                            if d2 in ("left", "right"):
+                                x2, y2 = x1, round(y1 + spread, 2)
+                            else:
+                                x2, y2 = round(x1 + spread, 2), y1
+                            emit(r, net, [[tx, ty], [x1, y1], [x2, y2]], True)
+                        else:
+                            ln = STUB + i * STAGGER
+                            ex, ey = round(tx + vx * ln, 2), round(ty + vy * ln, 2)
+                            if tips.get((ex, ey), r) != r:
+                                bad.add(r)
+                            emit(r, net, [[tx, ty], [ex, ey]], net not in POWER)
         return wires, flags, bad
 
     for _ in range(60):
