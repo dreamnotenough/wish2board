@@ -100,11 +100,36 @@ def main() -> int:
                 drc_txt = "\n".join(lines[:6])
             except Exception:
                 drc_txt = ""
+        # 14 条 DRC 规则逐条状态（从 drc.json 文本里数 error/warn）
+        import csv as _csv, re as _re
+        rules = []
+        rp = ROOT / "datasets" / "rules.csv"
+        if rp.exists():
+            try:
+                with open(rp, encoding="utf-8", newline="") as fh:
+                    for r in _csv.DictReader(fh):
+                        if (r.get("layer") or "").strip() == "drc":
+                            rules.append((r.get("code"), r.get("title") or ""))
+            except Exception:
+                rules = []
+        rule_rows = ""
+        if rules:
+            cells = []
+            for code, title in rules:
+                e = len(_re.findall(rf"^error\s+{code}\b", drc_txt, _re.M))
+                w = len(_re.findall(rf"^warn\s+{code}\b", drc_txt, _re.M))
+                if e: st, cls = f"{e} error", "bad"
+                elif w: st, cls = f"{w} warn", ""
+                else: st, cls = "pass", "ok"
+                cells.append(f"<tr><td><code>{esc(code)}</code></td><td>{esc(title)}</td><td class='{cls}'>{st}</td></tr>")
+            rule_rows = "".join(cells)
+
         rerun = f"""<h2>复跑</h2>
 <pre class="cmd">python agent/pipeline.py --case cases/{esc(cid)}
 python tools/client_drc.py {esc(cid)}        # 需打开嘉立创 EDA 客户端
 python tools/check_delivery.py                # 校验交付目录与产物一致</pre>
 <h2>产物清单</h2><table><thead><tr><th>文件</th><th>大小</th></tr></thead><tbody>{art_rows}</tbody></table>
+<h2>14 条 DRC 规则逐条</h2><table><thead><tr><th>编号</th><th>规则</th><th>本板</th></tr></thead><tbody>{rule_rows or "<tr><td>—</td><td>—</td><td>—</td></tr>"}</tbody></table>
 <h2>本地 DRC 明细（前 6 行）</h2>
 <pre class="cmd">{esc(drc_txt) or "无违规输出"}</pre>"""
         shot = ""
