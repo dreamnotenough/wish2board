@@ -84,3 +84,25 @@ python tools/client_drc.py K
    文件级解析注意：PAD 记录用 `groupId` 关联父级（不是 `parentId`），几何在
    `defaultPad = { padType, width, height, radius }` 里，`num` 即引脚名；body 可能是多段 JSON，
    要用 `json.JSONDecoder().raw_decode` 循环解析。
+
+## 7. 试换装的结果（2026-12-12 10:0x，K 板临时副本）
+
+在 `%TEMP%/Kswap` 上用内联封装重建，撞到三条 builder 约束：
+
+1. `ic` 与 `footprint` **不能同时给** → `part "J1": give "ic" OR "footprint", not both`；
+2. 去掉 `ic` 就必须自己给 `symbol`，否则 `part "J1" has no "symbol"`；
+3. 自建 `symbol` 的引脚是 **自动两列布局**（`docs/build.md:43`：偶左奇右、x=−20、按引脚数取 20/10 mil 间距），
+   **无法复刻原 `TYPE-C-31-M-12` 符号的引脚位置** → 手工写的原理图导线对不上：
+   `Error: P1: wire CC2 touches J1.A1B12 at 75,375 — supply or correct the AI layout`。
+
+结论：**"改 design.json 换成内联封装再重建"这条路会连带打乱原理图**，不可用。
+
+两条可行替代（下一轮二选一）：
+
+- **A. 建后改封装（推荐）**：先用原 `ic` 正常 build（符号/连线不动），再在客户端里对 J1 做焊盘手术——
+  删掉 4 个 SLOT 壳焊盘，用 `pcb_PrimitivePad` 在同样中心加 OVAL 贴片焊盘（39.37×82.7 / 39.37×70.9），
+  然后只重路由 J1 的几个网络。风险集中在"删/加焊盘"这一步，且只影响 J1。
+- **B. 换器件**：把 J1 的 `ic` 换成库里的 SMD 16P 器件（符号也是库的），
+  代价是符号几何变了、整张原理图要重排（L/M 用 `relayout_sch.py` 那套流程）。
+
+判断标准不变：客户端 0 违例 + 目检通过才同步回 `cases/K`；否则保留现板。
