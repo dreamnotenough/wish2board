@@ -1,0 +1,10 @@
+{
+  "name": "锂电 555 呼吸灯板",
+  "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板：USB-C 取 5V，TP4056 线性充电，NE555 约 1Hz 振荡，2N7002 低边缓亮驱动 LED，2 层板、60x40 mm 内、成本 15 元以内。",
+  "blocks": ["usb-c-sink", "li-charger", "timer-555", "led-driver"],
+  "frequency_hz": 1,
+  "max_size_mm": [60, 40],
+  "budget_cny": 15,
+  "layers": 2,
+  "lock": []
+}

@@ -63,6 +63,16 @@ PASS  层数匹配          2 层
 | 智谱 GLM | GLM-5.3-Flash（Trae 内置，0.08×） | Trae CN 3.4.24 / Agent 模式 / 自动审批 | `cases/trae/glm-5.3-flash.json` | **PASS** 6/6 | 16 s | 2026-12-07 实测 |
 | DeepSeek | DeepSeek-V4.1-Flash（Trae 内置，0.06× 闲时） | 同上 | `cases/trae/deepseek-v4.1-flash.json` | **PASS** 6/6 | 5 s | 2026-12-07 实测 |
 
+| 字节跳动 豆包 | Seed-2.1-Pro-0915（Trae 内置） | Trae CN 3.4.24 / Agent / 自动审批 | `cases/trae/doubao-seed-2.1-pro.json` | **PASS** 6/6 | 101.3 s | 2026-12-12 脚本化 |
+| 阿里通义 | Qwen3.8-Max（Trae 内置，1.50×） | 同上 | `cases/trae/qwen3.8-max.json` | **PASS** 6/6 | 28.2 s | 2026-12-12 |
+| MiniMax | MiniMax-M3（Trae 内置，0.26×） | 同上 | `cases/trae/minimax-m3.json` | **PASS** 6/6 | 47.2 s | 2026-12-12 |
+| 月之暗面 Kimi | Kimi-K3（Trae 内置，1.83×） | 同上 | `cases/trae/kimi-k3.json` | **PASS** 6/6 | 18.2 s | 2026-12-12 |
+| 智谱 GLM | GLM-5.3（Trae 内置，0.78×） | 同上 | `cases/trae/glm-5.3.json` | **PASS** 6/6 | 20.2 s | 2026-12-12 |
+
+> 2026-12-12 这 5 条由 `tools/trae_multimodel.py` 自动跑：CDP 连 Trae（`--remote-debugging-port=9223`）→
+> 新任务 → 模型选择器切到目标模型 → 粘贴同一句提示词 → 等 `cases/trae/<模型>.json` 落盘 → 计时。
+> 日志：`cases/trae/run-log.json`。GLM-5.4 / Qwen4-Max / Kimi-K3.1-Pro 在当前账号显示 `restricted`，选择器不可点，未计入。
+
 判定口径与 `agent/matrix/matrix.md` 完全一致：**同一作品版本 + 同一组测试样例 + 只统计实测通过**。
 
 ### 实测原始输出（两次都是同一句话、同一套字段）

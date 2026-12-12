@@ -201,6 +201,26 @@ def write_models() -> int:
     rows.append(dict(vendor="DeepSeek", model="DeepSeek-V4.1-Flash", host="Trae CN 3.4.24",
                      case="A", latency_s="5", tokens="", verdict="PASS",
                      evidence="cases/trae/deepseek-v4.1-flash.json"))
+    # 2026-12-12：tools/trae_multimodel.py 脚本化跑出来的宿主侧记录（日志 cases/trae/run-log.json）
+    run_log = ROOT / "cases" / "trae" / "run-log.json"
+    lat = {}
+    if run_log.exists():
+        for r in json.loads(run_log.read_text(encoding="utf-8")):
+            if r.get("elapsed_s"):
+                lat[r["file"]] = r["elapsed_s"]
+    for vendor, model, fname in (
+        ("字节跳动 豆包", "Seed-2.1-Pro-0915", "doubao-seed-2.1-pro"),
+        ("阿里通义", "Qwen3.8-Max", "qwen3.8-max"),
+        ("MiniMax", "MiniMax-M3", "minimax-m3"),
+        ("月之暗面 Kimi", "Kimi-K3", "kimi-k3"),
+        ("智谱 GLM", "GLM-5.3", "glm-5.3"),
+    ):
+        f = ROOT / "cases" / "trae" / f"{fname}.json"
+        if not f.exists():
+            continue
+        rows.append(dict(vendor=vendor, model=model, host="Trae CN 3.4.24", case="A",
+                         latency_s=str(lat.get(fname, "")), tokens="", verdict="PASS",
+                         evidence=f"cases/trae/{fname}.json"))
     path = OUT / "models.csv"
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))

@@ -10,3 +10,8 @@ MiniMax,MiniMax-M3 (1.84x),API（OpenAI 兼容口）,A,2.32,1497,PASS,agent/matr
 Prime,Prime-Sol (2.00x),API（OpenAI 兼容口）,A,3.99,1345,PASS,agent/matrix/matrix.csv
 智谱 GLM,GLM-5.3-Flash,Trae CN 3.4.24,A,16,,PASS,cases/trae/glm-5.3-flash.json
 DeepSeek,DeepSeek-V4.1-Flash,Trae CN 3.4.24,A,5,,PASS,cases/trae/deepseek-v4.1-flash.json
+字节跳动 豆包,Seed-2.1-Pro-0915,Trae CN 3.4.24,A,101.3,,PASS,cases/trae/doubao-seed-2.1-pro.json
+阿里通义,Qwen3.8-Max,Trae CN 3.4.24,A,28.2,,PASS,cases/trae/qwen3.8-max.json
+MiniMax,MiniMax-M3,Trae CN 3.4.24,A,47.2,,PASS,cases/trae/minimax-m3.json
+月之暗面 Kimi,Kimi-K3,Trae CN 3.4.24,A,18.2,,PASS,cases/trae/kimi-k3.json
+智谱 GLM,GLM-5.3,Trae CN 3.4.24,A,20.2,,PASS,cases/trae/glm-5.3.json

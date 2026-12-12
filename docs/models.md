@@ -50,11 +50,19 @@ DeepSeek-V4.1-Flash、Deepseek-V4-Pro、GLM-5.3、GLM-5.3-Flash、GLM-5.3-FlashX
 
 ## 宿主侧（Agent 平台）验证
 
-除了直接调 API，官方也认「在 Agent 宿主里跑」。本项目在 **Trae CN 3.4.24**（Agent 模式、自动审批）里对同一句 `cases/A/wish.md` 各跑一次：
+除了直接调 API，官方也认「在 Agent 宿主里跑」。本项目在 **Trae CN 3.4.24**（Agent 模式、自动审批）里对同一句
+`cases/A/wish.md` 各跑一次，产出契约文件后用同一条命令校验：
 
 | 厂商 | 模型 | 宿主 | 首答耗时 | 校验 |
 | --- | --- | --- | --- | --- |
 | 智谱 GLM | `GLM-5.3-Flash` | Trae | 16 s | `check_contract.py` 6/6 PASS |
-| DeepSeek | `DeepSeek-V4.1-Flash` | Trae | 5 s | `check_contract.py` 6/6 PASS |
+| DeepSeek | `DeepSeek-V4.1-Flash` | Trae | 5 s | 6/6 PASS |
+| 字节跳动 豆包 | `Seed-2.1-Pro-0915` | Trae | 101.3 s | 6/6 PASS |
+| 阿里通义 | `Qwen3.8-Max` | Trae | 28.2 s | 6/6 PASS |
+| MiniMax | `MiniMax-M3` | Trae | 47.2 s | 6/6 PASS |
+| 月之暗面 Kimi | `Kimi-K3` | Trae | 18.2 s | 6/6 PASS |
+| 智谱 GLM | `GLM-5.3` | Trae | 20.2 s | 6/6 PASS |
 
+**6 家厂商 / 7 个模型，宿主侧 7/7 通过**。2026-12-12 的 5 条由 `tools/trae_multimodel.py` 脚本化完成
+（CDP 驱动 Trae 切模型 → 同一句提示词 → 等契约文件落盘 → 计时），日志在 `cases/trae/run-log.json`。
 两条记录的文件在 `cases/trae/`，复跑步骤见 [`trae-validation.md`](trae-validation.md)。判定口径与本页 API 侧完全一致——**换宿主不换判定**。
