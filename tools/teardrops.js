@@ -1,64 +1,100 @@
-// THT 焊盘泪滴：在焊盘中心与出线方向的反向加一段加宽短线。
-// 用法：node eda.js run --dir cases/A/out --file tools/teardrops.js --pcb --save
-const pads = await eda.pcb_PrimitivePad.getAll();
-const lines = await eda.pcb_PrimitiveLine.getAll();
+// ⚠️ 实验性：单跑会破坏客户端 DRC（A 板 69 个泪滴 → 102 条违例，
+//   类型为 Fill Region to Track / Fill Region to Fill Region）。
+//   原因：泪滴多边形越过焊盘的 pour 净空环，落在 GND 铺铜上，拓扑上变成异网重叠；
+//   正解是「泪滴 → 以泪滴为障碍重新铺铜」两步走（pour_fill 需支持把顶层 FILL 当障碍）。
+//   目前仅保留算法供后续接入，不要直接跑进交付链路。
+// 泪滴：在「走线端点落在同网焊盘/过孔上」处，补一块四边形铜皮（pad 边 → 线宽的收口）。
+// 形状用多边形源数组描述（[x1,y1,'L',x2,y2,...,x1,y1]），直接 pcb_PrimitiveFill 落盘。
+// 参数：A = { maxWidth: 30, lenFactor: 1.6, minLen: 12, maxPerBoard: 400, dry: false }
+const A = (typeof __ARGS !== 'undefined' && __ARGS) ? __ARGS : {};
+const MAXW = A.maxWidth != null ? A.maxWidth : 30;      // 只给 ≤ 该线宽的走线做泪滴
+const LF = A.lenFactor != null ? A.lenFactor : 1.6;     // 泪滴长度 = 焊盘半径 × LF
+const MINL = A.minLen != null ? A.minLen : 12;
+const CAP = A.maxPerBoard != null ? A.maxPerBoard : 400;
+const DRY = !!A.dry;
 
-function padBox(p) {
-  let w = 0, h = 0;
-  const raw = p.getState_Pad ? p.getState_Pad() : null;
-  const arr = Array.isArray(raw) ? raw
-            : (() => { try { return JSON.parse(raw); } catch (e) { return null; } })();
-  if (Array.isArray(arr)) {
-    const kind = String(arr[0] || '').toUpperCase();
-    if (kind === 'RECT' || kind === 'CIRCLE' || kind === 'ELLIPSE' || kind === 'OVAL') {
-      w = Number(arr[1]) || 0; h = Number(arr[2]) || 0;
-    }
+const pads = ((await eda.pcb_PrimitivePad.getAll()) || []);
+const vias = ((await eda.pcb_PrimitiveVia.getAll()) || []);
+const lines = ((await eda.pcb_PrimitiveLine.getAll()) || []);
+const report = { ok: true, created: 0, skipped: 0, pairs: 0, samples: [] };
+
+function padInfo(p) {
+  let st = {};
+  try { st = JSON.parse(p.getState_Pad()); } catch (e) { st = {}; }
+  const w = Number(st.width) || 60, h = Number(st.height) || 60;
+  return { x: p.getState_X(), y: p.getState_Y(), r: Math.max(w, h) / 2,
+           net: p.getState_Net(), layer: p.getState_Layer(), hole: p.getState_Hole ? p.getState_Hole() : null };
+}
+
+const padList = pads.map(padInfo).filter(p => p.net);
+const viaList = vias.map(v => ({ x: v.getState_X(), y: v.getState_Y(),
+                                 r: (v.getState_Diameter() || 24) / 2,
+                                 net: v.getState_Net() }));
+
+function targetsFor(net, layer) {
+  const out = [];
+  for (const p of padList) {
+    if (p.net !== net) continue;
+    if (p.layer !== layer && !p.hole) continue;
+    out.push(p);
   }
-  if (!w || !h) return null;            // 异形焊盘跳过，宁可不动
-  return { w, h };
+  for (const v of viaList) if (v.net === net) out.push(v);
+  return out;
 }
 
-const list = [];
-for (const p of pads) {
-  const box = padBox(p);
-  if (!box) continue;
-  const net = (p.getState_Net ? p.getState_Net() : '') || '';
-  if (!net) continue;
-  list.push({ x: p.getState_X(), y: p.getState_Y(), w: box.w, h: box.h, net });
+function polyFor(cx, cy, r, ux, uy, segLen, w) {
+  const L = Math.min(Math.max(r * LF, MINL), Math.max(4, segLen * 0.6));
+  const px = -uy, py = ux;                 // 垂直方向
+  const bx = cx + ux * r * 0.9, by = cy + uy * r * 0.9;
+  const tx = cx + ux * (r + L), ty = cy + uy * (r + L);
+  const half = w / 2 + 1;
+  const pts = [
+    bx + r * px * 0.9, by + r * py * 0.9,
+    'L', tx + half * px, ty + half * py,
+    tx - half * px, ty - half * py,
+    bx - r * px * 0.9, by - r * py * 0.9,
+    bx + r * px * 0.9, by + r * py * 0.9,
+  ];
+  return pts;
 }
 
-let added = 0, skipped = 0;
-const made = [];
+outer:
 for (const l of lines) {
-  const net = (l.getState_Net ? l.getState_Net() : '') || '';
-  if (!net) continue;
-  const lw = l.getState_LineWidth ? (l.getState_LineWidth() || 10) : 10;
-  const lay = l.getState_Layer ? l.getState_Layer() : 1;
-  const sx = l.getState_StartX(), sy = l.getState_StartY();
-  const ex = l.getState_EndX(), ey = l.getState_EndY();
-  for (const [px, py, ox, oy] of [[sx, sy, ex, ey], [ex, ey, sx, sy]]) {
-    const cand = list.filter(p => p.net === net);
-    let best = null, bestD = 1e9;
-    for (const p of cand) {
-      const d = Math.hypot(px - p.x, py - p.y);
-      const reach = Math.max(p.w, p.h) / 2 + 3;
-      if (d <= reach && d < bestD) { best = p; bestD = d; }
+  const net = l.getState_Net ? l.getState_Net() : '';
+  const layer = l.getState_Layer();
+  const w = l.getState_LineWidth() || 10;
+  if (!net || w > MAXW) continue;
+  const segs = [
+    [l.getState_StartX(), l.getState_StartY(), l.getState_EndX(), l.getState_EndY()],
+  ];
+  const tg = targetsFor(net, layer);
+  for (const [sx, sy, ex, ey] of segs) {
+    for (const [P, Q] of [[[sx, sy], [ex, ey]], [[ex, ey], [sx, sy]]]) {
+      const [jx, jy] = P, [ox, oy] = Q;
+      let hit = null;
+      for (const t of tg) {
+        const d = Math.hypot(jx - t.x, jy - t.y);
+        if (d <= t.r + 2.5) { hit = t; break; }
+      }
+      if (!hit) continue;
+      report.pairs++;
+      if (report.created >= CAP) break outer;
+      const dx = ox - hit.x, dy = oy - hit.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      if (len < hit.r * 1.2) { report.skipped++; continue; }
+      if (report.samples.length < 6) report.samples.push({
+        pad: [Math.round(hit.x), Math.round(hit.y)], r: Math.round(hit.r),
+        net: net, layer: layer, w: w, end: [Math.round(jx), Math.round(jy)], other: [Math.round(ox), Math.round(oy)]
+      });
+      if (DRY) { report.created++; continue; }
+      try {
+        const poly = eda.pcb_MathPolygon.createPolygon(polyFor(hit.x, hit.y, hit.r, ux, uy, len, w));
+        const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
+        if (f) report.created++; else report.skipped++;
+      } catch (e) { report.skipped++; }
     }
-    if (!best) continue;
-    const dx = ox - best.x, dy = oy - best.y;
-    const len = Math.hypot(dx, dy);
-    if (len < 1) { skipped++; continue; }
-    const ux = dx / len, uy = dy / len;
-    const r = Math.min(best.w, best.h) / 2;
-    const A = __args || {};
-    const w = Math.max(lw + (A.wadd || 4), Math.min(r * (A.wmul || 1.1), A.wcap || 18));
-    const inner = (bestD < 1) ? r * 0.15 : r * 0.55;
-    const from = [best.x + ux * inner, best.y + uy * inner];
-    const to = [best.x + ux * (inner + Math.max(6, r * 0.45)), best.y + uy * (inner + Math.max(6, r * 0.45))];
-    const key = from.map(v => v.toFixed(2)).join(',') + '>' + to.map(v => v.toFixed(2)).join(',') + '@' + lay;
-    if (made.includes(key)) { skipped++; continue; }
-    await eda.pcb_PrimitiveLine.create(net, lay, from[0], from[1], to[0], to[1], w);
-    made.push(key); added++;
   }
 }
-return { pads: list.length, teardrops: added, skipped };
+if (!DRY) await eda.pcb_Document.save();
+return report;
