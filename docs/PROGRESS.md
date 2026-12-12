@@ -1279,3 +1279,14 @@ E 与上面的已知缺陷一致。已把该 flag 与原因写进文档，避免
 - **P**（U1 24 脚）：左侧标签分成两列，46→两档 40/60 mil；lint 仍是 4/100（`NETOBJECTONGRID` 是生成器遗留，HEAD 基线也是 4）；
 - **Q**（U1 48 脚）：四侧全部两档；同上；
 - **K/N**：`J1: 16 脚 / 0 条线改长度` —— 它们的短线是多段折线，按规则跳过，保持原样。
+
+### 3.55 交付物：12 块板体检报告合集 PDF
+
+`tools/make_reports_pdf.py`：
+
+1. 用 Edge `--headless --print-to-pdf` 把每块板的 `out/report.html` 打成 PDF（12×3 页）；
+2. 生成封面页（表格数字取自 `finish-note.json` / `drc-client.json`，不是手抄）；
+3. `pypdf` 合并成 `docs/wish2board-reports.pdf`（37 页，~3.0 MB），并同步到 `F:/嘉立创比赛/PCB工程/全部体检报告_12块.pdf`。
+
+封面一眼能看全 12 块的「走线/过孔/客户端违例/是否通过」，后面每块 3 页细节，
+评审不用再逐个点 `report.html`。**版本提醒**：`make_case_report.py` 重跑后需重跑本脚本，PDF 才会同步。
