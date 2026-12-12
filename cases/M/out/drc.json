@@ -4,5 +4,5 @@ warn D012: net "VBAT" bends 37° at 952,687 on layer 1 — min 45°
   fix: reroute that corner as a 45° chamfer or an arc (two segments meeting at ≥ 45°) — giving the run more room with pcb.place and re-running build.js --force usually clears it
 warn D012: net "VBAT" bends 37° at 2812,687 on layer 1 — min 45°
   fix: reroute that corner as a 45° chamfer or an arc (two segments meeting at ≥ 45°) — giving the run more room with pcb.place and re-running build.js --force usually clears it
-drc 126 pads, 456 tracks, 246 vias, 2 pours
+drc 126 pads, 456 tracks, 590 vias, 2 pours
 drc score 94/100 (0 error(s), 3 warning(s))

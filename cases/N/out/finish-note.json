@@ -9,7 +9,7 @@
   1250
  ],
  "tracks": 163,
- "vias": 42,
+ "vias": 137,
  "fills": 512,
  "silks": 4,
  "netcheck": "OK 62 pins",
@@ -19,7 +19,7 @@
   "warnings": 7,
   "raw": "drc score 80/100 (0 error(s), 7 warning(s))"
  },
- "gerber_bytes": 53706,
+ "gerber_bytes": 69974,
  "notes": [
   "新画法从零布：J1(420)→U2(1040)→J2(1340)→U3(1640)→Q1(1860) 链式排布",
   "布线非确定性：同一设计连跑 5 次得 1/1/2/3/0 error，第 5 次取到 0",
@@ -29,7 +29,7 @@
  "fills_inner": 90,
  "pour_grid": 10,
  "thermal": true,
- "bom_bytes": 7278,
+ "bom_bytes": 7279,
  "drc": {
   "mode": "client",
   "errors": [
@@ -49,7 +49,7 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "99e7818d3cd6a9a3",
+     "862c944b9f1b961f",
      "85da9eee570096b6e56"
     ],
     "minDist": 0.0,
@@ -67,7 +67,7 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "3f47de977bf23396",
+     "312a565330dd0e9b",
      "85da9eee570096b6e55"
     ],
     "minDist": 0.0,
@@ -85,7 +85,7 @@
    {
     "type": "Fill Region to Slot Region",
     "objs": [
-     "8470f866d05a3d33",
+     "90ae66ac439d9328",
      "85da9eee570096b6e56"
     ],
     "minDist": 0.0,
@@ -103,24 +103,7 @@
    {
     "type": "Fill Region",
     "objs": [
-     "ac1812a7832cd22d"
-    ],
-    "minDist": null,
-    "clearance": null,
-    "suffix": [
-     "(GND): e295",
-     null
-    ],
-    "kinds": [
-     "Fill Region",
-     null
-    ],
-    "layer": null
-   },
-   {
-    "type": "Fill Region",
-    "objs": [
-     "72b59d3072f9986e"
+     "10d2b80a9a5c30e1"
     ],
     "minDist": null,
     "clearance": null,
@@ -137,7 +120,24 @@
    {
     "type": "Fill Region",
     "objs": [
-     "3ab75eb904152749"
+     "55bf5c2ecaa9d595"
+    ],
+    "minDist": null,
+    "clearance": null,
+    "suffix": [
+     "(GND): e295",
+     null
+    ],
+    "kinds": [
+     "Fill Region",
+     null
+    ],
+    "layer": null
+   },
+   {
+    "type": "Fill Region",
+    "objs": [
+     "1c881f514e009acb"
     ],
     "minDist": null,
     "clearance": null,
@@ -154,7 +154,7 @@
    {
     "type": "Fill Region",
     "objs": [
-     "388923fd10f92817"
+     "b9ea2f875218bbe9"
     ],
     "minDist": null,
     "clearance": null,

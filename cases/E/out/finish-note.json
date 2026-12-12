@@ -10,7 +10,7 @@
   1250
  ],
  "tracks": 163,
- "vias": 79,
+ "vias": 165,
  "fills_outer": 156,
  "fills_inner": 8,
  "silks": 4,
@@ -21,7 +21,7 @@
   "warnings": 3,
   "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
  },
- "gerber_bytes": 36662,
+ "gerber_bytes": 53875,
  "notes": [
   "原理图 v2 链式（与本目录 sch.png 一致）；v20 三团版已试，但 6 层重排后内层 refill 报 null.map，保留本章铜皮",
   "内层 L15/L16 GND/VBAT + L17/L18 共 616 块（上一版产物）",
@@ -31,7 +31,7 @@
  "pour_grid": 10,
  "thermal": true,
  "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
- "bom_bytes": 7247,
+ "bom_bytes": 7248,
  "drc": {
   "mode": "client",
   "errors": [
@@ -67,7 +67,7 @@
    {
     "type": "Fill Region",
     "objs": [
-     "ae5e9c330c9e8c05"
+     "d12c946ce516bf3c"
     ],
     "minDist": null,
     "clearance": null,
@@ -101,12 +101,12 @@
    {
     "type": "Via",
     "objs": [
-     "2fb9eab03275bbba"
+     "9500230bb87ebb1f"
     ],
     "minDist": null,
     "clearance": null,
     "suffix": [
-     "(GND): e72",
+     "(GND): e90",
      null
     ],
     "kinds": [

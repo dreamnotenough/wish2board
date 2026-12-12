@@ -22,6 +22,7 @@
     "prunedRects": 1,
     "groups": 5,
     "prunedGroups": 1,
+    "vias": 139,
     "skippedVias": 1
   }
 }

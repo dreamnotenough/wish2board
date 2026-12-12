@@ -20,6 +20,7 @@
     },
     "createdFills": 317,
     "groups": 2,
-    "prunedGroups": 0
+    "prunedGroups": 0,
+    "vias": 315
   }
 }

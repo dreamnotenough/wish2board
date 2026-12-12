@@ -244,12 +244,14 @@ for (const { layer, net } of targets) {
       if ((l.getState_Net ? l.getState_Net() : '') !== net || l.getState_Layer() !== layer) continue;
       const r = (l.getState_LineWidth() || 10) / 2;
       const sx = l.getState_StartX(), sy = l.getState_StartY(), ex = l.getState_EndX(), ey = l.getState_EndY();
-      netBoxes.push({ x1: Math.min(sx, ex) - r, x2: Math.max(sx, ex) + r, y1: Math.min(sy, ey) - r, y2: Math.max(sy, ey) + r });
+      netBoxes.push({ line: { x1: sx, y1: sy, x2: ex, y2: ey, r },
+                      x1: Math.min(sx, ex) - r, x2: Math.max(sx, ex) + r, y1: Math.min(sy, ey) - r, y2: Math.max(sy, ey) + r });
     }
     for (const v of vias) {
       if ((v.getState_Net ? v.getState_Net() : '') !== net) continue;
       const r = (v.getState_Diameter() || 24) / 2;
-      netBoxes.push({ x1: v.getState_X() - r, x2: v.getState_X() + r, y1: v.getState_Y() - r, y2: v.getState_Y() + r });
+      netBoxes.push({ circle: { x: v.getState_X(), y: v.getState_Y(), r },
+                      x1: v.getState_X() - r, x2: v.getState_X() + r, y1: v.getState_Y() - r, y2: v.getState_Y() + r });
     }
     // cell → rect 反查
     const owner = keep.map(r => r.map(() => -1));
@@ -372,9 +374,15 @@ if (A.stitch && !DRY && keeps[1] && keeps[2]) {
     for (let i = 3; i < nx - 3; i += step) {
       let safe = true;
       const LS = Object.keys(keeps).map(Number);
-      for (let a = -2; a <= 2 && safe; a++)
-        for (let b = -2; b <= 2 && safe; b++)
-          for (const L of LS) if (!keeps[L][i + a][j + b]) { safe = false; break; }
+      // 窗口 = (2*margin+1)² 格；默认 margin=2（5×5，21 mil）。
+      // 大了会少打边缘缝合孔，可能把 GND 拆成两组（K/L/M 实测 D004），所以按板配置。
+      const MG = A.stitch.margin != null ? A.stitch.margin : 2;
+      for (let a = -MG; a <= MG && safe; a++)
+        for (let b = -MG; b <= MG && safe; b++) {
+          const ii = i + a, jj = j + b;
+          if (ii < 0 || jj < 0 || ii >= nx || jj >= ny) { safe = false; break; }
+          for (const L of LS) if (!keeps[L] || !keeps[L][ii] || !keeps[L][ii][jj]) { safe = false; break; }
+        }
       if (!safe) continue;
       const cx = x0 + (i + 0.5) * GRID, cy = y0 + (j + 0.5) * GRID;
       // 内层/外层所有非本网铜皮都要避让：内层长线跨过缝合孔会变成 0 mil 违例

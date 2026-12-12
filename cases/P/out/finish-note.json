@@ -10,7 +10,7 @@
   1600
  ],
  "tracks": 158,
- "vias": 78,
+ "vias": 232,
  "fills": 917,
  "netcheck": "OK 48 pins",
  "sch": "v18-style, 50 wires / 48 labels, 3 blocks",
@@ -19,7 +19,7 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 43961,
+ "gerber_bytes": 70081,
  "notes": [
   "connectors: XH2.54-2PIN straight (JLC ic) + TB6612FNG (C88224 / SSOP-24)",
   "1600x900 overlapped 8 XH connectors; enlarged to 2800x1600 and nudged U1 by 12/-12 mil -> route 0 error",

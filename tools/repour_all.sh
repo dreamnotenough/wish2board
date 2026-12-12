@@ -41,6 +41,7 @@ PY
 }
 
 SP="${STITCH_SPACING:-200}"
+SM="${STITCH_MARGIN:-2}"
 G="${POUR_GRID:-10}"
 PLANES="${PLANES:-}"
 CLEAR="${POUR_CLEAR:-16}"
@@ -76,7 +77,7 @@ sys.exit(0 if d.get('ok') else 1)
   command -v cygpath >/dev/null 2>&1 && DESIGN="$(cygpath -w "$DESIGN" 2>/dev/null || echo "$DESIGN")"
   BW=$(python -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['board']['width'])" "$DESIGN" 2>/dev/null || echo 2150)
   BH=$(python -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['board']['height'])" "$DESIGN" 2>/dev/null || echo 1250)
-  ARGS="{\"w\":$BW,\"h\":$BH,\"grid\":$G,\"clear\":$CLEAR,\"thermalRing\":$THR,\"thermalSpoke\":$THS,\"padExtra\":$PE,\"padExtraNetRaw\":\"$PEN\",\"keepout\":$KO,\"stitch\":{\"spacing\":$SP,\"drill\":12,\"diameter\":24,\"keepout\":$KO}}"
+  ARGS="{\"w\":$BW,\"h\":$BH,\"grid\":$G,\"clear\":$CLEAR,\"thermalRing\":$THR,\"thermalSpoke\":$THS,\"padExtra\":$PE,\"padExtraNetRaw\":\"$PEN\",\"keepout\":$KO,\"stitch\":{\"spacing\":$SP,\"drill\":12,\"diameter\":24,\"margin\":$SM,\"keepout\":$KO}}"
   cat > "$D/run_pour.js" <<JS
 const __ARGS = $ARGS;
 JS

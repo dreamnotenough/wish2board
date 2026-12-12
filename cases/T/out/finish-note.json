@@ -14,14 +14,14 @@
   "warnings": 1,
   "score": 96
  },
- "gerber_bytes": 35155,
+ "gerber_bytes": 55046,
  "notes": [
   "MP1584EN + L1 6.8uH + SS34 + 输入/输出电容 + FB 分压 + EN 上拉 + TP1",
   "SW 侧器件全部移到 U1 左侧，消除 BST 焊盘擦边（原先 1 个 0.5 mil 错误）",
   "摆放：U1 居中，L1/D1/C3 在左，VIN/FB/输出在右，J1/J2 贴右侧供电轨"
  ],
  "tracks": 73,
- "vias": 90,
+ "vias": 320,
  "pads": 31,
  "fills": 358,
  "fills_outer": 317,

@@ -1,10 +1,10 @@
 {
  "layers": 2,
  "tracks": 154,
- "vias": 67,
+ "vias": 160,
  "stitch_vias": 33,
- "fills_outer": 263,
- "gerber_bytes": 30278,
+ "fills_outer": 245,
+ "gerber_bytes": 44983,
  "bom_bytes": 7288,
  "drc_local": {
   "clearance_mil": 4,
@@ -19,7 +19,7 @@
   "warnings": 2,
   "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
  },
- "fills": 313,
+ "fills": 295,
  "components": 19,
  "pour_grid": 10,
  "thermal": true,
