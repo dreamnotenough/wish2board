@@ -142,11 +142,19 @@ def build() -> str:
             stats = [("12.4 s", "出结论"), ("4 条", "拒单理由"), ("3 条", "替代方案")]
         else:
             secs = num(row["seconds"])
+            import re as _re
+            passed = 14
+            dp = ROOT / f"cases/{cid}/out/drc.json"
+            if dp.exists():
+                txt = dp.read_text(encoding="utf-8", errors="replace")
+                bad = set(_re.findall(r"^(?:error|warn)\s+(D0\d\d)\b", txt, _re.M))
+                passed = max(0, 14 - len(bad))
             stats = [
                 (f"{secs:.0f}s" if secs else "—", "端到端"),
                 (f'{row["drc_errors"]} / {row["drc_warnings"]}', "本地 DRC 错误 / 警告"),
                 (f'{row.get("client_errors", "—")}', "客户端 DRC 违例"),
                 (f'{num(row["gerber_bytes"])/1024:.1f} KB', "Gerber 包"),
+                (f'{passed}/14', "本地规则通过"),
             ]
         link = (f'cases/{cid}/out/report.html' if (ROOT / f"cases/{cid}/out/report.html").exists()
                 else "cases/C/out/report.html")
@@ -322,6 +330,7 @@ padding:14px 14px 16px;transition:.22s}}
 .cards{{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}}
 .card{{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.22s}}
 .card:hover{{transform:translateY(-3px);border-color:#28425e;box-shadow:0 16px 40px #050b13}}
+.foot{{color:var(--dim);font-size:12.5px;line-height:1.7;margin:16px 0 0;max-width:900px}}
 .thumb{{position:relative;background:#070e18;aspect-ratio:16/7;overflow:hidden}}
 .thumb img{{width:100%;height:100%;object-fit:cover;opacity:.92;transition:.4s}}
 .card:hover .thumb img{{transform:scale(1.03);opacity:1}}
@@ -444,6 +453,9 @@ main{{counter-reset:sec}}
   <h2>{len(cards)-1} 块板 + 1 个拒单 <small>2 层单板 / 三通道 / 四通道 / 4 层 / 6 层 / 16P</small></h2>
   <p class="sec-lead">每条都能一条命令复跑，数字与 <code>cases/&lt;id&gt;/report.json</code> 一一对应。</p>
   <div class="cards">{''.join(cards)}</div>
+  <p class="foot">注：<b>本地规则通过</b> = 14 条 DRC 规则中未触发的条数。其中 <b>D006</b> 按 POLY 判定「无铺铜」，
+  本项目铺铜以 FILL 矩形实现（每板 300–6000 块，见 <code>pcb/PCB1.epcb2</code> 的 FILL 记录），因此<b>每块板都会报这一条</b>；
+  <b>D007</b> 报的是器件 NC/散热脚的“无网络”，<b>D011</b> 报的是元件自带丝印压焊盘。</p>
 </section>
 
 <section id="rsch">
