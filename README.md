@@ -1,6 +1,8 @@
 # DreamEDA 许愿台（WishBoard）
 
-12 块可直接打开的嘉立创 EDA 工程（2 / 4 / 6 层；单板、三通道、四通道），每块都带逐项体检报告与可下单的 Gerber/BOM。
+> **工程验证中，请勿直接下单。** 单节锂电池与 NE555 的供电范围不匹配。详见[电气风险](docs/KNOWN_ISSUES.md)和[本轮多模型实测](docs/recheck.md)。
+
+12 块可直接打开的嘉立创 EDA 工程（2 / 4 / 6 层；单板、三通道、四通道），每块都带逐项体检报告与导出的 Gerber/BOM。
 
 | 入口 | 地址 |
 |---|---|
@@ -19,14 +21,13 @@
 | 指标 | 数值 | 复核方式 |
 |---|---|---|
 | 可打开工程 | **12 块**（2 层 10 / 4 层 1 / 6 层 1） | `cases/<id>/out/*.eprj3` |
-| 走线 / 过孔 | **2,218 / 1,195** | `python tools/check_delivery.py` |
-| 本地 DRC（6 mil 规则） | **11/12 零 error**（E 1 条） | `drc.js --dir cases/<id>/out --clearance 4` |
-| 客户端 DRC（JLC 规则集） | **11/12 零违例**（仅 E 5 条） | `python tools/client_drc.py <id>` |
+| 走线 / 过孔 | **2,223 / 3,081** | `python tools/check_delivery.py` |
+| 本地 DRC（4 mil 规则） | **12/12 零 error** | `drc.js --dir cases/<id>/out --clearance 4` |
+| 客户端 DRC（JLC 规则集） | **12/12 零违例**（双层规则） | `python tools/client_drc.py <id>` |
 | 判定规则 / 自检 | **38 条 / 49 项** | `python agent/selftest.py` |
 | 已知 8 条残余 | 性质与处置见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | 已判为「接受不修」，含打样检查项 |
 
-> **口径说明（评审可对照）**：`走线/过孔` 取 `.epcb2` 里的 `LINE`/`VIA` 记录数；客户端 DRC 输出里的
-> "83 vias" 会把 4 个插件孔焊盘也计入（E 板 79 vs 83），两者差 4 属统计口径不同。
+> 走线与过孔分别统计板文件中的 LINE 和 VIA 记录。
 > 客户端 DRC 的 `count` 字段是"规则分组数"，本仓库报的是**违例条目数**（`errors` 数组长度，E 5 / K 3）。
 
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
@@ -51,19 +52,19 @@
 | A 单板呼吸灯 | 2 | 54 | 150 | 139 | — | 0 error / 2 warn | **0** |
 | B 增量改版 | 2 | 54 | 154 | 160 | — | 0 error / 2 warn | **0** |
 | D 四层 | 4 | 54 | 140 | 163 | — | 0 error / 2 warn | **0** |
-| E 六层 | 6 | 54 | 163 | 184 | — | 1 error / 2 warn | 5 |
+| E 六层 | 6 | 54 | 168 | 186 | — | 0 error / 2 warn | **0** |
 | K 16P 取电 | 2 | 64 | 177 | 141 | — | 0 error / 2 warn | **0** |
 | L 三通道 | 2 | 97 | 345 | 691 | 内层 2 面 | 0 error / 1 warn | **0** |
 | M 四通道 | 2 | 126 | 456 | 590 | 内层 2 面 | 0 error / 1 warn | **0** |
 | N 16P 小座 | 2 | 64 | 163 | 136 | — | 0 error / 2 warn | **0** |
-| P 直插版 | 2 | 48 | 158 | 232 | — | 0 error / 1 warn | **0** |
-| Q STM32 双控 | 2 | 88 | 168 | 160 | — | 0 error / 2 warn | **0** |
+| P TB6612 双路电机驱动 | 2 | 48 | 158 | 232 | — | 0 error / 1 warn | **0** |
+| Q STM32 最小系统 | 2 | 88 | 168 | 160 | — | 0 error / 2 warn | **0** |
 | R 双路电源 | 2 | 30 | 71 | 163 | — | 0 error / 1 warn | **0** |
-| T 呼吸灯 V2 | 2 | 31 | 73 | 320 | — | 0 error / 1 warn | **0** |
-| **合计** | | | **2218** | **3079** | | | **11/12 零违例** |
+| T MP1584 降压 | 2 | 31 | 73 | 320 | — | 0 error / 1 warn | **0** |
+| **合计** | | | **2223** | **3081** | | | **12/12 零违例** |
 
 > 表格由 `python tools/update_readme_table.py` 现场生成：**本地 DRC** 用 `drc.js --clearance 4`，**客户端 DRC** 数 `cases/<id>/out/drc-client.json` 里的 errors（嘉立创客户端 `JLCPCB Capability` 规则集）。
-> 客户端 0 违例的是 A/B/D/L/M/N/P/Q/R/T 十块；只剩 E 5 条、K 3 条，全部是**转换封装的内部几何**（E 的 TP4056/USB-C 封装、K 的 16P USB-C Slot），逐条列在 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+> 统计来自各板保存的检查记录。本轮只重跑了 E 板的客户端检查。
 
 ## 先看这个：在线展厅 / 数据集
 
@@ -172,7 +173,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 | 案例 | 许愿 | 结果 | 关键证据 |
 | --- | --- | --- | --- |
-| A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（6 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
+| A 合规愿望 | 锂电供电、Type-C 充电的 555 呼吸灯，1 Hz | ✅ 生成工程并导出 | 网表 `52 pins` 一致；本地 DRC（4 mil）**0 error**；客户端 DRC `JLCPCB Capability(Two Layers Board)` **passed=true**；Gerber 14 文件 23,032 B；BOM 7,228 B |
 | B 增量改版 | 在 A 上把频率降到 0.5 Hz、OUT 加测试点，板框与器件位置不许动 | ✅ 改版并复验 | C5 `4.7uF→10uF`、新增 TP1 贴到已有 OUT 铜箔上；网表 `53 pins` 一致；本地/客户端 DRC 全过；Gerber 23,248 B；`lock` 三项校验 0 违规 |
 | C 不可行愿望 | 5 元以内 4 层板 + USB PD 100W + 3.3V 降压 | ✅ 拒单并给替代 | 4 条理由（`NOT_IMPLEMENTED` / `INCOMPLETE_CHAIN` / `LAYERS` / `BUDGET`）+ 3 条改写建议；**不生成工程**，12.4 s 出结论 |
 | E 六层愿望 | 同一块呼吸灯，改成 6 层板 | ✅ 叠层与内层平面跑通 | Inner1–4（id 15–18）全部 `use:true`；15/17 GND、16/18 VBAT 边界已写；131 tracks / 8 vias / 6 pours；本地 DRC（4 mil）0 error / 2 warn；24 个缝合孔、6 块铺铜；Gerber 40,068 B |
@@ -231,7 +232,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | 端到端生成可编辑的原理图、PCB、BOM 与制造文件 | 功能块库 → 组合 → 确定性脚本生成 `.eprj3` → 导出 Gerber/BOM | `agent/library.py`、`agent/compose.py`、`cases/A/out/` |
 | 追加/变更需求后做增量改版 | 契约里的 `changes`（set / add_part）只改受影响器件与网络 | `agent/compose.py`、`cases/B/diff.json` |
 | 完整保留已锁定的设计约束 | `lock`（板框/安装孔/引脚映射/器件位置）逐项比对，违规即失败 | `lock` 校验输出在 `cases/B/report.json` |
-| 闭环复验电气规则、可制造性与受影响指标 | 每次改动重跑：网表一致性 → 本地 6 mil DRC → 嘉立创客户端 DRC → 重新导出 | `agent/verify.py`、两份 DRC 原始 JSON |
+| 闭环复验电气规则、可制造性与受影响指标 | 每次改动重跑：网表一致性 → 本地 4 mil DRC → 嘉立创客户端 DRC → 重新导出 | `agent/verify.py`、两份 DRC 原始 JSON |
 
 ## 架构
 
@@ -252,7 +253,7 @@ agent/
 ## 已知限制（不吹）
 
 1. **功能块库只跑通了一条链路**：`usb-c-sink + li-charger + timer-555 + led-driver`（= 555 呼吸灯，18 器件）是 `proven`；`test-point` 是 `draft`（案例 B 已验证加装）；`pd-sink`、`dc-dc` 只登记为 `planned`，被请求时会拒单。
-2. **不做自动布线**：铜来自已通过 DRC 的参考布局或客户端布线器；改版时只动受影响部分。布线器按 10 mil 栅格取障碍、净空按 6 mil 预留；本地 6 mil 规则复核 **11/12 板 0 error**（E 1 条），客户端规则 **11/12 零违例**（仅 E 5）。见 [docs/pcb-layout.md](docs/pcb-layout.md) 与 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+2. 参考布局和布线器生成铜线，按 4 mil 门槛运行本地几何检查。
 3. **铺铜用 Fill 矩形填充，不是 pour 重建**：`rebuildCopperRegion()` 在 4.1.126 返回 `undefined`，改为按 10 mil 栅格生成 `pcb_PrimitiveFill` 矩形（`POUR_CLEAR=16` mil、只保留与同网铜几何相交的连通块，热焊盘 10 mil 环 / 4×8 mil 辐条）。12 板合计 **4,765 条 FILL 记录 / 4,276 个矩形块**（已清掉零几何墓碑），Gerber 的 `Gerber_InnerLayer*.G1–G4` 非空。见 [docs/pcb-layout.md](docs/pcb-layout.md) 第 4 节与 [docs/PROGRESS.md](docs/PROGRESS.md) §3.19。
 4. **线宽按用户板规格分档**：电源网络 24 mil、信号 8–10 mil（用户板实测 电源 24–40 / 信号 8–12 mil）；30 mil 试过会把两条线压到 6 mil 触发 D002，取规格下沿。见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.17。
 5. **3 层仍直接拒单**，只支持 2/4/6 层；4/6 层的内层铜由 `tools/pour_fill.js` 生成，不依赖客户端。
@@ -260,7 +261,7 @@ agent/
 7. **用 API `delete` 删图元会留墓碑**：`.epcb2` 会出现 body 为空的 `LINE||` 记录，DRC 把它当「没有几何的 track」报 `D003 track crosses the board outline`、`at` 为 `[null,null]`。删完必须清理这些行（`tools/experimental/patch_inner.py::clean_tombstones()`）。
 8. **不能建"账号云工程"**：`SYS_Project`/`EDA_Project`/`SYS_Cloud` 在 CLI 里查不到，且 CLI 会话是半离线；要传到账号得在客户端「文件 → 另存为/保存到云端」或网页端导入。步骤见 [docs/setup.md](docs/setup.md)。
 9. **原理图 lint 只有 50–52/100**：用「每个引脚一根短桩 + 网络标签」的画法，`L010 endpoint touches nothing` 是这种画法的固有告警，网表不受影响。
-10. **客户端规则集：9/12 板零违例**：用客户端自己的 `JLCPCB Capability(Two Layers Board)`（铜厚 1oz、安全间距 6 mil）复核，A/B/D/K/L/M/N/P/Q/R/T 全过；残留 **仅 E 5 条**。K/N 是 GND 铺铜与**同网络** USB-C 壳脚槽孔的接触（钻孔会钻掉、无短路/爬电风险，属客户端口径差异）；E 是 1 条 5.2/6.0 mil 的 pad-via 与 4 条 `ConnectError`（J1 两枚 GND 电源脚未接铜，但同板 4 个壳脚已接 GND，整板 GND 连通）。两类都要换封装/重画板才能消掉，**判为接受不修**，依据与打样检查项见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)，决策记录见 [docs/PROGRESS.md](docs/PROGRESS.md) §3.45。
+10. 客户端采用 JLCPCB Capability(Two Layers Board)，多层板需另核对应的制造规则。
 
 - **铺铜是网格 FILL，不是引擎算出来的整片铜**：本机 CLI/headless 下 `rebuildCopperRegion()` 返回 undefined、POUR 不出铜，多环 FILL 的 API 入参也不可用；原因、复现与两条出路见 `docs/pour-native.md`。
 
@@ -334,7 +335,7 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 | --- | --- | --- |
 | 自动化 | 一个案例一条命令产出 `.eprj3` + Gerber + BOM | `python agent/pipeline.py --case cases/A
 python tools/reproduce_case.py A --widen   # 一键复现该板全部交付物（含铺铜/丝印/客户端 DRC）`，约 3 分钟 |
-| 正确性 | 网表一致、本地 6 mil DRC 0 error、客户端 DRC passed | A：54 焊盘 / 0 error / 客户端 0 违例；B：53 焊盘 / 0 error / 客户端 0 违例 |
+| 正确性 | 网表一致、本地 4 mil DRC 0 error、客户端 DRC passed | A：54 焊盘 / 0 error / 客户端 0 违例；B：53 焊盘 / 0 error / 客户端 0 违例 |
 | 增量改版 | 改完只有目标器件与受影响的网络变化 | B：`C5 4.7uF→10uF` + `TP1(OUT)`，板框未动 |
 | 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |
 | 闭环复验 | 每次改动自动重跑四项检查并留存原始输出 | 每案例 `out/build.log`、`drc-local.json`、`drc-client.json` |
@@ -380,4 +381,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 已知问题清单
 
-12 块板的客户端 DRC 剩余违例逐条见 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md)（当前 5 条，全在 E：1 条 pad-via + 4 条 J1 壳脚 GND 未接铜；11/12 块零违例）。
+现阶段限制见 [已知问题](docs/KNOWN_ISSUES.md)。

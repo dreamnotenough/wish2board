@@ -1,0 +1,30 @@
+{
+  "model": "OpenAI Codex",
+  "wish": "做一块锂电池供电、Type-C 充电的 555 呼吸灯板，板子别太大，成本控制在 15 元以内",
+  "contract": {
+    "name": "锂电呼吸灯",
+    "summary": "小型单节锂电池供电的555呼吸灯，支持Type-C充电，预算15元",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 15,
+    "layers": 2,
+    "lock": [],
+    "changes": []
+  }
+}
