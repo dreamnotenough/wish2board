@@ -1386,3 +1386,21 @@ bbox 对斜置四边形会多算，但对「沿 45° 伸出的窄四边形」在
   等后续改用「POLY 区域 + 手工填缝」或让铺铜避开整条竖直走廊再试。
 
 现状：12 板客户端 0 违例 9 块（A B D L M P Q R T），E 5、K 7、N 7（均为已知封装/叠孔类）。
+
+### 3.62 4/6 层板把内层真正铺成 GND 平面
+
+之前 D/E 标称 4/6 层，但 `GND` 只铺在 1/2 层，内层只剩零星 `RC/DISCH` 小铜块 —— 等于「层数白给了」。
+本轮把 `pour_fill.js` 的 `layers` 参数用起来（`{"layers":[1,2,15,16]}` 之类）：
+
+| 板 | 层 | 内层 GND 填充（fill 数） | 内层 Gerber |
+|---|---|---|---|
+| D | 4 层 | 15→78，16→41 | `Gerber_InnerLayer1.G1` 14,915 B、`G2` 10,192 B |
+| E | 6 层 | 15/16/17/18 各 78 | `G1–G4` 各 15,194 B |
+
+坑与修法：
+- 第一次给 E 铺内层用了 D 的 `w=2200`，而 E 板宽 **2150** → 41 条 `Board Outline to Fill Region`（fill 越界 50 mil）。
+  改成按 `design.json` 的 `board.width/height` 传参后再铺，客户端回到基线 **5** 条；
+- 内层铺铜前必须先 `screenshot` 打开工程，否则报 `PCB list unavailable (project not loaded?)`；
+- 内层铺铜后必须重导 Gerber，否则交付包里的 `G1..G4` 仍是空的。
+
+结果：D 客户端 **0** 违例、E **5**（原有 J1 两脚 GND + pad-via），两者本地 DRC 均为 0 error / 2 warn。
