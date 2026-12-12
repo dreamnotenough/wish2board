@@ -1,0 +1,64 @@
+# 换封装作业单（K/N 的 16P USB-C、E 的 TP4056）
+
+> 用户 2026-12-12 已明确同意换封装。本文记录**已探明的通道**与**逐步可执行的做法**，
+> 下一轮照此执行即可，不需要再重新摸索。
+
+## 1. 现状
+
+| 板 | 元件 | 现用封装 | 客户端残余 |
+|---|---|---|---|
+| K | J1 | `USB-C_SMD-TYPE-C-31-M-12_1`（LCSC C165948） | 3 × `Fill Region to Slot Region 0.0`（fill e147/e368/e367 ↔ slot e6e56/e6e55） |
+| N | J1 | 同上 | 3 条同类 |
+| E | U2 | TP4056 封装 | 1 × `SMD Pad to Via 5.2<6` + 4 × `ConnectError`（同网络断连） |
+
+根因已排除铺铜参数、客户端 API 补线、槽位裁剪、同网避让等路线（见 `PROGRESS §3.22/§3.33/§3.36`），
+只剩**换封装**一条。
+
+## 2. 已探明的通道（本轮实测）
+
+`eda.lib_Footprint` 有 `search / getGeometry / get / copy` 等方法；**冷启动直接搜会报
+`DOCUMENT_NOT_READY`（"库列表尚未初始化完成"）**，等 2–3 秒重试即可。实测可用的 16P 候选：
+
+| 名称 | uuid |
+|---|---|
+| `USB-TYPE-C-SMD_TYPE-C-SMT-16P` | `df7632fb0448484f967db7b1199b5f84` |
+| `USB-TYPE-C-SMD_TYPEC-302-ARP16SC16` | `11768c89be2f4c65b3644bf213044bc2` |
+| `TYPE-C-USB-SMD_CONNUSBTYPECRT.ANGLEJACK` | `e69ec949dbb54f9db9f90ae9b9d19e4d` |
+
+探针脚本见 `tools/` 下临时文件的做法：`eda.js run --dir cases/K/out --file <snip.js>`，
+snippet 里 `const r = await eda.lib_Footprint.search('TYPE-C')`。
+
+## 3. 执行步骤（每块板，先做临时副本）
+
+```bash
+# ① 建临时副本，绝不直接改交付
+cp -r cases/K /tmp/Kswap && cp -r cases/K/out /tmp/Kswap/out
+
+# ② 取候选封装几何，确认无 SLOT、焊盘数 ≥ 16
+#    在 /tmp/Kswap 里跑 eda.js run，getGeometry(uuid) 打印 pads
+
+# ③ 换 build.json 的 footprint 名（或写 inline footprint）
+#    part.footprint 支持对象形式：{ name, pads:[[num,x,y,w,h],...], outline:[...] }（docs/build.md:81）
+
+# ④ 重建 → 布线 → 铺铜 → 双 DRC → 目检
+bash tools/rebuild_sch_only.sh K     # 仅示意；整板重建要用 build.js --force 并接受重路由
+python tools/refresh_stats.py K
+python tools/client_drc.py K
+
+# ⑤ 通过标准：客户端 0 违例 + 本地 0 error + 截图无明显残缺
+#    通过才同步回 cases/K/out 并重导 Gerber；否则整个 /tmp/Kswap 丢弃
+```
+
+## 4. 风险与回滚
+
+- 换封装会改变焊盘位置 → **必须重路由**，K 现有 177 条走线不能沿用；
+  若重路由质量差（0 error 但走线更长/绕），按 §5 的判断决定是否值得。
+- E 的 TP4056 同理，且 E 是 6 层板，重路由成本更高。
+- 回滚：`cases/<id>/out` 与 `cases/<id>/build.json` 都在 git 里，`git checkout -- cases/<id>` 即可。
+
+## 5. 判断标准（先想清楚再动手）
+
+换封装的收益是 **3 条（K）/ 3 条（N）/ 5 条（E）** 静态 DRC 违例清零；
+代价是重路由后整板走线全变、需要重新目检与重新导出。
+如果重路由后出现新的 `D004/D012` 警告或走线明显变绕，**应保留现板**并把这条写进 KNOWN_ISSUES，
+而不是为了数字好看换一块更差的板。
