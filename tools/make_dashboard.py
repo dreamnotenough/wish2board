@@ -90,13 +90,20 @@ def build() -> str:
 
     api_models = [m for m in models if m["host"].startswith("API")]
     host_models = [m for m in models if not m["host"].startswith("API")]
+    local_models = []
+    _lp = ROOT / "datasets" / "local-models.csv"
+    if _lp.exists():
+        import csv as _csv
+        with _lp.open(encoding="utf-8") as _f:
+            local_models = list(_csv.DictReader(_f))
     vendors = {m["vendor"] for m in models}
     passes = sum(1 for m in models if m["verdict"] == "PASS")
 
     kpi = [
         (str(len([c for c in cases if c != "C"])), "块可跑板", "2/4/6 层、16 针、3·4 通道，一条命令复现"),
         (str(len({r['code'] for r in rules})), "条判定规则", "5 闸门 + 6 契约字段 + 14 DRC + 9 电源"),
-        (str(len(models)), "个模型实测", f"{len(vendors)} 家厂商，全过 {passes} 条"),
+        (str(len(models) + len(local_models)), "个模型实测",
+         f"{len(vendors) + (1 if local_models else 0)} 家厂商（含本地 Ollama），全过 {passes + sum(1 for m in local_models if str(m.get('ok')).lower()=='true')} 条"),
         ("49", "项确定性自检", "不联网、不开客户端也能跑"),
     ]
 
@@ -218,6 +225,22 @@ def build() -> str:
                      '<div class="cmprow">' + _img(after, _t + ' 重排后') +
                      '<div class="caphint capafter">' + _a + '</div></div>'
                      '</figure>')
+
+
+    local_rows = []
+    for m in local_models:
+        ok = str(m.get("ok")).lower() == "true"
+        chip = '<span class="ok">PASS</span>' if ok else '<span class="bad">FAIL</span>'
+        local_rows.append(
+            "<tr>"
+            f"<td>{m.get('model','')}</td>"
+            f"<td class=\"num\">{m.get('first_latency_s','')} s</td>"
+            f"<td class=\"num\">{m.get('attempts','')}</td>"
+            f"<td class=\"num\">{m.get('tokens') or '—'}</td>"
+            f"<td>{chip}</td>"
+            f"<td class=\"note\">{m.get('error') or '契约字段与取值全部通过'}</td>"
+            "</tr>"
+        )
 
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -427,7 +450,7 @@ main{{counter-reset:sec}}
 </section>
 
 <section id="models">
-  <h2>多模型兼容 <small>{len(api_models)} 个 API 模型 + {len(host_models)} 个宿主</small></h2>
+  <h2>多模型兼容 <small>{len(api_models)} 个 API 模型 + {len(host_models)} 个宿主 + {len(local_models)} 个本地</small></h2>
   <p class="sec-lead">同一句愿望、同一套校验，只换模型。判定不是模型自评，而是它输出的契约能否过字段与取值校验。</p>
   <table class="in"><thead><tr><th>厂商</th><th>模型（含版本）</th><th class="num">首答</th>
   <th>相对时延</th><th class="num">tokens</th><th>结论</th></tr></thead>
@@ -435,6 +458,10 @@ main{{counter-reset:sec}}
   <h2 style="margin-top:34px">宿主侧 <small>换宿主不换判定</small></h2>
   <table><thead><tr><th>厂商</th><th>模型</th><th>宿主</th><th class="num">首答</th><th>校验</th></tr></thead>
   <tbody>{''.join(host_rows)}</tbody></table>
+  <h2 style="margin-top:34px">本地侧 <small>Ollama 离线跑，不花额度</small></h2>
+  <p class="sec-lead">同一句愿望、同一份 schema、同一个 <code>agent/contract.py</code> 校验；8B 级本地模型通过即计入，不通过就如实记原因。复跑：<code>python agent/matrix_local.py --all</code></p>
+  <table><thead><tr><th>模型</th><th class="num">首答</th><th class="num">尝试</th><th class="num">tokens</th><th>校验</th><th>说明</th></tr></thead>
+  <tbody>{''.join(local_rows)}</tbody></table>
 </section>
 
 <section id="data">

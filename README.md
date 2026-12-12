@@ -63,9 +63,9 @@
 
 ## 先看这个：在线展厅 / 数据集
 
-- **展厅（单文件，离线可开）**：`index.html` —— 案例卡片、五道闸门流水线、9 个模型矩阵、数据集入口，页面上的数字全部由 `cases/*/report.json` 生成，可逐条核对。
+- **展厅（单文件，离线可开）**：`index.html` —— 案例卡片、五道闸门流水线、原理图重排前后对照、22 个模型矩阵（9 API + 7 宿主 + 6 本地）、数据集入口，页面上的数字全部由 `cases/*/report.json` 生成，可逐条核对。
   公网版：`https://dreamnotenough.github.io/wish2board/`（仓库根目录已放 `index.html`，开启 Pages 即生效，步骤见文末）。
-- **数据集（可复算的 CSV）**：`datasets/` —— `rules.csv`（38 条判定：5 闸门 + 6 契约字段 + 14 DRC + 9 电源 + 4 拒单）、`cases.csv`（4 个案例的实测数字）、`models.csv`（11 个模型 × 7 家厂商）。
+- **数据集（可复算的 CSV）**：`datasets/` —— `rules.csv`（38 条判定：5 闸门 + 6 契约字段 + 14 DRC + 9 电源 + 4 拒单）、`cases.csv`（4 个案例的实测数字）、`models.csv`（16 行：9 API + 7 宿主）、`local-models.csv`（6 个 Ollama 本地模型）。
   重新生成：`python tools/make_dataset.py`；重建展厅：`python tools/make_dashboard.py`。
 
 ## 评审 60 秒路径
@@ -74,7 +74,7 @@
 
 1. **数字** → 下面「三个案例的真实结果」表，每个数字对应 `cases/<id>/report.json` 与 `out/` 里的原始输出。
 2. **能跑吗** → `python agent/selftest.py`（49 项断言，不联网、不装客户端），或看 Actions 的 `selftest` 徽章。
-3. **模型兼容** → `docs/models.md`（9 模型 / 7 厂商）+ `docs/trae-validation.md`（Trae 宿主内 2 个模型实测）。
+3. **模型兼容** → `docs/models.md`（9 API 模型 / 7 厂商）+ `docs/trae-validation.md`（Trae 宿主内 7 个模型实测）+ `agent/matrix_local.py`（本地 6 模型离线复跑）。
 4. **赛规逐条** → `docs/compliance-audit.md`（提交要求 / 兼容性 / 硬规则 → 证据 → 状态）。
 
 提交页每个字段怎么填、写成什么样，见 [`docs/submission-fields.md`](docs/submission-fields.md)。
@@ -191,7 +191,8 @@ python agent/matrix.py  --case cases/A                                    # 多�
 |---|---|---|---|
 | `datasets/rules.csv` | 38 | 判定规则：闸门 5 / 契约字段 6 / DRC 14（D001–D014，含级别与权重）/ 电源 9 / 拒单 4 | DRC 用 `node -e "require('<skill>/scripts/lib/drc.js').RULES"` 导出；契约字段取 `agent/contract.py: FIELDS`；电源九项对 `cases/A/design.json` 实跑 `power.check()` |
 | `datasets/cases.csv` | 5 | 每案例：状态、耗时、引脚数、DRC 错/警、评分、Gerber/BOM 字节 | 读 `cases/<id>/report.json`；C 读 `cases/C/refusal.json` |
-| `datasets/models.csv` | 11 | 7 家厂商：通过数、首答时延、tokens | `agent/matrix/matrix.csv` + Trae 宿主两条记录 |
+| `datasets/models.csv` | 16 | 9 API + 7 宿主：通过数、首答时延、tokens | `agent/matrix/matrix.csv` + Trae 宿主记录 |
+| `datasets/local-models.csv` | 6 | 本地 Ollama：同愿望同校验，离线复跑 | `python agent/matrix_local.py --all` |
 
 字段含义、来源与复现命令见 `datasets/README.md`。这些数字都能在 `cases/*/report.json` 与 `agent/matrix/matrix.csv` 里找到对应原始输出。
 
@@ -209,7 +210,7 @@ python agent/matrix.py  --case cases/A                                    # 多�
 | 小米 Mimo | `Mimo-V2.6-Pro (1.20x)` | PASS | 8.0 s | 1,343 |
 | Prime | `Prime-Sol (2.00x)` | PASS | 4.0 s | 1,345 |
 
-**9 个模型 / 7 家厂商全部通过**（阿里 2、智谱 2、月之暗面、DeepSeek、MiniMax、小米、Prime），明细见 `agent/matrix/matrix.md`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验——同一愿望、同一校验、只换模型。
+**API 侧 9 个模型 / 7 家厂商全部通过**（阿里 2、智谱 2、月之暗面、DeepSeek、MiniMax、小米、Prime），**宿主侧 7 个模型全部通过**（Trae CN 内切换），**本地侧 6 个 8B~9B Ollama 模型全部一次通过**（gemma3:4b 1.88 s → deepseek-r1:8b 64.42 s）。明细见 `agent/matrix/matrix.md` 与 `datasets/local-models.csv`。判定不是"模型说行"，而是它的输出必须通过 `agent/contract.py` 的字段与取值校验——同一愿望、同一校验、只换模型。
 
 **Agent 宿主侧另有一份记录**：在 Trae（Agent 模式）里用 `GLM-5.3-Flash`（16 s）与 `DeepSeek-V4.1-Flash`（5 s）对同一句愿望各跑一次，产出的契约用同一条 `python agent/check_contract.py <文件> --case A` 校验，两条都是六项全 PASS，`blocks` 也都落在 `usb-c-sink / li-charger / timer-555 / led-driver`。文件在 `cases/trae/`，步骤在 [`docs/trae-validation.md`](docs/trae-validation.md)——换宿主不换判定。
 

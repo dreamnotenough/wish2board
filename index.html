@@ -183,7 +183,7 @@ main{counter-reset:sec}
     <a class="btn" href="#data">数据集与规则</a>
   </div>
   <div class="kpis">
-    <div class="kpi reveal"><b>12</b><span>块可跑板</span><em>2/4/6 层、16 针、3·4 通道，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>16</b><span>个模型实测</span><em>9 家厂商，全过 16 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
+    <div class="kpi reveal"><b>12</b><span>块可跑板</span><em>2/4/6 层、16 针、3·4 通道，一条命令复现</em></div><div class="kpi reveal"><b>38</b><span>条判定规则</span><em>5 闸门 + 6 契约字段 + 14 DRC + 9 电源</em></div><div class="kpi reveal"><b>22</b><span>个模型实测</span><em>10 家厂商（含本地 Ollama），全过 22 条</em></div><div class="kpi reveal"><b>49</b><span>项确定性自检</span><em>不联网、不开客户端也能跑</em></div>
   </div>
 </div>
 
@@ -362,7 +362,7 @@ main{counter-reset:sec}
 </section>
 
 <section id="models">
-  <h2>多模型兼容 <small>9 个 API 模型 + 7 个宿主</small></h2>
+  <h2>多模型兼容 <small>9 个 API 模型 + 7 个宿主 + 6 个本地</small></h2>
   <p class="sec-lead">同一句愿望、同一套校验，只换模型。判定不是模型自评，而是它输出的契约能否过字段与取值校验。</p>
   <table class="in"><thead><tr><th>厂商</th><th>模型（含版本）</th><th class="num">首答</th>
   <th>相对时延</th><th class="num">tokens</th><th>结论</th></tr></thead>
@@ -370,6 +370,10 @@ main{counter-reset:sec}
   <h2 style="margin-top:34px">宿主侧 <small>换宿主不换判定</small></h2>
   <table><thead><tr><th>厂商</th><th>模型</th><th>宿主</th><th class="num">首答</th><th>校验</th></tr></thead>
   <tbody><tr><td>智谱 GLM</td><td class="mono">GLM-5.3-Flash</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">16s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>DeepSeek</td><td class="mono">DeepSeek-V4.1-Flash</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">5s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>字节跳动 豆包</td><td class="mono">Seed-2.1-Pro-0915</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">101.3s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>阿里通义</td><td class="mono">Qwen3.8-Max</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">28.2s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>MiniMax</td><td class="mono">MiniMax-M3</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">47.2s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>月之暗面 Kimi</td><td class="mono">Kimi-K3</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">18.2s</td><td><span class="chip ok small">6/6</span></td></tr><tr><td>智谱 GLM</td><td class="mono">GLM-5.3</td><td class="mono dim">Trae CN 3.4.24</td><td class="num">20.2s</td><td><span class="chip ok small">6/6</span></td></tr></tbody></table>
+  <h2 style="margin-top:34px">本地侧 <small>Ollama 离线跑，不花额度</small></h2>
+  <p class="sec-lead">同一句愿望、同一份 schema、同一个 <code>agent/contract.py</code> 校验；8B 级本地模型通过即计入，不通过就如实记原因。复跑：<code>python agent/matrix_local.py --all</code></p>
+  <table><thead><tr><th>模型</th><th class="num">首答</th><th class="num">尝试</th><th class="num">tokens</th><th>校验</th><th>说明</th></tr></thead>
+  <tbody><tr><td>gemma3:4b</td><td class="num">1.88 s</td><td class="num">1</td><td class="num">108</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr><tr><td>ministral-3:8b</td><td class="num">17.22 s</td><td class="num">1</td><td class="num">155</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr><tr><td>qwen3:8b</td><td class="num">20.6 s</td><td class="num">1</td><td class="num">102</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr><tr><td>qwen3.5:9b-q4_K_M</td><td class="num">22.87 s</td><td class="num">1</td><td class="num">98</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr><tr><td>glm4:9b</td><td class="num">35.66 s</td><td class="num">1</td><td class="num">136</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr><tr><td>deepseek-r1:8b</td><td class="num">64.42 s</td><td class="num">1</td><td class="num">2132</td><td><span class="ok">PASS</span></td><td class="note">契约字段与取值全部通过</td></tr></tbody></table>
 </section>
 
 <section id="data">
