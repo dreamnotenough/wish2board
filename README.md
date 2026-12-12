@@ -57,10 +57,10 @@
 | M 四通道 | 2 | 126 | 456 | 590 | 内层 2 面 | 0 error / 3 warn | **0** |
 | N 16P 小座 | 2 | 64 | 163 | 137 | — | 0 error / 2 warn | 7 |
 | P 直插版 | 2 | 48 | 158 | 232 | — | 0 error / 1 warn | **0** |
-| Q STM32 双控 | 2 | 88 | 168 | 107 | — | 0 error / 2 warn | **0** |
+| Q STM32 双控 | 2 | 88 | 168 | 135 | — | 0 error / 2 warn | **0** |
 | R 双路电源 | 2 | 30 | 71 | 163 | — | 0 error / 1 warn | **0** |
 | T 呼吸灯 V2 | 2 | 31 | 73 | 320 | — | 0 error / 1 warn | **0** |
-| **合计** | | | **2218** | **2992** | | | **9/12 零违例** |
+| **合计** | | | **2218** | **3020** | | | **9/12 零违例** |
 
 > 表格由 `python tools/update_readme_table.py` 现场生成：**本地 DRC** 用 `drc.js --clearance 4`，**客户端 DRC** 数 `cases/<id>/out/drc-client.json` 里的 errors（嘉立创客户端 `JLCPCB Capability` 规则集）。
 > 客户端 0 违例的是 A/B/D/L/M/N/P/Q/R/T 十块；只剩 E 5 条、K 3 条，全部是**转换封装的内部几何**（E 的 TP4056/USB-C 封装、K 的 16P USB-C Slot），逐条列在 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
