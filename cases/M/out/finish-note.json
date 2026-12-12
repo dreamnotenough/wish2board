@@ -10,7 +10,7 @@
  ],
  "tracks": 456,
  "vias": 590,
- "fills": 417,
+ "fills": 429,
  "silks": 6,
  "netcheck": "OK 124 pins",
  "sch_drc": "100/100 placed-only",
@@ -25,7 +25,7 @@
   "铺铜 200 mil 缝合 162 孔 / 896 块铜皮",
   "丝印：4CH 555 DIMMER / CH1-4 / J1 标注"
  ],
- "fills_outer": 409,
+ "fills_outer": 421,
  "fills_inner": 8,
  "pour_grid": 10,
  "thermal": true,
@@ -34,7 +34,7 @@
  "drc": {
   "mode": "client",
   "errors": [],
-  "warnings": 3,
+  "warnings": 1,
   "pads": 126,
   "tracks": 456,
   "vias": 209,
@@ -44,12 +44,12 @@
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
-  "warnings": 3,
-  "score": 94
+  "warnings": 1,
+  "score": 98
  },
- "score": 94,
+ "score": 98,
  "errors": 0,
- "warnings": 3,
+ "warnings": 1,
  "drc_client": {
   "passed": true,
   "count": 0,
