@@ -1,19 +1,19 @@
 # 交付清单：每个产物在哪、怎么验
 
-> 一句话：**12 块板 + 一条命令复现 + 4 分 32.9 秒演示片 + 在线展厅**都在仓库里；
+> 一句话：**12 块板 + 一条命令复现 + 4 分 23.8 秒演示片 + 在线展厅**都在仓库里；
 > 只剩「在 Trae 里把站点重新部署一次」这个人点一步（原因见第 5 节）。
 
 ## 1. 演示视频（可直接上传）
 
 | 项 | 值 |
 | --- | --- |
-| 1080p 成片 | `docs/demo/wish2board-demo.mp4` — 1920×1080 / 30 fps / **4 分 32.9 秒** / 20.7 MB |
+| 1080p 成片 | `docs/demo/wish2board-demo.mp4` — 1920×1080 / 30 fps / **4 分 23.8 秒** / 24.7 MB |
 | 720p 部署版 | `docs/demo/wish2board-demo-720p.mp4` — 8.2 MB（站点单文件上限 10 MB） |
-| 音色 | `zm_yunxi`（Kokoro v1.0 开源 TTS，Apache-2.0，可商用）；五音色样音在 `docs/demo/voice-samples/kokoro-*.mp3` |
+| 音色 | **`zh-CN-XiaoxiaoNeural`（Edge TTS 晓晓，按用户选定）**；候选样音在 `docs/demo/voice-samples/`（Kokoro 5 + Edge 3） |
 | 结构 | 2.6 s 开场卡 + 15 页主片（18 种 xfade、章节角标、落版提亮、漂浮运镜）+ 3.2 s 结束卡 |
 | 读音 | 旁白里的 8 个拉丁词全部走 `TTS_FIX` 映射（USB-C / DRC / BOM / EDA / Gerber / PD / datasets / Agent） |
 | 质检 | `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4` → 五项全过，报告 `docs/demo/qc-report.json` |
-| 重建 | `python tools/make_voiced_video.py --voice kokoro:zm_yunxi`（约 6 分钟；出 1080p 后再用 imageio-ffmpeg 自带 ffmpeg 压 720p，须 <10 MB） |
+| 重建 | `python tools/make_voiced_video.py --voice edge:zh-CN-XiaoxiaoNeural`（约 6 分钟；出 1080p 后再压 720p，须 <10 MB） |
 | 静音版 | `docs/demo/wish2board-demo-silent.mp4`（给需要后期配音的场合） |
 
 ## 2. 十二块板（仓库内工程与交付目录一致，DRC 见 PER 板）
@@ -33,7 +33,7 @@
 | R | 2 | 14 | 71 | 50 | 263 | 27,700 |
 | T | 2 | 13 | 73 | 90 | 358 | 35,155 |
 
-> 本表由 `cases/<id>/out/pcb/PCB1.epcb2` 直接统计（LINE/VIA/FILL 记录数），2026-12-11 23:39 最后一次
+> 本表由 `cases/<id>/out/pcb/PCB1.epcb2` 直接统计（LINE/VIA/FILL 记录数），2026-12-12 最后一次
 > 「收窄达标 + clear=16 重铺 + 重导 Gerber」之后复核，生成脚本 `tools/update_delivery_table.py`（数据源 `finish-note.json`）。
 > 计数口径：上表按 `.epcb2` 里**有 body 的 LINE/VIA/FILL 记录**数（含并到内层平面上的缝合孔）；
 > `drc.js` 打印的 `vias` 只数它参与检查的外层铜对象，两者会差几十个（L：记录 286 / DRC 213），都以记录数为准。

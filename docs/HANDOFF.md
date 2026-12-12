@@ -98,10 +98,10 @@
 ### 3.4 视频（当前版本）
 
 - 成片：`docs/demo/wish2board-demo.mp4` 1920×1080 / 4:07 / 22 MB；线上版 `docs/demo/wish2board-demo-720p.mp4`（CRF30）8,675,194 B（已部署）。
-- 音色：**Kokoro-82M（Apache-2.0）**，`zm_yunxi`（云希，男声），通过 `tools/kokoro_synth.py` 合成；5 条样音：`docs/demo/voice-samples/kokoro-zf_xiaoxiao|zf_xiaoyi|zm_yunjian|zm_yunxi|zm_yunyang.mp3`（用户尚未最终指定）。
+- 音色：**已按用户选定为 Edge TTS `zh-CN-XiaoxiaoNeural`（晓晓）**；Kokoro 五个候选与 Edge 三条样音留在 `docs/demo/voice-samples/` 备查（`tools/kokoro_synth.py` 仍可用）。
 - 英文/字母读法：`tools/make_voiced_video.py` 中 `SAY_RULES` + page.say 覆盖（`eprj3`→"E P R J three"、`DRC`→"D R C"、`Gerber`→"哥伯" 等；已覆盖 Hz、位号 TP1/J1、VBAT/VBUS、Type-C、5V、3.3V、MOS、DCDC、BOM、CPL、GU 等）。
 - 开场/结束：`tools/make_slides.py` 生成 15 页；P1 含 3 个 KPI 卡（8/11/49）；P15 为「谢谢观看 + 3 个入口 + CTA 卡片 + 话题标签」；标题/导航（顶栏章节高亮）+ 底部字幕改为黑底条。
-- 流水线：`python tools/make_voiced_video.py --voice kokoro:zm_yunxi` → 自动做 slides→frames→xfade→字卡→Kokoro TTS→ASS→loudnorm→1080p；再 `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4`（1080p/≥150 s/有音轨/−16±2 LUFS/无黑场，五项全过）。
+- 流水线：`python tools/make_voiced_video.py --voice edge:zh-CN-XiaoxiaoNeural` → 自动做 slides→frames→xfade→字卡→Kokoro TTS→ASS→loudnorm→1080p；再 `python tools/qc_video.py --video docs/demo/wish2board-demo.mp4`（1080p/≥150 s/有音轨/−16±2 LUFS/无黑场，五项全过）。
 - 验收入口：`docs/demo/contact-sheet.png`、`docs/demo/qc-report.json`、`docs/demo/vo/`（script.json、narration.srt、segment 音频/字幕）。
 
 ### 3.5 用户参考板规范（从 Gerber 反推）
@@ -214,7 +214,7 @@ cp cases/K/out/shots/P1.png cases/K/out/sch.png
 node "D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/eda.js" run --dir cases/K/out --pcb --code-file tools/export.js
 
 # 视频（Kokoro）
-KOKORO_VOICE=zm_yunxi python tools/make_voiced_video.py --voice kokoro:zm_yunxi
+EDGE_VOICE=zh-CN-XiaoxiaoNeural python tools/make_voiced_video.py --voice edge:zh-CN-XiaoxiaoNeural
 python tools/qc_video.py --video docs/demo/wish2board-demo.mp4
 
 # 总览与交付同步

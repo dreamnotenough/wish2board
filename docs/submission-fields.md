@@ -51,7 +51,7 @@ https://github.com/dreamnotenough/wish2board
    · 案例B（增量改版，频率减半并加测试点）：只重生受影响子图，C5 4.7µF→10µF、新增 TP1；网表 53 引脚一致，双 DRC 全过，lock 三项（板框/安装孔/器件位置）0 违规。
    · 案例C（不可行愿望，5 元 4 层 + PD 100W）：12.4 秒给出拒单，列 4 条触发理由与 3 条替代方案，不生成工程。
 2）判定与解释分离。合格与否由 netcheck / 本地 DRC / 客户端 DRC / 规则引擎给出，模型只负责把愿望解析成契约、把命中项翻译成修复建议，同一句话换模型结果一致。
-3）模型兼容性。除报名登记的两家（DeepSeek-V4.1-Flash、GLM-5.3-Flash）外，仓库内还有 9 模型 / 7 家厂商在同一愿望、同一校验下的通过记录；另在 Trae 宿主内用 GLM-5.3-Flash（16 s）与 DeepSeek-V4.1-Flash（5 s）各跑一次，均 6/6 通过。
+3）模型兼容性。除报名登记的两家（DeepSeek-V4.1-Flash、GLM-5.3-Flash）外，仓库内还有 22 个模型（9 API + 7 宿主 + 6 本地）/ 9 家厂商在同一愿望、同一校验下的通过记录；另在 Trae 宿主内用 GLM-5.3-Flash（16 s）与 DeepSeek-V4.1-Flash（5 s）各跑一次，均 6/6 通过。
 4）可复现与自检。agent/selftest.py 49 项断言全绿，GitHub Actions 每次 push 自动跑；干净克隆按 README 的六步安装可复跑全部案例。
 
 三、明确没做的（写在 README「已知限制」里）

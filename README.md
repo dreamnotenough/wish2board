@@ -123,12 +123,12 @@ python agent/matrix.py  --case cases/A                                    # 多�
 
 > 成片结构：开场卡（赛事/标题）→ 15 页实录（旁白 + 章节卡 + xfade）→ 结束卡（仓库 / 展厅 / 复现命令）。 720p 部署版 `docs/demo/wish2board-demo-720p.mp4`（8.2 MB，站点 10 MB 单文件上限内）。
 | [`docs/demo/wish2board-demo.mp4`](docs/demo/wish2board-demo.mp4) | 评审 / 参赛者（上传） | **成片（配音 + 字幕）**：1920×1080 / 4 分 24 秒 / 24.7 MB，旁白 Edge TTS `zh-CN-XiaoxiaoNeural`（晓晓）、字幕按旁白文本排，QC 五项全过；720p 版 8.2 MB 用于线上 |
-| [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 20.7 MB，无配音无字幕，留作对照 |
+| [`docs/demo/wish2board-demo-silent.mp4`](docs/demo/wish2board-demo-silent.mp4) | 评审（静音版） | 早期静帧版：2 分 56 秒 / 10.5 MB，无配音无字幕，留作对照 |
 | [`docs/demo/vo/script.json`](docs/demo/vo/script.json) · [`docs/demo/vo/narration.srt`](docs/demo/vo/narration.srt) | 字幕维护者 | 13 段旁白原文与时间轴字幕，改文案后重跑一条命令即可 |
 | [`docs/jianying-project.md`](docs/jianying-project.md) | 后期编辑者 | **剪映可编辑工程**：13 段画面 + 11 个原生转场 + 53 条字幕 + 旁白一条，`bash tools/make_jianying_draft.sh` 可重建 |
 | [`docs/video-tooling.md`](docs/video-tooling.md) | 评审 / 二次开发者 | 视频工具调研：剪映四条自动化路线哪条能用、喵影 skill、素材库与配音字幕选型 |
 | [`docs/demo-slides.html`](docs/demo-slides.html) | 录制者 | 13 页演示放映页：←/→ 翻页、A 自动播（16 秒/页，13 页约 3.5 分钟）、F 全屏，直接录屏 |
-| [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 9 模型 / 7 厂商实测表与判定口径 |
+| [`docs/models.md`](docs/models.md) | 评审（兼容性加分） | 22 个模型实测表（9 API + 7 宿主 + 6 本地）与判定口径 |
 | [`docs/trae-validation.md`](docs/trae-validation.md) | 评审（Agent 宿主） | 在 Trae 宿主内跑两个模型，同一套校验、原始输出 |
 | [`docs/compliance-audit.md`](docs/compliance-audit.md) | 评审 / 参赛者（自查） | 赛规逐条 → 证据 → 状态，含明确缺口 |
 | [`docs/positioning.md`](docs/positioning.md) | 评审 | 与群友作品（easyboard / eprj3-lens）的对照、这轮补了什么、四层板验收门槛 |
@@ -336,7 +336,7 @@ docs/          架构、环境与网络、模型矩阵、演示视频脚本
 | 锁定约束 | `lock` 项逐条不变，违反即失败 | B：`board_outline`、`part_placement` 校验通过（`mount_holes` 本设计无孔，标注跳过） |
 | 闭环复验 | 每次改动自动重跑四项检查并留存原始输出 | 每案例 `out/build.log`、`drc-local.json`、`drc-client.json` |
 | 鲁棒性 | 不可行愿望被拒绝并给出替代 | C：4 条理由 + 3 条替代，未生成工程 |
-| 多模型 | ≥3 家厂商同一套样例实测 | **7 家厂商 / 9 个模型 9/9 通过**（`agent/matrix/matrix.md`）；另有 2 个宿主侧模型单独记录，合计 11 条 |
+| 多模型 | ≥3 家厂商同一套样例实测 | **9 家厂商 / 22 个模型全部通过**（9 API + 7 宿主 + 6 本地；`agent/matrix/matrix.md`、`docs/models.md`、`datasets/local-models.csv`） |
 | 可复现 | 干净机器按 README 跑出同样结果 | 依赖与命令见 `docs/setup.md` |
 
 ## 公网展厅（可选的 2 次点击）
