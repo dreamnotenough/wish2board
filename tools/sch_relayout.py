@@ -127,10 +127,19 @@ def main() -> None:
                     gpins.sort(key=lambda g: g[3] if d in ("left", "right") else g[2])
                     n = len(gpins)
                     fan = n >= 4   # 4 脚以上整侧走扇出（电源脚也给旗标）
+                    # 密脚（脚距 < 20 mil，如 16 脚 USB-C/排针）走"梳状"：三档长度交替，不做竖线段
+                    span = abs(gpins[-1][3] - gpins[0][3]) if n > 1 else 0
+                    pitch = span / (n - 1) if n > 1 else 0
+                    comb = os.environ.get("SCH_COMB") == "1" and n >= 4 and pitch < 20
                     for i, (pin, net, dx, dy, d2) in enumerate(gpins):
                         tx, ty = round(place[r][0] + dx, 2), round(place[r][1] + dy, 2)
                         vx, vy = DIRV[d2]
-                        if fan:
+                        if comb:
+                            tier, grp = i % 3, i // 3
+                            ln = 70 + tier * 50 + grp * 8
+                            ex, ey = round(tx + vx * ln, 2), round(ty + vy * ln, 2)
+                            emit(r, net, [[tx, ty], [ex, ey]], net not in POWER)
+                        elif fan:
                             k, j = divmod(i, 4)          # 每 4 脚一组，逐组外推，避免长竖线互穿
                             gc = min(4, n - k * 4)
                             l1 = 60 + k * 40 + j * 4
