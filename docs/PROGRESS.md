@@ -1083,3 +1083,18 @@ Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.j
 
 另记一条口径差异（不是错）：`drc.js` 报的 "83 vias" 把 4 个插件孔焊盘也算作过孔，
 而 `finish-note.json` 的 `vias` 是 `.epcb2` 里 `VIA` 记录数（79），两者差 4，文档里以"文件记录数"为准。
+
+### 3.44 Trae 独立审计（只读）的结论与修正
+
+让 Trae CN（Seed-2.1-Pro-0915）对仓库做了一次只读审计：逐项核对 README/index.html 的 9 个关键数字。
+**7 项完全一致**（12 块板、2218 走线、1195 过孔、客户端 10/12、7 宿主、6 本地、49 项自检；它还把 selftest 的
+`check(` 调用数算成 50 出现 − 1 定义 = 49 并实跑 `49/49 通过`）。另指出 4 处文档瑕疵，已全部修：
+
+1. README 写 `cases.csv` 是「4 个案例」，实际 13 行（A–T）→ 已改；
+2. 展厅「10 家厂商」把「阿里通义」与「阿里通义（DashScope 兼容口）」算成两家 → `make_dashboard.py`
+   增加 `_norm_vendor()` 按公司名口径去重，现在显示 **9 家厂商（含本地 Ollama）**；
+3. README 称展厅数字「全部由 report.json 生成」不准确：report.json 只有 A/B/D 三份且不含走线/过孔字段
+   → 改为「走线/过孔/DRC 出自 `finish-note.json`，耗时与门禁结论出自 `report.json`」；
+4. `rules.csv` 的分层口径：实际是 5 闸门 + **10 契约字段** + 14 DRC + 9 电源 = 38（不是 5+6+14+9+4）→ 已按实际改。
+
+它同时确认审计期间观察到的 `drc-client.json` 顶层 `count` 被外部进程改写，是我们在修「count 是分组数不是条目数」的 bug。

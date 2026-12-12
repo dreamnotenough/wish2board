@@ -96,7 +96,10 @@ def build() -> str:
         import csv as _csv
         with _lp.open(encoding="utf-8") as _f:
             local_models = list(_csv.DictReader(_f))
-    vendors = {m["vendor"] for m in models}
+    def _norm_vendor(v: str) -> str:
+        # “阿里通义（DashScope 兼容口）”与“阿里通义”是同一家，只按公司口径计一次
+        return v.split("（")[0].strip()
+    vendors = {_norm_vendor(m["vendor"]) for m in models}
     passes = sum(1 for m in models if m["verdict"] == "PASS")
 
     kpi = [

@@ -69,7 +69,7 @@
 
 - **展厅（单文件，离线可开）**：`index.html` —— 案例卡片、五道闸门流水线、原理图重排前后对照、22 个模型矩阵（9 API + 7 宿主 + 6 本地）、数据集入口，页面上的数字全部由 `cases/*/report.json` 生成，可逐条核对。
   公网版：`https://dreamnotenough.github.io/wish2board/`（仓库根目录已放 `index.html`，开启 Pages 即生效，步骤见文末）。
-- **数据集（可复算的 CSV）**：`datasets/` —— `rules.csv`（38 条判定：5 闸门 + 6 契约字段 + 14 DRC + 9 电源 + 4 拒单）、`cases.csv`（4 个案例的实测数字）、`models.csv`（16 行：9 API + 7 宿主）、`local-models.csv`（6 个 Ollama 本地模型）。
+- **数据集（可复算的 CSV）**：`datasets/` —— `rules.csv`（38 条判定：5 闸门 + 10 契约字段 + 14 DRC + 9 电源；拒单判定内嵌在契约字段里）、`cases.csv`（13 行：A–T 各案例实测数字）、`models.csv`（16 行：9 API + 7 宿主）、`local-models.csv`（6 个 Ollama 本地模型）。
   重新生成：`python tools/make_dataset.py`；重建展厅：`python tools/make_dashboard.py`。
 
 ## 评审 60 秒路径
