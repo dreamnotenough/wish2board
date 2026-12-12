@@ -58,3 +58,17 @@
   自动化脚本 `tools/trae_multimodel.py`（CDP 驱动切模型 → 同一句提示词 → 等契约落盘 → 计时）。
 - 站点/数据集：`datasets/models.csv` 由 `tools/make_dataset.py` 从 `cases/trae/run-log.json` 自动汇总，
   面板"多模型兼容"现为 **11 个 API 模型 + 7 个宿主**。
+
+## 6. 2026-12-12 实测：额度口径（重要）
+
+| 通道 | 探测结果 | 说明 |
+|---|---|---|
+| WorkRally 成员额度 | `quota=10000, usage=0, remaining=10000` | 这是**成员可用上限**，不等于可花费余额 |
+| WorkRally 生成任务 | `state=5 FAILED` / `企业积分余额不足，请联系管理员充值` | 换模型（Seedream-5.5、美宝-6.1）同样报错 → **企业积分池为 0** |
+| OpenClaw 网关（`~/.openclaw/openclaw.json` 的 baomiao-oneapi） | `该令牌额度已用尽 (one_api_error)` | 文本多模型通道的令牌额度已耗尽 |
+| DSH 本地图片/视频 | `generate_image requires the ... API key`（Google / Seedream 均未配置） | 需在 Settings > Plugins > Image generation 填 key |
+
+结论：**图片与视频目前没有任何可用额度**。要恢复只需三选一：
+1) 给 WorkRally 企业积分充值（`https://workrally.qq.com/token/admin/pay-management`）——豆包 Seedream-5.5 / MiniMax 立刻可用；
+2) 在 DSH 设置里填火山 Ark（Seedream）与 MiniMax 的 key——绕开 WorkRally；
+3) 换一个 OpenClaw 网关令牌——恢复多模型文本通道。
