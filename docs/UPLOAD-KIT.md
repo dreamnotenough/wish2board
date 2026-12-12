@@ -80,3 +80,12 @@
 | 有确定性校验 | ✅ 38 条规则、49 项自检，`python agent/selftest.py` 全通过 |
 | 视频发布 + 带赛事标签 | ⏳ 等你投稿 |
 | 代码开源 | ✅ `github.com/dreamnotenough/wish2board` |
+
+## 1.4 封面图（已生成，直接上传）
+
+| 平台 | 文件 | 尺寸 |
+|---|---|---|
+| B 站 | `docs/demo/covers/bili-1146x717.png` | 1146 × 717（16:9） |
+| 抖音 | `docs/demo/covers/douyin-1080x1440.png` | 1080 × 1440（3:4 竖版） |
+
+版式：深色网格底 + 两行主标题「一句话许愿，变成能打样的工程」+ 两条数字卖点 + 右侧 A 板 PCB 渲染。
