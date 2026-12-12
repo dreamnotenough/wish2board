@@ -40,7 +40,7 @@ def run_one(c: str) -> dict:
         elif isinstance(x, list):
             for it in x: walk(it)
     walk(v.get("sample"))
-    return {"ok": True, "passed": v.get("passed"), "count": v.get("count"), "rule": v.get("cfgName"),
+    return {"ok": True, "passed": v.get("passed"), "count": len(errs), "client_count": v.get("count"), "rule": v.get("cfgName"),
             "errors": errs, "at": __import__("datetime").datetime.now().isoformat(timespec="seconds")}
 
 def main() -> None:

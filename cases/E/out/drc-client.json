@@ -1,7 +1,7 @@
 {
  "ok": true,
  "passed": false,
- "count": 2,
+ "count": 5,
  "rule": "JLCPCB Capability(Two Layers Board)",
  "errors": [
   {
@@ -91,5 +91,6 @@
    "layer": null
   }
  ],
- "at": "2026-12-12T02:21:49"
+ "at": "2026-12-12T02:21:49",
+ "client_count": 2
 }

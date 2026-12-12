@@ -1071,3 +1071,15 @@ L/M/N/P/Q/R/T 均 0/·0，与 `check_delivery` 的真实账本一致；`index.ht
 需要先建"元件世界坐标 + 旋转"的偏移表（`ATTR Designator` 能取到 parent 元件，但 PAD 记录本身没有 parentId 字段）。
 
 A 板已按 `HEAD` 恢复（150 走线 / 0 error），交付目录复检 `ALL OK`。
+
+### 3.43 计数口径修正（独立审计抓到的一条真问题）
+
+Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.json` 顶部 `count=2`，而 `errors` 数组是 5 条。
+查因：客户端返回的 `count` 是**规则/图元分组数**，不是违例条目数。
+
+- `tools/client_drc.py` 改为 `count = len(errs)`，另存 `client_count` 保留客户端原始值；
+- 12 份 `drc-client.json` 已就地修正（A/B/D/L/M/N/P/Q/R/T→0、E→5、K→3）；
+- `finish-note.json` 随之刷新，12/12 交付目录复检 `ALL OK`。
+
+另记一条口径差异（不是错）：`drc.js` 报的 "83 vias" 把 4 个插件孔焊盘也算作过孔，
+而 `finish-note.json` 的 `vias` 是 `.epcb2` 里 `VIA` 记录数（79），两者差 4，文档里以"文件记录数"为准。
