@@ -1,9 +1,132 @@
 {
  "ok": true,
- "passed": true,
- "count": 0,
+ "passed": false,
+ "count": 7,
+ "client_count": 2,
  "rule": "JLCPCB Capability(Two Layers Board)",
- "errors": [],
- "at": "2026-12-12T03:02:52",
- "client_count": null
+ "errors": [
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "99e7818d3cd6a9a3",
+    "85da9eee570096b6e56"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e125",
+    ": e6e56"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Top Layer"
+  },
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "3f47de977bf23396",
+    "85da9eee570096b6e55"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e320",
+    ": e6e55"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Bottom Layer"
+  },
+  {
+   "type": "Fill Region to Slot Region",
+   "objs": [
+    "8470f866d05a3d33",
+    "85da9eee570096b6e56"
+   ],
+   "minDist": 0.0,
+   "clearance": 6.0,
+   "suffix": [
+    "(GND): e319",
+    ": e6e56"
+   ],
+   "kinds": [
+    "Fill Region",
+    "Slot Region"
+   ],
+   "layer": "Bottom Layer"
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "ac1812a7832cd22d"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e295",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "72b59d3072f9986e"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e89",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "3ab75eb904152749"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e90",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "388923fd10f92817"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e296",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  }
+ ],
+ "at": "2026-12-12T17:59:18"
 }

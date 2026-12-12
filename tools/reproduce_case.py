@@ -41,6 +41,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = list("ABDEKLMNPQRT")
 
 
+def run_capture(cmd: list[str], *, env: dict | None = None) -> tuple[int, str]:
+    e = os.environ.copy()
+    if env:
+        e.update(env)
+    r = subprocess.run(cmd, cwd=ROOT, env=e, capture_output=True, text=True)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
 def run(cmd: list[str], *, env: dict | None = None, quiet: bool = False) -> int:
     e = os.environ.copy()
     if env:
@@ -82,7 +90,7 @@ def reproduce(case: str, widen: bool) -> bool:
     # 只有 A/B/C/D/E 有 wish.md（走 contract → design）；K–T 是脚本直接给 design.json，
     # 它们的 out/ 由 verify 生成，所以复现链从「已存在的 out」开始。
     steps: list[tuple[str, list[str], dict | None]] = []
-    if (ROOT / "cases" / case / "wish.md").exists():
+    if (ROOT / "cases" / case / "wish.md").exists() and not no_pipeline:
         steps.append(("pipeline", [sys.executable, "agent/pipeline.py", "--case", f"cases/{case}", "--skip-llm"], None))
     if widen:
         steps += [
@@ -95,18 +103,33 @@ def reproduce(case: str, widen: bool) -> bool:
     steps += [
         ("repour", ["bash", "tools/repour_all.sh"], repour_env(out, case)),
         ("dedupe", [sys.executable, "tools/epcb_dedupe_vias.py", str(epcb)], None),
+        # 先清空壳记录：客户端 DRC 会把 body 为空的 FILL/VIA 当成 0 尺寸铜块（PROGRESS §3.51）
+        ("tombstones", [sys.executable, "tools/epcb_clean_tombstones.py", str(epcb)], None),
         ("client_drc", [sys.executable, "tools/client_drc.py", case], None),
-        ("client_fix", [sys.executable, "tools/client_drc_fix.py", case, "--passes", "3"], None),
+        # 收窄优先（不删孔）；删孔会拆网，留下 D004，故默认禁用
+        ("client_fix", [sys.executable, "tools/client_drc_fix.py", case, "--passes", "3",
+                        "--no-via-delete"], None),
         ("silk", [sys.executable, "tools/add_silk_all.py", case], None),
         ("sch_notes", [sys.executable, "tools/add_sch_notes.py", case], None),
+        # client_fix 删孔会再留墓碑，收尾再清一次
+        ("tombstones2", [sys.executable, "tools/epcb_clean_tombstones.py", str(epcb)], None),
         ("stats", [sys.executable, "tools/refresh_stats.py", case], None),
         ("report", [sys.executable, "tools/make_case_report.py", case], None),
         ("sync", [sys.executable, "tools/sync_delivery.py"], None),
     ]
     for name, cmd, env in steps:
+        if name == "repour":
+            # repour_all 在“铺铜成功但本地 DRC 非 0”时返回 1，只有 pour 本身失败才算失败
+            _, outp = run_capture(cmd, env=env)
+            ok = "pour=ok" in outp
+            print(f"  repour: {'ok' if ok else 'FAIL'}")
+            if not ok:
+                print(outp[-1200:])
+                return False
+            continue
         rc = run(cmd, env=env)
         print(f"  {name}: {'ok' if rc == 0 else 'FAIL'}")
-        if rc != 0 and name in ("pipeline", "repour"):
+        if rc != 0 and name == "pipeline":
             return False
     return run([sys.executable, "tools/check_delivery.py", case]) == 0
 
@@ -115,6 +138,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cases", nargs="*", help="案例 ID（A/B/D/E/K/L/M/N/P/Q/R/T）")
     ap.add_argument("--all", action="store_true", help="12 块全跑")
+    ap.add_argument("--no-pipeline", action="store_true", help="跳过 pipeline（用于 planes-unfilled 卡住的 D/E）")
     ap.add_argument("--widen", action="store_true", help="是否执行电源线加宽（默认不执行）")
     a = ap.parse_args()
     targets = CASES if a.all else [c.upper() for c in a.cases]

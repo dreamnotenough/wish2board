@@ -1,19 +1,20 @@
 {
  "ok": true,
  "passed": false,
- "count": 3,
+ "count": 7,
+ "client_count": 2,
  "rule": "JLCPCB Capability(Two Layers Board)",
  "errors": [
   {
    "type": "Fill Region to Slot Region",
    "objs": [
-    "77a6dd141661bb8c",
+    "fe81e4b9fc998b58",
     "4aba546d6c66d51ae56"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e147",
+    "(GND): e154",
     ": e6e56"
    ],
    "kinds": [
@@ -25,13 +26,13 @@
   {
    "type": "Fill Region to Slot Region",
    "objs": [
-    "12fe65b2e78d3c79",
+    "7fc49cc60ad378eb",
     "4aba546d6c66d51ae55"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e368",
+    "(GND): e370",
     ": e6e55"
    ],
    "kinds": [
@@ -43,13 +44,13 @@
   {
    "type": "Fill Region to Slot Region",
    "objs": [
-    "0be566d78315f8dd",
+    "9011e60bdfc70952",
     "4aba546d6c66d51ae56"
    ],
    "minDist": 0.0,
    "clearance": 6.0,
    "suffix": [
-    "(GND): e367",
+    "(GND): e369",
     ": e6e56"
    ],
    "kinds": [
@@ -57,8 +58,75 @@
     "Slot Region"
    ],
    "layer": "Bottom Layer"
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "61249ebdc759ab6d"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e111",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "f2c18cbeca237aa9"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e347",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "93aeb02c223ead79"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e112",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
+  },
+  {
+   "type": "Fill Region",
+   "objs": [
+    "61f195bd3610f6ac"
+   ],
+   "minDist": null,
+   "clearance": null,
+   "suffix": [
+    "(GND): e348",
+    null
+   ],
+   "kinds": [
+    "Fill Region",
+    null
+   ],
+   "layer": null
   }
  ],
- "at": "2026-12-12T03:10:17",
- "client_count": 1
+ "at": "2026-12-12T17:57:07"
 }
