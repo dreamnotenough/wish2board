@@ -76,7 +76,29 @@ def main() -> None:
                     tips[(round(place[r][0] + dx, 2), round(place[r][1] + dy, 2))] = r
         bad = set()
 
+        segs = []
+
+        def _pt_seg(px, py, ax, ay, bx, by):
+            vx, vy = bx - ax, by - ay
+            wx, wy = px - ax, py - ay
+            L2 = vx * vx + vy * vy
+            t = 0.0 if L2 == 0 else max(0.0, min(1.0, (wx * vx + wy * vy) / L2))
+            dx, dy = ax + t * vx - px, ay + t * vy - py
+            return (dx * dx + dy * dy) ** 0.5
+
         def emit(r, net, pts, label):
+            for a, b in zip(pts, pts[1:]):
+                for sx1, sy1, sx2, sy2, snet, sref in segs:
+                    if sref == r:
+                        continue
+                    if snet == net:
+                        continue
+                    if (_pt_seg(a[0], a[1], sx1, sy1, sx2, sy2) < 1.2 or
+                            _pt_seg(b[0], b[1], sx1, sy1, sx2, sy2) < 1.2):
+                        bad.add(r)
+                        bad.add(sref)
+            for a, b in zip(pts, pts[1:]):
+                segs.append((a[0], a[1], b[0], b[1], net, r))
             wires.append({"net": net, "points": pts, "label": label})
             x2, y2 = pts[-1]
             if (round(x2, 2), round(y2, 2)) in ends and ends[(round(x2, 2), round(y2, 2))] != r:
@@ -95,12 +117,12 @@ def main() -> None:
                 for d, gpins in sides.items():
                     gpins.sort(key=lambda g: g[3] if d in ("left", "right") else g[2])
                     n = len(gpins)
-                    fan = n >= 3 and all(g[1] not in POWER for g in gpins)
+                    fan = n >= 4   # 4 脚以上整侧走扇出（电源脚也给旗标）
                     for i, (pin, net, dx, dy, d2) in enumerate(gpins):
                         tx, ty = round(place[r][0] + dx, 2), round(place[r][1] + dy, 2)
                         vx, vy = DIRV[d2]
                         if fan:
-                            l1 = 40 + i * 12
+                            l1 = 70 + i * 6
                             spread = (i - (n - 1) / 2) * 26
                             x1, y1 = round(tx + vx * l1, 2), round(ty + vy * l1, 2)
                             if d2 in ("left", "right"):
@@ -121,7 +143,8 @@ def main() -> None:
         if not bad:
             break
         for r in bad:
-            place[r][1] += 14
+            place[r][1] += 16
+            place[r][0] += 10
     else:
         sys.exit(f"still clashing: {sorted(bad)[:5]}")
     des["sch"]["wires"] = wires
