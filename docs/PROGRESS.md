@@ -1098,3 +1098,15 @@ Trae（Seed-2.1-Pro）做只读数字审计时发现：`cases/E/out/drc-client.j
 4. `rules.csv` 的分层口径：实际是 5 闸门 + **10 契约字段** + 14 DRC + 9 电源 = 38（不是 5+6+14+9+4）→ 已按实际改。
 
 它同时确认审计期间观察到的 `drc-client.json` 顶层 `count` 被外部进程改写，是我们在修「count 是分组数不是条目数」的 bug。
+
+### 3.45 12 块板补顶层丝印板名
+
+新增 `tools/add_board_silk.js` + `tools/add_silk_all.py`：给每块板在顶层丝印写「板名 · 层数 · v1.0」。
+
+- **API 实测坑**：`pcb_PrimitiveString.create()` 只有前 **7 个位置参数**可用（`layer,x,y,text,fontFamily,fontSize,lineWidth`），
+  再往后传（alignMode 等）会报 `Cannot read properties of undefined (reading 'primitiveId')`；
+  `layer=3` 即 TopSilkscreen（K 板既有 "16P 555 BLINKER" 同在 layer 3）。
+- **自动避让**：若板子顶部 30% 已有别的标题文字，则把我们的板名放到底部 `y = fontSize*2.2`，避免叠字；
+  幂等：同名文字已在正确位置则跳过，位置不对则先 `delete` 再 `create`。
+- 12 块全部写入；`drc.js --clearance 4` 复核：A 0 error/2 warn、E 1 error/2 warn，与加字前完全一致（丝印不影响铜层规则）。
+- 重截图后 `docs/images/boards-12.png`、交付目录各板 `PCB.png` 已更新。
