@@ -30,6 +30,7 @@ tr:nth-child(even) td{background:#FAFBFC}
 .ok{color:#1E7B45;font-weight:600}.bad{color:#B42318;font-weight:600}
 img{max-width:100%;border:1px solid var(--line);margin-top:10px}
 .note{color:var(--mute);font-size:12.5px;margin-top:8px}
+pre.cmd{background:#0B1220;color:#CFE3FF;padding:12px 14px;border-radius:8px;font:12px/1.6 ui-monospace,Consolas,monospace;overflow:auto;white-space:pre-wrap}
 """
 
 
@@ -78,6 +79,34 @@ def main() -> int:
             k = e.get("type") or "?"
             kinds[k] = kinds.get(k, 0) + 1
         kl = "".join(f"<li>{esc(k)} × {n}</li>" for k, n in kinds.items()) or "<li>无</li>"
+        # 复跑命令 + 产物清单 + 本地 DRC 明细（让「一条命令复跑」可核对）
+        arts = []
+        man = out / "manufacture"
+        if man.exists():
+            for f in sorted(man.iterdir()):
+                if f.is_file():
+                    arts.append((f.name, f.stat().st_size))
+        epcb = out / "pcb" / "PCB1.epcb2"
+        if epcb.exists():
+            arts.append(("pcb/PCB1.epcb2", epcb.stat().st_size))
+        art_rows = "".join(
+            f"<tr><td><code>{esc(n)}</code></td><td>{b:,} B</td></tr>" for n, b in arts
+        ) or "<tr><td>—</td><td>—</td></tr>"
+        drc_txt = ""
+        dpath = out / "drc.json"
+        if dpath.exists():
+            try:
+                lines = [x.strip() for x in dpath.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()]
+                drc_txt = "\n".join(lines[:6])
+            except Exception:
+                drc_txt = ""
+        rerun = f"""<h2>复跑</h2>
+<pre class="cmd">python agent/pipeline.py --case cases/{esc(cid)}
+python tools/client_drc.py {esc(cid)}        # 需打开嘉立创 EDA 客户端
+python tools/check_delivery.py                # 校验交付目录与产物一致</pre>
+<h2>产物清单</h2><table><thead><tr><th>文件</th><th>大小</th></tr></thead><tbody>{art_rows}</tbody></table>
+<h2>本地 DRC 明细（前 6 行）</h2>
+<pre class="cmd">{esc(drc_txt) or "无违规输出"}</pre>"""
         shot = ""
         if (out / "shots" / "pcb.png").exists():
             shot = '<h2>PCB</h2><img src="shots/pcb.png" alt="PCB">'
@@ -89,6 +118,7 @@ def main() -> int:
 <h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody>{tg}</tbody></table>
 <h2>客户端剩余违例类型</h2><ul>{kl}</ul>
 <div class="note">规则集 {esc(cli.get('rule_set') or 'JLCPCB Capability(Two Layers Board)')}；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。<br>数字来源：走线/过孔/铺铜取自 <code>pcb/PCB1.epcb2</code> 的 LINE/VIA/FILL 记录；本地 DRC 取自 <code>drc.json</code>；客户端 DRC 取自 <code>drc-client.json</code>；Gerber 字节取自 <code>manufacture/</code>。</div>
+{rerun}
 {shot}
 </html>"""
         p.write_text(body, encoding="utf-8")

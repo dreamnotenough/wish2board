@@ -13,6 +13,7 @@ tr:nth-child(even) td{background:#FAFBFC}
 .ok{color:#1E7B45;font-weight:600}.bad{color:#B42318;font-weight:600}
 img{max-width:100%;border:1px solid var(--line);margin-top:10px}
 .note{color:var(--mute);font-size:12.5px;margin-top:8px}
+pre.cmd{background:#0B1220;color:#CFE3FF;padding:12px 14px;border-radius:8px;font:12px/1.6 ui-monospace,Consolas,monospace;overflow:auto;white-space:pre-wrap}
 </style>
 <h1>TB6612 双路电机驱动模块</h1>
 <div class="sub">案例 P · 版本 v1.0 · 生成日期 2026-12-12 · 本页由 <code>tools/make_case_report.py</code> 从当前产物与 DRC 实测生成，不含 LLM 解析过程。</div>
@@ -20,5 +21,15 @@ img{max-width:100%;border:1px solid var(--line);margin-top:10px}
 <h2>门禁</h2><table><thead><tr><th>检查</th><th>结果</th></tr></thead><tbody><tr><td>本地 DRC（4 mil 复核）</td><td class='ok'>0 error / 1 warn</td></tr><tr><td>客户端 DRC（JLCPCB 6 mil）</td><td class='ok'>0 违例</td></tr></tbody></table>
 <h2>客户端剩余违例类型</h2><ul><li>无</li></ul>
 <div class="note">规则集 JLCPCB Capability(Two Layers Board)；完整清单见仓库 <code>docs/KNOWN_ISSUES.md</code>。<br>数字来源：走线/过孔/铺铜取自 <code>pcb/PCB1.epcb2</code> 的 LINE/VIA/FILL 记录；本地 DRC 取自 <code>drc.json</code>；客户端 DRC 取自 <code>drc-client.json</code>；Gerber 字节取自 <code>manufacture/</code>。</div>
+<h2>复跑</h2>
+<pre class="cmd">python agent/pipeline.py --case cases/P
+python tools/client_drc.py P        # 需打开嘉立创 EDA 客户端
+python tools/check_delivery.py                # 校验交付目录与产物一致</pre>
+<h2>产物清单</h2><table><thead><tr><th>文件</th><th>大小</th></tr></thead><tbody><tr><td><code>wishboard-P_bom.xlsx</code></td><td>6,984 B</td></tr><tr><td><code>wishboard-P_cpl.xlsx</code></td><td>7,852 B</td></tr><tr><td><code>wishboard-P_gerber.zip</code></td><td>43,961 B</td></tr><tr><td><code>pcb/PCB1.epcb2</code></td><td>571,280 B</td></tr></tbody></table>
+<h2>本地 DRC 明细（前 6 行）</h2>
+<pre class="cmd">warn D006: no copper pour on the board (expected a ground plane)
+fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+drc 48 pads, 158 tracks, 78 vias, 0 pours
+drc score 96/100 (0 error(s), 1 warning(s))</pre>
 <h2>PCB</h2><img src="shots/pcb.png" alt="PCB">
 </html>
