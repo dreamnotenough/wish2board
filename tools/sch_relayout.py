@@ -4,7 +4,7 @@
 用法：python tools/sch_relayout.py --design cases/L/design.json [--apply]
 """
 from __future__ import annotations
-import argparse, json, subprocess, sys
+import argparse, json, os, subprocess, sys
 from pathlib import Path
 
 POWER = {"GND", "VBUS", "VBAT"}
@@ -55,15 +55,24 @@ def main() -> None:
     for blk in des["blocks"]:
         refs = blk["parts"]
         order_all[refs[0]] = None
-    # 初始摆放
+    # 初始摆放（可在冲突时整体加大行距重来）
     block_order = []
     for bi, blk in enumerate(des["blocks"]):
         refs = blk["parts"]
         ox0, oy0 = origins.get(bi, (150, 400 + bi * 300))
         order = sorted(refs, key=lambda r: (place[r][1], place[r][0]))
         block_order.append((bi, order, ox0, oy0))
-        for i, r in enumerate(order):
-            place[r] = [ox0 + (i % COLS) * PITCH_X, oy0 + (i // COLS) * PITCH_Y, 0]
+
+    def place_all(pitch_y):
+        # 密脚件（>=8 脚）占两列，避免扇出压到同排邻居
+        for _bi, order, ox0, oy0 in block_order:
+            col, row = 0, 0
+            for r in order:
+                wide = 2 if len(local.get(r, [])) >= 8 else 1
+                if col + wide > COLS:
+                    col, row = 0, row + 1
+                place[r] = [ox0 + col * PITCH_X, oy0 + row * pitch_y, 0]
+                col += wide
 
     def build():
         wires, flags, ends = [], [], {}
@@ -99,7 +108,7 @@ def main() -> None:
                         bad.add(sref)
             for a, b in zip(pts, pts[1:]):
                 segs.append((a[0], a[1], b[0], b[1], net, r))
-            wires.append({"net": net, "points": pts, "label": label})
+            wires.append({"net": net, "points": pts, "label": label, "_r": r})
             x2, y2 = pts[-1]
             if (round(x2, 2), round(y2, 2)) in ends and ends[(round(x2, 2), round(y2, 2))] != r:
                 bad.add(r)
@@ -122,8 +131,10 @@ def main() -> None:
                         tx, ty = round(place[r][0] + dx, 2), round(place[r][1] + dy, 2)
                         vx, vy = DIRV[d2]
                         if fan:
-                            l1 = 70 + i * 6
-                            spread = (i - (n - 1) / 2) * 26
+                            k, j = divmod(i, 4)          # 每 4 脚一组，逐组外推，避免长竖线互穿
+                            gc = min(4, n - k * 4)
+                            l1 = 60 + k * 40 + j * 4
+                            spread = (j - (gc - 1) / 2) * 24
                             x1, y1 = round(tx + vx * l1, 2), round(ty + vy * l1, 2)
                             if d2 in ("left", "right"):
                                 x2, y2 = x1, round(y1 + spread, 2)
@@ -136,17 +147,55 @@ def main() -> None:
                             if tips.get((ex, ey), r) != r:
                                 bad.add(r)
                             emit(r, net, [[tx, ty], [ex, ey]], net not in POWER)
+        # 全量复核：端点落在别的网络线段上，或两条不同网络线段共线重叠
+        def segwall(a, b):
+            return (a[0], a[1], b[0], b[1])
+
+        allsegs = []
+        for w in wires:
+            for a, b in zip(w["points"], w["points"][1:]):
+                allsegs.append((a, b, w["net"], w["_r"]))
+        dbg = []
+        for i in range(len(allsegs)):
+            a1, b1, n1, r1 = allsegs[i]
+            for j in range(i + 1, len(allsegs)):
+                a2, b2, n2, r2 = allsegs[j]
+                if n1 == n2:
+                    continue
+                if (min(a1[0], b1[0]) - 2 <= max(a2[0], b2[0]) and
+                        min(a2[0], b2[0]) - 2 <= max(a1[0], b1[0]) and
+                        min(a1[1], b1[1]) - 2 <= max(a2[1], b2[1]) and
+                        min(a2[1], b2[1]) - 2 <= max(a1[1], b1[1])):
+                    if (_pt_seg(a1[0], a1[1], a2[0], a2[1], b2[0], b2[1]) < 1.5 or
+                            _pt_seg(b1[0], b1[1], a2[0], a2[1], b2[0], b2[1]) < 1.5 or
+                            _pt_seg(a2[0], a2[1], a1[0], a1[1], b1[0], b1[1]) < 1.5 or
+                            _pt_seg(b2[0], b2[1], a1[0], a1[1], b1[0], b1[1]) < 1.5):
+                        bad.add(r1)
+                        bad.add(r2)
+                        if len(dbg) < 6:
+                            dbg.append((r1, n1, tuple(a1), tuple(b1), r2, n2, tuple(a2), tuple(b2)))
+        if dbg and os.environ.get("SCHDBG"):
+            for d in dbg:
+                print("CLASH", d, flush=True)
         return wires, flags, bad
 
-    for _ in range(60):
-        wires, flags, bad = build()
-        if not bad:
+    ok = False
+    for attempt in range(5):
+        place_all(PITCH_Y + attempt * 40)
+        for _ in range(60):
+            wires, flags, bad = build()
+            if not bad:
+                ok = True
+                break
+            for r in bad:
+                place[r][1] += 16
+                place[r][0] += 10
+        if ok:
             break
-        for r in bad:
-            place[r][1] += 16
-            place[r][0] += 10
-    else:
+    if not ok:
         sys.exit(f"still clashing: {sorted(bad)[:5]}")
+    for w in wires:
+        w.pop("_r", None)
     des["sch"]["wires"] = wires
     des["sch"]["flags"] = flags
     des["sch"]["place"] = place
