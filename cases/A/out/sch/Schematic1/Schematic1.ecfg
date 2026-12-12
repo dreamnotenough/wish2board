@@ -1,2 +1,2 @@
-{"type":"DOCHEAD","ticket":1}||{"docType":"SCH","client":"3a33194654ec1b3d","uuid":"b384620f9794a851","updateTime":1797053783066,"version":"1797053783066","editVersion":"2.3.0","user":{}}|
-{"type":"META","ticket":1,"id":"META"}||{"title":"Schematic1","source":"","board":"8fade45bf45d5da9","zIndex":null}
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH","client":"15841ae36a16e800","uuid":"3ab79980c914e27c","updateTime":1797062021682,"version":"1797062021682","editVersion":"2.3.0","user":{}}|
+{"type":"META","ticket":1,"id":"META"}||{"title":"Schematic1","source":"","board":"728f58a50f72a632","zIndex":null}
