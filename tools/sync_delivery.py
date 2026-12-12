@@ -33,8 +33,13 @@ def main() -> None:
             shutil.copy2(f, dst / f.name)
         for sub in ("pcb", "sch", "manufacture", "docs", "shots"):
             s = src / sub
-            if s.is_dir():
-                shutil.copytree(s, dst / sub, dirs_exist_ok=True)
+            if not s.is_dir():
+                continue
+            if sub in ("pcb", "sch"):
+                # 生成物：先清空，避免改名/回滚后的陈旧文件残留
+                if (dst / sub).exists():
+                    shutil.rmtree(dst / sub)
+            shutil.copytree(s, dst / sub, dirs_exist_ok=True)
         print(c, "->", dst.name)
 
     for name in ("boards-12.png", "sch-boards-12.png"):

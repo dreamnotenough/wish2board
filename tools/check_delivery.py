@@ -48,6 +48,10 @@ def check(c: str) -> tuple[bool, str]:
         return False, "pcb 与仓库不一致（未重同步）"
     if sha(schs[0]) != sha(rsch[0]):
         return False, "sch 与仓库不一致（未重同步）"
+    for img, ref in (("原理图.png", src / "sch.png"), ("PCB.png", src / "pcb.png")):
+        f = d / img
+        if ref.exists() and f.exists() and sha(f) != sha(ref):
+            return False, f"{img} 与仓库渲染不一致（未重同步）"
     datas = json.loads((d / "数据.json").read_text(encoding="utf-8")) if (d / "数据.json").exists() else {}
     nerr = len((datas.get("drc") or {}).get("errors") or [])
     return True, f"client_err={nerr} tracks={datas.get('tracks')} vias={datas.get('vias')}"
