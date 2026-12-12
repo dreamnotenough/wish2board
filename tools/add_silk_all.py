@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EDA = Path("D:/DeepSeekHarness/dsh-home/skills/easyeda-eprj3/scripts/eda.js")
 CASES = ["A", "B", "D", "E", "K", "L", "M", "N", "P", "Q", "R", "T"]
+
+
+FORCE = os.environ.get("SILK_FORCE", "")
 
 
 def main() -> int:
@@ -25,7 +29,7 @@ def main() -> int:
             print(c, "no board size")
             continue
         text = f"{d.get('name', c)} · {b.get('layers', 2)}L · v1.0"
-        args = json.dumps({"text": text, "w": b["width"], "h": b["height"]}, ensure_ascii=False)
+        args = json.dumps({"text": text, "w": b["width"], "h": b["height"], **({"force": FORCE} if FORCE else {})}, ensure_ascii=False)
         r = subprocess.run(
             ["node", str(EDA), "run", "--dir", str(ROOT / "cases" / c / "out"),
              "--file", str(ROOT / "tools" / "add_board_silk.js"), "--pcb", "--args", args],
