@@ -118,3 +118,30 @@ python tools/client_drc.py K
 **但无法用 getGeometry 判断它们是不是 TH/有没有槽孔**，只能逐个放进临时板再读 `getState_Hole()`。
 下一步验证顺序：先试这三个 "TH" 候选，若有 20 焊盘且壳脚是 ROUND 孔，就优先换它
 （装配方式不变，最稳妥）；都不合适再回到 SMD 换装方案。
+
+## 9. 结论：任何"换器件"都会连带重生成原理图（2026-12-12 10:0x）
+
+用 `lib_Device.search('TYPE-C-31-M-12', sys)` 查到 5 个同族器件，其中
+`TYPE-C-31-M-12A`（C5337088，封装 `USB-C-SMD_TYPE-C-31-M-12A`）最接近。
+把它设成 J1 的 `ic` 后 build 直接报：
+
+```
+part "J1" (TYPE-C-31-M-12A): net "GND" assigned to pin "2", which does not exist
+  (pins: A1/B12, A4/B9, A5, A6, A7, A8, B1/A12, B4/A9, B5, B6, B7, B8, 1)
+```
+
+——该器件只有 **13 个引脚**（壳脚合并成 "1"，且引脚名带斜杠 `A1/B12`），
+我们的网表用 16 个（`A1B12…B8` + 壳脚 1/2/3/4）。**引脚集合不同 ⇒ 原理图必须重新生成**
+（导线按坐标落在引脚上，引脚位置一变，`sch.wires` 全部作废）。
+
+三条路的最终判定：
+
+| 路线 | 可行性 |
+|---|---|
+| 改 `design.json` 内联封装 | ❌ builder 不允许 `ic`+`footprint` 并存，内联符号自动布局会打乱原理图 |
+| 换 `ic` 器件 | ❌ 同族器件引脚集合不同（13 vs 16），原理图需重生成 |
+| 建后焊盘手术 | ❌ `pcb_PrimitivePad` 仅文档化了 `getAll`，无 add/delete；`lib_Footprint.copy` 实测报错 |
+
+**所以 K/N 的 3+3 条 `Fill Region to Slot Region` 在当前工具能力内无法消除**，
+要么接受并记为已知限制，要么**从零重做 K/N 的原理图 + PCB（换 13 脚 SMD 器件）**——
+后者等于换一颗连接器并按新器件重画，需要单独一轮完整重建。
