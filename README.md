@@ -25,6 +25,10 @@
 | 判定规则 / 自检 | **38 条 / 49 项** | `python agent/selftest.py` |
 | 已知 8 条残余 | 性质与处置见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | 已判为「接受不修」，含打样检查项 |
 
+> **口径说明（评审可对照）**：`走线/过孔` 取 `.epcb2` 里的 `LINE`/`VIA` 记录数；客户端 DRC 输出里的
+> "83 vias" 会把 4 个插件孔焊盘也计入（E 板 79 vs 83），两者差 4 属统计口径不同。
+> 客户端 DRC 的 `count` 字段是"规则分组数"，本仓库报的是**违例条目数**（`errors` 数组长度，E 5 / K 3）。
+
 > 一句话许愿，交一块能打样的板。2026 嘉立创EDA AI 生态热身赛参赛作品（AI Agent 赛道）。
 > 报名项目名：**DreamEDA 许愿台：把愿望变成工程**；仓库名 `wish2board`，代码里的产品名是 WishBoard。
 > 话题：#嘉立创EDA AI生态热身赛 #嘉立创EDA CLI API AI硬件开发工具生态热身赛
