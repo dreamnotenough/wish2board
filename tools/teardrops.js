@@ -11,12 +11,14 @@ const MAXW = A.maxWidth != null ? A.maxWidth : 30;      // 只给 ≤ 该线宽�
 const LF = A.lenFactor != null ? A.lenFactor : 1.6;     // 泪滴长度 = 焊盘半径 × LF
 const MINL = A.minLen != null ? A.minLen : 12;
 const CAP = A.maxPerBoard != null ? A.maxPerBoard : 400;
+const MIN_ALLOW = A.minAllowed != null ? A.minAllowed : 5;   // 允许的净空余量下限（mil）
 const DRY = !!A.dry;
 
 const pads = ((await eda.pcb_PrimitivePad.getAll()) || []);
 const vias = ((await eda.pcb_PrimitiveVia.getAll()) || []);
 const lines = ((await eda.pcb_PrimitiveLine.getAll()) || []);
 const report = { ok: true, created: 0, skipped: 0, pairs: 0, samples: [], boxes: [] };
+const placed = [];   // 已放泪滴的 bbox，用来避免泪滴之间相撞
 
 function padInfo(p) {
   let st = {};
@@ -108,7 +110,7 @@ for (const l of lines) {
       }
       // 动态闸门：可用余量 = 到邻网铜的距离 − 焊盘半径 − 6 mil 规则 − 1 mil 余量
       const allowed = near - hit.r - 7;
-      if (allowed < 5) { report.skipped++; continue; }
+      if (allowed < MIN_ALLOW) { report.skipped++; continue; }
       const L = Math.min(Math.min(Math.max(hit.r * LF, MINL), len * 0.6), allowed * 0.8);
       const bw = Math.min(hit.r * 0.55, Math.max(4, allowed * 0.45));
       if (L < 4 || bw < 3) { report.skipped++; continue; }
@@ -119,6 +121,17 @@ for (const l of lines) {
       if (DRY) { report.created++; continue; }
       try {
         const pts = polyFor(hit.x, hit.y, hit.r, ux, uy, L, w, bw);
+        const txs = [], tys = [];
+        for (let i = 0; i < pts.length; i += 2) { txs.push(pts[i]); tys.push(pts[i + 1]); }
+        const bb = [Math.min(...txs), Math.min(...tys), Math.max(...txs), Math.max(...tys)];
+        // 与已放泪滴保持 ≥6 mil（客户端规则），否则跳过
+        let clash = false;
+        for (const q of placed) {
+          const dx = Math.max(0, Math.max(q[0] - bb[2], bb[0] - q[2]));
+          const dy = Math.max(0, Math.max(q[1] - bb[3], bb[1] - q[3]));
+          if (Math.hypot(dx, dy) < 6) { clash = true; break; }
+        }
+        if (clash) { report.skipped++; continue; }
         const poly = eda.pcb_MathPolygon.createPolygon(pts);
         const f = await eda.pcb_PrimitiveFill.create(layer, poly, net, 0, 10, false);
         if (f) {
@@ -126,6 +139,7 @@ for (const l of lines) {
           const xs = [], ys = [];
           for (let i = 0; i < pts.length; i += 2) { xs.push(pts[i]); ys.push(pts[i + 1]); }
           report.boxes.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), layer]);
+          placed.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
         } else report.skipped++;
       } catch (e) { report.skipped++; }
     }

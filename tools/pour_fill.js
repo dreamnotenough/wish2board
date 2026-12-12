@@ -108,7 +108,7 @@ function buildObstacles(NET, layer) {
     if (Number(b[4]) !== layer) continue;
     boxes.push({ x1: b[0] - CLEAR, y1: b[1] - CLEAR, x2: b[2] + CLEAR, y2: b[3] + CLEAR });
   }
-  return { boxes, segs, circles };
+  return { boxes, segs, circles, tearCount: (A.tearBoxes || []).length };
 }
 
 function onNetCopper(cx, cy, layer, NET) {
@@ -131,7 +131,7 @@ function onNetCopper(cx, cy, layer, NET) {
   return false;
 }
 
-const report = { grid: GRID, nx, ny, layers: {}, createdFills: 0 };
+const report = { grid: GRID, nx, ny, layers: {}, createdFills: 0, tearBoxesIn: (A.tearBoxes || []).length };
 const keeps = {};
 const created = [];
 

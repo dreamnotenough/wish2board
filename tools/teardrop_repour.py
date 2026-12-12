@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 import json
+import os
 import re
 import subprocess
 import sys
@@ -52,7 +53,11 @@ def main() -> int:
         bw, bh = des["board"]["width"], des["board"]["height"]
         print(f"== {c} clear/stitch 按 pour_tuning 表")
         run(d, ROOT / "tools" / "clear_fills.js")
-        out = run(d, ROOT / "tools" / "teardrops.js")
+        targs = {"minAllowed": float(os.environ.get("TEAR_MIN_ALLOWED", "5"))}
+        tjs = d / "run_tear.js"
+        tjs.write_text("const __ARGS = " + json.dumps(targs) + ";\n" + (ROOT / "tools" / "teardrops.js").read_text(encoding="utf-8"), encoding="utf-8")
+        out = run(d, tjs)
+        tjs.unlink(missing_ok=True)
         boxes = boxes_of(out)
         print(f"   teardrops boxes={len(boxes)}")
         if not boxes:
