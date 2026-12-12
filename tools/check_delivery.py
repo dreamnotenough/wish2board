@@ -14,6 +14,8 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parents[1]
 DST = Path(r"F:/嘉立创比赛/PCB工程")
 CASES = list("ABDEKLMNPQRT")
@@ -64,6 +66,14 @@ def main() -> int:
         ok, msg = check(c)
         bad += 0 if ok else 1
         print(f"{c} {'OK ' if ok else 'BAD'} {msg}")
+    # 多层板额外校验内层平面（D 4 层、E 6 层）
+    multi = [c for c in cases if c in ("D", "E")]
+    if multi:
+        from check_inner_planes import check as check_inner
+        for c in multi:
+            ok, msg = check_inner(c)
+            bad += 0 if ok else 1
+            print(f"{c} {'OK ' if ok else 'BAD'} 内层平面：{msg}")
     print("ALL OK" if bad == 0 else f"{bad} 块不通过")
     return 0 if bad == 0 else 1
 
