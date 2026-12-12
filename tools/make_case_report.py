@@ -93,13 +93,17 @@ def main() -> int:
             f"<tr><td><code>{esc(n)}</code></td><td>{b:,} B</td></tr>" for n, b in arts
         ) or "<tr><td>—</td><td>—</td></tr>"
         drc_txt = ""
+        drc_full = ""
         dpath = out / "drc.json"
         if dpath.exists():
             try:
-                lines = [x.strip() for x in dpath.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()]
+                raw = dpath.read_text(encoding="utf-8", errors="replace")
+                drc_full = raw
+                lines = [x.strip() for x in raw.splitlines() if x.strip()]
                 drc_txt = "\n".join(lines[:6])
             except Exception:
                 drc_txt = ""
+                drc_full = ""
         # 14 条 DRC 规则逐条状态（从 drc.json 文本里数 error/warn）
         import csv as _csv, re as _re
         rules = []
@@ -116,8 +120,8 @@ def main() -> int:
         if rules:
             cells = []
             for code, title in rules:
-                e = len(_re.findall(rf"^error\s+{code}\b", drc_txt, _re.M))
-                w = len(_re.findall(rf"^warn\s+{code}\b", drc_txt, _re.M))
+                e = len(_re.findall(rf"^error\s+{code}\b", drc_full, _re.M))
+                w = len(_re.findall(rf"^warn\s+{code}\b", drc_full, _re.M))
                 if e: st, cls = f"{e} error", "bad"
                 elif w: st, cls = f"{w} warn", ""
                 else: st, cls = "pass", "ok"
