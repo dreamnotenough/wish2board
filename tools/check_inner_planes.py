@@ -73,6 +73,12 @@ def inside(pt, poly):
 
 def outer_cover(case: str):
     """外层 GND 铺铜覆盖率：直接累加 epcb2 里 R 形 FILL 的矩形面积（同网矩形互不重叠）。"""
+    out = ROOT / "cases" / case / "out"
+    if '"type":"POURED"' in (out/"pcb/PCB1.epcb2").read_text(encoding="utf-8"):
+        bw,bh=board_mm(case)
+        with zipfile.ZipFile(next((out/"manufacture").glob("*gerber.zip"))) as z:
+            return {k:100*sum(area(poly) for poly in regions(z.read(name).decode()))/(bw*bh)
+                    for k,name in [(1,"Gerber_TopLayer.GTL"),(2,"Gerber_BottomLayer.GBL")]}
     mm2 = {1: 0.0, 2: 0.0}
     for line in (ROOT / "cases" / case / "out" / "pcb" / "PCB1.epcb2").read_text(encoding="utf-8", errors="replace").splitlines():
         if '"type":"FILL"' not in line or "||" not in line:
@@ -114,9 +120,15 @@ def check(case: str) -> tuple[bool, str]:
     inner = [n for n in z.namelist() if "InnerLayer" in n]
     if not inner:
         return False, "没有内层 Gerber（可能只铺了 1/2 层）"
-    vs = [v for v in vias(case) if v[0] and v[0].upper() != "GND"]
+    design=json.loads((ROOT / "cases" / case / "design.json").read_text(encoding="utf-8"))
+    if len(inner)!=design['board']['layers']-2:
+        return False,"Gerber 内层数量不符"
+    planes={a['layer']:a['net'] for a in design.get('power_planes',[])}
     msgs, ok = [], True
     for n in sorted(inner):
+        layer=14+int(re.search(r"InnerLayer(\d+)",n).group(1))
+        net_name=planes.get(layer,'GND')
+        vs=[v for v in vias(case) if v[0] and v[0]!=net_name]
         data = z.read(n)
         polys = [p for p in regions(data.decode("utf-8", errors="replace")) if len(p) >= 3]
         hit = set()
@@ -127,7 +139,7 @@ def check(case: str) -> tuple[bool, str]:
         a = sum(area(p) for p in polys)
         bw, bh = board_mm(case)
         cov = 100.0 * a / (bw * bh) if bw and bh else 0.0
-        msgs.append(f"{n.split('.')[0]} 区域 {len(polys)}，异网孔落入 {len(hit)}，覆盖 {cov:.0f}%")
+        msgs.append(f"{n.split('.')[0]} {net_name} 区域 {len(polys)}，异网孔落入 {len(hit)}，覆盖 {cov:.0f}%")
         if cov < 80:
             ok = False
         if len(polys) == 0 or hit:

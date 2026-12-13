@@ -1,46 +1,59 @@
 {
+ "case": "A",
+ "board_name": "锂电呼吸灯-布局A",
  "layers": 2,
- "parts": 18,
- "tracks": 150,
- "vias": 139,
- "fills_outer": 273,
- "fills_inner": 54,
- "gerber_bytes": 50289,
- "bom_bytes": 7248,
+ "board_mil": [
+  1750,
+  1100
+ ],
+ "components": 20,
+ "pads": 68,
+ "tracks": 128,
+ "vias": 62,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
  "drc_local": {
-  "clearance_mil": 4,
   "errors": 0,
-  "warnings": 1,
-  "score": 97
+  "warnings": 5,
+  "score": 86,
+  "clearance_mil": 6
  },
- "sch_style": "partition frames + title block",
- "sch_labels": 52,
- "copper_top_pct": 80.6,
- "copper_bottom_pct": 98.0,
- "pads": 54,
- "fills": 327,
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 1,
-  "pads": 54,
-  "tracks": 150,
-  "vias": 57,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
- },
- "score": 97,
- "errors": 0,
- "warnings": 1,
  "drc_client": {
   "passed": true,
   "count": 0,
-  "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
- "components": 18,
- "board_name": "锂电呼吸灯-布局A",
- "project_name": "锂电呼吸灯-布局A",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "ok": true,
+  "passed": true,
+  "count": 0,
+  "rule": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "gerber_bytes": 63885,
+ "bom_bytes": 7580,
+ "cpl_bytes": 8675,
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 71.28,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 88.03,
+   "foreign_via_hits": 0
+  }
+ },
+ "template": "JLCPCB Capability(Two Layers Board)",
+ "via_gap_mm": 1.8095,
+ "notes": [
+  "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
+  "D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。"
+ ],
+ "errors": 0,
+ "warnings": 5,
+ "score": 86,
+ "clearance_mil": 6
 }

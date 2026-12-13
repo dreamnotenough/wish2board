@@ -1,64 +1,80 @@
 {
  "case": "E",
- "status": "OK",
- "variant": "v2-new-sch",
+ "board_name": "锂电呼吸灯-6层",
  "layers": 6,
- "components": 18,
- "pads": 54,
  "board_mil": [
-  2150,
-  1250
+  1750,
+  1100
  ],
- "tracks": 168,
- "vias": 186,
- "fills_outer": 155,
- "fills_inner": 320,
- "silks": 4,
- "netcheck": "OK 52 pins",
- "sch_drc": "100/100 placed-only",
- "local_drc": {
-  "errors": 0,
-  "warnings": 2,
-  "raw": "drc score 94/100 (0 error(s), 2 warning(s))"
- },
- "gerber_bytes": 61500,
- "notes": [
-  "USB-C 两个地脚分别引出过孔，底层连通。VBUS 过孔外径 26 mil，钻孔 12 mil。",
-  "内层 15 至 18 为地平面。客户端当前为双层规则，六层制造规则待核验。",
-  "本地 D006 未识别 FILL，D007 涉及 U2 的 6、7 脚。单节锂电供电与 NE555 规格不匹配，暂勿下单。"
- ],
- "fills": 475,
- "pour_grid": 10,
- "thermal": true,
- "sch": "3 blocks with titled frames (01 输入与充电 / 02 555 定时 / 03 输出与指示)",
- "bom_bytes": 7248,
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 2,
-  "pads": 54,
-  "tracks": 168,
-  "vias": 186,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
- },
+ "components": 20,
+ "pads": 68,
+ "tracks": 128,
+ "vias": 62,
+ "pours": 6,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
  "drc_local": {
-  "clearance_mil": 4,
   "errors": 0,
-  "warnings": 2,
-  "score": 94
+  "warnings": 5,
+  "score": 86,
+  "clearance_mil": 6
  },
- "score": 94,
- "errors": 0,
- "warnings": 2,
  "drc_client": {
   "passed": true,
   "count": 0,
-  "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "rule_set": "JLCPCB Capability(Two Layers Board)"
  },
- "board_name": "锂电呼吸灯-6层",
- "project_name": "锂电呼吸灯-6层",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "ok": true,
+  "passed": true,
+  "count": 0,
+  "rule": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "gerber_bytes": 97745,
+ "bom_bytes": 7580,
+ "cpl_bytes": 8675,
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 71.28,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 88.03,
+   "foreign_via_hits": 0
+  },
+  "InnerLayer1.G1": {
+   "net": "GND",
+   "coverage_pct": 91.17,
+   "foreign_via_hits": 0
+  },
+  "InnerLayer2.G2": {
+   "net": "VBAT",
+   "coverage_pct": 85.61,
+   "foreign_via_hits": 0
+  },
+  "InnerLayer3.G3": {
+   "net": "GND",
+   "coverage_pct": 91.17,
+   "foreign_via_hits": 0
+  },
+  "InnerLayer4.G4": {
+   "net": "VBAT",
+   "coverage_pct": 85.61,
+   "foreign_via_hits": 0
+  }
+ },
+ "template": "JLCPCB Capability(Multiple Layers Board)",
+ "via_gap_mm": 1.8095,
+ "notes": [
+  "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
+  "D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。",
+  "客户端运行双层规则。另按多层模板复核线宽、过孔尺寸及孔间距，尚未完成原生多层规则签核。"
+ ],
+ "errors": 0,
+ "warnings": 5,
+ "score": 86,
+ "clearance_mil": 6
 }

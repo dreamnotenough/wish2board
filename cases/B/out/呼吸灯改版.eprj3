@@ -1,10 +1,10 @@
 {
   "name": "呼吸灯改版",
-  "owner_uuid": "139758dee06ac65a1bd36342d8540635",
-  "creator_uuid": "139758dee06ac65a1bd36342d8540635",
-  "created_at": "2026-12-11 08:43:03",
-  "updated_at": "2026-12-12 17:55:12",
-  "modifier_uuid": "139758dee06ac65a1bd36342d8540635",
+  "owner_uuid": "fa9a33edfde54fbe7fcc20e63d823474",
+  "creator_uuid": "fa9a33edfde54fbe7fcc20e63d823474",
+  "created_at": "2026-12-13 01:38:37",
+  "updated_at": "2026-12-13 01:38:37",
+  "modifier_uuid": "fa9a33edfde54fbe7fcc20e63d823474",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,63 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "28af1a65af523c98": {
-        "uuid": "28af1a65af523c98",
+      "30f8cf846dd53466": {
+        "uuid": "30f8cf846dd53466",
         "title": "Board1",
         "zIndex": 1
-      },
-      "6fdfa9796de15d86": {
-        "uuid": "6fdfa9796de15d86",
-        "title": "Board2",
-        "zIndex": 2
-      },
-      "59172c345b15d8e2": {
-        "uuid": "59172c345b15d8e2",
-        "title": "Board3",
-        "zIndex": 3
-      },
-      "ff522ca8d70592ac": {
-        "uuid": "ff522ca8d70592ac",
-        "title": "Board4",
-        "zIndex": 4
       }
     },
     "schematics": {
-      "b0c3d97e84a53a1a": {
-        "uuid": "b0c3d97e84a53a1a",
+      "a310b63e56d357a4": {
+        "uuid": "a310b63e56d357a4",
         "name": "Schematic1",
-        "board": "ff522ca8d70592ac",
+        "board": "30f8cf846dd53466",
         "source": "",
-        "version": "1797062086972",
-        "updateTime": 1797062086972
+        "version": "1797097166063",
+        "updateTime": 1797097166063
       }
     },
     "sheets": {
-      "f04a58c445dbddb4": {
-        "uuid": "f04a58c445dbddb4",
+      "a50fd5ea9f2e2d8d": {
+        "uuid": "a50fd5ea9f2e2d8d",
         "title": "P1",
-        "schematic_uuid": "b0c3d97e84a53a1a",
+        "schematic_uuid": "a310b63e56d357a4",
         "zIndex": 1,
         "source": "",
-        "version": "1797062086972",
-        "updateTime": 1797062086972
+        "version": "1797097166063",
+        "updateTime": 1797097166063
       }
     },
     "pcbs": {
-      "55ba06b561a773c3": {
-        "uuid": "55ba06b561a773c3",
+      "1c46ae9880732fd0": {
+        "uuid": "1c46ae9880732fd0",
         "title": "PCB1",
-        "board": "6fdfa9796de15d86",
+        "board": "30f8cf846dd53466",
         "parent_uuid": "",
         "source": "",
-        "version": "1797086030279",
-        "updateTime": 1797086030279
+        "version": "1797097664052",
+        "updateTime": 1797097664052
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "139758dee06ac65a1bd36342d8540635"
+      "uuid": "fa9a33edfde54fbe7fcc20e63d823474"
     },
     "simSchematics": {},
     "simulations": {}

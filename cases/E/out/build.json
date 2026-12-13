@@ -1,7 +1,0 @@
-{
-  "ok": false,
-  "error": {
-    "code": "EDA_CLI_ERROR",
-    "message": "script not found: F:\\嘉立创比赛\\wish2board\\agent\\tools\\build.js"
-  }
-}

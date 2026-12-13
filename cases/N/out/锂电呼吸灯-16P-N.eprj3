@@ -1,10 +1,10 @@
 {
   "name": "锂电呼吸灯-16P-N",
-  "owner_uuid": "63a61549788d151f0b0719543fcc1d9b",
-  "creator_uuid": "63a61549788d151f0b0719543fcc1d9b",
-  "created_at": "2026-12-11 08:55:54",
-  "updated_at": "2026-12-12 17:59:35",
-  "modifier_uuid": "63a61549788d151f0b0719543fcc1d9b",
+  "owner_uuid": "94717afb7bb93e4412b300f6571506fe",
+  "creator_uuid": "94717afb7bb93e4412b300f6571506fe",
+  "created_at": "2026-12-13 01:44:08",
+  "updated_at": "2026-12-13 01:44:08",
+  "modifier_uuid": "94717afb7bb93e4412b300f6571506fe",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,68 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "8b25661929ab5707": {
-        "uuid": "8b25661929ab5707",
+      "9086b44a4a3bc5bf": {
+        "uuid": "9086b44a4a3bc5bf",
         "title": "Board1",
         "zIndex": 1
-      },
-      "3b2e928fd7a5a8dd": {
-        "uuid": "3b2e928fd7a5a8dd",
-        "title": "Board2",
-        "zIndex": 2
-      },
-      "bcc6048fb4c5e87b": {
-        "uuid": "bcc6048fb4c5e87b",
-        "title": "Board3",
-        "zIndex": 3
-      },
-      "9ac264818e920aec": {
-        "uuid": "9ac264818e920aec",
-        "title": "Board4",
-        "zIndex": 4
-      },
-      "cc1426fcf476e843": {
-        "uuid": "cc1426fcf476e843",
-        "title": "Board5",
-        "zIndex": 5
       }
     },
     "schematics": {
-      "e4d6eb3e7a6f664a": {
-        "uuid": "e4d6eb3e7a6f664a",
+      "6d0d26345f92a56e": {
+        "uuid": "6d0d26345f92a56e",
         "name": "Schematic1",
-        "board": "cc1426fcf476e843",
+        "board": "9086b44a4a3bc5bf",
         "source": "",
-        "version": "1797062306759",
-        "updateTime": 1797062306759
+        "version": "1797097494022",
+        "updateTime": 1797097494022
       }
     },
     "sheets": {
-      "b3ec0c2cdd703217": {
-        "uuid": "b3ec0c2cdd703217",
+      "9edcfaedbd591bff": {
+        "uuid": "9edcfaedbd591bff",
         "title": "P1",
-        "schematic_uuid": "e4d6eb3e7a6f664a",
+        "schematic_uuid": "6d0d26345f92a56e",
         "zIndex": 1,
         "source": "",
-        "version": "1797062306759",
-        "updateTime": 1797062306759
+        "version": "1797097494022",
+        "updateTime": 1797097494022
       }
     },
     "pcbs": {
-      "76aa02e6cb59bc89": {
-        "uuid": "76aa02e6cb59bc89",
+      "4826c45a6cf3cff8": {
+        "uuid": "4826c45a6cf3cff8",
         "title": "PCB1",
-        "board": "3b2e928fd7a5a8dd",
+        "board": "9086b44a4a3bc5bf",
         "parent_uuid": "",
         "source": "",
-        "version": "1797094077403",
-        "updateTime": 1797094077403
+        "version": "1797097690192",
+        "updateTime": 1797097690192
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "63a61549788d151f0b0719543fcc1d9b"
+      "uuid": "94717afb7bb93e4412b300f6571506fe"
     },
     "simSchematics": {},
     "simulations": {}
