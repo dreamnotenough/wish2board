@@ -4,7 +4,7 @@ import imageio_ffmpeg,wave,os,time,re,functools
 from PIL import ImageFilter
 F=50;W=1920;H=1080
 FF=imageio_ffmpeg.get_ffmpeg_exe()
-SRC=ROOT/'docs/demo/v4'
+SRC=Path(os.getenv('WISH_SOUND',ROOT/'docs/demo/v4'))
 text=(SRC/'voice.txt').read_text('utf8').replace('案例诶','第一个案例').splitlines()
 mint='#67f8cf';gold='#ffc77c';ice='#eff9ff';gray='#93acbe'
 font=functools.lru_cache(None)(font)
@@ -16,7 +16,7 @@ def card(w,h):return Image.new('RGBA',(w,h))
 def ez(t):
  t=min(1,max(0,t));return t*t*t*(10+t*(6*t-15))
 def paste(im,img,x,y):im.paste(img,(round(x),round(y)),img if img.mode=='RGBA' else None)
-def board(k,kind='pcb'):return Image.open(ROOT/'cases'/k/'out'/(kind+'.png')).convert('RGB')
+def board(k,kind='pcb'):return Image.open(Path(os.getenv('WISH_CASES',ROOT/'cases'))/k/'out'/(kind+'.png')).convert('RGB')
 def fit(pic,w,h):return ImageOps.contain(pic,(w,h),Image.Resampling.LANCZOS)
 def background():
  y,x=np.mgrid[0:H,0:W]/1080
@@ -27,14 +27,14 @@ def background():
 BG=background()
 heads=[
 ('从一句话','到一块板','工程几何重建  ·  器件外形示意'),
-('给我一块','会呼吸的灯板','案例 A   /   原始需求'),
+('给我一块','会闪的小灯板','案例 A   /   原始需求'),
 ('梦想电路','许愿台','输入需求   →   生成工程   →   验证'),
 ('六个模型','同一道题','本机复验   /   结构通过 6 次'),
 ('运行案例 A','读取参数','原始日志节选   /   加速展示'),
 ('满电也差','0.3 V','旧定时器最低工作电压 4.5 V'),
 ('低压定时','1.02 Hz','TLC555CDR   /   标称值估算'),
-('沿着铜线','看信号','布线实图   /   A · 双层'),
-('逐项核对','5 条提示','6 mil 规则   /   0 错误'),
+('沿着铜线','看信号','工程走线重建   /   A · 双层'),
+('换个插座','取消插孔','JST PH   /   2.00 mm   /   C160352'),
 ('','',''),('','',''),('','',''),
 ('慢下来','0.48 Hz','原有器件位置保持不变'),
 ('六层展开','电源与地','工程几何重建   /   内层示意'),
@@ -72,7 +72,7 @@ def panel(i):
   put(im,40,611,'另附 OpenAI Codex 会话验证，单独记录',32,gold)
  if i==5:
   d.rounded_rectangle((10,50,1090,656),22,fill='#030c14',outline='#286763',width=2)
-  for j,s in enumerate((SRC.parent/'v2/run.txt').read_text('utf-8-sig').splitlines()):
+  for j,s in enumerate((ROOT/'docs/demo/v2/run.txt').read_text('utf-8-sig').splitlines()):
    put(im,41,105+j*70,s[:64]+('…' if len(s)>64 else ''),26,mint if j>=5 else ice,False,True)
  if i==6:
   for j,(t,l,c) in enumerate([('满电锂电池     4.2 V',840,mint),('旧芯片下限     4.5 V',900,gold),('新芯片下限     2.0 V',400,ice)]):
@@ -82,8 +82,10 @@ def panel(i):
   paste(im,pic,20,64)
   put(im,22,663,'A   /   原理图局部     ·     定时网络',30,mint)
  if i==8:
-  pic=fit(board('A'),1070,716);paste(im,pic,550-pic.width//2,2)
- if i==9:lines([('引脚与焊盘','网表一致'),('空脚标记','8 个'),('固定槽孔','4 个'),('焊环下界','0.26 mm')],gold)
+  pic=artwork('A').resize((1050,660),Image.Resampling.LANCZOS);paste(im,pic,25,30)
+ if i==9:
+  pic=artwork('A').crop((1130,0,2230,720))
+  paste(im,pic,0,0)
  if i==13:lines([('定时电容','4.7 → 10 µF'),('标称频率','1.02 → 0.48 Hz'),('输出测试点','新增 TP1'),('器件总数','20 → 21')])
  if i==15:lines([('制造文件','检查内层铜区'),('异网孔铜间距','约 0.254 mm'),('客户端规则','已切换多层'),('打样前','按工厂工艺复核')],gold)
  if i==16:lines([('预算上限','5 元'),('目标输出','USB PD 100 W'),('额外要求','3.3 V 降压'),('结果','功能不支持')],gold)
@@ -114,9 +116,12 @@ def render(i,preview=False):
  title=label(i);right=panel(i);caps=caplist(i)
  live=10<=i<=12
  if live:
-  recording=SRC.parent/'v3'/f'{i}.webm'
+  recording=ROOT/'docs/demo/v3'/f'{i}.webm'
   source=imageio_ffmpeg.read_frames(str(recording),pix_fmt='rgb24',output_params=['-vf','fps=50'])
   meta=next(source);last=None
+ if i==8:
+  traces=[v for v in load('A')[2] if v['netName']=='OUT' and v['layerId']==1]
+ if i==17:q=fit(board('Q'),1040,695)
  hero=i in [1,14,18]
  if hero:e=Engine('E' if i==14 else 'A')
  if i==17:
@@ -135,6 +140,20 @@ def render(i,preview=False):
  for f in ([N//2] if preview else range(N)):
   t=f/F;u=f/N;arr=ez(t/1.15);drift=ez(u)
   im=plate.copy()
+  if not live:
+   # 各条光迹以不同深度和速率穿过背景，在版面外缘留出文字区。
+   sky=ImageDraw.Draw(im)
+   for j in range(56):
+    phase=(j*.618033989+t*(.045+.006*(j%9)))%1
+    x=round(phase*2400)-230;y=round(136+(j*137)%761+24*math.sin(phase*4+j))
+    length=20+(j*67)%200
+    col=['#123040','#0d2939','#133549','#144454'][j%4]
+    sky.line([(x-length,y),(x,y),(x+23,y-23)],fill=col,width=2)
+    sky.ellipse((x+20,y-26,x+26,y-20),fill=col)
+   if i in (1,14,18):
+    for j in range(4):
+     r=round((.5+(t*.095+j*.25)%1)*545)
+     sky.arc((1250-r,550-r,1250+r,550+r),j*114+t*12,j*114+t*12+171,fill='#175160',width=2)
   if hero:
    if i==1:obj=e.shot(-1.12+.78*drift,-.55+.68*drift,2.8-1.96*ez(u*1.5),.33,.035,0,-1.6+3.8*u)
    if i==14:obj=e.shot(-.49-.55*ez(u*2),-.20+.48*drift,.85-.1*arr,.365,.01,.26*ez((u-.12)*2.2),-1.6+3.6*u)
@@ -145,12 +164,17 @@ def render(i,preview=False):
    if frame:last=Image.frombytes('RGB',meta['size'],frame)
    paste(im,last,240,108)
   elif i==17:
+   if u>.55:
+    v=ez((u-.55)/.18)
+    w=round(q.width*(.78+.22*v))
+    p=q.resize((w,round(w*q.height/q.width)),Image.Resampling.BILINEAR)
+    paste(im,p,1250-w/2+1220*(1-v),521-p.height/2)
    for j,tile in enumerate(deck):
     # 从板阵内部拉远，按景深错开，最后停在可逐项核对的六列五行。
     col=j%6;row=j//6
     pull=1-ez((t-.04*j)/4.1)
     depth=1+pull*(3.5+.55*math.cos(j*17.7))
-    mx=1195+(col-2.5)*183*depth+pull*155
+    mx=1195+1550*ez((u-.48)/.2)+(col-2.5)*183*depth+pull*155
     my=517+(row-2)*146*depth+pull*110
     if mx+88*depth<0 or my+65*depth<0 or mx-88*depth>W or my-65*depth>H:continue
     sprite=tile.resize((round(174*depth),round(121*depth)),Image.Resampling.BILINEAR)
@@ -159,19 +183,83 @@ def render(i,preview=False):
   else:
    # 让段落沿阅读顺序出现，并保留完整静止时间。
    bound=round(720*ez((t-.12)/min(4,sec*.45)))
-   if i in (7,8):bound=720
+   if i in (7,8,9):bound=720
+   if i==3:
+    bound=720;current=right.copy();d=ImageDraw.Draw(current)
+    for j in range(4):
+     yy=110+j*160;phase=ez((u-j*.18)*5)
+     if phase>0:
+      d.line((38,yy+57,38+1002*phase,yy+57),fill=mint,width=5)
+      x=38+1002*phase
+      d.ellipse((x-8,yy+49,x+8,yy+65),fill=ice)
+   elif i==13:
+    current=right.copy();bound=720
+    d=ImageDraw.Draw(im)
+    for j,tau in enumerate([1.02,.48]):
+     pts=[(93+x,758+78*j-42*(1-math.exp(-4*((x/120*tau)%1)))) for x in range(round(485*ez(u*2)))]
+     if len(pts)>1:d.line(pts,fill=gold if j==0 else mint,width=4)
+   elif i==6:
+    current=right.copy();d=ImageDraw.Draw(current)
+    for j,ll in enumerate([840,900,400]):
+     y=146+j*190
+     d.rounded_rectangle((50,y+52,50+ll,y+78),13,fill='#193747')
+     reach=ll*ez((u-.19*j)/.32)
+     if reach>1:d.rounded_rectangle((50,y+52,50+reach,y+78),12,fill=[mint,gold,ice][j])
+    bound=720
+   elif i in (7,8,9):
+    current=right.copy()
+    if i==7:
+     delta=round(28*ez(u))
+     current=right.crop((delta,delta,1100-delta,720-delta)).resize((1100,720),Image.Resampling.BILINEAR)
+    if i==8:
+     d=ImageDraw.Draw(current)
+     for j,(x,y,txt) in enumerate([(260,940,'充电'),(840,910,'电池'),(1510,570,'开关')]):
+      a=25+.6*x;b=690-.6*y;v=ez((u-.24*j)*6)
+      if v>0:
+       r=65+17*(1-v);d.ellipse((a-r,b-r,a+r,b+r),outline=mint,width=4)
+       d.rounded_rectangle((a-76,b+73,a+76,b+121),11,fill='#051b27')
+       put(current,a,b+95,txt,30,ice,anchor='mm')
+     if u>.47:
+      for v in traces:
+       d.line([(25+.6*v[t+'X'],690-.6*v[t+'Y']) for t in ('start','end')],fill=gold,width=8)
+    if i==9:
+     d=ImageDraw.Draw(current)
+     for j,(x,y,s) in enumerate([(282,242,'固定片'),(818,242,'固定片'),(471,419,'1'),(629,419,'2')]):
+      z=ez((u-.12*j)*4)
+      if z>0:
+       r=(96 if j<2 else 60)+24*(1-z);d.ellipse((x-r,y-r,x+r,y+r),outline=ice if j<2 else gold,width=4)
+       put(current,x,y,s,31,'#082332',anchor='mm')
+     d.rounded_rectangle((125,615,975,690),20,fill='#031a26')
+     put(current,550,650,'两片固定脚   /   正极与地   /   顶视图',34,ice,anchor='mm')
+   else:current=right
    if i==5:bound=round(720*ez(t/(sec*.87)))
-   if bound:paste(im,right.crop((0,0,1100,bound)),733+round(440*(1-arr)-20*drift),165)
+   if bound:paste(im,current.crop((0,0,1100,bound)),733+round(440*(1-arr)-20*drift),165)
   if not live:
    enter=ez((t-(1.65 if i==1 else 3.6 if i==17 else .03))/1.1)
    paste(im,title,87-840*(1-enter),273 if i!=18 else 218)
+   if i==13:
+    put(im,597,724,'A',26,gold);put(im,597,803,'B',26,mint)
+    put(im,93,884,'节奏示意   /   非实测波形',25,gray)
+   if i in (6,15,16):
+    d=ImageDraw.Draw(im)
+    for j in range(16):
+     x=93+j*29
+     d.line((x,718,x,718-(38 if j%5==0 else 18)),fill=gold if j/16<=u else '#265367',width=4)
   if .29<t<sec+.61:
    progress=(t-.29)/(sec+.32)
    paste(im,next(v for stop,v in caps if progress<=stop),40,944)
   b=ImageDraw.Draw(im);b.rectangle((0,1073,round(W*(i-1+u)/18),1079),fill=mint)
-  # 八帧黑场过渡，操作画面保持原速度。
+  # 片头片尾淡入淡出，段落间采用连续扫光。
   a=min(1,f/9,(N-1-f)/9)
-  if a<1:im=Image.blend(Image.new('RGB',im.size,'#030c14'),im,ez(a))
+  if a<1 and ((i==1 and f<10) or (i==18 and f>N-11)):im=Image.blend(Image.new('RGB',im.size,'#030c14'),im,ez(a))
+  if (i<18 and f>N-20) or (i>1 and f<19):
+   v=(f-(N-20))/39 if f>N-20 else (20+f)/39
+   x=round(-520+2920*ez(v))
+   overlay=card(W,H);d=ImageDraw.Draw(overlay)
+   d.polygon([(x-365,0),(x+185,0),(x+455,H),(x-95,H)],fill=(13,93,98,95))
+   for j in range(14):
+    xx=x+j*11;d.line((xx,0,xx+270,H),fill=(100,245,213,185-j*13),width=7)
+   paste(im,overlay,0,0)
   if preview or f==N//2:im.resize((800,450)).save(TMP/f'{i:02}.jpg',quality=94)
   if not preview:proc.stdin.write(im.tobytes())
  if not preview:

@@ -21,12 +21,12 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 71.67,
+   "coverage_pct": 69.03,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 88.22,
+   "coverage_pct": 89.36,
    "foreign_via_hits": 0
   }
  },
@@ -62,10 +62,16 @@
  },
  "notes": [
   "USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。",
-  "本版按原厂孔位复核，短槽 0 个。USB-C 采用韩荣 C165948。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 0.537 mm，最近为 C1 与 R1。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J2 的 1 脚接 VBUS，2 脚接 LED_K1。",
+  "J3 的 1 脚接 VBUS，2 脚接 LED_K2。",
+  "J4 的 1 脚接 VBUS，2 脚接 LED_K3。",
+  "USB-C 采用韩荣 TYPE-C-31-M-12，C165948。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 79399,
- "bom_bytes": 7562,
- "cpl_bytes": 10268,
+ "gerber_bytes": 73642,
+ "bom_bytes": 7570,
+ "cpl_bytes": 10312,
  "clearance_mil": 6
 }

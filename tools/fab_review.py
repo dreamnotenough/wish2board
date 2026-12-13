@@ -2,6 +2,7 @@
 from pathlib import Path
 import math,re,json,csv,subprocess,sys,zipfile,tempfile,hashlib
 from shapely import Point,LineString,Polygon,box
+from assembly_review import check_assembly
 from device_values import records
 from timer_audit import SK,read,need
 from review_v2 import KEYS,ROOT
@@ -67,7 +68,8 @@ def review(k,case,tmp):
  raw=node(SK/'drc.js','--dir',out,'--clearance',6)
  need('(0 error(s)' in raw,raw[-300:])
  pads=geo['pads'];vias=geo['viaList']
- nc=sorted(p['ref']+'.'+p['num'] for p in pads if not p['net'])
+ mech=sorted(p['ref']+'.'+p['num'] for p in pads if not p['net'] and p['num'] in ('MP1','MP2'))
+ nc=sorted(p['ref']+'.'+p['num'] for p in pads if not p['net'] and p['num'] not in ('MP1','MP2'))
  expect=sorted(p['id']+'.'+a for p in d['parts'] for a,n in p['pins'].items() if n=='NC')
  marks=sum(h.get('type')=='ATTR' and b.get('key')=='NO_CONNECT' and b.get('value')=='yes' for h,b,_ in records(sch))
  need(nc==expect and marks==len(nc),str((k,marks,nc,expect)))
@@ -77,8 +79,9 @@ def review(k,case,tmp):
   approved={'J1.A8','J1.B8'}
   if k not in 'KN':approved.update({'J1.A6','J1.A7','J1.B6','J1.B7'})
   if k in set('ABDEKN'):approved.update({'U2.6','U2.7'})
- if k=='Q':
+ if k in ('Q','AF'):
   approved={'U1.'+str(j) for j in [3,4,*range(10,20),21,22,*range(25,30),32,33,*range(38,44),45,46]}
+ if k=='AF':approved.difference_update({'U1.42','U1.43'})
  need(approved==set(nc),k+' 存在未核准的空脚差异')
  review_data=read(out/'export.json')['value']['review']
  need(review_data['passed'] and review_data['count']==layers,'客户端未通过')
@@ -102,6 +105,10 @@ def review(k,case,tmp):
   checks.append([key,round(x,5),lim])
   if x<lim-.00005:problems.append(key)
  z=zipfile.ZipFile(next((out/'manufacture').glob('*gerber.zip')))
+ raw_export=read(out/'export.json')['value']
+ need('schRules' in raw_export and all(item.get('type')=='warn' for item in raw_export['schRules']),'原理图客户端检查失败')
+ assembly=check_assembly(out,path,d,pads,vias,z)
+ need(len(mech)==2*len(assembly['connectors']),'固定片数量异常')
  cut=list(holes(z.read('Drill_PTH_Through.DRL').decode()))
  plug=[p for p in pads if p['hole']]
  need(len(cut)==len(vias)+len(plug),str((len(cut),len(vias),len(plug))))
@@ -199,10 +206,12 @@ def review(k,case,tmp):
  for warn in re.findall('^warn .*',raw,re.M):
   m=re.search(r'D010: pad (J1\.[1234]) ',warn)
   if m and m[1] in rings:result=f'{m[1]} 实测图形下界 {rings[m[1]]} mm'
-  elif 'D007:' in warn and nc:result='空脚标记、设计及焊盘一致，详见引脚清单'
+  elif 'D007:' in warn and (nc or mech):
+   need(f'{len(nc)+len(mech)} pad(s)' in warn,'悬空数不符')
+   result=f'原理图明确悬空 {len(nc)} 脚，独立机械固定片 {len(mech)} 个'
   else:raise ValueError(warn)
   alerts.append([warn,result])
- return dict(case=k,layers=layers,client_rule=review_data['rule'],pins=len(pads),nc=nc,marked=marks,checks=checks,alerts=alerts,issues=problems,mounts=mounts,slots=len(slotmeta),short_slots=sum(y<2*x for x,y in slotmeta),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+ return dict(case=k,layers=layers,client_rule=review_data['rule'],pins=len(pads),nc=nc,mechanical=mech,assembly=assembly,marked=marks,checks=checks,alerts=alerts,issues=problems,mounts=mounts,slots=len(slotmeta),short_slots=sum(y<2*x for x,y in slotmeta),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 if __name__=='__main__':
  import traceback
  failed=False

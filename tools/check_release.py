@@ -20,7 +20,10 @@ def main():
     check(set(rows)==set(list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]),'案例索引不完整')
     with (ROOT/'docs/fab/connectors.csv').open(encoding='utf-8-sig') as f:
         holes=list(csv.DictReader(f))
-    check(len(holes)==212 and sum(h['孔型']=='金属化槽' for h in holes)==36,'连接器孔明细不完整')
+    check(len(holes)==36 and sum(h['孔型']=='金属化槽' for h in holes)==36,'连接器孔明细不完整')
+    with (ROOT/'docs/fab/placement.csv').open(encoding='utf-8-sig') as f:
+        ph=[r for r in csv.DictReader(f) if r['料号']=='C160352']
+    check(len(ph)==88,'贴片连接器数量异常')
     for k,row in rows.items():
         case=ROOT/'cases'/k
         out=case/'out'
@@ -28,6 +31,7 @@ def main():
         design=read(case/'design.json')
         fab=read(ROOT/'docs/fab'/(k+'.json'))
         check(fab['short_slots']==0 and len(fab['mounts'])==sum(h['工程']==k for h in holes) and not fab['issues'] and fab['case']==k and fab['marked']==len(fab['nc']),k+' 工艺复核异常')
+        check(fab['assembly']['minimum_mm']>0 and len(fab['mechanical'])==2*sum(r['板号']==k for r in ph),k+' 装配复核失败')
         check(fab['sha256']==hashlib.sha256(next(out.rglob('*.epcb2')).read_bytes()).hexdigest(),k+' PCB 已改变，需重新复核')
         for rel,sig in fab['files'].items():
             check(hashlib.sha256((out/rel).read_bytes()).hexdigest()==sig,k+' 复核数据不同步 '+rel)

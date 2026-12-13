@@ -9,7 +9,7 @@
 | A | C5 | 1 | 4.7uF | C0603 | 待选型 |
 | A | D3 | 1 | LED-R | LED0603 | 待选型 |
 | A | J1 | 1 | TYPE-C-31-M-12 | USB-C_SMD-TYPE-C-31-M-12_1 | C165948 |
-| A | J2 | 1 | XH2.54-2PIN-直针 | CONN-TH_XH2.54-2P | C9900011425 |
+| A | J2 | 1 | JST PH 2P | JST_PH_B2B-PH-SM4-TB_2P | C160352 |
 | A | Q1 | 1 | 2N7002 | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | C727149 |
 | A | R1,R2 | 2 | 5.1k | R0603 | 待选型 |
 | A | R3 | 1 | 2k | R0603 | 待选型 |
@@ -22,7 +22,7 @@
 | B | C3,C4 | 2 | 100nF | C0603 | 待选型 |
 | B | D3 | 1 | LED-R | LED0603 | 待选型 |
 | B | J1 | 1 | TYPE-C-31-M-12 | USB-C_SMD-TYPE-C-31-M-12_1 | C165948 |
-| B | J2 | 1 | XH2.54-2PIN-直针 | CONN-TH_XH2.54-2P | C9900011425 |
+| B | J2 | 1 | JST PH 2P | JST_PH_B2B-PH-SM4-TB_2P | C160352 |
 | B | Q1 | 1 | 2N7002 | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | C727149 |
 | B | R1,R2 | 2 | 5.1k | R0603 | 待选型 |
 | B | R3 | 1 | 2k | R0603 | 待选型 |

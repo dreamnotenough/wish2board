@@ -1,12 +1,12 @@
 {
-  "duration_s": 199.62,
-  "frames": 9981,
+  "duration_s": 167.18,
+  "frames": 8359,
   "width": 1920,
   "height": 1080,
   "fps": 50,
   "integrated_lufs": -16.0,
-  "true_peak_dbfs": -1.7,
+  "true_peak_dbfs": -2.4,
   "blackdetect_min_s": 0.35,
   "black_segments": 0,
-  "sha256": "d8dc4f9492f37b7d6f8dab2275f460ceb29d7289cd7f2ad0bd000757ec260219"
+  "sha256": "57df3d507124fb2e8a550dbfe1aa3e5a3b5bee0834b4d43c09282fff29034eb0"
 }

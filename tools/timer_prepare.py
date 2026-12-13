@@ -75,6 +75,8 @@ def prepare(root):
     decorate(pcb,root.name,d['board']['layers'])
     from slot_review import widen
     widen(pcb)
+    from ph_upgrade import install
+    install(dest,d,'A')
     if d['board']['layers'] in (4,6):
         from multilayer_rules import apply_rules
         template=Path(__file__).resolve().parents[1]/'cases/D/out/export.json'

@@ -19,6 +19,10 @@ def generate(path, out, name, gates):
         d = read(path)
         for k in ('tracks','vias'):
             d['pcb'].pop(k,None)
+        # 原生构建器使用已有的两针原理图符号，随后同步装入本项目的 PH 封装。
+        j=next(p for p in d['parts'] if p['id']=='J2')
+        need(j['ic']=='B2B-PH-SM4-TB(LF)(SN)','请采用当前版本的电池接口')
+        j.update(ic='XH2.54-2PIN-直针',value='XH2.54-2P')
         write(root/'input.json',d)
 
         def execute(step, filename, script, *args):

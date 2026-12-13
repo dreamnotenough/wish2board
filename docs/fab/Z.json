@@ -2,20 +2,79 @@
  "case": "Z",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 20,
+ "pins": 28,
  "nc": [],
+ "mechanical": [
+  "J1.MP1",
+  "J1.MP2",
+  "J2.MP1",
+  "J2.MP2",
+  "J3.MP1",
+  "J3.MP2",
+  "J4.MP1",
+  "J4.MP2"
+ ],
+ "assembly": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 3.1158,
+  "nearest": [
+   "J1",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "LOOP1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "LOOP2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT2",
+     "2": "GND"
+    }
+   }
+  ]
+ },
  "marked": 0,
  "checks": [
-  [
-   "插件焊环",
-   0.26177,
-   0.25
-  ],
-  [
-   "插件孔间距",
-   1.49999,
-   0.45
-  ],
   [
    "过孔内径",
    0.3048,
@@ -37,11 +96,6 @@
    0.2
   ],
   [
-   "过孔与插件孔间距",
-   3.56719,
-   0.2
-  ],
-  [
    "线宽",
    0.3048,
    0.1
@@ -52,136 +106,20 @@
    0.2
   ]
  ],
- "alerts": [],
- "issues": [],
- "mounts": [
-  {
-   "ref": "J1",
-   "pin": "1",
-   "x": 4.445,
-   "y": 22.61146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J1",
-   "pin": "2",
-   "x": 4.445,
-   "y": 20.11147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 4.445,
-   "y": 9.91146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 4.445,
-   "y": 7.41147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J3",
-   "pin": "1",
-   "x": 36.449,
-   "y": 22.61146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J3",
-   "pin": "2",
-   "x": 36.449,
-   "y": 20.11147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J4",
-   "pin": "1",
-   "x": 36.449,
-   "y": 9.91146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J4",
-   "pin": "2",
-   "x": 36.449,
-   "y": 7.41147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  }
+ "alerts": [
+  [
+   "warn D007: 8 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J3.MP1 J3.MP2",
+   "原理图明确悬空 0 脚，独立机械固定片 8 个"
+  ]
  ],
+ "issues": [],
+ "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "ff2497bd57b831ad350de32e570e30245b0b4b4d05adceaa24cc10a42040d56d",
+ "sha256": "0cdf3698aa5be50adaecdf94a1bc0298ddebc9a5c2ce7166c0e241688470b4e4",
  "files": {
-  "sch/Schematic1/P1.esch2": "9c84383fef20e8e726d7f6901e1ff8eb98a0d2b592e486346573b54a0b5769a0",
-  "manufacture/wishboard-Z_gerber.zip": "e0bb39308dcb951beb9ffa28ac47eae377db5d334efed2ad3d0ef3c65f856c9b",
-  "export.json": "87690fbccf09c2f5035dd3572ecd5d8d58f619cd6bd3c86cc86741e1aabc462d"
+  "sch/Schematic1/P1.esch2": "bad8d2ff763d174ecdf681df2d4c5d4bdcccb689768b687514ac377a8e469a65",
+  "manufacture/wishboard-Z_gerber.zip": "8819232498951eab31de18d72607d889c3b2c4aaf165710c177ec8b89895b967",
+  "export.json": "18954c6d154e2d2c0339fe1cea175b21b76e2b70bc309be7aa45f79957bd00f2"
  }
 }

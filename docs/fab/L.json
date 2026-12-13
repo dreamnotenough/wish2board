@@ -2,7 +2,7 @@
  "case": "L",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 121,
+ "pins": 127,
  "nc": [
   "J1.A6",
   "J1.A7",
@@ -11,6 +11,61 @@
   "J1.B7",
   "J1.B8"
  ],
+ "mechanical": [
+  "J2.MP1",
+  "J2.MP2",
+  "J3.MP1",
+  "J3.MP2",
+  "J4.MP1",
+  "J4.MP2"
+ ],
+ "assembly": {
+  "count": 43,
+  "pairs": 903,
+  "minimum_mm": 0.5374,
+  "nearest": [
+   "C1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 180,
+    "body_mm": [
+     36.068,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K1"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 180,
+    "body_mm": [
+     61.468,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K2"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 180,
+    "body_mm": [
+     86.868,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K3"
+    }
+   }
+  ]
+ },
  "marked": 6,
  "checks": [
   [
@@ -35,7 +90,7 @@
   ],
   [
    "插件孔间距",
-   1.49999,
+   2.6299,
    0.45
   ],
   [
@@ -76,8 +131,8 @@
  ],
  "alerts": [
   [
-   "warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8",
-   "空脚标记、设计及焊盘一致，详见引脚清单"
+   "warn D007: 12 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8",
+   "原理图明确悬空 6 脚，独立机械固定片 6 个"
   ],
   [
    "warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",
@@ -106,12 +161,7 @@
    "diameter": 0.6,
    "length": 1.4,
    "ring": 0.25972,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.19999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -121,12 +171,7 @@
    "diameter": 0.6,
    "length": 1.7,
    "ring": 0.25981,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.5
-   ],
-   "shift": 0.0
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -136,12 +181,7 @@
    "diameter": 0.6,
    "length": 1.7,
    "ring": 0.25979,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.49999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -151,110 +191,15 @@
    "diameter": 0.6,
    "length": 1.4,
    "ring": 0.25972,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.19999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 37.31806,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 34.81807,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J3",
-   "pin": "1",
-   "x": 62.71806,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J3",
-   "pin": "2",
-   "x": 60.21807,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J4",
-   "pin": "1",
-   "x": 88.11806,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J4",
-   "pin": "2",
-   "x": 85.61807,
-   "y": 13.208,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   }
  ],
  "slots": 4,
  "short_slots": 0,
- "sha256": "bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0",
+ "sha256": "c4ce8f0f692f4ba56aafa0245be787cb191107789d3781bc10789829baeaed45",
  "files": {
-  "sch/Schematic1/P1.esch2": "241a5819ab6435054d1c06de7339f3c5ddd4e3a56be872747f145d75afd7d529",
-  "manufacture/wishboard-L_gerber.zip": "5b9eadce7e39b99f9107b4e7f07802f040006019c48b4cee0c011c9a93c5812b",
-  "export.json": "dbbf8ce516c33d82141705baa8e7d1fbc140f849c6460875530f49e88c4b8a46"
+  "sch/Schematic1/P1.esch2": "aefb2d3acf7f602caf7f17bd64e4ef61d170d9391240fbbedf4e9171805dee3c",
+  "manufacture/wishboard-L_gerber.zip": "c055279900d4ee43cd240d7452c4a573c37efca22cb07c1056a7f8e20fc2ffb4",
+  "export.json": "280fd267d10e217165058804bb265c87bc88d58cb5dd5b490d63c34910e88849"
  }
 }

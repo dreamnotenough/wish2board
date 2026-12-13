@@ -198,8 +198,8 @@
   },
   {
    "id": "J2",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "VBUS",
     "2": "LED_K1"
@@ -337,8 +337,8 @@
   },
   {
    "id": "J3",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "VBUS",
     "2": "LED_K2"
@@ -476,8 +476,8 @@
   },
   {
    "id": "J4",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "VBUS",
     "2": "LED_K3"

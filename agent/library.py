@@ -50,7 +50,7 @@ BLOCKS = {
             {"id": "U2", "ic": "TP4056", "value": "TP4056", "pins": {"2": "PROG", "3": "GND", "9": "GND", "1": "GND", "4": "VBUS", "8": "VBUS", "5": "VBAT", "6": "NC", "7": "NC"}},
             {"id": "R3", "symbol": "RES", "footprint": "R0603", "value": "2k", "pins": {"1": "PROG", "2": "GND"}},
             {"id": "C2", "symbol": "CAP", "footprint": "C0603", "value": "10uF", "pins": {"2": "GND", "1": "VBAT"}},
-            {"id": "J2", "ic": "XH2.54-2PIN-直针", "value": "XH2.54-2P", "pins": {"1": "VBAT", "2": "GND"}, "autoNC": True},
+            {"id": "J2", "ic": "B2B-PH-SM4-TB(LF)(SN)", "value": "PH-2P", "pins": {"1": "VBAT", "2": "GND"}, "autoNC": True},
         ],
         "verify": "proven",
         "evidence": "cases/A",

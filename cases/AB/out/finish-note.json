@@ -13,40 +13,40 @@
  "layers": 2,
  "components": 12,
  "pads": 26,
- "tracks": 40,
- "vias": 11,
+ "tracks": 41,
+ "vias": 12,
  "pours": 2,
  "fills": 0,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)",
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 85.9,
+   "coverage_pct": 80.05,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 93.34,
+   "coverage_pct": 95.51,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "local_drc": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_6mil": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_client": {
   "passed": true,
@@ -64,10 +64,16 @@
   "串联下拉。中点允许浮动，不作独立输出。",
   "端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。",
   "建议测试：仅当两个输入都为 5 V 时，输出接近 0 V。",
-  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 0.791 mm，最近为 J2 与 R2。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J1 的 1 脚接 V5，2 脚接 GND。",
+  "J2 的 1 脚接 IN1，2 脚接 GND。",
+  "J3 的 1 脚接 IN2，2 脚接 GND。",
+  "J4 的 1 脚接 OUT，2 脚接 GND。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 32855,
- "bom_bytes": 7057,
- "cpl_bytes": 7836,
+ "gerber_bytes": 27207,
+ "bom_bytes": 7071,
+ "cpl_bytes": 7892,
  "clearance_mil": 6
 }

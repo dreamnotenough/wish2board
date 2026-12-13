@@ -1,0 +1,100 @@
+validate: 0 errors, 0 warnings
+  erc warn W001: power net "GND" has no power flag (drawn as a plain wire)
+  lint L010: wire endpoint 440,310 touches nothing
+  lint L010: wire endpoint 410,320 touches nothing
+  lint L010: wire endpoint 380,330 touches nothing
+  lint L010: wire endpoint 610,320 touches nothing
+  lint L010: wire endpoint 220,520 touches nothing
+  lint L010: wire endpoint 320,520 touches nothing
+  lint L010: wire endpoint 480,520 touches nothing
+  lint L010: wire endpoint 580,520 touches nothing
+  lint L010: wire endpoint 220,720 touches nothing
+  lint L010: wire endpoint 320,720 touches nothing
+  lint L010: wire endpoint 693,205 touches nothing
+  lint L010: wire endpoint 693,215 touches nothing
+  lint L010: wire endpoint 693,245 touches nothing
+  lint L010: wire endpoint 693,355 touches nothing
+  lint L010: wire endpoint 693,365 touches nothing
+  lint L010: wire endpoint 693,375 touches nothing
+  lint L010: wire endpoint 693,385 touches nothing
+  lint L010: wire endpoint 693,395 touches nothing
+  lint L010: wire endpoint 693,425 touches nothing
+  lint L010: wire endpoint 693,435 touches nothing
+  lint L010: wire endpoint 1027,255 touches nothing
+  lint L010: wire endpoint 1027,265 touches nothing
+  lint L010: wire endpoint 1027,295 touches nothing
+  lint L010: wire endpoint 1027,305 touches nothing
+  lint L010: wire endpoint 1027,315 touches nothing
+  lint L010: wire endpoint 1027,325 touches nothing
+  lint L010: wire endpoint 1027,395 touches nothing
+  lint L010: wire endpoint 1027,425 touches nothing
+  lint L010: wire endpoint 1027,435 touches nothing
+  lint L010: wire endpoint 1080,320 touches nothing
+  lint L010: wire endpoint 1180,320 touches nothing
+  lint L010: wire endpoint 700,520 touches nothing
+  lint L010: wire endpoint 800,520 touches nothing
+  lint L010: wire endpoint 960,520 touches nothing
+  lint L010: wire endpoint 1060,520 touches nothing
+  lint L010: wire endpoint 700,720 touches nothing
+  lint L010: wire endpoint 800,720 touches nothing
+  lint L010: wire endpoint 1060,720 touches nothing
+  lint L010: wire endpoint 960,720 touches nothing
+  lint L010: wire endpoint 800,920 touches nothing
+  lint L010: wire endpoint 700,920 touches nothing
+  lint L010: wire endpoint 480,720 touches nothing
+  lint L010: wire endpoint 580,720 touches nothing
+  lint L010: wire endpoint 220,920 touches nothing
+  lint L010: wire endpoint 320,920 touches nothing
+  lint L010: wire endpoint 1380,270 touches nothing
+  lint L010: wire endpoint 1360,370 touches nothing
+  lint L010: wire endpoint 1480,270 touches nothing
+  lint L010: wire endpoint 1500,370 touches nothing
+  lint L010: wire endpoint 1640,270 touches nothing
+  lint L010: wire endpoint 1620,370 touches nothing
+  lint L010: wire endpoint 1740,270 touches nothing
+  lint L010: wire endpoint 1760,370 touches nothing
+  lint L010: wire endpoint 1480,520 touches nothing
+  lint L010: wire endpoint 1380,520 touches nothing
+  lint L010: wire endpoint 1640,520 touches nothing
+  lint L010: wire endpoint 1740,520 touches nothing
+  lint L010: wire endpoint 155,320 touches nothing
+  lint L010: wire endpoint 338,320 touches nothing
+  lint L010: wire endpoint 1030,375 touches nothing
+  lint L010: wire endpoint 1345,730 touches nothing
+  lint L010: wire endpoint 1495,730 touches nothing
+  lint L010: wire endpoint 1345,830 touches nothing
+  lint L010: wire endpoint 1495,830 touches nothing
+  lint L010: wire endpoint 1355,910 touches nothing
+  lint L010: wire endpoint 1485,910 touches nothing
+  lint L010: wire endpoint 1030,385 touches nothing
+  lint L010: wire endpoint 1605,730 touches nothing
+  lint L010: wire endpoint 1755,730 touches nothing
+  lint L010: wire endpoint 1605,830 touches nothing
+  lint L010: wire endpoint 1755,830 touches nothing
+  lint L010: wire endpoint 1615,910 touches nothing
+  lint L010: wire endpoint 1745,910 touches nothing
+lint score 0/100 (0 error(s), 73 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 21 warn
+  sch drc warn NETOBJECTONGRID: V33
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: V33
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: NRST
+  sch drc warn NETOBJECTONGRID: OSC_OUT
+  sch drc warn NETOBJECTONGRID: OSC_IN
+  sch drc warn NETOBJECTONGRID: LED_K
+  sch drc warn NETOBJECTONGRID: V33
+  sch drc warn NETOBJECTONGRID: UART_TX
+  sch drc warn NETOBJECTONGRID: UART_RX
+  sch drc warn NETOBJECTONGRID: SWDIO
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: V33
+  sch drc warn NETOBJECTONGRID: SWCLK
+  sch drc warn NETOBJECTONGRID: BOOT0
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: V33
+  sch drc warn NETOBJECTONGRID: GND
+netcheck: OK — schematic ↔ PCB netlists match (73 pins)
+STM32 环境采集与显示终端.eprj3 at F:\嘉立创比赛\rev6\final\AF\base — 22 components, 75 wire segments, lint 0/100, drc 100/100 (placed-only), 1 ERC warning(s).

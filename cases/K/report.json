@@ -9,9 +9,9 @@
    1100
   ],
   "components": 20,
-  "pads": 68,
-  "tracks": 137,
-  "vias": 62,
+  "pads": 70,
+  "tracks": 140,
+  "vias": 63,
   "pours": 2,
   "fills": 0,
   "netcheck": "netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)",
@@ -24,7 +24,7 @@
     {
      "level": "warn",
      "code": "D007",
-     "msg": "4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7"
+     "msg": "6 pad(s) have no net: J1.B8 J1.A8 J2.MP1 J2.MP2 U2.6 U2.7"
     },
     {
      "level": "warn",
@@ -60,18 +60,18 @@
    "rule": "JLCPCB Capability(Two Layers Board)",
    "errors": []
   },
-  "gerber_bytes": 64204,
-  "bom_bytes": 7579,
-  "cpl_bytes": 8674,
+  "gerber_bytes": 59459,
+  "bom_bytes": 7590,
+  "cpl_bytes": 8725,
   "planes": {
    "TopLayer.GTL": {
     "net": "GND",
-    "coverage_pct": 70.81,
+    "coverage_pct": 68.72,
     "foreign_via_hits": 0
    },
    "BottomLayer.GBL": {
     "net": "GND",
-    "coverage_pct": 87.88,
+    "coverage_pct": 88.66,
     "foreign_via_hits": 0
    }
   },
@@ -79,7 +79,11 @@
   "via_gap_mm": 1.8095,
   "notes": [
    "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
-   "本版按原厂孔位复核，短槽 0 个。USB-C 采用韩荣 C165948。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+   "6 mil 检查无错误。器件包络最小间距 0.287 mm，最近为 C1 与 U2。",
+   "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+   "J2 的 1 脚接 VBAT，2 脚接 GND。",
+   "USB-C 采用韩荣 TYPE-C-31-M-12，C165948。",
+   "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
   ],
   "errors": 0,
   "warnings": 5,
@@ -99,9 +103,9 @@
   "export": {
    "code": 0,
    "files": {
-    "wishboard-K_gerber.zip": 64204,
-    "wishboard-K_bom.xlsx": 7579,
-    "wishboard-K_cpl.xlsx": 8674
+    "wishboard-K_gerber.zip": 59459,
+    "wishboard-K_bom.xlsx": 7590,
+    "wishboard-K_cpl.xlsx": 8725
    }
   },
   "drc_local": {
@@ -113,7 +117,7 @@
     {
      "level": "warn",
      "code": "D007",
-     "msg": "4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7"
+     "msg": "6 pad(s) have no net: J1.B8 J1.A8 J2.MP1 J2.MP2 U2.6 U2.7"
     },
     {
      "level": "warn",

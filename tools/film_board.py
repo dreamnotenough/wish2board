@@ -9,7 +9,7 @@ def font(n,b=True,mono=False):
  return ImageFont.truetype('C:/Windows/Fonts/'+('consola.ttf' if mono else 'msyhbd.ttc' if b else 'msyh.ttc'),n)
 def read(p):return json.loads(p.read_text('utf-8-sig'))
 def load(k):
- c=ROOT/'cases'/k
+ c=Path(__import__('os').environ.get('WISH_CASES',ROOT/'cases'))/k
  p=next((c/'out/pcb').glob('*.epcb2'))
  dest=TMP/(k+'.json')
  if not dest.exists() or dest.stat().st_mtime<p.stat().st_mtime:
@@ -77,6 +77,10 @@ void main(){
  float glow=exp(-line*line*3.);
  float spec=pow(max(dot(normalize(norm),normalize(vec3(-.3,.35,1.))),0.),10.);
  rgb=rgb*(.73+.33*max(0.,dot(norm,normalize(vec3(-.5,.4,1.))))+.33*glow);
+ float rim=pow(1.-abs(normalize(norm).z),3.);
+ float pulse=smoothstep(.58,.92,sin(t*8.));
+ if(col.r>.95 && col.b<.25)rgb+=pulse*vec3(.55,.35,.09);
+ rgb+=vec3(.08,.27,.32)*rim*glow;
  rgb+=vec3(.6,.88,1.)*(.025+.18*spec+.1*glow)*(metal+.18);
  o=vec4(rgb,1.);
 }"""
@@ -97,6 +101,19 @@ def mesh(ctx,pr,k,layer):
  if layer==1:
   for ref,(x,y,ang) in d['pcb']['place'].items():
    if ref.startswith('TP'):continue
+   if ref=='J2':
+    # 按 PH 立式插座的座体、固定片和中心距分别造型。
+    shell=(.91,.88,.78);tin=(.76,.8,.81)
+    box(x,y+69,2,313,197,40,shell)
+    box(x,y+156,42,310,22,217,shell)
+    box(x,y+68,42,250,138,2,(.28,.23,.17))
+    for sign in (-1,1):
+     box(x+sign*144,y+69,42,24,176,217,shell)
+     box(x+sign*96,y-20,42,81,17,178,shell)
+     box(x+sign*39.37,y+68,44,19,19,157,(.99,.7,.31))
+     box(x+sign*39.37,y-71,3,21,96,14,tin)
+     box(x+sign*149,y+69,3,26,102,16,tin)
+    continue
    a,b,c,rgb={'R':(51,29,16,(.075,.11,.15)),'C':(49,28,27,(.67,.43,.23)),'U':(188,148,56,(.09,.12,.15)),'Q':(67,99,35,(.09,.11,.13)),'J':(335,258,101,(.57,.63,.68)) if ref=='J1' else (201,144,156,(.9,.85,.71)),'D':(53,30,19,(.98,.69,.22))}[ref[0]]
    if ang%180:a,b=b,a
    box(x,y,2,a,b,c,rgb)
@@ -107,7 +124,7 @@ def mesh(ctx,pr,k,layer):
      box(px,py,1,21,38,14,(.64,.68,.73))
     box(x-60,y+46,c+2,13,13,2,(.9,.84,.68))
    if ref=='J1':box(x,y+130,22,271,8,59,(.033,.048,.048))
-   if ref=='J2':box(x,y,158,159,110,2,(.36,.29,.18))
+
  buf=ctx.buffer(np.array(vs,'f4').tobytes())
  vao=ctx.vertex_array(pr,[(buf,'3f 3f 2f 3f','pos','normal','uv','color')])
  im=artwork(k,layer)

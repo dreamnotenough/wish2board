@@ -2,20 +2,51 @@
  "case": "G",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 12,
+ "pins": 16,
  "nc": [],
+ "mechanical": [
+  "J1.MP1",
+  "J1.MP2",
+  "J2.MP1",
+  "J2.MP2"
+ ],
+ "assembly": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.2126,
+  "nearest": [
+   "C1",
+   "J1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
  "marked": 0,
  "checks": [
-  [
-   "插件焊环",
-   0.26177,
-   0.25
-  ],
-  [
-   "插件孔间距",
-   1.49999,
-   0.45
-  ],
   [
    "过孔内径",
    0.3048,
@@ -37,91 +68,30 @@
    0.2
   ],
   [
-   "过孔与插件孔间距",
-   6.15947,
-   0.2
-  ],
-  [
    "线宽",
    0.3048,
    0.1
   ],
   [
    "走线焊盘至板边",
-   1.3208,
+   1.06801,
    0.2
   ]
  ],
- "alerts": [],
- "issues": [],
- "mounts": [
-  {
-   "ref": "J1",
-   "pin": "1",
-   "x": 4.318,
-   "y": 11.68946,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J1",
-   "pin": "2",
-   "x": 4.318,
-   "y": 9.18947,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 35.306,
-   "y": 11.68946,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 35.306,
-   "y": 9.18947,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  }
+ "alerts": [
+  [
+   "warn D007: 4 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2",
+   "原理图明确悬空 0 脚，独立机械固定片 4 个"
+  ]
  ],
+ "issues": [],
+ "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "dcc51c456d9843f819d9bcba4c84db2460206f63e12d4ccc4155c1af1f610ea0",
+ "sha256": "270c3dc8ba2793bed2dfa4a84798ba8d79eb820e5a6792099646709a969cf9b4",
  "files": {
-  "sch/Schematic1/P1.esch2": "4407be03c985655b5bd136e7412d6714e0e361b00597f8c9607216f8bb68ae0a",
-  "manufacture/wishboard-G_gerber.zip": "6ae6448c73a01cab198181a3308947c5c0b31a4c00ee38b0787f105e6efd8e2a",
-  "export.json": "473344fbb39dd52d2b633199e972c5d432abdfec70a6d61b8e85396b56610e87"
+  "sch/Schematic1/P1.esch2": "197405a80100c191c787b2f45189ec8c6c1a40279afbb7c43c4acb8fa10b5047",
+  "manufacture/wishboard-G_gerber.zip": "560e60c2e2b7d3d769ca4421fcb2c1e4d438d1b6cb454adc459dd34047c8ce24",
+  "export.json": "755c79c4f1a348fb1a74c24e06b7252f48bdd329464726f1ec06ecb2e1451be8"
  }
 }

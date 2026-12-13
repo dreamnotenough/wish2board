@@ -13,7 +13,7 @@
  "layers": 2,
  "components": 15,
  "pads": 27,
- "tracks": 36,
+ "tracks": 38,
  "vias": 11,
  "pours": 2,
  "fills": 0,
@@ -21,32 +21,32 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 85.61,
+   "coverage_pct": 76.89,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 92.25,
+   "coverage_pct": 95.51,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "local_drc": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_6mil": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_client": {
   "passed": true,
@@ -64,10 +64,18 @@
   "使用三个独立 0603 LED。建议输入 5 V，先核对被测端驱动电流和 LED 正向压降。",
   "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
   "建议测试：逐路施加 5 V，确认对应颜色点亮，其他通道熄灭。",
-  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 3.331 mm，最近为 J1 与 R1。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J1 的 1 脚接 RED，2 脚接 GND。",
+  "J2 的 1 脚接 GREEN，2 脚接 GND。",
+  "J3 的 1 脚接 BLUE，2 脚接 GND。",
+  "J4 的 1 脚接 LED1，2 脚接 GND。",
+  "J5 的 1 脚接 LED2，2 脚接 GND。",
+  "J6 的 1 脚接 LED3，2 脚接 GND。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 34670,
- "bom_bytes": 7018,
- "cpl_bytes": 7931,
+ "gerber_bytes": 28418,
+ "bom_bytes": 7020,
+ "cpl_bytes": 7985,
  "clearance_mil": 6
 }

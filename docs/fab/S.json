@@ -2,20 +2,93 @@
  "case": "S",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 18,
+ "pins": 28,
  "nc": [],
+ "mechanical": [
+  "J1.MP1",
+  "J1.MP2",
+  "J2.MP1",
+  "J2.MP2",
+  "J3.MP1",
+  "J3.MP2",
+  "J4.MP1",
+  "J4.MP2",
+  "J5.MP1",
+  "J5.MP2"
+ ],
+ "assembly": {
+  "count": 14,
+  "pairs": 91,
+  "minimum_mm": 3.4588,
+  "nearest": [
+   "J5",
+   "TP1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     46.7614
+    ],
+    "nets": {
+     "1": "D3",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     34.0614
+    ],
+    "nets": {
+     "1": "D2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "D1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "D0",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     46.7614
+    ],
+    "nets": {
+     "1": "SUM",
+     "2": "GND"
+    }
+   }
+  ]
+ },
  "marked": 0,
  "checks": [
-  [
-   "插件焊环",
-   0.26177,
-   0.25
-  ],
-  [
-   "插件孔间距",
-   1.49999,
-   0.45
-  ],
   [
    "过孔内径",
    0.3048,
@@ -37,11 +110,6 @@
    0.2
   ],
   [
-   "过孔与插件孔间距",
-   3.5382,
-   0.2
-  ],
-  [
    "线宽",
    0.3048,
    0.1
@@ -52,166 +120,20 @@
    0.2
   ]
  ],
- "alerts": [],
- "issues": [],
- "mounts": [
-  {
-   "ref": "J1",
-   "pin": "1",
-   "x": 4.445,
-   "y": 48.01146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J1",
-   "pin": "2",
-   "x": 4.445,
-   "y": 45.51147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 4.445,
-   "y": 35.31146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 4.445,
-   "y": 32.81147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J3",
-   "pin": "1",
-   "x": 4.445,
-   "y": 22.61146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J3",
-   "pin": "2",
-   "x": 4.445,
-   "y": 20.11147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J4",
-   "pin": "1",
-   "x": 4.445,
-   "y": 9.91146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J4",
-   "pin": "2",
-   "x": 4.445,
-   "y": 7.41147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J5",
-   "pin": "1",
-   "x": 36.449,
-   "y": 48.01146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J5",
-   "pin": "2",
-   "x": 36.449,
-   "y": 45.51147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  }
+ "alerts": [
+  [
+   "warn D007: 10 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J3.MP1 J3.MP2",
+   "原理图明确悬空 0 脚，独立机械固定片 10 个"
+  ]
  ],
+ "issues": [],
+ "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "44c6165f9a5f70fdec8dd536a2c5b7e380d4c45b02ee8eca575e89137314e42a",
+ "sha256": "f9b1b5be998d5a39a778033951865153be3866886a54e392f459cbf2744c14c5",
  "files": {
-  "sch/Schematic1/P1.esch2": "1184f6aec11413e11ddcd9fa92d8a0d92b6408d040f6ad727980886d64c20c56",
-  "manufacture/wishboard-S_gerber.zip": "6405481c933e389b1f60c36693e3cfb9b313df194b78f00b391645efb8574f0c",
-  "export.json": "9d787aaf1d43edd0e22674c2a50d8fcc849888a79c3fc7e7858404a9e6039022"
+  "sch/Schematic1/P1.esch2": "7ffc687747e972a66fd434d17a84a95043677cda4f9daab2dfd5d1d75bd439b7",
+  "manufacture/wishboard-S_gerber.zip": "1a654361a9f91ac35e613eec256e9c885dd63b7cb95d7f14b6ca9588923421ff",
+  "export.json": "5b588fe7030b441936bcde7b8e833bd50f6a858b437315a179dcb7eb1b46069b"
  }
 }

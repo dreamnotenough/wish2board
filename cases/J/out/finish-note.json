@@ -13,7 +13,7 @@
  "layers": 2,
  "components": 8,
  "pads": 14,
- "tracks": 16,
+ "tracks": 18,
  "vias": 13,
  "pours": 2,
  "fills": 0,
@@ -21,32 +21,32 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 85.14,
+   "coverage_pct": 79.05,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 90.91,
+   "coverage_pct": 93.2,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "local_drc": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_6mil": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_client": {
   "passed": true,
@@ -64,10 +64,14 @@
   "信号电平不超过 3.3 Vpp，输出有负半周",
   "输入和输出共地。仅用于低压信号实验，禁止接市电。",
   "建议测试：对照 10 Hz 与 2 kHz 幅值并观察阶跃衰减",
-  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 0.213 mm，最近为 C1 与 J1。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J1 的 1 脚接 IN，2 脚接 GND。",
+  "J2 的 1 脚接 OUT，2 脚接 GND。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 27874,
- "bom_bytes": 6992,
- "cpl_bytes": 7424,
+ "gerber_bytes": 21948,
+ "bom_bytes": 6997,
+ "cpl_bytes": 7483,
  "clearance_mil": 6
 }

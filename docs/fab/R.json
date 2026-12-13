@@ -2,7 +2,7 @@
  "case": "R",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 40,
+ "pins": 44,
  "nc": [
   "J1.A6",
   "J1.A7",
@@ -11,6 +11,47 @@
   "J1.B7",
   "J1.B8"
  ],
+ "mechanical": [
+  "J2.MP1",
+  "J2.MP2",
+  "J3.MP1",
+  "J3.MP2"
+ ],
+ "assembly": {
+  "count": 14,
+  "pairs": 91,
+  "minimum_mm": 0.5374,
+  "nearest": [
+   "C1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     38.354,
+     24.991
+    ],
+    "nets": {
+     "1": "LOAD",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 0,
+    "body_mm": [
+     39.116,
+     5.8648
+    ],
+    "nets": {
+     "1": "V33",
+     "2": "GND"
+    }
+   }
+  ]
+ },
  "marked": 6,
  "checks": [
   [
@@ -35,7 +76,7 @@
   ],
   [
    "插件孔间距",
-   1.49999,
+   2.6299,
    0.45
   ],
   [
@@ -76,8 +117,8 @@
  ],
  "alerts": [
   [
-   "warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8",
-   "空脚标记、设计及焊盘一致，详见引脚清单"
+   "warn D007: 10 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8",
+   "原理图明确悬空 6 脚，独立机械固定片 4 个"
   ],
   [
    "warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",
@@ -106,12 +147,7 @@
    "diameter": 0.6,
    "length": 1.4,
    "ring": 0.25972,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.19999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -121,12 +157,7 @@
    "diameter": 0.6,
    "length": 1.7,
    "ring": 0.25981,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.5
-   ],
-   "shift": 0.0
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -136,12 +167,7 @@
    "diameter": 0.6,
    "length": 1.7,
    "ring": 0.25979,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.49999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   },
   {
    "ref": "J1",
@@ -151,80 +177,15 @@
    "diameter": 0.6,
    "length": 1.4,
    "ring": 0.25972,
-   "type": "HRO",
-   "before": [
-    0.8,
-    1.19999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 37.10394,
-   "y": 23.241,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 39.60393,
-   "y": 23.241,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J3",
-   "pin": "1",
-   "x": 39.13594,
-   "y": 12.446,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J3",
-   "pin": "2",
-   "x": 41.63593,
-   "y": 12.446,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
+   "type": "HRO"
   }
  ],
  "slots": 4,
  "short_slots": 0,
- "sha256": "41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718",
+ "sha256": "8e956171ce4261b7987d7acf6f19d324dd607557e28e3455b1a4b7cb83f04c41",
  "files": {
-  "sch/Schematic1/P1.esch2": "81b36c17f9dd0d157edd6a76c391a467e2dd0dea369b5c8e944437a89a5df143",
-  "manufacture/wishboard-R_gerber.zip": "a712d154a7b52d63d404e33a173fc2834cc40cd54944b34233fbf86f3c02b068",
-  "export.json": "44280e685dd9e993522bdc3786fc04b4812c9c5dd59d7aa2902096d0f80bc7d0"
+  "sch/Schematic1/P1.esch2": "ffccbf71eba4c77b671d17244ca67bdc62a4b51ed110ae5e22d457c0ebc7f371",
+  "manufacture/wishboard-R_gerber.zip": "a595914aa4e860722cda4bbdc66cbc8715125c6e28dd24e8087fa2f9036602ee",
+  "export.json": "3d0c0fc3573bc88f6460e6512859e1d9cc62aa1d4f8317162f358c96087d724d"
  }
 }

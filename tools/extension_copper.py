@@ -109,6 +109,8 @@ def prepare(root):
     if plan or k in ('L','M','R'):
         from slot_review import widen
         widen(path)
+        from ph_upgrade import install
+        install(out,read(root/'design.json'),k)
     pour(root)
     for script,params in [('netcheck',['--design',root/'design.json']),('drc',['--clearance','6'])]:
         r=subprocess.run(['node',str(SK/(script+'.js')),'--dir',str(out),*params],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf8')

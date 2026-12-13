@@ -8,7 +8,11 @@
 
 **30 份可编辑工程**涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
 
-[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [逐板工艺复核](docs/fab/README.md) · [46 条警告明细](docs/fab/warnings.csv) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
+**本次更新**　[AF 环境采集与显示终端](advanced/AF/README.md)独立于 30 个基础案例，包含 STM32F103C8T6 工程、SHT30 与 SSD1306 模块接线、串口例程和已编译 HEX。视频和自动统计仍按基础集展示。
+
+88 个双针座改为 C160352 立式贴片。旧 XH 线束不适用。按[装配说明](docs/fab/assembly.md)与[每板引脚表](docs/fab/placement.csv)验收。原理图规则提示另见[逐项记录](docs/fab/schematic.csv)。所有工程仍处于设计验证阶段。
+
+[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [逐板工艺复核](docs/fab/README.md) · [66 条警告明细](docs/fab/warnings.csv) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
 
 ![案例 B 的可编辑板图，左侧为 USB-C，右侧为定时与驱动](cases/B/out/pcb.png)
 
@@ -91,7 +95,7 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 
 本地展厅请在克隆后使用浏览器打开仓库根目录 index.html。
 
-主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。36 处固定槽已加宽焊环，10 组空脚经过核对。29 份工程的 212 个短槽已改为 176 个圆孔与 36 个符合建议比例的槽孔。请按[装配选型](docs/fab/assembly.md)采购，并核对[逐孔结果](docs/fab/connectors.csv)。请勿直接批量下单。
+主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。36 处固定槽已加宽焊环，已核对 87 个空脚和 176 个机械固定焊盘。88 个两针座全部改为 JST PH 立式贴片 C160352，取消 176 个原插件孔。[包络与接口表](docs/fab/placement.csv)列出引脚定义。请按[装配选型](docs/fab/assembly.md)采购，并核对[逐孔结果](docs/fab/connectors.csv)。请勿直接批量下单。
 
 K、N 是同一设计的布线变体。P、Q 的 6 mil 间距问题已处理，仍须复核电流能力、晶振及未接引脚。新版 T 为热敏电阻电桥，旧降压版本已撤下。所有工程均未经实物测试。[逐板风险](docs/KNOWN_ISSUES.md)优先于历史展厅、旧文章及早期演示。
 

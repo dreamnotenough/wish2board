@@ -1,0 +1,70 @@
+{
+ "case": "AF",
+ "board_name": "STM32 环境采集与显示终端",
+ "status": "prototype",
+ "board_mil": [
+  2400,
+  1600
+ ],
+ "board": [
+  2400,
+  1600
+ ],
+ "layers": 2,
+ "components": 22,
+ "pads": 100,
+ "tracks": 196,
+ "vias": 155,
+ "pours": 2,
+ "fills": 26,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (73 pins ↔ 100 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 76.29,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 91.42,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "实验板",
+  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。"
+ ],
+ "gerber_bytes": 60420,
+ "bom_bytes": 7513,
+ "cpl_bytes": 8685
+}

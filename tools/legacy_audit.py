@@ -78,7 +78,7 @@ def audit(root):
         need('sch drc (client): 0 fatal / 0 error' in log and 'netcheck: OK' in log,'原理图校验失败')
         need(b['errors']==0,'六密耳有错误')
         for ref,row in cpl.items():
-            for v,q in zip(row[3:5],design['pcb']['place'][ref][:2]):
+            for v,q in zip((row[5:7] if "JST_PH_" in str(row[2]) else row[3:5]),design['pcb']['place'][ref][:2]):
                 need(abs(float(v.replace("mm",""))-q*.0254)<.015,ref+' 坐标不符')
         notes[:]=plan['notes']+['建议测试：'+t for t in plan['test']]
         note.update(drc_local=b,local_drc=b,clearance_mil=6)

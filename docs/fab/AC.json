@@ -2,20 +2,65 @@
  "case": "AC",
  "layers": 2,
  "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 19,
+ "pins": 25,
  "nc": [],
+ "mechanical": [
+  "J1.MP1",
+  "J1.MP2",
+  "J2.MP1",
+  "J2.MP2",
+  "J4.MP1",
+  "J4.MP2"
+ ],
+ "assembly": {
+  "count": 9,
+  "pairs": 36,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "V5",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
  "marked": 0,
  "checks": [
-  [
-   "插件焊环",
-   0.26177,
-   0.25
-  ],
-  [
-   "插件孔间距",
-   1.49999,
-   0.45
-  ],
   [
    "过孔内径",
    0.3048,
@@ -37,11 +82,6 @@
    0.2
   ],
   [
-   "过孔与插件孔间距",
-   3.56719,
-   0.2
-  ],
-  [
    "线宽",
    0.3048,
    0.1
@@ -52,106 +92,20 @@
    0.2
   ]
  ],
- "alerts": [],
- "issues": [],
- "mounts": [
-  {
-   "ref": "J1",
-   "pin": "1",
-   "x": 4.445,
-   "y": 22.61146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J1",
-   "pin": "2",
-   "x": 4.445,
-   "y": 20.11147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J2",
-   "pin": "1",
-   "x": 4.445,
-   "y": 9.91146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J2",
-   "pin": "2",
-   "x": 4.445,
-   "y": 7.41147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  },
-  {
-   "ref": "J4",
-   "pin": "1",
-   "x": 36.449,
-   "y": 9.91146,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.2619,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04998
-   ],
-   "shift": 0.0
-  },
-  {
-   "ref": "J4",
-   "pin": "2",
-   "x": 36.449,
-   "y": 7.41147,
-   "diameter": 1.0,
-   "length": 1.0,
-   "ring": 0.26177,
-   "type": "XH",
-   "before": [
-    1.0,
-    1.04999
-   ],
-   "shift": 5e-06
-  }
+ "alerts": [
+  [
+   "warn D007: 6 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J4.MP1 J4.MP2",
+   "原理图明确悬空 0 脚，独立机械固定片 6 个"
+  ]
  ],
+ "issues": [],
+ "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "3cd1ed8fc2070ca88085e3f8ce38ef3a5d1f10fb3aafcab442f3ea5b03fbd497",
+ "sha256": "4c5471fb26c2d26ef99540dad67f89745b5799de5787263837fc7fc20d9fbfa7",
  "files": {
-  "sch/Schematic1/P1.esch2": "af4e822b1a740b88b7d8dd8b3b2fcbb43b5ff0d48b8e50bd6ee445fff4972e00",
-  "manufacture/wishboard-AC_gerber.zip": "6297aac7a60bf231b4c56d01456c9140e87d0552fd32af3978a6450ef02fbce6",
-  "export.json": "fb2c1d4aa299e9e9807b15bcb9b126871713c1888b806ad4dc2b4ad55e171d8b"
+  "sch/Schematic1/P1.esch2": "50fae5a2b63f5c31959d9f86fed8823ac08d44eb3d9b5cc8f5cf13fe4f92df95",
+  "manufacture/wishboard-AC_gerber.zip": "dfa67f9784fcb44bd1ea8247be60b164d6da7c30bc78a7125e8170e6734f2640",
+  "export.json": "f39d3dc9a9dafaf38a0c73217054cc4ac34c95b4272489760b2914c56ee93499"
  }
 }

@@ -34,6 +34,17 @@
   "U1.45",
   "U1.46"
  ],
+ "mechanical": [],
+ "assembly": {
+  "count": 18,
+  "pairs": 153,
+  "minimum_mm": 0.268,
+  "nearest": [
+   "C5",
+   "U2"
+  ],
+  "connectors": []
+ },
  "marked": 29,
  "checks": [
   [
@@ -70,17 +81,17 @@
  "alerts": [
   [
    "warn D007: 29 pad(s) have no net: U1.3 U1.4 U1.10 U1.11 U1.12 U1.13",
-   "空脚标记、设计及焊盘一致，详见引脚清单"
+   "原理图明确悬空 29 脚，独立机械固定片 0 个"
   ]
  ],
  "issues": [],
  "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "f45c974458adf98652a9311c55b6263c7cf649517a57e33d33652115a7302224",
+ "sha256": "dbbc94cca0f17fac8f23412e98a5e51542ed2f52bee97e30695b39fd6c11f9bb",
  "files": {
-  "sch/Schematic1/P1.esch2": "52ab08acca6a25ee1795555ee01a8ee1d36eca6916c16b66b3bad5a4c45a824d",
-  "manufacture/wishboard-Q_gerber.zip": "35221514872b9002ff7416cd4933485364783480269f807a95edbfcc67f4f174",
-  "export.json": "215d2920c6fe2cc9a63c6ffea231e0fcaaca0d05dd70c0e2c8835bc08802b2ad"
+  "sch/Schematic1/P1.esch2": "92f47b96f3ff63bd5531b97be045bfcf214eacd9d4ccb8e10c523ccc1a7cde77",
+  "manufacture/wishboard-Q_gerber.zip": "084bb610f41386b3f04e4b4ce3b06c730f4195c77e391a82b3db94e7c3e774b7",
+  "export.json": "a8be87fd322c9be3aaffcbabc3d333c224d6e452b4d2bd7e989e24cfece8913f"
  }
 }

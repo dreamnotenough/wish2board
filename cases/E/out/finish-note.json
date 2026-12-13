@@ -7,9 +7,9 @@
   1100
  ],
  "components": 20,
- "pads": 68,
- "tracks": 128,
- "vias": 62,
+ "pads": 70,
+ "tracks": 131,
+ "vias": 63,
  "pours": 6,
  "fills": 0,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
@@ -31,38 +31,38 @@
   "rule": "JLCPCB Capability(Multiple Layers Board)",
   "errors": []
  },
- "gerber_bytes": 97753,
- "bom_bytes": 7579,
- "cpl_bytes": 8674,
+ "gerber_bytes": 91563,
+ "bom_bytes": 7590,
+ "cpl_bytes": 8725,
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 71.14,
+   "coverage_pct": 69.05,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 87.88,
+   "coverage_pct": 88.66,
    "foreign_via_hits": 0
   },
   "InnerLayer1.G1": {
    "net": "GND",
-   "coverage_pct": 91.01,
+   "coverage_pct": 91.8,
    "foreign_via_hits": 0
   },
   "InnerLayer2.G2": {
    "net": "VBAT",
-   "coverage_pct": 85.46,
+   "coverage_pct": 86.13,
    "foreign_via_hits": 0
   },
   "InnerLayer3.G3": {
    "net": "GND",
-   "coverage_pct": 91.01,
+   "coverage_pct": 91.8,
    "foreign_via_hits": 0
   },
   "InnerLayer4.G4": {
    "net": "VBAT",
-   "coverage_pct": 85.46,
+   "coverage_pct": 86.13,
    "foreign_via_hits": 0
   }
  },
@@ -70,7 +70,11 @@
  "via_gap_mm": 1.8095,
  "notes": [
   "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
-  "本版按原厂孔位复核，短槽 0 个。USB-C 采用韩荣 C165948。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 0.287 mm，最近为 C1 与 U2。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J2 的 1 脚接 VBAT，2 脚接 GND。",
+  "USB-C 采用韩荣 TYPE-C-31-M-12，C165948。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
  "errors": 0,
  "warnings": 5,

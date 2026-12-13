@@ -60,7 +60,7 @@ def audit(root,images=True):
     need(set(refs)==set(bom)==set(cpl),'BOM、坐标表与设计位号不一致')
     for ref,p in refs.items():
         if ref[0] in 'RC' or ref=='D3':need(bom[ref][5]==p['value'],ref+' 参数缺失')
-        for s,x in zip(cpl[ref][3:5],design['pcb']['place'][ref][:2]):
+        for s,x in zip((cpl[ref][5:7] if "JST_PH_" in str(cpl[ref][2]) else cpl[ref][3:5]),design['pcb']['place'][ref][:2]):
             need(abs(float(s.replace('mm',''))-x*.0254)<.01,ref+' 贴装中心偏差')
     need(bom['U3'][8]=='C6986' and bom['J1'][8]=='C165948','关键器件料号不符')
     z=zipfile.ZipFile(io.BytesIO(blobs['gerber']))

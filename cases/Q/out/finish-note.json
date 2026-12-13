@@ -21,7 +21,7 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 79.55,
+   "coverage_pct": 79.53,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
@@ -62,9 +62,11 @@
  },
  "notes": [
   "复核晶振负载、电源去耦、复位和下载接口。尚未进行下载及起振测试。",
-  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。"
+  "6 mil 检查无错误。器件包络最小间距 0.268 mm，最近为 C5 与 U2。",
+  "J1 至 J3 为顶面导线焊点，使用焊线或探针。不能直接安装插件排针。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 74660,
+ "gerber_bytes": 57386,
  "bom_bytes": 7417,
- "cpl_bytes": 8360
+ "cpl_bytes": 8364
 }

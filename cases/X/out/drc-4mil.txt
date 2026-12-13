@@ -1,2 +1,4 @@
-drc 16 pads, 34 tracks, 14 vias, 2 pours
-drc score 100/100 (0 error(s), 0 warning(s))
+warn D007: 8 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J3.MP1 J3.MP2
+  fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+drc 24 pads, 36 tracks, 14 vias, 2 pours
+drc score 98/100 (0 error(s), 1 warning(s))

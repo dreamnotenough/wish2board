@@ -13,7 +13,7 @@
  "layers": 2,
  "components": 14,
  "pads": 23,
- "tracks": 43,
+ "tracks": 45,
  "vias": 16,
  "pours": 2,
  "fills": 0,
@@ -21,32 +21,32 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 88.26,
+   "coverage_pct": 82.55,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 92.11,
+   "coverage_pct": 94.22,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "local_drc": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_6mil": {
   "clearance_mil": 6,
   "errors": 0,
-  "warnings": 0,
-  "score": 100
+  "warnings": 1,
+  "score": 98
  },
  "drc_client": {
   "passed": true,
@@ -64,10 +64,17 @@
   "各输入必须固定在 0 或 3.3 V，四个输入共地。用 0.1% 电阻，输出接高阻表。",
   "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
   "建议测试：仅 D3 为高电平时理想开路输出 1.76 V。全高时接近 3.3 V。",
-  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
+  "6 mil 检查无错误。器件包络最小间距 3.459 mm，最近为 J5 与 TP1。",
+  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
+  "J1 的 1 脚接 D3，2 脚接 GND。",
+  "J2 的 1 脚接 D2，2 脚接 GND。",
+  "J3 的 1 脚接 D1，2 脚接 GND。",
+  "J4 的 1 脚接 D0，2 脚接 GND。",
+  "J5 的 1 脚接 SUM，2 脚接 GND。",
+  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
  ],
- "gerber_bytes": 33538,
- "bom_bytes": 7004,
- "cpl_bytes": 7829,
+ "gerber_bytes": 27313,
+ "bom_bytes": 7007,
+ "cpl_bytes": 7885,
  "clearance_mil": 6
 }

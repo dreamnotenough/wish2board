@@ -21,8 +21,8 @@
  "parts": [
   {
    "id": "J1",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "V5",
     "2": "GND"
@@ -51,8 +51,8 @@
   },
   {
    "id": "J2",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "IN1",
     "2": "GND"
@@ -101,8 +101,8 @@
   },
   {
    "id": "J4",
-   "ic": "XH2.54-2PIN-直针",
-   "value": "XH2.54-2P",
+   "ic": "B2B-PH-SM4-TB(LF)(SN)",
+   "value": "PH-2P",
    "pins": {
     "1": "OUT",
     "2": "GND"
