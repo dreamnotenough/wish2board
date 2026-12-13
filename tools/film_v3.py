@@ -4,7 +4,7 @@ import imageio_ffmpeg,wave,os,time,re,functools
 from PIL import ImageFilter
 F=50;W=1920;H=1080
 FF=imageio_ffmpeg.get_ffmpeg_exe()
-SRC=ROOT/'docs/demo/v3'
+SRC=ROOT/'docs/demo/v4'
 text=(SRC/'voice.txt').read_text('utf8').replace('案例诶','第一个案例').splitlines()
 mint='#67f8cf';gold='#ffc77c';ice='#eff9ff';gray='#93acbe'
 font=functools.lru_cache(None)(font)
@@ -34,11 +34,11 @@ heads=[
 ('满电也差','0.3 V','旧定时器最低工作电压 4.5 V'),
 ('低压定时','1.02 Hz','TLC555CDR   /   标称值估算'),
 ('沿着铜线','看信号','布线实图   /   A · 双层'),
-('留意这','5 条警告','6 mil 规则   /   0 错误'),
+('逐项核对','5 条提示','6 mil 规则   /   0 错误'),
 ('','',''),('','',''),('','',''),
 ('慢下来','0.48 Hz','原有器件位置保持不变'),
 ('六层展开','电源与地','工程几何重建   /   内层示意'),
-('规则还要','再核对','D · 四层   /   E · 六层'),
+('多层规则','检查通过','D · 四层   /   E · 六层'),
 ('这次','停止生成','案例 C   /   超出工具支持范围'),
 ('三十份工程','逐一打开','样例与变体   /   2、4、6 层'),
 ('改一个数字','再看那根线','设计验证阶段   /   尚未实物测试')]
@@ -83,9 +83,9 @@ def panel(i):
   put(im,22,663,'A   /   原理图局部     ·     定时网络',30,mint)
  if i==8:
   pic=fit(board('A'),1070,716);paste(im,pic,550-pic.width//2,2)
- if i==9:lines([('引脚与焊盘','网表一致'),('空脚与机械槽','人工复查'),('固定槽孔','4 个'),('核对依据','钻孔文件')],gold)
+ if i==9:lines([('引脚与焊盘','网表一致'),('空脚标记','8 个'),('固定槽孔','4 个'),('焊环下界','0.26 mm')],gold)
  if i==13:lines([('定时电容','4.7 → 10 µF'),('标称频率','1.02 → 0.48 Hz'),('输出测试点','新增 TP1'),('器件总数','20 → 21')])
- if i==15:lines([('制造文件','检查内层铜区'),('不同网络','复核过孔中心'),('客户端规则','仍为双层'),('打样前','按工厂工艺复核')],gold)
+ if i==15:lines([('制造文件','检查内层铜区'),('异网孔铜间距','约 0.254 mm'),('客户端规则','已切换多层'),('打样前','按工厂工艺复核')],gold)
  if i==16:lines([('预算上限','5 元'),('目标输出','USB PD 100 W'),('额外要求','3.3 V 降压'),('结果','功能不支持')],gold)
  return im
 def caplist(i):
@@ -114,7 +114,7 @@ def render(i,preview=False):
  title=label(i);right=panel(i);caps=caplist(i)
  live=10<=i<=12
  if live:
-  recording=SRC/f'{i}.webm'
+  recording=SRC.parent/'v3'/f'{i}.webm'
   source=imageio_ffmpeg.read_frames(str(recording),pix_fmt='rgb24',output_params=['-vf','fps=50'])
   meta=next(source);last=None
  hero=i in [1,14,18]

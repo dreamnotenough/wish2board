@@ -23,6 +23,6 @@ P、Q 在旧版 6 mil 检查分别有 31、28 处错误。修订保持器件不�
 
 - [嵌入式项目技能](https://v.douyin.com/G_hqjG9fgHM/) 展示了硬件、固件与调试工具。选用 [embedded-engineering 同名实现](https://github.com/2456018331lby-dev/embedded-engineering-skill) 的器件和工程检查思路，未确认它与视频作者的版本相同。
 - [动画视频三个技能](https://v.douyin.com/RZpRXtQ52Vw/) 展示了 HyperFrames、[video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/904cc60a5948149c203b9368ac9e162433e880f4) 和 [Remotion](https://github.com/remotion-dev/skills)。参考阻尼停稳、单镜头单主题和按帧计算时间线。
-- [剪辑配音与字幕](https://v.douyin.com/Lvq3t-gMi44/) 介绍了配音和节奏字幕。采用本地 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) 的预设音色，按短句分配字幕时间，未使用真人克隆或付费配音服务。
+- [剪辑配音与字幕](https://v.douyin.com/Lvq3t-gMi44/) 介绍了配音和节奏字幕。采用本地 [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) 的预设音色（第三版 Vivian，第四版 Serena），按短句分配字幕时间，未使用真人克隆或付费配音服务。
 
 成片由 Python、Pillow、ModernGL 与 FFmpeg 实际渲染。三维板体依据工程坐标构建，元件轮廓及内层颜色为示意，制造判断请查看原生文件。实录段来自本地试算页，第三版保留了原先的真实操作过程。

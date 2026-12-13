@@ -5,7 +5,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt
 import imageio_ffmpeg
-ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'docs/demo/v3'
+ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'docs/demo/v4'
 TMP=Path(os.environ.get('WISH_FILM',ROOT.parent/'studio/film'));TMP.mkdir(exist_ok=True,parents=True)
 FF=imageio_ffmpeg.get_ffmpeg_exe()
 rate=24000
