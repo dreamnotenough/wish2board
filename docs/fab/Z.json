@@ -7,18 +7,13 @@
  "marked": 0,
  "checks": [
   [
-   "槽宽",
-   1.0,
-   0.5
-  ],
-  [
-   "槽长",
-   1.04998,
-   1
+   "插件焊环",
+   0.26177,
+   0.25
   ],
   [
    "插件孔间距",
-   1.45001,
+   1.49999,
    0.45
   ],
   [
@@ -43,7 +38,7 @@
   ],
   [
    "过孔与插件孔间距",
-   3.55837,
+   3.56719,
    0.2
   ],
   [
@@ -59,12 +54,134 @@
  ],
  "alerts": [],
  "issues": [],
- "slots": 8,
- "short_slots": 8,
- "sha256": "7edae6eabe24094e109062d9a0b01608bf8dec3194ef70704a909ec6ec1ee69e",
+ "mounts": [
+  {
+   "ref": "J1",
+   "pin": "1",
+   "x": 4.445,
+   "y": 22.61146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J1",
+   "pin": "2",
+   "x": 4.445,
+   "y": 20.11147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J2",
+   "pin": "1",
+   "x": 4.445,
+   "y": 9.91146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J2",
+   "pin": "2",
+   "x": 4.445,
+   "y": 7.41147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J3",
+   "pin": "1",
+   "x": 36.449,
+   "y": 22.61146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J3",
+   "pin": "2",
+   "x": 36.449,
+   "y": 20.11147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J4",
+   "pin": "1",
+   "x": 36.449,
+   "y": 9.91146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J4",
+   "pin": "2",
+   "x": 36.449,
+   "y": 7.41147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  }
+ ],
+ "slots": 0,
+ "short_slots": 0,
+ "sha256": "ff2497bd57b831ad350de32e570e30245b0b4b4d05adceaa24cc10a42040d56d",
  "files": {
   "sch/Schematic1/P1.esch2": "9c84383fef20e8e726d7f6901e1ff8eb98a0d2b592e486346573b54a0b5769a0",
-  "manufacture/wishboard-Z_gerber.zip": "0dc64982bdee804d622bee107f13e0a996bd5f3b1305986c3c03285cfad72632",
-  "export.json": "b520dc33d5ce6cd076d9d25a52ed0ea49c7fc0902179412cf2953d983353ac27"
+  "manufacture/wishboard-Z_gerber.zip": "e0bb39308dcb951beb9ffa28ac47eae377db5d334efed2ad3d0ef3c65f856c9b",
+  "export.json": "87690fbccf09c2f5035dd3572ecd5d8d58f619cd6bd3c86cc86741e1aabc462d"
  }
 }

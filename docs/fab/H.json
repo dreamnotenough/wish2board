@@ -7,18 +7,13 @@
  "marked": 0,
  "checks": [
   [
-   "槽宽",
-   1.0,
-   0.5
-  ],
-  [
-   "槽长",
-   1.04998,
-   1
+   "插件焊环",
+   0.26177,
+   0.25
   ],
   [
    "插件孔间距",
-   1.45001,
+   1.49999,
    0.45
   ],
   [
@@ -43,7 +38,7 @@
   ],
   [
    "过孔与插件孔间距",
-   6.13649,
+   6.15947,
    0.2
   ],
   [
@@ -59,12 +54,74 @@
  ],
  "alerts": [],
  "issues": [],
- "slots": 4,
- "short_slots": 4,
- "sha256": "72a4b16cea4b28484af2e8cc5ac7af3b80674dd150c2a7c014b8afe02c83f164",
+ "mounts": [
+  {
+   "ref": "J1",
+   "pin": "1",
+   "x": 4.318,
+   "y": 11.68946,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J1",
+   "pin": "2",
+   "x": 4.318,
+   "y": 9.18947,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J2",
+   "pin": "1",
+   "x": 35.306,
+   "y": 11.68946,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J2",
+   "pin": "2",
+   "x": 35.306,
+   "y": 9.18947,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  }
+ ],
+ "slots": 0,
+ "short_slots": 0,
+ "sha256": "ae1fa1af5485f5440f898215a3518aec5a91057a5beee7cdd57667016821640c",
  "files": {
   "sch/Schematic1/P1.esch2": "898e45c71f94a638722aaffc60ffc6f50c4f3d5e58dc55070427da6591c62bd8",
-  "manufacture/wishboard-H_gerber.zip": "1ed10d1d9aa0b899c1b622f7226c27ea1a3cc2a106b30eff55afff63acf37beb",
-  "export.json": "0302e5e543551fb864f37dcbb0e0faa5918b315f0ed481158618fa1ddd856dc3"
+  "manufacture/wishboard-H_gerber.zip": "0a8ee52f401bac8559d56097d453c9b8fa1e34781efdd07500a0cb30fbc64b26",
+  "export.json": "fde934efd0b787141dd3a9a85ca56bd985dc13a96705675dd2fbe30f20357565"
  }
 }

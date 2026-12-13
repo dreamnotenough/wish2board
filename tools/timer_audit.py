@@ -75,7 +75,7 @@ def audit(root,images=True):
         info[key]=dict(net=net,coverage_pct=round(cov,2),foreign_via_hits=len(hit))
     drill=z.read('Drill_PTH_Through.DRL').decode()
     slots=re.findall(r'X([\d.]+)Y([\d.]+)G85X([\d.]+)Y([\d.]+)',drill)
-    need('C0.80000' in drill and sum(abs(float(a)-float(x))<.001 and abs(float(y)-float(vv))>.35 for a,y,x,vv in slots)==4,'接口槽孔与预期不符')
+    need('C0.60000' in drill and sum(abs(float(a)-float(x))<.001 and abs(float(y)-float(vv))>.35 for a,y,x,vv in slots)==4,'接口槽孔与预期不符')
     def run(tool,*args):
         res=subprocess.run(['node',str(SK/tool),'--dir',str(out),*args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf8')
         return res.stdout

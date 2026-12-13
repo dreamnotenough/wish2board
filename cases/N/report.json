@@ -29,22 +29,22 @@
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
+     "msg": "pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
+     "msg": "pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
+     "msg": "pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
+     "msg": "pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4"
     }
    ]
   },
@@ -60,18 +60,18 @@
    "rule": "JLCPCB Capability(Two Layers Board)",
    "errors": []
   },
-  "gerber_bytes": 64116,
+  "gerber_bytes": 64186,
   "bom_bytes": 7579,
   "cpl_bytes": 8674,
   "planes": {
    "TopLayer.GTL": {
     "net": "GND",
-    "coverage_pct": 70.89,
+    "coverage_pct": 70.81,
     "foreign_via_hits": 0
    },
    "BottomLayer.GBL": {
     "net": "GND",
-    "coverage_pct": 87.97,
+    "coverage_pct": 87.88,
     "foreign_via_hits": 0
    }
   },
@@ -79,7 +79,7 @@
   "via_gap_mm": 1.8095,
   "notes": [
    "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
-   "原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。"
+   "本版按原厂孔位复核，短槽 0 个。USB-C 采用韩荣 C165948。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
   ],
   "errors": 0,
   "warnings": 5,
@@ -99,7 +99,7 @@
   "export": {
    "code": 0,
    "files": {
-    "wishboard-N_gerber.zip": 64116,
+    "wishboard-N_gerber.zip": 64186,
     "wishboard-N_bom.xlsx": 7579,
     "wishboard-N_cpl.xlsx": 8674
    }
@@ -118,22 +118,22 @@
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
+     "msg": "pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
+     "msg": "pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
+     "msg": "pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
+     "msg": "pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4"
     }
    ]
   },

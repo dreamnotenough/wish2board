@@ -7,18 +7,13 @@
  "marked": 0,
  "checks": [
   [
-   "槽宽",
-   1.0,
-   0.5
-  ],
-  [
-   "槽长",
-   1.04998,
-   1
+   "插件焊环",
+   0.26177,
+   0.25
   ],
   [
    "插件孔间距",
-   1.45001,
+   1.49999,
    0.45
   ],
   [
@@ -43,7 +38,7 @@
   ],
   [
    "过孔与插件孔间距",
-   3.55837,
+   3.56719,
    0.2
   ],
   [
@@ -59,12 +54,104 @@
  ],
  "alerts": [],
  "issues": [],
- "slots": 6,
- "short_slots": 6,
- "sha256": "db6173619c229b84959c64ef2b17327a799f976cf5fe59472f7cea438917a3ad",
+ "mounts": [
+  {
+   "ref": "J1",
+   "pin": "1",
+   "x": 4.445,
+   "y": 22.61146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J1",
+   "pin": "2",
+   "x": 4.445,
+   "y": 20.11147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J2",
+   "pin": "1",
+   "x": 4.445,
+   "y": 9.91146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J2",
+   "pin": "2",
+   "x": 4.445,
+   "y": 7.41147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J4",
+   "pin": "1",
+   "x": 36.449,
+   "y": 9.91146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J4",
+   "pin": "2",
+   "x": 36.449,
+   "y": 7.41147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  }
+ ],
+ "slots": 0,
+ "short_slots": 0,
+ "sha256": "12c71907033cb3ab085ecb8b1ae4293574369d027182b345417ebaff869fbc65",
  "files": {
   "sch/Schematic1/P1.esch2": "b662667bb7994fc181ac278d5ef702c32e536be26d0fcb6cb0dea159794651fd",
-  "manufacture/wishboard-AD_gerber.zip": "745d6aa378a03b8df7940cb0b123880508d85d3c6dd0459ea337c6720fe9f157",
-  "export.json": "0d33510191972b4cc3fb7df68b2504307e3d44ac96ddc320340a0ff90a1b9857"
+  "manufacture/wishboard-AD_gerber.zip": "4e3ca4822eed20b35ab5fe774706dd2d815247246169d2c79d3f055da3b5bc9f",
+  "export.json": "2d3830b1b819b869862294bc146c35106ef44cf575309752b1e27e6f3819513d"
  }
 }

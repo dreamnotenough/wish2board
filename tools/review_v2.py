@@ -39,7 +39,7 @@ def page():
                          client_rule=c['rule_set'],client_passed=c['passed'],gerber_bytes=d['gerber_bytes'],bom_bytes=d['bom_bytes'],cpl_bytes=d['cpl_bytes']))
         note=' '.join(d['notes'])
         fab=read(ROOT/'docs/fab'/(k+'.json'))
-        if fab['short_slots']:note+=f" {fab['short_slots']} 个槽低于建议长宽比，投板前需确认加工方式。"
+        if fab.get('mounts'):note+=f" 已核对 {len(fab['mounts'])} 个连接器孔。短槽 {fab['short_slots']} 个。" 
         if k=='Q':note+=' 29 个空脚已与设计及原理图标记数核对。'
     
         p='cases/'+k+'/out/'
@@ -65,7 +65,7 @@ def page():
 @media print{body{background:white;padding:0;color:#152e3b;font-size:15px}nav,.links,header{display:none}section{grid-template-columns:39% 58%;padding:0;height:182mm;break-after:page;border:0}section:last-child{break-after:auto}img{height:87mm}strong{color:#8a4409}aside{background:#fff7e9;padding:14px}p,aside,b{color:#163a53}h2{font-size:24px}}
 </style><header><div><b>●●●　DreamEDA　/　许愿台</b><h1>从一句愿望<br>到一块电路板</h1>
 <p>先看 A 的原理图和 PCB，再看 B 怎样改变频率和增加测试点。共 30 份工程，含同一电路的布局和层数变体。所有截图来自工程导出。各板仍需实物验证。</p>
-<div class="links"><a href="docs/fab/README.md">工艺复核</a><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
+<div class="links"><a href="docs/fab/connectors.csv">孔位表</a><a href="docs/fab/README.md">工艺复核</a><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
 <video controls preload="metadata" src="docs/demo/wish2board-demo.mp4"></video></header>'''
     nav='<nav>选择案例 '+''.join(f'<a href="#{k}">{k}</a>' for k in KEYS)+'</nav>'
     save(ROOT/'index.html',head+nav+'<main>'+cards+'</main></html>')

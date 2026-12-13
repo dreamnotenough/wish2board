@@ -31,18 +31,18 @@
   "rule": "JLCPCB Capability(Two Layers Board)",
   "errors": []
  },
- "gerber_bytes": 64387,
+ "gerber_bytes": 64464,
  "bom_bytes": 7590,
  "cpl_bytes": 8765,
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 71.05,
+   "coverage_pct": 70.97,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 87.97,
+   "coverage_pct": 87.88,
    "foreign_via_hits": 0
   }
  },
@@ -50,7 +50,7 @@
  "via_gap_mm": 1.8095,
  "notes": [
   "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
-  "原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。"
+  "本版按原厂孔位复核，短槽 0 个。USB-C 采用韩荣 C165948。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
  ],
  "errors": 0,
  "warnings": 5,

@@ -7,18 +7,13 @@
  "marked": 0,
  "checks": [
   [
-   "槽宽",
-   1.0,
-   0.5
-  ],
-  [
-   "槽长",
-   1.04998,
-   1
+   "插件焊环",
+   0.26177,
+   0.25
   ],
   [
    "插件孔间距",
-   1.45001,
+   1.49999,
    0.45
   ],
   [
@@ -59,12 +54,104 @@
  ],
  "alerts": [],
  "issues": [],
- "slots": 6,
- "short_slots": 6,
- "sha256": "deda2e058211a81069c587fac3f0f5599c98e182e3e05598e2cbdf4da940b4fb",
+ "mounts": [
+  {
+   "ref": "J1",
+   "pin": "1",
+   "x": 4.445,
+   "y": 22.61146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J1",
+   "pin": "2",
+   "x": 4.445,
+   "y": 20.11147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J2",
+   "pin": "1",
+   "x": 4.445,
+   "y": 9.91146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J2",
+   "pin": "2",
+   "x": 4.445,
+   "y": 7.41147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J3",
+   "pin": "1",
+   "x": 36.449,
+   "y": 22.61146,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J3",
+   "pin": "2",
+   "x": 36.449,
+   "y": 20.11147,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  }
+ ],
+ "slots": 0,
+ "short_slots": 0,
+ "sha256": "41717e8e0449ad8fdd18ab37ce92e9cc74f5c8641d2dd807277394773b104750",
  "files": {
   "sch/Schematic1/P1.esch2": "0b19a8b7d6492cddf194600e460519aceb6fe81418b65fa253e7599669364edd",
-  "manufacture/wishboard-O_gerber.zip": "acec540284ddd2a155f74d41aceffba1379f5d506712eca205113fa83955451a",
-  "export.json": "0a32cbcfbd642ecc5b58462fd2b2319ccb8a1b2e8a003af43e096c7ea4d30be9"
+  "manufacture/wishboard-O_gerber.zip": "aa526f4d0b428fa544e58961899724b57bfa2d5dc16ca018062362f7404511be",
+  "export.json": "4ece02833e9af65ee0877283fdf2260f0d70ac3e752b6d8ee2185ff859551f43"
  }
 }

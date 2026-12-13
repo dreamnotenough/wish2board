@@ -110,7 +110,7 @@ def review(k,case,tmp):
  bounds=box(0,0,d['board']['width']*scale,d['board']['height']*scale)
  def edge(shape):
   return shape.distance(bounds.boundary) if bounds.covers(shape) else -1
- copper=[];thermals=[];rings={};ph=[];vh=[];slotmeta=[]
+ copper=[];thermals=[];rings={};mounts=[];ph=[];vh=[];slotmeta=[]
  for p in pads:
   x,y=xy(p).coords[0];_,w,h,_=p['pad'];w*=scale/2;h*=scale/2
   shape=box(x-w,y-h,x+w,y+h);copper.append(shape)
@@ -120,12 +120,17 @@ def review(k,case,tmp):
   need(xy(p).distance(a.centroid)<.003 and abs(a.length+b-p['hole']*scale)<.003,'孔与焊盘不符')
   ph.append(a.buffer(b/2))
   key=p['ref']+'.'+p['num']
-  if p['ref']=='J1' and p['num'] in '1234' and b==.8:
-   need(h>w and abs(a.bounds[0]-a.bounds[2])<.001,'槽孔方向')
+  if p['hole']:
+   usb=a.length>0
+   if usb:
+    need(p['ref']=='J1' and p['num'] in ('1','2','3','4') and abs(b-.6)<.001,'固定槽宽或位号')
+    need(h>w and abs(a.bounds[0]-a.bounds[2])<.001,'槽孔方向')
+    need(abs(a.length+b-(1.4 if p['num'] in ('2','3') else 1.7))<.001,'槽长不符')
+   else:need(abs(b-1)<.001,'XH 针孔直径不符')
    actual=[]
    for layer in ['TopLayer.GTL','BottomLayer.GBL']:
     ger=z.read('Gerber_'+layer).decode()
-    ids={m[1]:(float(m[2]),float(m[3])) for m in re.finditer(r'%ADD(\d+)O,([.\d]+)X([.\d]+)\*%',ger)}
+    ids={m[1]:(float(m[2]),float(m[3])) for m in re.finditer(r'%ADD(\d+)'+('O' if usb else 'R')+r',([.\d]+)X([.\d]+)\*%',ger)}
     ap=None
     for line in ger.splitlines():
      sel=re.fullmatch(r'(?:G54)?D(\d+)\*',line)
@@ -137,15 +142,35 @@ def review(k,case,tmp):
        width,height=ids[ap]
        need(abs(width-2*w)<.002 and abs(height-2*h)<.002,'光圈尺寸不符')
        delta=(height-width)/2
-       shape=LineString([(cx,cy-delta),(cx,cy+delta)]).buffer(width/2,quad_segs=128)
+       shape=LineString([(cx,cy-delta),(cx,cy+delta)]).buffer(width/2,quad_segs=128) if usb else box(cx-w,cy-h,cx+w,cy+h)
        actual.append(a.distance(shape.boundary)-b/2-.0001)
        break
    need(len(actual)==2,'上下层槽孔焊盘闪光缺失')
    rings[key]=round(min(actual),5)
-   need(shape.contains(a),'钻槽超出铜面')
+   need(shape.contains(a),'孔超出铜面')
+   mounts.append(dict(ref=p['ref'],pin=p['num'],x=round(a.centroid.x,5),y=round(a.centroid.y,5),diameter=b,length=round(a.length+b,5),ring=rings[key],type='HRO' if usb else 'XH'))
   if a.length:slotmeta.append((b,b+a.length))
   thermals.append((p['net'],shape))
- if rings:check('固定槽孔焊环',min(rings.values()),.25 if layers==2 else .20)
+ for ref in sorted({m['ref'] for m in mounts}):
+  g=[m for m in mounts if m['ref']==ref]
+  xx=[m['x'] for m in g];yy=[m['y'] for m in g]
+  x=sum(xx)/len(xx);y=sum(yy)/len(yy)
+  if g[0]['type']=='XH':
+   need(len(g)==2 and abs(math.hypot(xx[0]-xx[1],yy[0]-yy[1])-2.5)<.002,'XH 孔距')
+   w,h=(3.7,3.4) if abs(yy[0]-yy[1])<.01 else (3.4,3.7)
+   shell=box(x-w,y-h,x+w,y+h)
+   need(bounds.covers(shell),ref+' 座体越界')
+  else:
+   need(len(g)==4 and all(abs(abs(m['x']-x)-4.325)<.003 and abs(abs(m['y']-y)-2.09)<.003 for m in g),'固定槽中心距错误')
+   pegs=list(holes(z.read('Drill_NPTH_Through.DRL').decode()))
+   need(len(pegs)==2 and all(abs(dia-.6)<.001 and abs(abs(pt.x-x)-2.89)<.05 and abs(pt.y-y+1.59)<.05 for pt,dia in pegs),'定位孔不符')
+   shell=box(x-4.47,y-3.675,x+4.47,y+3.675)
+  for pad in pads:
+   if pad['ref']==ref:continue
+   px,py=xy(pad).coords[0];pw,phh=pad['pad'][1]*.0127,pad['pad'][2]*.0127
+   need(not shell.intersects(box(px-pw,py-phh,px+pw,py+phh)),ref+' 外廓触碰 '+pad['id'])
+ if rings:check('插件焊环',min(rings.values()),.25 if layers==2 else .20)
+ if slotmeta:check('最小槽长宽比',min(y/x for x,y in slotmeta),2)
  if slotmeta:
   check('槽宽',min(x for x,y in slotmeta),.5 if layers==2 else .35)
   check('槽长',min(y for x,y in slotmeta),1 if layers==2 else .7)
@@ -177,7 +202,7 @@ def review(k,case,tmp):
   elif 'D007:' in warn and nc:result='空脚标记、设计及焊盘一致，详见引脚清单'
   else:raise ValueError(warn)
   alerts.append([warn,result])
- return dict(case=k,layers=layers,client_rule=review_data['rule'],pins=len(pads),nc=nc,marked=marks,checks=checks,alerts=alerts,issues=problems,slots=len(slotmeta),short_slots=sum(y<2*x for x,y in slotmeta),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+ return dict(case=k,layers=layers,client_rule=review_data['rule'],pins=len(pads),nc=nc,marked=marks,checks=checks,alerts=alerts,issues=problems,mounts=mounts,slots=len(slotmeta),short_slots=sum(y<2*x for x,y in slotmeta),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 if __name__=='__main__':
  import traceback
  failed=False

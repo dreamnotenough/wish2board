@@ -1,47 +1,47 @@
 ﻿序号,工程,原始警告,独立复核,明确悬空的焊盘,PCB 文件 SHA256
-1,A,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",32ed97a4b9dc6dc4e687b9e6c4d2e1789397ee46b487a37368b3d74e94b6e0a3
-2,A,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,32ed97a4b9dc6dc4e687b9e6c4d2e1789397ee46b487a37368b3d74e94b6e0a3
-3,A,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,32ed97a4b9dc6dc4e687b9e6c4d2e1789397ee46b487a37368b3d74e94b6e0a3
-4,A,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,32ed97a4b9dc6dc4e687b9e6c4d2e1789397ee46b487a37368b3d74e94b6e0a3
-5,A,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,32ed97a4b9dc6dc4e687b9e6c4d2e1789397ee46b487a37368b3d74e94b6e0a3
-6,B,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",aba8bc5c99573b466497557180fc99490b7694f05bd4c15a0c9c39253ab741aa
-7,B,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,aba8bc5c99573b466497557180fc99490b7694f05bd4c15a0c9c39253ab741aa
-8,B,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,aba8bc5c99573b466497557180fc99490b7694f05bd4c15a0c9c39253ab741aa
-9,B,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,aba8bc5c99573b466497557180fc99490b7694f05bd4c15a0c9c39253ab741aa
-10,B,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,aba8bc5c99573b466497557180fc99490b7694f05bd4c15a0c9c39253ab741aa
-11,D,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729
-12,D,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729
-13,D,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729
-14,D,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729
-15,D,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729
-16,E,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89
-17,E,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89
-18,E,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89
-19,E,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89
-20,E,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89
-21,K,warn D007: 4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A8, J1.B8, U2.6, U2.7",d064373b6d76590d8bc95f5712de1e2f5100e04e20685f03b164e6b3106cb382
-22,K,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,d064373b6d76590d8bc95f5712de1e2f5100e04e20685f03b164e6b3106cb382
-23,K,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,d064373b6d76590d8bc95f5712de1e2f5100e04e20685f03b164e6b3106cb382
-24,K,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,d064373b6d76590d8bc95f5712de1e2f5100e04e20685f03b164e6b3106cb382
-25,K,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,d064373b6d76590d8bc95f5712de1e2f5100e04e20685f03b164e6b3106cb382
-26,N,warn D007: 4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A8, J1.B8, U2.6, U2.7",8294c8a26da8101a8b06dcc4759907e8f8fc05cb8b057ebb2acab9aaa0157f4c
-27,N,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,8294c8a26da8101a8b06dcc4759907e8f8fc05cb8b057ebb2acab9aaa0157f4c
-28,N,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,8294c8a26da8101a8b06dcc4759907e8f8fc05cb8b057ebb2acab9aaa0157f4c
-29,N,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,8294c8a26da8101a8b06dcc4759907e8f8fc05cb8b057ebb2acab9aaa0157f4c
-30,N,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,8294c8a26da8101a8b06dcc4759907e8f8fc05cb8b057ebb2acab9aaa0157f4c
-31,L,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",1a05e79a886267c51f66bdf0de963d7e9a3c8366a80aa0b2bbfedadd7e3d2b37
-32,L,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,1a05e79a886267c51f66bdf0de963d7e9a3c8366a80aa0b2bbfedadd7e3d2b37
-33,L,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,1a05e79a886267c51f66bdf0de963d7e9a3c8366a80aa0b2bbfedadd7e3d2b37
-34,L,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,1a05e79a886267c51f66bdf0de963d7e9a3c8366a80aa0b2bbfedadd7e3d2b37
-35,L,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,1a05e79a886267c51f66bdf0de963d7e9a3c8366a80aa0b2bbfedadd7e3d2b37
-36,M,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",4346739b05962ca52765c82639d631138da9b89f610233055540dbf91ff72af8
-37,M,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,4346739b05962ca52765c82639d631138da9b89f610233055540dbf91ff72af8
-38,M,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,4346739b05962ca52765c82639d631138da9b89f610233055540dbf91ff72af8
-39,M,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,4346739b05962ca52765c82639d631138da9b89f610233055540dbf91ff72af8
-40,M,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,4346739b05962ca52765c82639d631138da9b89f610233055540dbf91ff72af8
-41,R,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",d5b5535ee5d3c0a86645f43c7f675e18ad99f6120c59e7a0820564ad98c186f3
-42,R,"warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.2 实测图形下界 0.26015 mm,,d5b5535ee5d3c0a86645f43c7f675e18ad99f6120c59e7a0820564ad98c186f3
-43,R,"warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.1 实测图形下界 0.26009 mm,,d5b5535ee5d3c0a86645f43c7f675e18ad99f6120c59e7a0820564ad98c186f3
-44,R,"warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",J1.4 实测图形下界 0.26008 mm,,d5b5535ee5d3c0a86645f43c7f675e18ad99f6120c59e7a0820564ad98c186f3
-45,R,"warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",J1.3 实测图形下界 0.26015 mm,,d5b5535ee5d3c0a86645f43c7f675e18ad99f6120c59e7a0820564ad98c186f3
+1,A,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",f1cf333fb8716516b7d9757c0fa84e0315a86c3ed9866ab105ef8d67ba3c4c13
+2,A,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,f1cf333fb8716516b7d9757c0fa84e0315a86c3ed9866ab105ef8d67ba3c4c13
+3,A,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,f1cf333fb8716516b7d9757c0fa84e0315a86c3ed9866ab105ef8d67ba3c4c13
+4,A,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,f1cf333fb8716516b7d9757c0fa84e0315a86c3ed9866ab105ef8d67ba3c4c13
+5,A,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,f1cf333fb8716516b7d9757c0fa84e0315a86c3ed9866ab105ef8d67ba3c4c13
+6,B,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",03eba2de190429d8fc16107f40d2f83eb5787ed42bae48a631bff01df9568d10
+7,B,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,03eba2de190429d8fc16107f40d2f83eb5787ed42bae48a631bff01df9568d10
+8,B,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,03eba2de190429d8fc16107f40d2f83eb5787ed42bae48a631bff01df9568d10
+9,B,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,03eba2de190429d8fc16107f40d2f83eb5787ed42bae48a631bff01df9568d10
+10,B,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,03eba2de190429d8fc16107f40d2f83eb5787ed42bae48a631bff01df9568d10
+11,D,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77
+12,D,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77
+13,D,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77
+14,D,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77
+15,D,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77
+16,E,warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8, U2.6, U2.7",1b0a583c210340d3192a1cbeadecda9f6c6718ccf6aec2512e3981f023523741
+17,E,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,1b0a583c210340d3192a1cbeadecda9f6c6718ccf6aec2512e3981f023523741
+18,E,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,1b0a583c210340d3192a1cbeadecda9f6c6718ccf6aec2512e3981f023523741
+19,E,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,1b0a583c210340d3192a1cbeadecda9f6c6718ccf6aec2512e3981f023523741
+20,E,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,1b0a583c210340d3192a1cbeadecda9f6c6718ccf6aec2512e3981f023523741
+21,K,warn D007: 4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A8, J1.B8, U2.6, U2.7",3fcfc47994d256a027ba3ee818f2c248d39b603a97469b5708275a384c12cafe
+22,K,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,3fcfc47994d256a027ba3ee818f2c248d39b603a97469b5708275a384c12cafe
+23,K,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,3fcfc47994d256a027ba3ee818f2c248d39b603a97469b5708275a384c12cafe
+24,K,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,3fcfc47994d256a027ba3ee818f2c248d39b603a97469b5708275a384c12cafe
+25,K,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,3fcfc47994d256a027ba3ee818f2c248d39b603a97469b5708275a384c12cafe
+26,N,warn D007: 4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A8, J1.B8, U2.6, U2.7",ef5d29cd27d890a064f3224928bf70c65c2bf2a47ba6392361a82698d0957ccf
+27,N,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,ef5d29cd27d890a064f3224928bf70c65c2bf2a47ba6392361a82698d0957ccf
+28,N,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,ef5d29cd27d890a064f3224928bf70c65c2bf2a47ba6392361a82698d0957ccf
+29,N,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,ef5d29cd27d890a064f3224928bf70c65c2bf2a47ba6392361a82698d0957ccf
+30,N,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,ef5d29cd27d890a064f3224928bf70c65c2bf2a47ba6392361a82698d0957ccf
+31,L,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0
+32,L,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0
+33,L,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0
+34,L,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0
+35,L,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,bb16d60ed4f132e91ab2f733687b655821851b69c009dd972b0a9fb26894e4f0
+36,M,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",66fef05d45bac6ea7eb1128fb3f3d1e803332e48a78ce1cd4e86990a3ee383e6
+37,M,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,66fef05d45bac6ea7eb1128fb3f3d1e803332e48a78ce1cd4e86990a3ee383e6
+38,M,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,66fef05d45bac6ea7eb1128fb3f3d1e803332e48a78ce1cd4e86990a3ee383e6
+39,M,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,66fef05d45bac6ea7eb1128fb3f3d1e803332e48a78ce1cd4e86990a3ee383e6
+40,M,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,66fef05d45bac6ea7eb1128fb3f3d1e803332e48a78ce1cd4e86990a3ee383e6
+41,R,warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8,空脚标记、设计及焊盘一致，详见引脚清单,"J1.A6, J1.A7, J1.A8, J1.B6, J1.B7, J1.B8",41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718
+42,R,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.2 实测图形下界 0.25972 mm,,41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718
+43,R,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.1 实测图形下界 0.25981 mm,,41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718
+44,R,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",J1.4 实测图形下界 0.25979 mm,,41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718
+45,R,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",J1.3 实测图形下界 0.25972 mm,,41d36c3f66a5c93fa4b0a810f3bd0de92e440dd9277c20742bc35b400d0eb718
 46,Q,warn D007: 29 pad(s) have no net: U1.3 U1.4 U1.10 U1.11 U1.12 U1.13,空脚标记、设计及焊盘一致，详见引脚清单,"U1.10, U1.11, U1.12, U1.13, U1.14, U1.15, U1.16, U1.17, U1.18, U1.19, U1.21, U1.22, U1.25, U1.26, U1.27, U1.28, U1.29, U1.3, U1.32, U1.33, U1.38, U1.39, U1.4, U1.40, U1.41, U1.42, U1.43, U1.45, U1.46",f45c974458adf98652a9311c55b6263c7cf649517a57e33d33652115a7302224

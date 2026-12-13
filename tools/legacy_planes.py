@@ -46,7 +46,7 @@ def pour(root):
         lines.append(encode(header)+'||'+encode(b)+'|')
     pcb.write_text('\n'.join(lines)+'\n',encoding='utf8')
 
-def export(root):
+def export(root,unchanged_sch=None):
     dst=root/'out'
     def node(log,script,*args):
         r=subprocess.run(['node',str(SK/script),*map(str,args)],capture_output=True,encoding='utf8',timeout=900)
@@ -57,6 +57,17 @@ def export(root):
     })(); if(!review.passed||!review.saved||review.results.includes(false))return {review};
     const files=await (async()=>{
     '''+(ROOT/'agent/tools/export.js').read_text('utf8')+'\n})();return {...files,review};'
+    if unchanged_sch:
+        js=js.replace('return {...files,review};',"""
+const current=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+const tab=await eda.dmt_EditorControl.openDocument(current.uuid);
+await eda.pcb_Document.zoomToBoardOutline();
+await new Promise(r=>setTimeout(r,1200));
+const picture=await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab);
+const bytes=new Uint8Array(await picture.arrayBuffer());
+let binary='';
+for(let i=0;i<bytes.length;i+=32768) binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+return {...files,review,picture:btoa(binary)};""")
     (root/'make.js').write_text(js,encoding='utf8')
     node('export.json','eda.js','run','--dir',dst,'--file',root/'make.js','--pcb','--save')
     report=read(root/'export.json')['value']['review']
@@ -68,6 +79,21 @@ def export(root):
         (root/f'{gap}mil.txt').write_text(r.stdout,encoding='utf8')
         need('drc score' in r.stdout,'本地 DRC 未执行')
         if gap==4:need('(0 error(s)' in r.stdout,r.stdout[:300])
+    if unchanged_sch:
+        import base64
+        before=next((unchanged_sch/'sch').rglob('*.esch2'))
+        after=next((dst/'sch').rglob('*.esch2'))
+        need(before.read_bytes()==after.read_bytes(),'原理图已变动，需要重拍')
+        shots=dst/'shots';shots.mkdir(exist_ok=True)
+        shutil.copy2(unchanged_sch/'sch.png',shots/'P1.png')
+        raw=read(root/'export.json')
+        img=base64.b64decode(raw['value'].pop('picture'))
+        need(img.startswith(b'\x89PNG') and len(img)>10000,'截图失败')
+        (shots/'pcb.png').write_bytes(img)
+        write(root/'export.json',raw)
+        for name,file in [('sch','P1.png'),('pcb','pcb.png')]:
+            write(root/f'screen-{name}.json',dict(ok=True,value=dict(files=[dict(file=file)])))
+        return
     for doc in ('pcb','sch'):
         node('screen-'+doc+'.json','eda.js','screenshot','--dir',dst,'--out',dst/'shots','--doc',doc)
 

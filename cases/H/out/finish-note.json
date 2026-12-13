@@ -63,10 +63,11 @@
  "notes": [
   "无源网络存在级间负载，需用高阻探头",
   "输入和输出共地。仅用于低压信号实验，禁止接市电。",
-  "建议测试：比较 20 Hz、1 kHz、20 kHz，1 kHz 幅值应最高"
+  "建议测试：比较 20 Hz、1 kHz、20 kHz，1 kHz 幅值应最高",
+  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
  ],
- "gerber_bytes": 28350,
+ "gerber_bytes": 28483,
  "bom_bytes": 6992,
- "cpl_bytes": 7436,
+ "cpl_bytes": 7437,
  "clearance_mil": 6
 }

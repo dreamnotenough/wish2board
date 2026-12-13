@@ -16,23 +16,28 @@
  "marked": 8,
  "checks": [
   [
-   "固定槽孔焊环",
-   0.26008,
+   "插件焊环",
+   0.25972,
    0.2
   ],
   [
+   "最小槽长宽比",
+   2.33333,
+   2
+  ],
+  [
    "槽宽",
-   0.8,
+   0.6,
    0.35
   ],
   [
    "槽长",
-   1.04998,
+   1.4,
    0.7
   ],
   [
    "插件孔间距",
-   1.45001,
+   1.49999,
    0.45
   ],
   [
@@ -57,7 +62,7 @@
   ],
   [
    "过孔与插件孔间距",
-   0.9266,
+   0.92161,
    0.2
   ],
   [
@@ -87,29 +92,121 @@
    "空脚标记、设计及焊盘一致，详见引脚清单"
   ],
   [
-   "warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",
-   "J1.2 实测图形下界 0.26015 mm"
+   "warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",
+   "J1.2 实测图形下界 0.25972 mm"
   ],
   [
-   "warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",
-   "J1.1 实测图形下界 0.26009 mm"
+   "warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",
+   "J1.1 实测图形下界 0.25981 mm"
   ],
   [
-   "warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",
-   "J1.4 实测图形下界 0.26008 mm"
+   "warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.92913) — min 4",
+   "J1.4 实测图形下界 0.25979 mm"
   ],
   [
-   "warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",
-   "J1.3 实测图形下界 0.26015 mm"
+   "warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.11811) — min 4",
+   "J1.3 实测图形下界 0.25972 mm"
   ]
  ],
  "issues": [],
- "slots": 6,
- "short_slots": 6,
- "sha256": "be43cd6fda42b972b463832e318ebf3d4af00022c8ba5af6c67067e84cf2e729",
+ "mounts": [
+  {
+   "ref": "J1",
+   "pin": "2",
+   "x": 2.27904,
+   "y": 26.35026,
+   "diameter": 0.6,
+   "length": 1.4,
+   "ring": 0.25972,
+   "type": "HRO",
+   "before": [
+    0.8,
+    1.19999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J1",
+   "pin": "1",
+   "x": 2.27904,
+   "y": 22.17034,
+   "diameter": 0.6,
+   "length": 1.7,
+   "ring": 0.25981,
+   "type": "HRO",
+   "before": [
+    0.8,
+    1.5
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J1",
+   "pin": "4",
+   "x": 10.92896,
+   "y": 22.17036,
+   "diameter": 0.6,
+   "length": 1.7,
+   "ring": 0.25979,
+   "type": "HRO",
+   "before": [
+    0.8,
+    1.49999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J1",
+   "pin": "3",
+   "x": 10.92896,
+   "y": 26.35026,
+   "diameter": 0.6,
+   "length": 1.4,
+   "ring": 0.25972,
+   "type": "HRO",
+   "before": [
+    0.8,
+    1.19999
+   ],
+   "shift": 5e-06
+  },
+  {
+   "ref": "J2",
+   "pin": "1",
+   "x": 20.08594,
+   "y": 23.114,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.2619,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04998
+   ],
+   "shift": 0.0
+  },
+  {
+   "ref": "J2",
+   "pin": "2",
+   "x": 22.58593,
+   "y": 23.114,
+   "diameter": 1.0,
+   "length": 1.0,
+   "ring": 0.26177,
+   "type": "XH",
+   "before": [
+    1.0,
+    1.04999
+   ],
+   "shift": 5e-06
+  }
+ ],
+ "slots": 4,
+ "short_slots": 0,
+ "sha256": "8fbf4daf83695ca8b68bd826a33cf84eb30b922f2e421b4a1acab5bd8125cf77",
  "files": {
   "sch/Schematic1/P1.esch2": "03121557eda915c1c57e66e1eed62e48110cca9b44869791b306a3d618e69a53",
-  "manufacture/wishboard-D_gerber.zip": "57be9df81e5f8cde8981653635e909aea03b74cc364919f8b70f0d2b8c171c8c",
-  "export.json": "ece7e122d3e1e24d17521f1e34a77bab9087eff3ddaf24ac845d07391c4446e8"
+  "manufacture/wishboard-D_gerber.zip": "3ee7efc097c2f461cc181ba9d5113f97b8d5a3828b59e7afdb97e12773d6fab3",
+  "export.json": "95495a53c93304c721ce74ea08e6970b7c542930fd47e5949d5c50f5e2743c38"
  }
 }

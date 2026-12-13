@@ -63,10 +63,11 @@
  "notes": [
   "信号电平不超过 3.3 Vpp，输出有负半周",
   "输入和输出共地。仅用于低压信号实验，禁止接市电。",
-  "建议测试：对照 10 Hz 与 2 kHz 幅值并观察阶跃衰减"
+  "建议测试：对照 10 Hz 与 2 kHz 幅值并观察阶跃衰减",
+  "本版按原厂孔位复核，短槽 0 个。两针座选 JST B2B-XH-A，孔距 2.50 mm。"
  ],
- "gerber_bytes": 27768,
- "bom_bytes": 6991,
- "cpl_bytes": 7423,
+ "gerber_bytes": 27874,
+ "bom_bytes": 6992,
+ "cpl_bytes": 7424,
  "clearance_mil": 6
 }
