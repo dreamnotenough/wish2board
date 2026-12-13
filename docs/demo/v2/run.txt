@@ -1,0 +1,8 @@
+python agent/pipeline.py --case cases/A --skip-llm
+schematic: 20 parts in 4 blocks across 1 sheet(s), 91 wire segments, 31 power flags, 0 net ports
+client: schematic netlist 20/20 part(s); removed 0 stale footprint(s), moved 20
+client: drew 61 wire chain(s) through the source API
+client: marked 8 NC pin(s) no-connect
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (60 pins)
+drc score 86/100 (0 error(s), 5 warning(s))

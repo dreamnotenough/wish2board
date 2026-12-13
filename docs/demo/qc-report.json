@@ -1,27 +1,13 @@
 {
-  "duration_s": 263.83,
+  "duration_s": 195.94,
+  "frames": 4700,
   "width": 1920,
   "height": 1080,
-  "fps": 30.0,
-  "has_audio": true,
-  "audio_codec": "aac",
-  "audio_rate": 48000,
-  "audio_channels": "mono",
-  "bytes": 25934574,
-  "mb": 24.73,
-  "loudness": {
-    "input_i": -16.22,
-    "input_tp": -0.63,
-    "input_lra": 2.8,
-    "input_thresh": -26.77
-  },
-  "black_segments": [],
-  "checks": {
-    "1080p": true,
-    "时长>=150s": true,
-    "有音轨": true,
-    "响度-16±2LUFS": true,
-    "无黑场": true
-  },
-  "pass": true
+  "fps": 24,
+  "integrated_lufs": -17.3,
+  "true_peak_dbfs": -1.4,
+  "blackdetect_min_s": 0.35,
+  "blackdetect_threshold": 0.1,
+  "black_segments": 0,
+  "sha256": "f9943a4e002b7ba61233ddc250fb690118d237a86dfbe99f870d0f39d256f7da"
 }

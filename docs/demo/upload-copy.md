@@ -1,28 +1,11 @@
-# 投稿文案（B 站 / 抖音）
+# 一句话生成电路板，第二句话改版，第三句话为什么被拒绝？
 
-## 标题（B 站，≤80 字）
-一句话许愿，变成能打样的工程：让 Agent 在嘉立创 EDA 里画完 12 块板
+#嘉立创EDAAI生态热身赛
 
-## 简介
-把一句「做一块锂电供电、Type-C 充电的 555 呼吸灯板」交给 Agent，它会交回一个能在嘉立创 EDA
-里打开、继续手工改的 .eprj3，外加 Gerber、BOM、坐标文件和一份逐条写清检查项的体检报告。
+DreamEDA 许愿台把一句话拆成可以检查的硬件需求，再用嘉立创 EDA 专业版生成原理图、PCB、物料表、坐标表和 Gerber。
 
-本片展示的是 DreamEDA 许愿台：12 块可打样板（2 层 / 4 层 / 6 层）、38 条判定规则、49 项离线自检、
-22 个模型实测（9 家 API + 7 个宿主模型 + 6 个本地 Ollama 模型）。合格与否由确定性规则判定，不由模型自称。
+视频里从单节锂电呼吸灯出发，把节奏放慢一倍，增加一个 OUT 测试点，再核对板框、器件位置和铜区。还展示一个无法满足的百瓦快充需求。可以在电脑上直接试算，也可以用仓库脚本完整回放。
 
-站点（总览 + 答辩页）：https://37ogpuyyp8kixvzb7ga.traesite.cn/
-源码：https://github.com/dreamnotenough/wish2board
+工程、命令和验证记录见 https://github.com/dreamnotenough/wish2board
 
-## 标签
-AI Agent, 嘉立创EDA, PCB设计, 电子设计自动化, 开源项目, 硬件开发, 大模型应用
-
-## 分区
-科技 → 计算机技术（或 科技 → 电子）
-
-## 封面
-docs/demo/covers/bili-1146x717.png（B 站 16:9）
-docs/demo/covers/douyin-1080x1440.png（抖音 3:4）
-
-## 视频文件
-- B 站：docs/demo/wish2board-demo-1080p.mp4（263.8 s / 24.7 MB）
-- 抖音：`docs/demo/wish2board-demo-vertical.mp4`（1080×1920 / 4 分 24 秒 / 13.5 MB，16:9 内容 + 模糊底，已生成）
+视频展示设计验证。实物灯效、温升及多层工艺仍待验证。
