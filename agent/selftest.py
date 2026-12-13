@@ -125,6 +125,10 @@ def test_lock() -> None:
     rep = compose._check_lock(["part_placement"], before, after)
     check("器件被挪 → lock 失败", rep["ok"] is False and rep["errors"])
 
+    base_holes = dict(before,mounts=[[10,10,3]])
+    moved_holes = dict(before,mounts=[[10,11,3]])
+    check("等数量安装孔被移动",not compose._check_lock(["mount_holes"],base_holes,moved_holes)["ok"])
+    check("已有器件被删除",not compose._check_lock(["part_placement"],before,dict(before,placement={}))["ok"])
     resized = json.loads(json.dumps(base))
     resized["board"]["width"] += 100
     rep2 = compose._check_lock(["board_outline"], before, compose._snapshot(resized))

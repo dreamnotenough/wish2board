@@ -1,0 +1,80 @@
+{
+  "wish": "我需要一块四层的小板，外形别超过 50 mm × 35 mm，预算 23 元。用 USB-C 给一节锂电池充电，靠电池带动 555 定时器和 LED，灯光每两秒呼吸一次。",
+  "model": "ollama:qwen3:8b",
+  "contract": {
+    "name": "许愿呼吸灯-改版",
+    "summary": "0.5Hz 呼吸 + OUT 测试点，板框不动",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver",
+      "test-point"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 0.5,
+    "max_size_mm": [
+      50,
+      35
+    ],
+    "budget_cny": 23,
+    "layers": 4,
+    "lock": [
+      "board_outline"
+    ],
+    "changes": [
+      {
+        "op": "set",
+        "target": "C5",
+        "field": "value",
+        "value": "10uF"
+      },
+      {
+        "op": "add_part",
+        "id": "TP1",
+        "symbol": "TEST_POINT",
+        "footprint": "TP0.5",
+        "value": "TP",
+        "pins": {
+          "1": "OUT"
+        },
+        "pcb_place": [
+          1110,
+          320,
+          0
+        ],
+        "sch_place": [
+          980,
+          425,
+          0
+        ]
+      }
+    ]
+  },
+  "trace": [
+    {
+      "attempt": 1,
+      "latency_s": 23.08,
+      "tokens": 1922,
+      "chars": 507,
+      "ok": true
+    }
+  ],
+  "checks": {
+    "blocks": false,
+    "size": true,
+    "layers": true,
+    "budget": true,
+    "frequency": true,
+    "led": true
+  },
+  "matches": false,
+  "feasible": true,
+  "power_ok": true
+}

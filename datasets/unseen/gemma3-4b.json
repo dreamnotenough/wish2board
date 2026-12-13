@@ -1,0 +1,50 @@
+{
+  "wish": "我需要一块四层的小板，外形别超过 50 mm × 35 mm，预算 23 元。用 USB-C 给一节锂电池充电，靠电池带动 555 定时器和 LED，灯光每两秒呼吸一次。",
+  "model": "ollama:gemma3:4b",
+  "contract": {
+    "name": "USB-C 锂电池呼吸灯",
+    "summary": "USB-C 给电，锂电池驱动 555 呼吸灯",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 2.0,
+    "max_size_mm": [
+      50,
+      35
+    ],
+    "budget_cny": 23,
+    "layers": 4,
+    "lock": [],
+    "changes": []
+  },
+  "trace": [
+    {
+      "attempt": 1,
+      "latency_s": 12.15,
+      "tokens": 1566,
+      "chars": 273,
+      "ok": true
+    }
+  ],
+  "checks": {
+    "blocks": true,
+    "size": true,
+    "layers": true,
+    "budget": true,
+    "frequency": false,
+    "led": true
+  },
+  "matches": false,
+  "feasible": true,
+  "power_ok": false
+}

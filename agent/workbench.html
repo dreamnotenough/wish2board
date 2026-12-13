@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>许愿台 · 本地试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091722;color:#f7f6ee;font:18px/1.55 "Microsoft YaHei",sans-serif;--mint:#62f2ca;--dim:#a7c2cf}
+header,nav,main,.buttons,.line{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 4%;border-bottom:1px solid #314854}strong{font-size:25px}b,em{color:var(--mint);font-style:normal}nav{gap:10px}
+button,input,a{color:inherit;font:inherit}button,a{cursor:pointer;border:1px solid #426074;border-radius:7px;background:none;padding:7px 17px;text-decoration:none}
+button:hover,a:hover,button:focus-visible{border-color:var(--mint)}button.sel,#run{color:#091722;background:var(--mint);border-color:var(--mint);font-weight:700}
+main{align-items:stretch;gap:4%;padding:30px 4%}section{width:41%;flex-shrink:0}article{flex:1;min-width:0;background:radial-gradient(#27404d 1px,transparent 1px) 0 0/21px 21px,#0c1c28;border:1px solid #314854;border-radius:12px;padding:22px;display:flex;flex-direction:column}
+h1{font-size:35px;margin:3px 0 14px}small,label{color:var(--dim);font-size:16px}p{white-space:pre-line;margin:8px 0 18px}form{border-block:1px solid #314854;padding:18px 0}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}input[type=number]{margin:6px 0 14px;color:white;display:block;width:100%;padding:8px 12px;font:24px Consolas;background:#122738;border:1px solid #466577;border-radius:6px}
+input[type=checkbox]{accent-color:var(--mint);width:20px;height:20px;vertical-align:middle}
+#result{margin-top:17px;line-height:1.7}#result span{display:block;color:var(--dim);font-size:16px}.bad{color:#ffba63}
+img{width:100%;height:clamp(330px,55vh,620px);object-fit:contain;margin:18px auto}article .buttons{gap:8px;justify-content:flex-start}
+a{margin-left:auto}#why{margin:32px 6px;font-size:21px}footer{padding:0 4% 20px;color:var(--dim);font-size:15px}
+@media(max-width:930px){header,main{flex-direction:column;gap:15px}section{width:100%}nav{flex-wrap:wrap}article{width:100%}button,a{padding:6px 10px}img{height:auto}strong{font-size:21px}}
+</style>
+<header><strong><b>●●●</b>　DreamEDA　/　许愿台</strong><nav id="tabs"></nav></header>
+<main><section><small id="num"></small><h1 id="title"></h1><p id="wish"></p>
+<form id="form"><div class="inputs"><label>目标频率 · Hz<input type="number" required min="0.01" step="any" id="hz"></label><label>预算上限 · 元<input type="number" required min="0.01" step="any" id="budget"></label></div>
+<div class="line"><label><input id="tp" type="checkbox"> 增加 OUT 测试点</label><button id="run">运行试算　→</button></div></form>
+<div id="result" aria-live="polite"></div></section>
+<article><div class="buttons"><button id="pcb">电路板</button><button id="sch">原理图</button><a target="_blank" id="report">验收报告 ↗</a></div>
+<img id="photo" alt="已验证案例的工程截图"><div id="why"></div><small id="note"></small></article></main>
+<footer>本机运行　/　读取已保存的契约，实时核算参数。试算不会重绘工程或调用云端模型。预算仅用于初筛。</footer>
+<script>
+const $=id=>document.getElementById(id), presets={A:['单节锂电呼吸灯',1,15],B:['放慢节奏，增加测试点',.5,15],C:['百瓦快充与降压',1,5],D:['四层定时板',1,20],E:['六层定时板',1,15]};
+let k,epoch=0;
+function view(mode){$('photo').src='/'+k+'/'+mode+'.png';for(let m of ['sch','pcb'])$(m).classList.toggle('sel',m===mode)}
+async function run(){
+ const seq=++epoch;
+ const q=new URLSearchParams({k,hz:$('hz').value,budget:$('budget').value,tp:+$('tp').checked});
+ const a=await (await fetch('/preview?'+q)).json();if(seq!==epoch)return;
+ if(a.error){$('result').textContent=a.error;return}
+ $('wish').textContent=a.wish.replaceAll('\n\n','\n').replace(/^#.*\n/,'');
+ $('result').replaceChildren();
+ let row=document.createElement('b');row.textContent=a.ok?'✓　参数检查通过':a.power?'频率偏差超限':'拒绝生成';
+ if(!a.ok)row.className='bad';$('result').append(row);
+ for(let s of (a.power?['C5　'+a.cap+'　 /　理论频率　'+a.actual+' Hz',a.count+' 个器件　 /　'+a.contract.layers+' 层　 /　44.45 × 27.94 mm',a.diff.parts_added.length?'新增 TP1　 /　OUT　 /　板框未变':'未增加测试点']:a.feasible.reasons.map(r=>r.code))){
+ let el=document.createElement('span');el.textContent=s;$('result').append(el)}
+ $('why').textContent=a.feasible.reasons.map(r=>r.detail).join('\n\n');$('why').hidden=a.feasible.ok;
+ $('photo').hidden=!a.feasible.ok;$('note').textContent='案例 '+k+' 已保存的原始结果　/　'+(k==='C'?'无制造文件':'图片不随参数试算改变');
+}
+function select(v){k=v;let [n,h,b]=presets[k];$('num').textContent='案例　'+k+'　 /　离线试算';$('title').textContent=n;$('hz').value=h;$('budget').value=b;$('tp').checked=k==='B';
+ for(let el of $('tabs').children)el.classList.toggle('sel',el.dataset.k===k);
+ $('report').href='/'+k+'/report.html';for(let m of ['sch','pcb'])$(m).hidden=k==='C';$('photo').removeAttribute('src');if(k!=='C')view('pcb');run()}
+for(let v in presets){let btn=document.createElement('button');btn.textContent='案例 '+v;btn.dataset.k=v;btn.onclick=()=>select(v);$('tabs').append(btn)}
+$('pcb').onclick=()=>view('pcb');$('sch').onclick=()=>view('sch');$('form').onsubmit=e=>{e.preventDefault();run()};$('form').oninput=()=>{$('result').textContent='参数已修改，等待试算。';epoch++};select('A')
+</script></html>

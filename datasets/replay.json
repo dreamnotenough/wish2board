@@ -1,0 +1,214 @@
+{
+  "A": {
+    "status": "ok",
+    "seconds": 165.9,
+    "checks": {
+      "tracks": 128,
+      "vias": 62,
+      "components": 20,
+      "planes": {
+        "TopLayer.GTL": {
+          "net": "GND",
+          "coverage_pct": 71.28,
+          "foreign_via_hits": 0
+        },
+        "BottomLayer.GBL": {
+          "net": "GND",
+          "coverage_pct": 88.03,
+          "foreign_via_hits": 0
+        }
+      },
+      "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
+      "errors": 0,
+      "warnings": 5,
+      "board_mil": [
+        1750,
+        1100
+      ],
+      "layers": 2
+    },
+    "steps": {
+      "build": 80.54,
+      "export": 31.51,
+      "shot_pcb": 29.29,
+      "shot_sch": 22.97
+    }
+  },
+  "B": {
+    "status": "ok",
+    "seconds": 189.0,
+    "checks": {
+      "tracks": 131,
+      "vias": 62,
+      "components": 21,
+      "planes": {
+        "TopLayer.GTL": {
+          "net": "GND",
+          "coverage_pct": 71.11,
+          "foreign_via_hits": 0
+        },
+        "BottomLayer.GBL": {
+          "net": "GND",
+          "coverage_pct": 88.03,
+          "foreign_via_hits": 0
+        }
+      },
+      "netcheck": "netcheck: OK — schematic and PCB netlists match (61 pins ↔ 69 pads)",
+      "errors": 0,
+      "warnings": 5,
+      "board_mil": [
+        1750,
+        1100
+      ],
+      "layers": 2
+    },
+    "steps": {
+      "build": 101.99,
+      "export": 34.14,
+      "shot_pcb": 26.76,
+      "shot_sch": 24.08
+    }
+  },
+  "D": {
+    "status": "ok",
+    "seconds": 185.2,
+    "checks": {
+      "tracks": 128,
+      "vias": 62,
+      "components": 20,
+      "planes": {
+        "TopLayer.GTL": {
+          "net": "GND",
+          "coverage_pct": 71.28,
+          "foreign_via_hits": 0
+        },
+        "BottomLayer.GBL": {
+          "net": "GND",
+          "coverage_pct": 88.03,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer1.G1": {
+          "net": "GND",
+          "coverage_pct": 91.17,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer2.G2": {
+          "net": "VBAT",
+          "coverage_pct": 85.61,
+          "foreign_via_hits": 0
+        }
+      },
+      "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
+      "errors": 0,
+      "warnings": 5,
+      "board_mil": [
+        1750,
+        1100
+      ],
+      "layers": 4
+    },
+    "steps": {
+      "build": 96.3,
+      "export": 35.91,
+      "shot_pcb": 26.96,
+      "shot_sch": 24.32
+    }
+  },
+  "E": {
+    "status": "ok",
+    "seconds": 194.0,
+    "checks": {
+      "tracks": 128,
+      "vias": 62,
+      "components": 20,
+      "planes": {
+        "TopLayer.GTL": {
+          "net": "GND",
+          "coverage_pct": 71.28,
+          "foreign_via_hits": 0
+        },
+        "BottomLayer.GBL": {
+          "net": "GND",
+          "coverage_pct": 88.03,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer1.G1": {
+          "net": "GND",
+          "coverage_pct": 91.17,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer2.G2": {
+          "net": "VBAT",
+          "coverage_pct": 85.61,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer3.G3": {
+          "net": "GND",
+          "coverage_pct": 91.17,
+          "foreign_via_hits": 0
+        },
+        "InnerLayer4.G4": {
+          "net": "VBAT",
+          "coverage_pct": 85.61,
+          "foreign_via_hits": 0
+        }
+      },
+      "netcheck": "netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)",
+      "errors": 0,
+      "warnings": 5,
+      "board_mil": [
+        1750,
+        1100
+      ],
+      "layers": 6
+    },
+    "steps": {
+      "build": 99.85,
+      "export": 39.61,
+      "shot_pcb": 28.53,
+      "shot_sch": 23.82
+    }
+  },
+  "C": {
+    "case": "C",
+    "status": "refused",
+    "reasons": [
+      {
+        "code": "NOT_IMPLEMENTED",
+        "detail": "['pd-sink', 'dc-dc'] 在库里只是登记（planned），没有生成能力"
+      },
+      {
+        "code": "INCOMPLETE_CHAIN",
+        "detail": "缺少完成链路所必需的块：['led-driver', 'li-charger', 'timer-555', 'usb-c-sink']"
+      },
+      {
+        "code": "BUDGET",
+        "detail": "预算筛选阈值（非报价）为 12 元起，收到 5 元"
+      }
+    ],
+    "alternatives": [
+      "去掉 USB PD / 降压这类需要协议控制器与电感的部分，只做「Type-C 取电 + 充电 + 555 定时 + LED」这条已验证链路",
+      "把预算放到 15 元（还需按实际 BOM 和板层询价），其余需求不变"
+    ],
+    "contract": {
+      "name": "百瓦PD降压板",
+      "summary": "USB PD 100W 输出并降压 3.3V 给 MCU 的 4 层板",
+      "blocks": [
+        "pd-sink",
+        "dc-dc"
+      ],
+      "outputs": [],
+      "frequency_hz": 1.0,
+      "max_size_mm": [
+        60,
+        40
+      ],
+      "budget_cny": 5,
+      "layers": 4,
+      "lock": [],
+      "changes": []
+    },
+    "model": "Qwen3.8-Flash (0.52x)",
+    "sec": 0.0
+  }
+}

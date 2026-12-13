@@ -222,7 +222,7 @@ def _snapshot(design: dict) -> dict:
         "parts": {p["id"]: dict(p.get("pins") or {}) for p in design["parts"]},
         "placement": {k: list(v) for k, v in design["pcb"]["place"].items()},
         "nets": {n for p in design["parts"] for n in (p.get("pins") or {}).values()},
-        "mounts": len(design.get("pcb", {}).get("mounts") or []),
+        "mounts": copy.deepcopy(design.get("pcb", {}).get("mounts") or []),
     }
 
 
@@ -230,7 +230,10 @@ def _check_lock(lock: list[str], before: dict, after: dict) -> dict:
     ok = True
     errors: list[str] = []
     notes: list[str] = []
-    if "mount_holes" in lock and not before.get("mounts"):
+    if "mount_holes" in lock and before["mounts"] != after["mounts"]:
+        ok = False
+        errors.append("安装孔的位置、数量或规格被改动")
+    elif "mount_holes" in lock and not before.get("mounts"):
         notes.append("本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）")
     if "board_outline" in lock and before["board"] != after["board"]:
         ok = False
@@ -243,7 +246,7 @@ def _check_lock(lock: list[str], before: dict, after: dict) -> dict:
             errors.append(f"引脚/网络被改动：{sorted(changed)}")
     if "part_placement" in lock:
         moved = [k for k in before["placement"]
-                 if after["placement"].get(k) and before["placement"][k] != after["placement"][k]]
+                 if before["placement"][k] != after["placement"].get(k)]
         if moved:
             ok = False
             errors.append(f"器件位置被改动：{moved}")

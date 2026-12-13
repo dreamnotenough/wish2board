@@ -40,19 +40,33 @@ def dump(path: Path, obj) -> None:
 
 
 def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
-    wish = (case_dir / "wish.md").read_text(encoding="utf-8").strip()
+    wish = (case_dir / "wish.md").read_text(encoding="utf-8-sig").strip()
     # 离线复跑（--skip-llm）写到 replay/，绝不覆盖上一次真实运行留下的 contract/refusal/out
     dst = (case_dir / "replay") if skip_llm else case_dir
     dst.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    # 旧结果移入独立目录，避免这次拒单或异常时误读上次的成功报告。
+    if skip_llm:
+        history = dst / ("previous-" + str(time.time_ns()))
+        for item in ("report.json","refusal.json","power.json","design.json","diff.json","out"):
+            previous = dst / item
+            if previous.exists():
+                history.mkdir(exist_ok=True)
+                previous.rename(history/item)
 
     if skip_llm:
-        got = json.loads((case_dir / "contract.json").read_text(encoding="utf-8"))
+        got = json.loads((case_dir / "contract.json").read_text(encoding="utf-8-sig"))
         model = got.get("model", "未记录")
         contract, trace = got["contract"], got.get("trace", [])
     else:
         got = parse.parse(wish, model)
         contract, trace = got["contract"], got["trace"]
+    if skip_llm:
+        import contract as schema
+        errors = schema.validate({k:v for k,v in contract.items() if k!="usb_pair"})
+        if errors:
+            raise ValueError("契约校验未通过，"+"，".join(errors))
+        contract = schema.normalize(contract)
     dump(dst / "contract.json",
          got if skip_llm else {"wish": wish, "model": model, "trace": trace, "contract": contract})
 
