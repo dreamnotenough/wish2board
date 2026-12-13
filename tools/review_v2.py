@@ -13,7 +13,7 @@ def table(p,rows):
         writer.writerows(rows)
 def bom():
     data=[]
-    for k in 'AB':
+    for k in ('A','B'):
         out=ROOT/'cases'/k/'out'
         src=next((out/'manufacture').glob('*_bom.xlsx'))
         book=openpyxl.load_workbook(src,read_only=True)
@@ -33,11 +33,14 @@ def page():
         folder=ROOT/'cases'/k
         d=read(folder/'out/finish-note.json')
         loc=d['drc_local'];c=d['drc_client'];six=d.get('drc_6mil',loc)
-        name=d['board_name'];scope='主案例' if k in 'ABDE' else '布线变体' if k in 'KN' else '扩展原型'
+        name=d['board_name'];scope='主案例' if k in set('ABDE') else '布线变体' if k in set('KN') else '扩展原型'
         rows.append(dict(case=k,scope=scope,board=name,layers=d['layers'],components=d['components'],tracks=d['tracks'],vias=d['vias'],
                          rules_mil=loc['clearance_mil'],drc_errors=loc['errors'],drc_warnings=loc['warnings'],errors_at_6mil=six['errors'],
                          client_rule=c['rule_set'],client_passed=c['passed'],gerber_bytes=d['gerber_bytes'],bom_bytes=d['bom_bytes'],cpl_bytes=d['cpl_bytes']))
         note=' '.join(d['notes'])
+        fab=read(ROOT/'docs/fab'/(k+'.json'))
+        if fab['short_slots']:note+=f" {fab['short_slots']} 个槽低于建议长宽比，投板前需确认加工方式。"
+        if k=='Q':note+=' 29 个空脚已与设计及原理图标记数核对。'
     
         p='cases/'+k+'/out/'
         board=read(folder/'design.json')['board']
@@ -47,7 +50,7 @@ def page():
         if (folder/'out/manufacture'/f'wishboard-{k}_bom.xlsx').exists():links.extend([('物料表',f'manufacture/wishboard-{k}_bom.xlsx'),('制造包',f'manufacture/wishboard-{k}_gerber.zip')])
         cards+=f'''<section id="{k}"><div class="desc"><b>许愿台　{number:02} / {len(KEYS)}　 ·　{k}　/　{scope}　 ·　{d['layers']} 层</b>
         <h2>{html.escape(name)}</h2><p>{dims} mm　·　{d['components']} 个元件　·　{d['tracks']} 段走线　·　{d['vias']} 个过孔</p>
-        <strong>6 mil 间距　{six['errors']} 错误　{six['warnings']} 警告</strong>
+        <strong>6 mil　{six['errors']} 错误　{six['warnings']} 条原始警告</strong>
         <p>{html.escape(d['netcheck'])}</p><aside>{html.escape(note)}</aside>
         <div class="links">{''.join(f'<a href="{p}{url}">{label} ↗</a>' for label,url in links)}</div></div>
         <figure><a href="{p}pcb.png"><img alt="{k} 电路板" src="{p}pcb.png"></a>
@@ -62,8 +65,9 @@ def page():
 @media print{body{background:white;padding:0;color:#152e3b;font-size:15px}nav,.links,header{display:none}section{grid-template-columns:39% 58%;padding:0;height:182mm;break-after:page;border:0}section:last-child{break-after:auto}img{height:87mm}strong{color:#8a4409}aside{background:#fff7e9;padding:14px}p,aside,b{color:#163a53}h2{font-size:24px}}
 </style><header><div><b>●●●　DreamEDA　/　许愿台</b><h1>从一句愿望<br>到一块电路板</h1>
 <p>先看 A 的原理图和 PCB，再看 B 怎样改变频率和增加测试点。共 30 份工程，含同一电路的布局和层数变体。所有截图来自工程导出。各板仍需实物验证。</p>
-<div class="links"><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
+<div class="links"><a href="docs/fab/README.md">工艺复核</a><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
 <video controls preload="metadata" src="docs/demo/wish2board-demo.mp4"></video></header>'''
     nav='<nav>选择案例 '+''.join(f'<a href="#{k}">{k}</a>' for k in KEYS)+'</nav>'
     save(ROOT/'index.html',head+nav+'<main>'+cards+'</main></html>')
 if __name__=='__main__':bom();page()
+

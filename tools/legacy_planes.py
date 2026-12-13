@@ -60,7 +60,7 @@ def export(root):
     (root/'make.js').write_text(js,encoding='utf8')
     node('export.json','eda.js','run','--dir',dst,'--file',root/'make.js','--pcb','--save')
     report=read(root/'export.json')['value']['review']
-    need(report['passed'] and report['saved'] and report['count']==2 and report['results']==[True,True],str(report['details'])[:400])
+    need(report['passed'] and report['saved'] and report['count']==read(root/'design.json')['board']['layers'] and report['results']==[True]*report['count'],str(report['details'])[:400])
     node('netcheck.txt','netcheck.js','--dir',dst,'--design',root/'design.json')
     for gap in (6,4):
         r=subprocess.run(['node',str(SK/'drc.js'),'--dir',str(dst),'--clearance',str(gap)],

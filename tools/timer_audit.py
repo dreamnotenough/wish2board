@@ -96,7 +96,7 @@ def audit(root,images=True):
     write(out/'drc-client.json',check)
     write(out/'export.json',raw)
     local=dict(errors=errors,warnings=warnings,score=score,clearance_mil=6)
-    notes=['仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。','D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。']
+    notes=['仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。','D007 对应原理图空脚。D010 将槽长与焊盘短轴比较，请以两轴复核和实际钻槽文件为准。']
     if c['rule']!=c['wanted']:notes.append('客户端运行双层规则。另按多层模板复核线宽、过孔尺寸及孔间距，尚未完成原生多层规则签核。')
     note=dict(case=b,board_name=design['name'],layers=count,board_mil=[design['board'][k] for k in ('width','height')],components=len(refs),pads=pads,tracks=nlines,vias=nvias,pours=npours,
               fills=0,netcheck=proof.strip().splitlines()[-1],drc_local=local,drc_client=dict(passed=True,count=0,rule_set=c['rule']),drc=check,

@@ -2,6 +2,6 @@
  "ok": true,
  "passed": true,
  "count": 0,
- "rule": "JLCPCB Capability(Two Layers Board)",
+ "rule": "JLCPCB Capability(Multiple Layers Board)",
  "errors": []
 }

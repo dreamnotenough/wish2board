@@ -23,6 +23,13 @@ def main():
         out=case/'out'
         note=read(out/'finish-note.json')
         design=read(case/'design.json')
+        fab=read(ROOT/'docs/fab'/(k+'.json'))
+        check(not fab['issues'] and fab['case']==k and fab['marked']==len(fab['nc']),k+' 工艺复核异常')
+        check(fab['sha256']==hashlib.sha256(next(out.rglob('*.epcb2')).read_bytes()).hexdigest(),k+' PCB 已改变，需重新复核')
+        for rel,sig in fab['files'].items():
+            check(hashlib.sha256((out/rel).read_bytes()).hexdigest()==sig,k+' 复核数据不同步 '+rel)
+        if k in ('D','E'):
+            check('Multiple Layers Board' in fab['client_rule'],k+' 未采用多层模板')
         refs={p['id'] for p in design['parts']}
         check(len(refs)==note['components']==int(row['components']),k+' 位号数量不符')
         check(note['layers']==design['board']['layers']==int(row['layers']),k+' 层数不符')

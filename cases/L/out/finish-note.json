@@ -21,12 +21,12 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 71.74,
+   "coverage_pct": 71.71,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 88.3,
+   "coverage_pct": 88.27,
    "foreign_via_hits": 0
   }
  },
@@ -62,9 +62,9 @@
  },
  "notes": [
   "USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。",
-  "6 mil 间距检查 0 错误、5 警告。复核接口未连接脚、四个固定槽和焊盘铜环。"
+  "原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。"
  ],
- "gerber_bytes": 79309,
+ "gerber_bytes": 79331,
  "bom_bytes": 7562,
  "cpl_bytes": 10268,
  "clearance_mil": 6

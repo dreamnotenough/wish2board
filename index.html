@@ -7,185 +7,185 @@
 @media print{body{background:white;padding:0;color:#152e3b;font-size:15px}nav,.links,header{display:none}section{grid-template-columns:39% 58%;padding:0;height:182mm;break-after:page;border:0}section:last-child{break-after:auto}img{height:87mm}strong{color:#8a4409}aside{background:#fff7e9;padding:14px}p,aside,b{color:#163a53}h2{font-size:24px}}
 </style><header><div><b>●●●　DreamEDA　/　许愿台</b><h1>从一句愿望<br>到一块电路板</h1>
 <p>先看 A 的原理图和 PCB，再看 B 怎样改变频率和增加测试点。共 30 份工程，含同一电路的布局和层数变体。所有截图来自工程导出。各板仍需实物验证。</p>
-<div class="links"><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
+<div class="links"><a href="docs/fab/README.md">工艺复核</a><a href="README.md">复现说明</a><a href="cases/C/out/report.html">拒单示例 C</a><a href="docs/KNOWN_ISSUES.md">已知风险</a></div></div>
 <video controls preload="metadata" src="docs/demo/wish2board-demo.mp4"></video></header><nav>选择案例 <a href="#A">A</a><a href="#B">B</a><a href="#D">D</a><a href="#E">E</a><a href="#K">K</a><a href="#N">N</a><a href="#L">L</a><a href="#M">M</a><a href="#P">P</a><a href="#R">R</a><a href="#Q">Q</a><a href="#F">F</a><a href="#G">G</a><a href="#H">H</a><a href="#I">I</a><a href="#J">J</a><a href="#O">O</a><a href="#S">S</a><a href="#U">U</a><a href="#V">V</a><a href="#W">W</a><a href="#X">X</a><a href="#Y">Y</a><a href="#Z">Z</a><a href="#T">T</a><a href="#AA">AA</a><a href="#AB">AB</a><a href="#AC">AC</a><a href="#AD">AD</a><a href="#AE">AE</a></nav><main><section id="A"><div class="desc"><b>许愿台　01 / 30　 ·　A　/　主案例　 ·　2 层</b>
         <h2>锂电呼吸灯-布局A</h2><p>44.45 × 27.94 mm　·　20 个元件　·　128 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/A/out/sch.png">原理图 ↗</a><a href="cases/A/out/pcb.png">电路板 ↗</a><a href="cases/A/out/finish-note.json">检查数据 ↗</a><a href="cases/A/out/report.html">验收页 ↗</a><a href="cases/A/out/manufacture/wishboard-A_bom.xlsx">物料表 ↗</a><a href="cases/A/out/manufacture/wishboard-A_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/A/out/pcb.png"><img alt="A 电路板" src="cases/A/out/pcb.png"></a>
         <a href="cases/A/out/sch.png"><img alt="A 原理图" src="cases/A/out/sch.png"></a></figure></section><section id="B"><div class="desc"><b>许愿台　02 / 30　 ·　B　/　主案例　 ·　2 层</b>
         <h2>呼吸灯改版</h2><p>44.45 × 27.94 mm　·　21 个元件　·　131 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (61 pins ↔ 69 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (61 pins ↔ 69 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/B/out/sch.png">原理图 ↗</a><a href="cases/B/out/pcb.png">电路板 ↗</a><a href="cases/B/out/finish-note.json">检查数据 ↗</a><a href="cases/B/out/report.html">验收页 ↗</a><a href="cases/B/out/manufacture/wishboard-B_bom.xlsx">物料表 ↗</a><a href="cases/B/out/manufacture/wishboard-B_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/B/out/pcb.png"><img alt="B 电路板" src="cases/B/out/pcb.png"></a>
         <a href="cases/B/out/sch.png"><img alt="B 原理图" src="cases/B/out/sch.png"></a></figure></section><section id="D"><div class="desc"><b>许愿台　03 / 30　 ·　D　/　主案例　 ·　4 层</b>
         <h2>锂电呼吸灯-4层</h2><p>44.45 × 27.94 mm　·　20 个元件　·　128 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。 客户端运行双层规则。另按多层模板复核线宽、过孔尺寸及孔间距，尚未完成原生多层规则签核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 专业版多层规则通过，另核对内层实际铜区。未完成板厂 DFM 和实测。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/D/out/sch.png">原理图 ↗</a><a href="cases/D/out/pcb.png">电路板 ↗</a><a href="cases/D/out/finish-note.json">检查数据 ↗</a><a href="cases/D/out/report.html">验收页 ↗</a><a href="cases/D/out/manufacture/wishboard-D_bom.xlsx">物料表 ↗</a><a href="cases/D/out/manufacture/wishboard-D_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/D/out/pcb.png"><img alt="D 电路板" src="cases/D/out/pcb.png"></a>
         <a href="cases/D/out/sch.png"><img alt="D 原理图" src="cases/D/out/sch.png"></a></figure></section><section id="E"><div class="desc"><b>许愿台　04 / 30　 ·　E　/　主案例　 ·　6 层</b>
         <h2>锂电呼吸灯-6层</h2><p>44.45 × 27.94 mm　·　20 个元件　·　128 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。 客户端运行双层规则。另按多层模板复核线宽、过孔尺寸及孔间距，尚未完成原生多层规则签核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (60 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 专业版多层规则通过，另核对内层实际铜区。未完成板厂 DFM 和实测。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/E/out/sch.png">原理图 ↗</a><a href="cases/E/out/pcb.png">电路板 ↗</a><a href="cases/E/out/finish-note.json">检查数据 ↗</a><a href="cases/E/out/report.html">验收页 ↗</a><a href="cases/E/out/manufacture/wishboard-E_bom.xlsx">物料表 ↗</a><a href="cases/E/out/manufacture/wishboard-E_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/E/out/pcb.png"><img alt="E 电路板" src="cases/E/out/pcb.png"></a>
         <a href="cases/E/out/sch.png"><img alt="E 原理图" src="cases/E/out/sch.png"></a></figure></section><section id="K"><div class="desc"><b>许愿台　05 / 30　 ·　K　/　布线变体　 ·　2 层</b>
         <h2>锂电呼吸灯-16P-v2</h2><p>44.45 × 27.94 mm　·　20 个元件　·　137 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/K/out/sch.png">原理图 ↗</a><a href="cases/K/out/pcb.png">电路板 ↗</a><a href="cases/K/out/finish-note.json">检查数据 ↗</a><a href="cases/K/out/report.html">验收页 ↗</a><a href="cases/K/out/manufacture/wishboard-K_bom.xlsx">物料表 ↗</a><a href="cases/K/out/manufacture/wishboard-K_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/K/out/pcb.png"><img alt="K 电路板" src="cases/K/out/pcb.png"></a>
         <a href="cases/K/out/sch.png"><img alt="K 原理图" src="cases/K/out/sch.png"></a></figure></section><section id="N"><div class="desc"><b>许愿台　06 / 30　 ·　N　/　布线变体　 ·　2 层</b>
         <h2>锂电呼吸灯-16P-N</h2><p>44.45 × 27.94 mm　·　20 个元件　·　137 段走线　·　62 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)</p><aside>仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/N/out/sch.png">原理图 ↗</a><a href="cases/N/out/pcb.png">电路板 ↗</a><a href="cases/N/out/finish-note.json">检查数据 ↗</a><a href="cases/N/out/report.html">验收页 ↗</a><a href="cases/N/out/manufacture/wishboard-N_bom.xlsx">物料表 ↗</a><a href="cases/N/out/manufacture/wishboard-N_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/N/out/pcb.png"><img alt="N 电路板" src="cases/N/out/pcb.png"></a>
         <a href="cases/N/out/sch.png"><img alt="N 原理图" src="cases/N/out/sch.png"></a></figure></section><section id="L"><div class="desc"><b>许愿台　07 / 30　 ·　L　/　扩展原型　 ·　2 层</b>
         <h2>3通道低压调光</h2><p>92.96 × 27.94 mm　·　43 个元件　·　238 段走线　·　28 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (115 pins ↔ 121 pads)</p><aside>USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。 6 mil 间距检查 0 错误、5 警告。复核接口未连接脚、四个固定槽和焊盘铜环。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (115 pins ↔ 121 pads)</p><aside>USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 10 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/L/out/sch.png">原理图 ↗</a><a href="cases/L/out/pcb.png">电路板 ↗</a><a href="cases/L/out/finish-note.json">检查数据 ↗</a><a href="cases/L/out/manufacture/wishboard-L_bom.xlsx">物料表 ↗</a><a href="cases/L/out/manufacture/wishboard-L_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/L/out/pcb.png"><img alt="L 电路板" src="cases/L/out/pcb.png"></a>
         <a href="cases/L/out/sch.png"><img alt="L 原理图" src="cases/L/out/sch.png"></a></figure></section><section id="M"><div class="desc"><b>许愿台　08 / 30　 ·　M　/　扩展原型　 ·　2 层</b>
         <h2>4通道低压调光</h2><p>118.36 × 27.94 mm　·　56 个元件　·　306 段走线　·　36 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (148 pins ↔ 154 pads)</p><aside>USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。 6 mil 间距检查 0 错误、5 警告。复核接口未连接脚、四个固定槽和焊盘铜环。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (148 pins ↔ 154 pads)</p><aside>USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 12 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/M/out/sch.png">原理图 ↗</a><a href="cases/M/out/pcb.png">电路板 ↗</a><a href="cases/M/out/finish-note.json">检查数据 ↗</a><a href="cases/M/out/manufacture/wishboard-M_bom.xlsx">物料表 ↗</a><a href="cases/M/out/manufacture/wishboard-M_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/M/out/pcb.png"><img alt="M 电路板" src="cases/M/out/pcb.png"></a>
         <a href="cases/M/out/sch.png"><img alt="M 原理图" src="cases/M/out/sch.png"></a></figure></section><section id="P"><div class="desc"><b>许愿台　09 / 30　 ·　P　/　扩展原型　 ·　2 层</b>
         <h2>TB6612 双路电机驱动模块</h2><p>71.12 × 40.64 mm　·　13 个元件　·　158 段走线　·　232 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (48 pins ↔ 48 pads)</p><aside>尚未进行电机堵转、驱动温升和电源纹波测试。先复核供电去耦和大电流路径。 本地 4 mil 间距检查有 0 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (48 pins ↔ 48 pads)</p><aside>尚未进行电机堵转、驱动温升和电源纹波测试。先复核供电去耦和大电流路径。 本地 4 mil 间距检查有 0 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。 16 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/P/out/sch.png">原理图 ↗</a><a href="cases/P/out/pcb.png">电路板 ↗</a><a href="cases/P/out/finish-note.json">检查数据 ↗</a><a href="cases/P/out/manufacture/wishboard-P_bom.xlsx">物料表 ↗</a><a href="cases/P/out/manufacture/wishboard-P_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/P/out/pcb.png"><img alt="P 电路板" src="cases/P/out/pcb.png"></a>
         <a href="cases/P/out/sch.png"><img alt="P 原理图" src="cases/P/out/sch.png"></a></figure></section><section id="R"><div class="desc"><b>许愿台　10 / 30　 ·　R　/　扩展原型　 ·　2 层</b>
         <h2>双路电源与压降测量</h2><p>44.45 × 27.94 mm　·　14 个元件　·　64 段走线　·　5 个过孔</p>
-        <strong>6 mil 间距　0 错误　5 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (36 pins ↔ 42 pads)</p><aside>TP1 接 VBUS，TP2 接 LOAD。R3 标称 0.1 Ω，100 mA 对应 10 mV。仅用于轻载，未验证稳压器稳定性、采样精度及温升。 6 mil 间距检查 0 错误、5 警告。复核接口未连接脚、四个固定槽和焊盘铜环。</aside>
+        <strong>6 mil　0 错误　5 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (36 pins ↔ 42 pads)</p><aside>TP1 接 VBUS，TP2 接 LOAD。R3 标称 0.1 Ω，100 mA 对应 10 mV。仅用于轻载，未验证稳压器稳定性、采样精度及温升。 原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/R/out/sch.png">原理图 ↗</a><a href="cases/R/out/pcb.png">电路板 ↗</a><a href="cases/R/out/finish-note.json">检查数据 ↗</a><a href="cases/R/out/manufacture/wishboard-R_bom.xlsx">物料表 ↗</a><a href="cases/R/out/manufacture/wishboard-R_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/R/out/pcb.png"><img alt="R 电路板" src="cases/R/out/pcb.png"></a>
         <a href="cases/R/out/sch.png"><img alt="R 原理图" src="cases/R/out/sch.png"></a></figure></section><section id="Q"><div class="desc"><b>许愿台　11 / 30　 ·　Q　/　扩展原型　 ·　2 层</b>
         <h2>STM32 最小系统板（LQFP-48 + 8MHz + LDO）</h2><p>60.96 × 40.64 mm　·　18 个元件　·　169 段走线　·　160 个过孔</p>
-        <strong>6 mil 间距　0 错误　1 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (59 pins ↔ 88 pads)</p><aside>复核晶振负载、电源去耦、复位和下载接口。尚未进行下载及起振测试。 本地 4 mil 间距检查有 1 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。</aside>
+        <strong>6 mil　0 错误　1 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (59 pins ↔ 88 pads)</p><aside>复核晶振负载、电源去耦、复位和下载接口。尚未进行下载及起振测试。 本地 4 mil 间距检查有 1 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。 29 个空脚已与设计及原理图标记数核对。</aside>
         <div class="links"><a href="cases/Q/out/sch.png">原理图 ↗</a><a href="cases/Q/out/pcb.png">电路板 ↗</a><a href="cases/Q/out/finish-note.json">检查数据 ↗</a><a href="cases/Q/out/manufacture/wishboard-Q_bom.xlsx">物料表 ↗</a><a href="cases/Q/out/manufacture/wishboard-Q_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/Q/out/pcb.png"><img alt="Q 电路板" src="cases/Q/out/pcb.png"></a>
         <a href="cases/Q/out/sch.png"><img alt="Q 原理图" src="cases/Q/out/sch.png"></a></figure></section><section id="F"><div class="desc"><b>许愿台　12 / 30　 ·　F　/　扩展原型　 ·　2 层</b>
         <h2>WB-F 双级脉宽平滑</h2><p>39.62 × 21.59 mm　·　8 个元件　·　16 段走线　·　13 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>20 kHz PWM，负载不低于 1 MΩ 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：3.3 V 输入，50% 占空比时空载均值约 1.65 V</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>20 kHz PWM，负载不低于 1 MΩ 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：3.3 V 输入，50% 占空比时空载均值约 1.65 V 4 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/F/out/sch.png">原理图 ↗</a><a href="cases/F/out/pcb.png">电路板 ↗</a><a href="cases/F/out/finish-note.json">检查数据 ↗</a><a href="cases/F/out/manufacture/wishboard-F_bom.xlsx">物料表 ↗</a><a href="cases/F/out/manufacture/wishboard-F_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/F/out/pcb.png"><img alt="F 电路板" src="cases/F/out/pcb.png"></a>
         <a href="cases/F/out/sch.png"><img alt="F 原理图" src="cases/F/out/sch.png"></a></figure></section><section id="G"><div class="desc"><b>许愿台　13 / 30　 ·　G　/　扩展原型　 ·　2 层</b>
         <h2>WB-G 交流耦合与隔直</h2><p>39.62 × 21.59 mm　·　8 个元件　·　16 段走线　·　13 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>信号源需低内阻，禁止接直流供电负载 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：1 kHz、1 Vpp 正弦叠加 1 V 偏置，输出直流均值趋近 0 V</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>信号源需低内阻，禁止接直流供电负载 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：1 kHz、1 Vpp 正弦叠加 1 V 偏置，输出直流均值趋近 0 V 4 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/G/out/sch.png">原理图 ↗</a><a href="cases/G/out/pcb.png">电路板 ↗</a><a href="cases/G/out/finish-note.json">检查数据 ↗</a><a href="cases/G/out/manufacture/wishboard-G_bom.xlsx">物料表 ↗</a><a href="cases/G/out/manufacture/wishboard-G_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/G/out/pcb.png"><img alt="G 电路板" src="cases/G/out/pcb.png"></a>
         <a href="cases/G/out/sch.png"><img alt="G 原理图" src="cases/G/out/sch.png"></a></figure></section><section id="H"><div class="desc"><b>许愿台　14 / 30　 ·　H　/　扩展原型　 ·　2 层</b>
         <h2>WB-H 语音频带无源滤波</h2><p>39.62 × 21.59 mm　·　8 个元件　·　16 段走线　·　13 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>无源网络存在级间负载，需用高阻探头 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：比较 20 Hz、1 kHz、20 kHz，1 kHz 幅值应最高</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>无源网络存在级间负载，需用高阻探头 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：比较 20 Hz、1 kHz、20 kHz，1 kHz 幅值应最高 4 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/H/out/sch.png">原理图 ↗</a><a href="cases/H/out/pcb.png">电路板 ↗</a><a href="cases/H/out/finish-note.json">检查数据 ↗</a><a href="cases/H/out/manufacture/wishboard-H_bom.xlsx">物料表 ↗</a><a href="cases/H/out/manufacture/wishboard-H_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/H/out/pcb.png"><img alt="H 电路板" src="cases/H/out/pcb.png"></a>
         <a href="cases/H/out/sch.png"><img alt="H 原理图" src="cases/H/out/sch.png"></a></figure></section><section id="I"><div class="desc"><b>许愿台　15 / 30　 ·　I　/　扩展原型　 ·　2 层</b>
         <h2>WB-I 低压 ADC 分压前端</h2><p>39.62 × 21.59 mm　·　8 个元件　·　16 段走线　·　13 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>仅限 0 至 5 V 输入，接高阻 ADC 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：输入 5 V，空载稳态输出约 3 V，不提供钳位保护</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>仅限 0 至 5 V 输入，接高阻 ADC 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：输入 5 V，空载稳态输出约 3 V，不提供钳位保护 4 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/I/out/sch.png">原理图 ↗</a><a href="cases/I/out/pcb.png">电路板 ↗</a><a href="cases/I/out/finish-note.json">检查数据 ↗</a><a href="cases/I/out/manufacture/wishboard-I_bom.xlsx">物料表 ↗</a><a href="cases/I/out/manufacture/wishboard-I_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/I/out/pcb.png"><img alt="I 电路板" src="cases/I/out/pcb.png"></a>
         <a href="cases/I/out/sch.png"><img alt="I 原理图" src="cases/I/out/sch.png"></a></figure></section><section id="J"><div class="desc"><b>许愿台　16 / 30　 ·　J　/　扩展原型　 ·　2 层</b>
         <h2>WB-J 双级高通实验</h2><p>39.62 × 21.59 mm　·　8 个元件　·　16 段走线　·　13 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>信号电平不超过 3.3 Vpp，输出有负半周 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：对照 10 Hz 与 2 kHz 幅值并观察阶跃衰减</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)</p><aside>信号电平不超过 3.3 Vpp，输出有负半周 输入和输出共地。仅用于低压信号实验，禁止接市电。 建议测试：对照 10 Hz 与 2 kHz 幅值并观察阶跃衰减 4 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/J/out/sch.png">原理图 ↗</a><a href="cases/J/out/pcb.png">电路板 ↗</a><a href="cases/J/out/finish-note.json">检查数据 ↗</a><a href="cases/J/out/manufacture/wishboard-J_bom.xlsx">物料表 ↗</a><a href="cases/J/out/manufacture/wishboard-J_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/J/out/pcb.png"><img alt="J 电路板" src="cases/J/out/pcb.png"></a>
         <a href="cases/J/out/sch.png"><img alt="J 原理图" src="cases/J/out/sch.png"></a></figure></section><section id="O"><div class="desc"><b>许愿台　17 / 30　 ·　O　/　扩展原型　 ·　2 层</b>
         <h2>WB-O 双路音频无源混合</h2><p>40.89 × 31.50 mm　·　11 个元件　·　26 段走线　·　12 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (21 pins ↔ 21 pads)</p><aside>混合两路低电平音频，两端均隔直。只接高阻输入，不直接驱动扬声器。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：单路输入 1 kHz 正弦、另一路接低阻静音源，输出约为输入的 0.48 倍。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (21 pins ↔ 21 pads)</p><aside>混合两路低电平音频，两端均隔直。只接高阻输入，不直接驱动扬声器。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：单路输入 1 kHz 正弦、另一路接低阻静音源，输出约为输入的 0.48 倍。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/O/out/sch.png">原理图 ↗</a><a href="cases/O/out/pcb.png">电路板 ↗</a><a href="cases/O/out/finish-note.json">检查数据 ↗</a><a href="cases/O/out/manufacture/wishboard-O_bom.xlsx">物料表 ↗</a><a href="cases/O/out/manufacture/wishboard-O_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/O/out/pcb.png"><img alt="O 电路板" src="cases/O/out/pcb.png"></a>
         <a href="cases/O/out/sch.png"><img alt="O 原理图" src="cases/O/out/sch.png"></a></figure></section><section id="S"><div class="desc"><b>许愿台　18 / 30　 ·　S　/　扩展原型　 ·　2 层</b>
         <h2>WB-S 四位加权电阻数模转换</h2><p>40.89 × 56.90 mm　·　14 个元件　·　43 段走线　·　16 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (23 pins ↔ 23 pads)</p><aside>各输入必须固定在 0 或 3.3 V，四个输入共地。用 0.1% 电阻，输出接高阻表。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：仅 D3 为高电平时理想开路输出 1.76 V。全高时接近 3.3 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (23 pins ↔ 23 pads)</p><aside>各输入必须固定在 0 或 3.3 V，四个输入共地。用 0.1% 电阻，输出接高阻表。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：仅 D3 为高电平时理想开路输出 1.76 V。全高时接近 3.3 V。 10 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/S/out/sch.png">原理图 ↗</a><a href="cases/S/out/pcb.png">电路板 ↗</a><a href="cases/S/out/finish-note.json">检查数据 ↗</a><a href="cases/S/out/manufacture/wishboard-S_bom.xlsx">物料表 ↗</a><a href="cases/S/out/manufacture/wishboard-S_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/S/out/pcb.png"><img alt="S 电路板" src="cases/S/out/pcb.png"></a>
         <a href="cases/S/out/sch.png"><img alt="S 原理图" src="cases/S/out/sch.png"></a></figure></section><section id="U"><div class="desc"><b>许愿台　19 / 30　 ·　U　/　扩展原型　 ·　2 层</b>
         <h2>WB-U 三色逻辑电平指示</h2><p>40.89 × 44.20 mm　·　15 个元件　·　36 段走线　·　11 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (27 pins ↔ 27 pads)</p><aside>使用三个独立 0603 LED。建议输入 5 V，先核对被测端驱动电流和 LED 正向压降。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：逐路施加 5 V，确认对应颜色点亮，其他通道熄灭。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (27 pins ↔ 27 pads)</p><aside>使用三个独立 0603 LED。建议输入 5 V，先核对被测端驱动电流和 LED 正向压降。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：逐路施加 5 V，确认对应颜色点亮，其他通道熄灭。 12 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/U/out/sch.png">原理图 ↗</a><a href="cases/U/out/pcb.png">电路板 ↗</a><a href="cases/U/out/finish-note.json">检查数据 ↗</a><a href="cases/U/out/manufacture/wishboard-U_bom.xlsx">物料表 ↗</a><a href="cases/U/out/manufacture/wishboard-U_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/U/out/pcb.png"><img alt="U 电路板" src="cases/U/out/pcb.png"></a>
         <a href="cases/U/out/sch.png"><img alt="U 原理图" src="cases/U/out/sch.png"></a></figure></section><section id="V"><div class="desc"><b>许愿台　20 / 30　 ·　V　/　扩展原型　 ·　2 层</b>
         <h2>WB-V 双通道差分采样滤波</h2><p>40.89 × 31.50 mm　·　12 个元件　·　27 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (20 pins ↔ 20 pads)</p><aside>两路独立且共地，使用 0.1% 匹配电阻和配对电容。仅用于低压差分前端评估。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：两端同步输入，测量两路输出幅值和相位。标称极点约 1.59 kHz。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (20 pins ↔ 20 pads)</p><aside>两路独立且共地，使用 0.1% 匹配电阻和配对电容。仅用于低压差分前端评估。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：两端同步输入，测量两路输出幅值和相位。标称极点约 1.59 kHz。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/V/out/sch.png">原理图 ↗</a><a href="cases/V/out/pcb.png">电路板 ↗</a><a href="cases/V/out/finish-note.json">检查数据 ↗</a><a href="cases/V/out/manufacture/wishboard-V_bom.xlsx">物料表 ↗</a><a href="cases/V/out/manufacture/wishboard-V_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/V/out/pcb.png"><img alt="V 电路板" src="cases/V/out/pcb.png"></a>
         <a href="cases/V/out/sch.png"><img alt="V 原理图" src="cases/V/out/sch.png"></a></figure></section><section id="W"><div class="desc"><b>许愿台　21 / 30　 ·　W　/　扩展原型　 ·　2 层</b>
         <h2>WB-W 双路串口交叉适配</h2><p>40.89 × 31.50 mm　·　10 个元件　·　23 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (16 pins ↔ 16 pads)</p><aside>同电平 3.3 V TTL 接口，两个发送端分别送至对端接收端。板上没有 RS232 电平转换。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：发送 9600 波特率的 0x55，逐路测量端口波形。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (16 pins ↔ 16 pads)</p><aside>同电平 3.3 V TTL 接口，两个发送端分别送至对端接收端。板上没有 RS232 电平转换。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：发送 9600 波特率的 0x55，逐路测量端口波形。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/W/out/sch.png">原理图 ↗</a><a href="cases/W/out/pcb.png">电路板 ↗</a><a href="cases/W/out/finish-note.json">检查数据 ↗</a><a href="cases/W/out/manufacture/wishboard-W_bom.xlsx">物料表 ↗</a><a href="cases/W/out/manufacture/wishboard-W_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/W/out/pcb.png"><img alt="W 电路板" src="cases/W/out/pcb.png"></a>
         <a href="cases/W/out/sch.png"><img alt="W 原理图" src="cases/W/out/sch.png"></a></figure></section><section id="X"><div class="desc"><b>许愿台　22 / 30　 ·　X　/　扩展原型　 ·　2 层</b>
         <h2>WB-X 电阻编码按键采样</h2><p>40.89 × 44.20 mm　·　12 个元件　·　34 段走线　·　14 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (20 pins ↔ 20 pads)</p><aside>各输入连接常开触点至地，公共端接启用外部 10 kΩ 上拉的 3.3 V ADC。只支持单键。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：依次按下 K1、K2、K3，理想稳态电压约 0.30、1.06、2.20 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (20 pins ↔ 20 pads)</p><aside>各输入连接常开触点至地，公共端接启用外部 10 kΩ 上拉的 3.3 V ADC。只支持单键。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：依次按下 K1、K2、K3，理想稳态电压约 0.30、1.06、2.20 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/X/out/sch.png">原理图 ↗</a><a href="cases/X/out/pcb.png">电路板 ↗</a><a href="cases/X/out/finish-note.json">检查数据 ↗</a><a href="cases/X/out/manufacture/wishboard-X_bom.xlsx">物料表 ↗</a><a href="cases/X/out/manufacture/wishboard-X_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/X/out/pcb.png"><img alt="X 电路板" src="cases/X/out/pcb.png"></a>
         <a href="cases/X/out/sch.png"><img alt="X 原理图" src="cases/X/out/sch.png"></a></figure></section><section id="Y"><div class="desc"><b>许愿台　23 / 30　 ·　Y　/　扩展原型　 ·　2 层</b>
         <h2>WB-Y 双通道开漏接口</h2><p>40.89 × 31.50 mm　·　12 个元件　·　33 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (24 pins ↔ 24 pads)</p><aside>外部 5 V 逻辑驱动栅极。漏极由接收设备以 10 kΩ 上拉至 3.3 V。禁止接感性负载。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：输入为低或高时，输出分别应接近 3.3 V 或 0 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (24 pins ↔ 24 pads)</p><aside>外部 5 V 逻辑驱动栅极。漏极由接收设备以 10 kΩ 上拉至 3.3 V。禁止接感性负载。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：输入为低或高时，输出分别应接近 3.3 V 或 0 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/Y/out/sch.png">原理图 ↗</a><a href="cases/Y/out/pcb.png">电路板 ↗</a><a href="cases/Y/out/finish-note.json">检查数据 ↗</a><a href="cases/Y/out/manufacture/wishboard-Y_bom.xlsx">物料表 ↗</a><a href="cases/Y/out/manufacture/wishboard-Y_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/Y/out/pcb.png"><img alt="Y 电路板" src="cases/Y/out/pcb.png"></a>
         <a href="cases/Y/out/sch.png"><img alt="Y 原理图" src="cases/Y/out/sch.png"></a></figure></section><section id="Z"><div class="desc"><b>许愿台　24 / 30　 ·　Z　/　扩展原型　 ·　2 层</b>
         <h2>WB-Z 电流环采样转电压</h2><p>40.89 × 31.50 mm　·　12 个元件　·　29 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (22 pins ↔ 22 pads)</p><aside>仅用于共地低端 4 至 20 mA 信号源，两路不隔离。禁止把电压源直接接到采样输入。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：分别输入 4 mA、12 mA 和 20 mA，测量约 0.4、1.2 和 2 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (22 pins ↔ 22 pads)</p><aside>仅用于共地低端 4 至 20 mA 信号源，两路不隔离。禁止把电压源直接接到采样输入。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：分别输入 4 mA、12 mA 和 20 mA，测量约 0.4、1.2 和 2 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/Z/out/sch.png">原理图 ↗</a><a href="cases/Z/out/pcb.png">电路板 ↗</a><a href="cases/Z/out/finish-note.json">检查数据 ↗</a><a href="cases/Z/out/manufacture/wishboard-Z_bom.xlsx">物料表 ↗</a><a href="cases/Z/out/manufacture/wishboard-Z_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/Z/out/pcb.png"><img alt="Z 电路板" src="cases/Z/out/pcb.png"></a>
         <a href="cases/Z/out/sch.png"><img alt="Z 原理图" src="cases/Z/out/sch.png"></a></figure></section><section id="T"><div class="desc"><b>许愿台　25 / 30　 ·　T　/　扩展原型　 ·　2 层</b>
         <h2>WB-T 热敏电阻与参考电压比较</h2><p>40.89 × 31.50 mm　·　11 个元件　·　26 段走线　·　12 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (18 pins ↔ 18 pads)</p><aside>J1 接 3.3 V，J2 为同网电源监测端，禁止重复供电。J3 接外部 10 kΩ NTC 至地，J4 为固定参考。使用高阻差分表读取 J3 与 J4 的电压差。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：用 10 kΩ 代替 NTC 时两路均约 1.65 V。换成 5 kΩ 时 J3 约 1.10 V，J4 仍约 1.65 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (18 pins ↔ 18 pads)</p><aside>J1 接 3.3 V，J2 为同网电源监测端，禁止重复供电。J3 接外部 10 kΩ NTC 至地，J4 为固定参考。使用高阻差分表读取 J3 与 J4 的电压差。 端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。 建议测试：用 10 kΩ 代替 NTC 时两路均约 1.65 V。换成 5 kΩ 时 J3 约 1.10 V，J4 仍约 1.65 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/T/out/sch.png">原理图 ↗</a><a href="cases/T/out/pcb.png">电路板 ↗</a><a href="cases/T/out/finish-note.json">检查数据 ↗</a><a href="cases/T/out/manufacture/wishboard-T_bom.xlsx">物料表 ↗</a><a href="cases/T/out/manufacture/wishboard-T_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/T/out/pcb.png"><img alt="T 电路板" src="cases/T/out/pcb.png"></a>
         <a href="cases/T/out/sch.png"><img alt="T 原理图" src="cases/T/out/sch.png"></a></figure></section><section id="AA"><div class="desc"><b>许愿台　26 / 30　 ·　AA　/　扩展原型　 ·　2 层</b>
         <h2>WB-AA 双输入或非门</h2><p>40.89 × 44.20 mm　·　12 个元件　·　42 段走线　·　11 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)</p><aside>两只 MOS 并联下拉。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：仅当两个输入都为 0 V 时，输出接近 5 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)</p><aside>两只 MOS 并联下拉。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：仅当两个输入都为 0 V 时，输出接近 5 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/AA/out/sch.png">原理图 ↗</a><a href="cases/AA/out/pcb.png">电路板 ↗</a><a href="cases/AA/out/finish-note.json">检查数据 ↗</a><a href="cases/AA/out/manufacture/wishboard-AA_bom.xlsx">物料表 ↗</a><a href="cases/AA/out/manufacture/wishboard-AA_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/AA/out/pcb.png"><img alt="AA 电路板" src="cases/AA/out/pcb.png"></a>
-        <a href="cases/AA/out/sch.png"><img alt="AA 原理图" src="cases/AA/out/sch.png"></a></figure></section><section id="AB"><div class="desc"><b>许愿台　27 / 30　 ·　AB　/　主案例　 ·　2 层</b>
+        <a href="cases/AA/out/sch.png"><img alt="AA 原理图" src="cases/AA/out/sch.png"></a></figure></section><section id="AB"><div class="desc"><b>许愿台　27 / 30　 ·　AB　/　扩展原型　 ·　2 层</b>
         <h2>WB-AB 双输入与非门</h2><p>40.89 × 44.20 mm　·　12 个元件　·　40 段走线　·　11 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)</p><aside>串联下拉。中点允许浮动，不作独立输出。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：仅当两个输入都为 5 V 时，输出接近 0 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)</p><aside>串联下拉。中点允许浮动，不作独立输出。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：仅当两个输入都为 5 V 时，输出接近 0 V。 8 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/AB/out/sch.png">原理图 ↗</a><a href="cases/AB/out/pcb.png">电路板 ↗</a><a href="cases/AB/out/finish-note.json">检查数据 ↗</a><a href="cases/AB/out/manufacture/wishboard-AB_bom.xlsx">物料表 ↗</a><a href="cases/AB/out/manufacture/wishboard-AB_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/AB/out/pcb.png"><img alt="AB 电路板" src="cases/AB/out/pcb.png"></a>
         <a href="cases/AB/out/sch.png"><img alt="AB 原理图" src="cases/AB/out/sch.png"></a></figure></section><section id="AC"><div class="desc"><b>许愿台　28 / 30　 ·　AC　/　扩展原型　 ·　2 层</b>
         <h2>WB-AC 微电流输入指示灯</h2><p>40.89 × 31.50 mm　·　9 个元件　·　25 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (19 pins ↔ 19 pads)</p><aside>LED 支路由独立 5 V 供电，OUT 仅供观察漏极，关断时电位不确定。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：输入 5 V 时红灯点亮，电流约 3 mA。输入接地时熄灭。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (19 pins ↔ 19 pads)</p><aside>LED 支路由独立 5 V 供电，OUT 仅供观察漏极，关断时电位不确定。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：输入 5 V 时红灯点亮，电流约 3 mA。输入接地时熄灭。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/AC/out/sch.png">原理图 ↗</a><a href="cases/AC/out/pcb.png">电路板 ↗</a><a href="cases/AC/out/finish-note.json">检查数据 ↗</a><a href="cases/AC/out/manufacture/wishboard-AC_bom.xlsx">物料表 ↗</a><a href="cases/AC/out/manufacture/wishboard-AC_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/AC/out/pcb.png"><img alt="AC 电路板" src="cases/AC/out/pcb.png"></a>
         <a href="cases/AC/out/sch.png"><img alt="AC 原理图" src="cases/AC/out/sch.png"></a></figure></section><section id="AD"><div class="desc"><b>许愿台　29 / 30　 ·　AD　/　扩展原型　 ·　2 层</b>
         <h2>WB-AD 慢沿延时反相</h2><p>40.89 × 31.50 mm　·　9 个元件　·　25 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (19 pins ↔ 19 pads)</p><aside>输入有约 91 ms 的时间常数。实际翻转时间取决于门限，不用于精确定时。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：用 1 Hz、0 至 5 V 方波，在示波器上对比输入与漏极翻转时刻。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (19 pins ↔ 19 pads)</p><aside>输入有约 91 ms 的时间常数。实际翻转时间取决于门限，不用于精确定时。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：用 1 Hz、0 至 5 V 方波，在示波器上对比输入与漏极翻转时刻。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/AD/out/sch.png">原理图 ↗</a><a href="cases/AD/out/pcb.png">电路板 ↗</a><a href="cases/AD/out/finish-note.json">检查数据 ↗</a><a href="cases/AD/out/manufacture/wishboard-AD_bom.xlsx">物料表 ↗</a><a href="cases/AD/out/manufacture/wishboard-AD_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/AD/out/pcb.png"><img alt="AD 电路板" src="cases/AD/out/pcb.png"></a>
         <a href="cases/AD/out/sch.png"><img alt="AD 原理图" src="cases/AD/out/sch.png"></a></figure></section><section id="AE"><div class="desc"><b>许愿台　30 / 30　 ·　AE　/　扩展原型　 ·　2 层</b>
         <h2>WB-AE 五伏逻辑转三伏三反相</h2><p>40.89 × 31.50 mm　·　8 个元件　·　24 段走线　·　10 个过孔</p>
-        <strong>6 mil 间距　0 错误　0 警告</strong>
-        <p>netcheck: OK — schematic and PCB netlists match (17 pins ↔ 17 pads)</p><aside>供电端接 3.3 V，输入按 5 V 逻辑驱动，输出极性反转。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：输入 0 V 时输出接近 3.3 V，输入 5 V 时输出接近 0 V。</aside>
+        <strong>6 mil　0 错误　0 条原始警告</strong>
+        <p>netcheck: OK — schematic and PCB netlists match (17 pins ↔ 17 pads)</p><aside>供电端接 3.3 V，输入按 5 V 逻辑驱动，输出极性反转。 端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。 建议测试：输入 0 V 时输出接近 3.3 V，输入 5 V 时输出接近 0 V。 6 个槽低于建议长宽比，投板前需确认加工方式。</aside>
         <div class="links"><a href="cases/AE/out/sch.png">原理图 ↗</a><a href="cases/AE/out/pcb.png">电路板 ↗</a><a href="cases/AE/out/finish-note.json">检查数据 ↗</a><a href="cases/AE/out/manufacture/wishboard-AE_bom.xlsx">物料表 ↗</a><a href="cases/AE/out/manufacture/wishboard-AE_gerber.zip">制造包 ↗</a></div></div>
         <figure><a href="cases/AE/out/pcb.png"><img alt="AE 电路板" src="cases/AE/out/pcb.png"></a>
         <a href="cases/AE/out/sch.png"><img alt="AE 原理图" src="cases/AE/out/sch.png"></a></figure></section></main></html>

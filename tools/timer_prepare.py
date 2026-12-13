@@ -73,6 +73,12 @@ def prepare(root):
     subprocess.run([sys.executable,str(Path(__file__).with_name('epcb_add_copper.py')),'--epcb',str(pcb),'--tracks',str(trackfile),'--apply'],check=True)
     pcb.with_suffix('.epcb2.bak-copper').rename(root/('before-'+str(pcb.stat().st_mtime_ns)+'.epcb2'))
     decorate(pcb,root.name,d['board']['layers'])
+    from slot_review import widen
+    widen(pcb)
+    if d['board']['layers'] in (4,6):
+        from multilayer_rules import apply_rules
+        template=Path(__file__).resolve().parents[1]/'cases/D/out/export.json'
+        apply_rules(pcb,json.loads(template.read_text('utf8'))['value']['review']['expected'])
 
 if __name__=='__main__':
     for arg in sys.argv[1:]:prepare(Path(arg))

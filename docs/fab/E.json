@@ -1,0 +1,125 @@
+{
+ "case": "E",
+ "layers": 6,
+ "client_rule": "JLCPCB Capability(Multiple Layers Board)",
+ "pins": 68,
+ "nc": [
+  "J1.A6",
+  "J1.A7",
+  "J1.A8",
+  "J1.B6",
+  "J1.B7",
+  "J1.B8",
+  "U2.6",
+  "U2.7"
+ ],
+ "marked": 8,
+ "checks": [
+  [
+   "固定槽孔焊环",
+   0.26008,
+   0.2
+  ],
+  [
+   "槽宽",
+   0.8,
+   0.35
+  ],
+  [
+   "槽长",
+   1.04998,
+   0.7
+  ],
+  [
+   "插件孔间距",
+   1.45001,
+   0.45
+  ],
+  [
+   "过孔内径",
+   0.3048,
+   0.15
+  ],
+  [
+   "过孔外径",
+   0.6096,
+   0.25
+  ],
+  [
+   "过孔内外径差",
+   0.3048,
+   0.1
+  ],
+  [
+   "过孔间距",
+   1.80913,
+   0.2
+  ],
+  [
+   "过孔与插件孔间距",
+   0.9266,
+   0.2
+  ],
+  [
+   "线宽",
+   0.254,
+   0.09
+  ],
+  [
+   "走线焊盘至板边",
+   0.5842,
+   0.2
+  ],
+  [
+   "内层1 GND 至异网孔铜",
+   0.25446,
+   0.09
+  ],
+  [
+   "内层2 VBAT 至异网孔铜",
+   0.25441,
+   0.09
+  ],
+  [
+   "内层3 GND 至异网孔铜",
+   0.25446,
+   0.09
+  ],
+  [
+   "内层4 VBAT 至异网孔铜",
+   0.25441,
+   0.09
+  ]
+ ],
+ "alerts": [
+  [
+   "warn D007: 8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8",
+   "空脚标记、设计及焊盘一致，详见引脚清单"
+  ],
+  [
+   "warn D010: pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",
+   "J1.2 实测图形下界 0.26015 mm"
+  ],
+  [
+   "warn D010: pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",
+   "J1.1 实测图形下界 0.26009 mm"
+  ],
+  [
+   "warn D010: pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4",
+   "J1.4 实测图形下界 0.26008 mm"
+  ],
+  [
+   "warn D010: pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4",
+   "J1.3 实测图形下界 0.26015 mm"
+  ]
+ ],
+ "issues": [],
+ "slots": 6,
+ "short_slots": 6,
+ "sha256": "74b6e048ccbb547c15ed50343671c932cca92e50bf72ca1e83bf6a42e1bb8f89",
+ "files": {
+  "sch/Schematic1/P1.esch2": "3130ef7871d623fafe4129b94e55616c029717cd9dccd9935923a0d0a13c67c6",
+  "manufacture/wishboard-E_gerber.zip": "24b4dbfed8e610a0e9c036f6cede39387942b5b1fc06fb8a2ccf22178c90514b",
+  "export.json": "c3729780829143d16fca11fffa78a92536cd2f5a4c35ee3912af8104aedc4076"
+ }
+}

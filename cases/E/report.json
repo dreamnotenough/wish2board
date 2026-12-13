@@ -29,69 +29,69 @@
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+     "msg": "pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+     "msg": "pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+     "msg": "pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+     "msg": "pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
     }
    ]
   },
   "drc_client": {
    "passed": true,
    "count": 0,
-   "rule_set": "JLCPCB Capability(Two Layers Board)"
+   "rule_set": "JLCPCB Capability(Multiple Layers Board)"
   },
   "drc": {
    "ok": true,
    "passed": true,
    "count": 0,
-   "rule": "JLCPCB Capability(Two Layers Board)",
+   "rule": "JLCPCB Capability(Multiple Layers Board)",
    "errors": []
   },
-  "gerber_bytes": 97745,
-  "bom_bytes": 7580,
-  "cpl_bytes": 8675,
+  "gerber_bytes": 97937,
+  "bom_bytes": 7579,
+  "cpl_bytes": 8674,
   "planes": {
    "TopLayer.GTL": {
     "net": "GND",
-    "coverage_pct": 71.28,
+    "coverage_pct": 71.22,
     "foreign_via_hits": 0
    },
    "BottomLayer.GBL": {
     "net": "GND",
-    "coverage_pct": 88.03,
+    "coverage_pct": 87.97,
     "foreign_via_hits": 0
    },
    "InnerLayer1.G1": {
     "net": "GND",
-    "coverage_pct": 91.17,
+    "coverage_pct": 91.1,
     "foreign_via_hits": 0
    },
    "InnerLayer2.G2": {
     "net": "VBAT",
-    "coverage_pct": 85.61,
+    "coverage_pct": 85.54,
     "foreign_via_hits": 0
    },
    "InnerLayer3.G3": {
     "net": "GND",
-    "coverage_pct": 91.17,
+    "coverage_pct": 91.1,
     "foreign_via_hits": 0
    },
    "InnerLayer4.G4": {
     "net": "VBAT",
-    "coverage_pct": 85.61,
+    "coverage_pct": 85.54,
     "foreign_via_hits": 0
    }
   },
@@ -99,8 +99,8 @@
   "via_gap_mm": 1.8095,
   "notes": [
    "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
-   "D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。",
-   "客户端运行双层规则。另按多层模板复核线宽、过孔尺寸及孔间距，尚未完成原生多层规则签核。"
+   "原始 D007 已比对空脚标记。D010 按实际 0.8 mm 钻槽双轴重算，固定脚焊环下界 0.260 mm。",
+   "专业版多层规则通过，另核对内层实际铜区。未完成板厂 DFM 和实测。"
   ],
   "errors": 0,
   "warnings": 5,
@@ -120,9 +120,9 @@
   "export": {
    "code": 0,
    "files": {
-    "wishboard-E_gerber.zip": 97745,
-    "wishboard-E_bom.xlsx": 7580,
-    "wishboard-E_cpl.xlsx": 8675
+    "wishboard-E_gerber.zip": 97937,
+    "wishboard-E_bom.xlsx": 7579,
+    "wishboard-E_cpl.xlsx": 8674
    }
   },
   "drc_local": {
@@ -139,28 +139,28 @@
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+     "msg": "pad J1.2 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+     "msg": "pad J1.1 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+     "msg": "pad J1.4 has a -3.5 mil annular ring (copper 52, drill 59.055) — min 4"
     },
     {
      "level": "warn",
      "code": "D010",
-     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+     "msg": "pad J1.3 has a 2.4 mil annular ring (copper 52, drill 47.244) — min 4"
     }
    ]
   },
   "drc_client": {
    "passed": true,
-   "cfg": "JLCPCB Capability(Two Layers Board)"
+   "cfg": "JLCPCB Capability(Multiple Layers Board)"
   },
   "pour": {
    "planes": [

@@ -1,0 +1,70 @@
+{
+ "case": "AC",
+ "layers": 2,
+ "client_rule": "JLCPCB Capability(Two Layers Board)",
+ "pins": 19,
+ "nc": [],
+ "marked": 0,
+ "checks": [
+  [
+   "槽宽",
+   1.0,
+   0.5
+  ],
+  [
+   "槽长",
+   1.04998,
+   1
+  ],
+  [
+   "插件孔间距",
+   1.45001,
+   0.45
+  ],
+  [
+   "过孔内径",
+   0.3048,
+   0.15
+  ],
+  [
+   "过孔外径",
+   0.6604,
+   0.25
+  ],
+  [
+   "过孔内外径差",
+   0.3556,
+   0.1
+  ],
+  [
+   "过孔间距",
+   6.39531,
+   0.2
+  ],
+  [
+   "过孔与插件孔间距",
+   3.55837,
+   0.2
+  ],
+  [
+   "线宽",
+   0.3048,
+   0.1
+  ],
+  [
+   "走线焊盘至板边",
+   0.9144,
+   0.2
+  ]
+ ],
+ "alerts": [],
+ "issues": [],
+ "slots": 6,
+ "short_slots": 6,
+ "sha256": "c0fb93c254ecfb53eb48cd547afc6287db0f2f5e6dc2ff0554402fe2357194bc",
+ "files": {
+  "sch/Schematic1/P1.esch2": "af4e822b1a740b88b7d8dd8b3b2fcbb43b5ff0d48b8e50bd6ee445fff4972e00",
+  "manufacture/wishboard-AC_gerber.zip": "fe0618c73dc3b0b974d8e91776b23670b5363f0d0dee69f7ea331d7d12ff7a45",
+  "export.json": "9538119421aa18d576307bc3e16c559d13fbc7fb2428bbaa394ba52666b956bb"
+ }
+}

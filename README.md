@@ -8,7 +8,7 @@
 
 **30 份可编辑工程**涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
 
-[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
+[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [逐板工艺复核](docs/fab/README.md) · [46 条警告明细](docs/fab/warnings.csv) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
 
 ![案例 B 的可编辑板图，左侧为 USB-C，右侧为定时与驱动](cases/B/out/pcb.png)
 
@@ -82,7 +82,7 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 | 增量改版 | 对比 A 和 B 的器件、位置和网络，改 C5 并增加 TP1 | 设计数据增量变更，重新生成工程 |
 | 保留锁定项 | 对照修改前后的板框、引脚网络及位置 | B 锁定板框和原有位置，无安装孔，跳过该项 |
 | 电气和制造复查 | [电源核算](agent/power.py)、原理图检查、网表对照、6 mil 本地检查、客户端 DRC、Gerber 反查 | 本地 0 错误、5 警告，未做实物测试 |
-| 多层板 | [四层 D](cases/D/out/) 与 [六层 E](cases/E/out/) 交替设置内层 GND 和 VBAT | 原生铺铜已重建，客户端仍使用双层规则，待多层签核 |
+| 多层板 | [四层 D](cases/D/out/) 与 [六层 E](cases/E/out/) 交替设置内层 GND 和 VBAT | 客户端多层规则与内层铜区复查通过，待板厂 DFM |
 | 失败和复现 | [C 拒单](cases/C/refusal.json)、[六模型新题](datasets/unseen/)、[演示源码](docs/demo/) | 保留反例和错误条件 |
 
 ![案例 A 的四个原理图分区](cases/A/out/sch.png)
@@ -91,7 +91,7 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 
 本地展厅请在克隆后使用浏览器打开仓库根目录 index.html。
 
-主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。请勿直接批量下单。
+主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。36 处固定槽已加宽焊环，10 组空脚经过核对。29 份工程含低于建议长宽比的短槽，投板前须确认加工方式及连接器配合。请勿直接批量下单。
 
 K、N 是同一设计的布线变体。P、Q 的 6 mil 间距问题已处理，仍须复核电流能力、晶振及未接引脚。新版 T 为热敏电阻电桥，旧降压版本已撤下。所有工程均未经实物测试。[逐板风险](docs/KNOWN_ISSUES.md)优先于历史展厅、旧文章及早期演示。
 
