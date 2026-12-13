@@ -2,7 +2,7 @@
 
 **输入一句硬件需求，生成一块可以在嘉立创 EDA 专业版继续编辑的板。** 当前完整生成链路面向 USB-C 充电、单节锂电供电、TLC555 定时和 LED 驱动。第二次许愿可以改变节奏、增加输出测试点并核对锁定项。
 
-[观看演示（3 分 16 秒）](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wish2board-demo.mp4) · [视频分镜](docs/demo/contact-sheet.png) · [下载主案例工程目录](cases/A/out/) · [硬件限制](docs/KNOWN_ISSUES.md) · [模型实测](docs/recheck.md) · [活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+[观看演示（3 分 16 秒）](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wish2board-demo.mp4) · [视频分镜](docs/demo/contact-sheet.png) · [物料核对](docs/bom-parts.md) · [本地工程展厅](index.html) · [逐板检查报告](docs/boards.pdf) · [主案例工程目录](cases/A/out/) · [硬件限制](docs/KNOWN_ISSUES.md) · [模型实测](docs/recheck.md) · [活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 #嘉立创EDAAI生态热身赛
 
@@ -52,6 +52,7 @@ python agent/pipeline.py --case cases/B --skip-llm
 python agent/pipeline.py --case cases/D --skip-llm
 python agent/pipeline.py --case cases/E --skip-llm
 python tools/check_inner_planes.py D E
+python tools/check_release.py
 ~~~
 
 预期四次生成均为 ok。请保留整个 out 目录，用专业版打开其中的 .eprj3。制造文件在 manufacture，原理图和 PCB 的可编辑数据分别在 sch 和 pcb。用浏览器打开 report.html 看汇总。一次回放约三分钟，依本机环境而定。[复测数据](docs/replay.md)
@@ -83,6 +84,8 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 ![案例 A 的四个原理图分区](cases/A/out/sch.png)
 
 ## 硬件边界
+
+本地展厅请在克隆后使用浏览器打开仓库根目录 index.html。
 
 主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。请勿直接批量下单。
 

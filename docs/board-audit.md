@@ -1,3 +1,5 @@
+> **历史记录，已由第二版替代。** 当前安装、参赛、视频和安全限制请以[项目首页](../README.md)、[实测数据](../docs/replay.md)和[硬件复查](../docs/KNOWN_ISSUES.md)为准。下文旧版参数、发布状态与下单结论均不再适用。
+
 # 板级一致性审计
 
 由 `python agent/audit_board.py --all --write docs/board-audit.md` 生成。

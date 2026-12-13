@@ -1,14 +1,13 @@
-case,status,seconds,model,contract,frequency_hz,layers,netcheck,drc_errors,drc_warnings,drc_score,client_errors,gerber_bytes,bom_bytes,refusal_reasons,alternatives
-A,ok,181.2,Qwen3.8-Flash (0.52x),锂电呼吸灯,1.0,2,OK — schematic ↔ PCB netlists match (52 pins),0,1,97,0,50289,7248,0,0
-B,ok,190.8,Qwen3.8-Flash (0.52x),呼吸灯改版,0.5,2,OK — schematic ↔ PCB netlists match (53 pins),0,1,97,0,44983,7288,0,0
-C,refused,12.4,Qwen3.8-Flash (0.52x),百瓦PD降压板,1.0,4,—,,,,,,,4,3
-D,ok,182.5,Qwen3.8-Flash (0.52x),四层呼吸灯,1.0,4,OK — schematic ↔ PCB netlists match (52 pins),0,1,97,0,56866,7248,0,0
-E,finished,,,锂电呼吸灯-6层,,6,OK,1,1,91,5,61136,7248,,
-K,finished,,,锂电呼吸灯-16P-v2,,2,OK,0,1,97,7,71378,7278,,
-L,finished,,,L-3ch-555,,2,OK,0,1,98,0,64316,7230,,
-M,finished,,,L-4ch-555,,2,OK,0,1,98,0,66774,7254,,
-N,finished,,,锂电呼吸灯-16P-N,,2,OK,0,1,97,7,69974,7279,,
-P,finished,,,TB6612 双路电机驱动模块,,2,OK,0,0,100,0,70081,6984,,
-Q,finished,,,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,,2,OK,0,1,97,0,66630,7232,,
-R,finished,,,USB-C 双路电源 + 电流采样,,2,OK,0,0,100,0,51685,7143,,
-T,finished,,,5V-3V3-DCDC-buck,,2,OK,0,0,100,0,55046,7164,,
+case,scope,board,layers,components,tracks,vias,rules_mil,drc_errors,drc_warnings,errors_at_6mil,client_rule,client_passed,gerber_bytes,bom_bytes,cpl_bytes
+A,主案例,锂电呼吸灯-布局A,2,20,128,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,63885,7580,8675
+B,主案例,呼吸灯改版,2,21,131,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,64306,7589,8764
+D,主案例,锂电呼吸灯-4层,4,20,128,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,80763,7580,8675
+E,主案例,锂电呼吸灯-6层,6,20,128,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,97745,7580,8675
+K,布线变体,锂电呼吸灯-16P-v2,2,20,137,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,64049,7580,8675
+N,布线变体,锂电呼吸灯-16P-N,2,20,137,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,64030,7580,8675
+L,扩展原型,3通道低压调光,2,43,238,28,6,0,5,0,JLCPCB Capability(Two Layers Board),True,79309,7562,10268
+M,扩展原型,4通道低压调光,2,56,306,36,6,0,5,0,JLCPCB Capability(Two Layers Board),True,89467,7589,11191
+P,扩展原型,TB6612 双路电机驱动模块,2,13,158,232,4,0,0,31,JLCPCB Capability(Two Layers Board),True,68028,7026,7879
+R,扩展原型,双路电源与压降测量,2,14,64,5,6,0,5,0,JLCPCB Capability(Two Layers Board),True,51327,7322,8057
+Q,扩展原型,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,2,18,168,160,4,0,1,28,JLCPCB Capability(Two Layers Board),True,74577,7418,8361
+T,扩展原型,5V-3V3-DCDC-buck,2,13,73,320,4,0,0,4,JLCPCB Capability(Two Layers Board),True,59045,7339,7935
