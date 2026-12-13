@@ -2,9 +2,13 @@
 
 **输入一句硬件需求，生成一块可以在嘉立创 EDA 专业版继续编辑的板。** 当前完整生成链路面向 USB-C 充电、单节锂电供电、TLC555 定时和 LED 驱动。第二次许愿可以改变节奏、增加输出测试点并核对锁定项。
 
-[观看演示（3 分 16 秒）](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wish2board-demo.mp4) · [视频分镜](docs/demo/contact-sheet.png) · [物料核对](docs/bom-parts.md) · [本地工程展厅](index.html) · [逐板检查报告](docs/boards.pdf) · [主案例工程目录](cases/A/out/) · [硬件限制](docs/KNOWN_ISSUES.md) · [模型实测](docs/recheck.md) · [活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+[观看新版演示](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wish2board-demo.mp4) · [视频分镜](docs/demo/contact-sheet.png) · [物料核对](docs/bom-parts.md) · [本地工程展厅](index.html) · [逐板检查报告](docs/boards.pdf) · [主案例工程目录](cases/A/out/) · [硬件限制](docs/KNOWN_ISSUES.md) · [模型实测](docs/recheck.md) · [活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 #嘉立创EDAAI生态热身赛
+
+**30 份可编辑工程**涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
+
+[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
 
 ![案例 B 的可编辑板图，左侧为 USB-C，右侧为定时与驱动](cases/B/out/pcb.png)
 
@@ -89,6 +93,6 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 
 主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。请勿直接批量下单。
 
-K、N 是同一设计的布线变体。L、M、P、Q、R、T 为扩展研究，部分存在电路问题，不能作为已验证的独立功能或投产版。[逐板风险](docs/KNOWN_ISSUES.md)优先于历史展厅、旧文章及早期演示。
+K、N 是同一设计的布线变体。P、Q 的 6 mil 间距问题已处理，仍须复核电流能力、晶振及未接引脚。新版 T 为热敏电阻电桥，旧降压版本已撤下。所有工程均未经实物测试。[逐板风险](docs/KNOWN_ISSUES.md)优先于历史展厅、旧文章及早期演示。
 
 [许可协议 MIT](LICENSE) · [提交核对](docs/submit-checklist.md) · [视频发布文案](docs/demo/upload-copy.md)

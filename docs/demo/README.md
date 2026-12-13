@@ -1,22 +1,26 @@
-# 演示视频 · 第二版
+# 从一句话到一块板
 
-[1080p 完整版](wish2board-demo.mp4) · [720p 轻量版](wish2board-demo-720p.mp4) · [分镜预览](contact-sheet.png) · [质检记录](qc-report.json) · [发布文案](upload-copy.md)
+[1080p 主片](wish2board-demo.mp4) · [720p 轻量版](wish2board-demo-720p.mp4) · [分镜预览](contact-sheet.png) · [检测数据](qc-report.json) · [发布文案](upload-copy.md)
 
-时长 3 分 16 秒，1920 × 1080，24 帧，中文合成旁白与硬字幕。按 FFmpeg ebur128 全片检测，综合响度 −17.3 LUFS，真峰值 −1.4 dBFS。按 0.1 像素阈值未发现持续 0.35 秒以上的黑场。
+主片长约 3 分 29 秒，每秒 50 帧。三维片头和叠层示意使用工程的实际焊盘、过孔和铜线坐标，元件外形、丝印和内层着色作了简化。屏幕操作保留原始实录帧率。合成音使用 Qwen3-TTS 预设 Vivian 音色，配乐及音效由脚本合成。
 
-第 5 段为真实命令和日志节选加速回放。B 改版之后的三个片段，是在本地启动试算服务，用隔离浏览器操作并录制。电路图片为嘉立创 EDA 客户端导出。片中没有实物点亮或充电测试。主视频之外的旧版竖屏、静音片和动效样片保留作历史素材，不应作为本次投稿。
+| 镜头 | 核对内容 | 依据 |
+|---|---|---|
+| 01–04 | 一句话、四个功能块、模型复验 | [输入](../../cases/A/wish.md)、[模型记录](../recheck.md) |
+| 05–09 | 日志节选、供电下限、定时网络与警告 | [运行日志](v2/run.txt)、[工程 A](../../cases/A/out/) |
+| 10–12 | 查看布线、修改频率、打开改版报告 | [录屏素材](v3/) |
+| 13–16 | 测试点、六层板、规则边界、拒绝超范围请求 | [工程 B](../../cases/B/out/)、[工程 E](../../cases/E/out/)、[拒单 C](../../cases/C/out/report.html) |
+| 17–18 | 三十份工程与复现入口 | [测量手册](../lab.md) |
 
-## 重建
+## 重新渲染
 
-从仓库根目录在 Windows 执行。需要微软雅黑和 Consolas，已包含合成语音音频。请用新的工作目录，避免复用早期缓存。
+在 Windows 使用支持 OpenGL 3.3 的显卡、微软雅黑和 Consolas 字体，以及主页说明的专业版几何脚本。以下命令从仓库根目录执行。使用保留的原声轨与实录，无需重新下载模型。新的输出目录防止复用上次渲染缓存。
 
 ~~~powershell
-python -m pip install pillow imageio-ffmpeg playwright
-python -m playwright install chromium
-python tools/demo_v2.py scratch/movie
-python tools/demo_live.py scratch/movie
+python -m pip install pillow numpy scipy moderngl imageio-ffmpeg
+$env:WISH_FILM = "$PWD/build/video3"
+python tools/film_v3.py (1..18)
+python tools/film_mix.py mix movie
 ~~~
 
-最终文件为 scratch/movie/full.mp4。前一条只生成讲解片段，后一条增加实机浏览器操作。模型复验输入与数据见 [验证记录](../recheck.md)。
-
-制作参考 [HyperFrames](https://github.com/heygen-com/hyperframes)、[Remotion Skills](https://github.com/remotion-dev/skills) 的分镜组织和可编程视频思路。实际图形用 Pillow 绘制，Playwright 录制本机操作，FFmpeg 编码与检测。旁白采用 Edge TTS 云希。
+在输出目录中查看 mix.mp4 与 dry.mp4。后者保留人声及转场音效，方便重新配乐。脚本运行依赖专业版脚本库中的 lib/drc.js，环境变量 EASYEDA_SKILL 应指向包含该文件的 scripts 目录。分句字幕按字符比例估时，没有做逐字强制对齐。
