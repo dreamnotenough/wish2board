@@ -1,0 +1,72 @@
+{
+  "name": "双路电源与压降测量",
+  "owner_uuid": "074a62eca63d5e2d9133910efda898be",
+  "creator_uuid": "074a62eca63d5e2d9133910efda898be",
+  "created_at": "2026-12-13 10:00:34",
+  "updated_at": "2026-12-13 10:00:34",
+  "modifier_uuid": "074a62eca63d5e2d9133910efda898be",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a4b04a3dfcb069a2": {
+        "uuid": "a4b04a3dfcb069a2",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "71203c8f8b2ca032": {
+        "uuid": "71203c8f8b2ca032",
+        "name": "Schematic1",
+        "board": "a4b04a3dfcb069a2",
+        "source": "",
+        "version": "1797127271484",
+        "updateTime": 1797127271484
+      }
+    },
+    "sheets": {
+      "e597b095da04bb8c": {
+        "uuid": "e597b095da04bb8c",
+        "title": "P1",
+        "schematic_uuid": "71203c8f8b2ca032",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797127271484",
+        "updateTime": 1797127271484
+      }
+    },
+    "pcbs": {
+      "03f1e899ca881380": {
+        "uuid": "03f1e899ca881380",
+        "title": "PCB1",
+        "board": "a4b04a3dfcb069a2",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797127389650",
+        "updateTime": 1797127389650
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "074a62eca63d5e2d9133910efda898be"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

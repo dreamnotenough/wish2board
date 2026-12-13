@@ -14,8 +14,8 @@ from __future__ import annotations
 BLOCKS = {
     # 开关降压（draft）：SOIC-8-EP 的 pad↔pin 映射待核，见 docs/cases-status.md
     "buck-5v-3v3-mp1584": {
-        "title": "5V→3.3V 同步降压 (MP1584EN)",
-        "desc": "5V 入、3.3V/3A 出；SW-L-C 环路紧贴 U1，反馈走线远离 SW",
+        "title": "5V→3.3V 非同步降压原型 (MP1584EN)",
+        "desc": "旧版 T 仅供错误复查，定频、补偿和自举待重做",
         "blocks": ["U1", "L1", "D1", "C1", "C2", "C3", "C4", "C5", "R1", "R2", "R3", "TP1", "J1", "J2"],
         "pins": {
             "VIN5": ["U1.7", "C1.1", "C2.1", "J1.1"],
@@ -27,8 +27,8 @@ BLOCKS = {
             "COMP": ["U1.3", "C6.1"],
             "EN": ["U1.2", "R3.1"],
         },
-        "verify": "proven",
-        "evidence": "cases/T（netcheck OK 32 pins、本地 DRC 0 error、gerber 35,978 B）",
+        "verify": "planned",
+        "evidence": "docs/KNOWN_ISSUES.md",
     },
 
     "usb-c-sink": {

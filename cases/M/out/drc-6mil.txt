@@ -1,28 +1,12 @@
-error D001: track (OUT1) is 4.6 mil from track (GND) at [927,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT1) is 4.9 mil from track (GND) at [927,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT1) is 4.9 mil from track (GND) at [927,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT2) is 4.6 mil from track (GND) at [2762,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT2) is 4.9 mil from track (GND) at [2762,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT2) is 4.9 mil from track (GND) at [2762,385] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT3) is 4.6 mil from track (GND) at [912,1400] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT3) is 4.6 mil from track (GND) at [912,1400] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT3) is 4.6 mil from track (GND) at [912,1400] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT4) is 4.6 mil from track (VBAT) at [2902,1465] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT4) is 4.6 mil from track (VBAT) at [2902,1465] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (OUT4) is 4.6 mil from track (VBAT) at [2902,1465] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-warn D007: 2 pad(s) have no net: J1.A5 J1.B5
+warn D007: 6 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
-drc 126 pads, 456 tracks, 590 vias, 2 pours
-drc score 0/100 (12 error(s), 1 warning(s))
+warn D010: pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+warn D010: pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+  fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+drc 154 pads, 306 tracks, 36 vias, 2 pours
+drc score 86/100 (0 error(s), 5 warning(s))

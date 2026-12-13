@@ -19,7 +19,10 @@ def stage(root):
     shutil.copy2(next(src.glob('*.eprj3')),dst)
     shutil.copy2(case/'design.json',root)
     apply(root)
-    pcb=dst/'pcb/PCB1.epcb2'
+    pour(root)
+
+def pour(root):
+    pcb=root/'out/pcb/PCB1.epcb2'
     rows=records(pcb)
     active=False
     lines=[]
@@ -72,7 +75,8 @@ if __name__=='__main__':
     for arg in sys.argv[2:]:
         print(arg,flush=True)
         try:
-            globals()[sys.argv[1]](Path(arg).resolve()) if sys.argv[1] in ('stage','export') else sys.exit(2)
+            action = {'stage':stage, 'export':export}[sys.argv[1]]
+            action(Path(arg).resolve())
         except Exception as exc:
             print('未通过',arg,str(exc)[:450],flush=True)
             sys.exit(1)

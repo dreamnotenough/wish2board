@@ -72,6 +72,22 @@ def audit(root):
               pads=len(obj('PAD_NET')),tracks=sum(bool(t.get('netName')) for t in obj('LINE')),vias=len(via),pours=2,fills=len(obj('FILL')),
               netcheck=proof.strip().splitlines()[-1],planes=planes,drc_local=a,local_drc=a,drc_6mil=b,drc_client=client,drc=client,
               notes=notes,**{key+'_bytes':len(raw) for key,raw in blobs.items()})
+    if (root/'build.log').exists():
+        log=(root/'build.log').read_text('utf8')
+        need('sch drc (client): 0 fatal / 0 error' in log and 'netcheck: OK' in log,'原理图未通过')
+        need(not b['errors'] and bom['J1'][8]=='C165948','接口或间距异常')
+        shutil.copy2(root/'build.log',out/'build.log')
+        if k=='R':
+            need(refs['TP1']['pins']['1']=='VBUS' and refs['TP2']['pins']['1']=='LOAD' and
+                 refs['R3']['pins']=={'1':'VBUS','2':'LOAD'} and refs['U1']['pins']['3']=='VBUS','采样支路不匹配')
+            notes[0]='TP1 接 VBUS，TP2 接 LOAD。R3 标称 0.1 Ω，100 mA 对应 10 mV。仅用于轻载，未验证稳压器稳定性、采样精度及温升。'
+        else:
+            need(all(bom['U'+str(j)][8]=='C6986' for j in range(1,4 if k=='L' else 5)),'定时器不符')
+            notes[0]='USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。'
+        notes[1]=f"6 mil 间距检查 0 错误、{b['warnings']} 警告。复核接口未连接脚、四个固定槽和焊盘铜环。"
+        note.update(drc_local=b,local_drc=b,clearance_mil=6)
+        shutil.copy2(root/'6mil.txt',out/'drc.json')
+        shutil.copy2(root/'4mil.txt',out/'drc-4mil.txt')
     write(out/'finish-note.json',note)
     (out/'使用前请读.md').write_text('# '+k+' 扩展示例\n\n'+'\n\n'.join(notes)+'\n',encoding='utf8')
     print(k,planes,notes)

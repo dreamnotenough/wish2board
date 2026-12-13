@@ -1,0 +1,72 @@
+{
+  "name": "3通道低压调光",
+  "owner_uuid": "ad921fc43a37c19e653330e7f41a6359",
+  "creator_uuid": "ad921fc43a37c19e653330e7f41a6359",
+  "created_at": "2026-12-13 10:05:46",
+  "updated_at": "2026-12-13 10:05:46",
+  "modifier_uuid": "ad921fc43a37c19e653330e7f41a6359",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "cd8ef0e399adc4a5": {
+        "uuid": "cd8ef0e399adc4a5",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a9e60f60f2258116": {
+        "uuid": "a9e60f60f2258116",
+        "name": "Schematic1",
+        "board": "cd8ef0e399adc4a5",
+        "source": "",
+        "version": "1797127591062",
+        "updateTime": 1797127591062
+      }
+    },
+    "sheets": {
+      "f2a3d447054b8bff": {
+        "uuid": "f2a3d447054b8bff",
+        "title": "P1",
+        "schematic_uuid": "a9e60f60f2258116",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797127591062",
+        "updateTime": 1797127591062
+      }
+    },
+    "pcbs": {
+      "71d8651001e1cf93": {
+        "uuid": "71d8651001e1cf93",
+        "title": "PCB1",
+        "board": "cd8ef0e399adc4a5",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797127625102",
+        "updateTime": 1797127625102
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "ad921fc43a37c19e653330e7f41a6359"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

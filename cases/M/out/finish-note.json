@@ -1,52 +1,52 @@
 {
  "case": "M",
- "board_name": "L-4ch-555",
+ "board_name": "4通道低压调光",
  "status": "prototype",
  "board_mil": [
-  3940,
-  2450
+  4660,
+  1100
  ],
  "board": [
-  3940,
-  2450
+  4660,
+  1100
  ],
  "layers": 2,
- "components": 47,
- "pads": 126,
- "tracks": 456,
- "vias": 590,
+ "components": 56,
+ "pads": 154,
+ "tracks": 306,
+ "vias": 36,
  "pours": 2,
  "fills": 0,
- "netcheck": "netcheck: OK — schematic and PCB netlists match (124 pins ↔ 126 pads)",
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (148 pins ↔ 154 pads)",
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 82.1,
+   "coverage_pct": 71.67,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 93.27,
+   "coverage_pct": 88.25,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
-  "clearance_mil": 4,
+  "clearance_mil": 6,
   "errors": 0,
-  "warnings": 1,
-  "score": 98
+  "warnings": 5,
+  "score": 86
  },
  "local_drc": {
-  "clearance_mil": 4,
+  "clearance_mil": 6,
   "errors": 0,
-  "warnings": 1,
-  "score": 98
+  "warnings": 5,
+  "score": 86
  },
  "drc_6mil": {
   "clearance_mil": 6,
-  "errors": 12,
-  "warnings": 1,
-  "score": 0
+  "errors": 0,
+  "warnings": 5,
+  "score": 86
  },
  "drc_client": {
   "passed": true,
@@ -61,10 +61,11 @@
   "errors": []
  },
  "notes": [
-  "USB-C 接口 CC1 和 CC2 悬空，缺少下拉，不能保证双头线供电。不得投产。",
-  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 12 条错误，见 drc-6mil.txt。仅作工程探索。"
+  "USB-C 的两路 CC 分别通过 5.1 kΩ 下拉。各通道独立振荡。外接输出为低端开关，只适用自带限流的轻载指示灯，须验证总电流与灯效。",
+  "6 mil 间距检查 0 错误、5 警告。复核接口未连接脚、四个固定槽和焊盘铜环。"
  ],
- "gerber_bytes": 92399,
- "bom_bytes": 7480,
- "cpl_bytes": 10362
+ "gerber_bytes": 89467,
+ "bom_bytes": 7589,
+ "cpl_bytes": 11191,
+ "clearance_mil": 6
 }

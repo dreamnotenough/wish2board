@@ -94,7 +94,7 @@ def edit(p, values, timer=False):
 def apply(root):
     d=json.loads((root/'design.json').read_text(encoding='utf8'))
     values={p['id']:p.get('value') for p in d['parts'] if p.get('value')}
-    timer=values.get('U3')=='TLC555CDR'
+    timer=values.get('U3')=='TLC555CDR' and 'U2' in values and values['U2']=='TP4056'
     files=[next((root/'out').rglob('*.'+ext)) for ext in ('esch2','epcb2')]
     updates=[edit(p,values,timer) for p in files]
     if updates[0][1]!=updates[1][1]:raise ValueError('原理图和 PCB 的位号不一致')

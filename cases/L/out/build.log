@@ -1,0 +1,70 @@
+created 3通道低压调光 at F:\嘉立创比赛\timer_lab\wider\L\base
+schematic: 43 parts in 7 blocks across 1 sheet(s), 153 wire segments, 50 power flags, 0 net ports
+library: placing 10 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 43/43 part(s); removed 0 stale footprint(s), moved 43
+  client: placed 50 power flag(s) through the source API
+  client: drew 110 wire chain(s) through the source API
+  client: placed 86/86 designator/name row(s) via updateAttribute
+  client: marked 6 NC pin(s) no-connect
+pcb: 43 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 205,370 touches nothing
+  lint L010: wire endpoint 200,325 touches nothing
+  lint L010: wire endpoint 980,345 touches nothing
+  lint L010: wire endpoint 205,760 touches nothing
+  lint L010: wire endpoint 200,715 touches nothing
+  lint L010: wire endpoint 980,735 touches nothing
+  lint L010: wire endpoint 205,1150 touches nothing
+  lint L010: wire endpoint 200,1105 touches nothing
+  lint L010: wire endpoint 980,1125 touches nothing
+  lint L008: C1 origin 565,1550 is off the 10 mil grid
+  lint L008: R15 origin 620,455 is off the 10 mil grid
+  lint L008: R16 origin 620,395 is off the 10 mil grid
+  lint L008: C15 origin 620,295 is off the 10 mil grid
+  lint L008: C14 origin 490,285 is off the 10 mil grid
+  lint L008: C13 origin 700,355 is off the 10 mil grid
+  lint L008: C17 origin 770,355 is off the 10 mil grid
+  lint L008: R17 origin 1080,345 is off the 10 mil grid
+  lint L008: C16 origin 1190,285 is off the 10 mil grid
+  lint L008: R18 origin 1480,455 is off the 10 mil grid
+  lint L008: D1 origin 1480,385 is off the 10 mil grid
+  lint L008: R25 origin 620,845 is off the 10 mil grid
+  lint L008: R26 origin 620,785 is off the 10 mil grid
+  lint L008: C25 origin 620,685 is off the 10 mil grid
+  lint L008: C24 origin 490,675 is off the 10 mil grid
+  lint L008: C23 origin 700,745 is off the 10 mil grid
+  lint L008: C27 origin 770,745 is off the 10 mil grid
+  lint L008: R27 origin 1080,735 is off the 10 mil grid
+  lint L008: C26 origin 1190,675 is off the 10 mil grid
+  lint L008: R28 origin 1480,845 is off the 10 mil grid
+  lint L008: D2 origin 1480,775 is off the 10 mil grid
+  lint L008: R35 origin 620,1235 is off the 10 mil grid
+  lint L008: R36 origin 620,1175 is off the 10 mil grid
+  lint L008: C35 origin 620,1075 is off the 10 mil grid
+  lint L008: C34 origin 490,1065 is off the 10 mil grid
+  lint L008: C33 origin 700,1135 is off the 10 mil grid
+  lint L008: C37 origin 770,1135 is off the 10 mil grid
+  lint L008: R37 origin 1080,1125 is off the 10 mil grid
+  lint L008: C36 origin 1190,1065 is off the 10 mil grid
+  lint L008: R38 origin 1480,1235 is off the 10 mil grid
+  lint L008: D3 origin 1480,1165 is off the 10 mil grid
+  lint L008: J1.1 origin 310,1555 is off the 10 mil grid
+  lint L008: U1.1 origin 390,365 is off the 10 mil grid
+  lint L008: Q1.1 origin 1330,345 is off the 10 mil grid
+  lint L008: U2.1 origin 390,755 is off the 10 mil grid
+  lint L008: Q2.1 origin 1330,735 is off the 10 mil grid
+  lint L008: U3.1 origin 390,1145 is off the 10 mil grid
+  lint L008: Q3.1 origin 1330,1125 is off the 10 mil grid
+lint score 44/100 (0 error(s), 47 warning(s))
+  drc D010: pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+      fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+  drc D010: pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+      fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+  drc D010: pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4
+      fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+  drc D010: pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4
+      fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
+drc score 88/100 (0 error(s), 4 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (115 pins)
+3通道低压调光.eprj3 at F:\嘉立创比赛\timer_lab\wider\L\base — 43 components, 153 wire segments, lint 44/100, drc 88/100 (placed-only).
