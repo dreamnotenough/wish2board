@@ -1,0 +1,72 @@
+{
+ "case": "U",
+ "board_name": "WB-U 三色逻辑电平指示",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1740
+ ],
+ "board": [
+  1610,
+  1740
+ ],
+ "layers": 2,
+ "components": 15,
+ "pads": 27,
+ "tracks": 36,
+ "vias": 11,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (27 pins ↔ 27 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 85.61,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 92.25,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "使用三个独立 0603 LED。建议输入 5 V，先核对被测端驱动电流和 LED 正向压降。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：逐路施加 5 V，确认对应颜色点亮，其他通道熄灭。"
+ ],
+ "gerber_bytes": 34647,
+ "bom_bytes": 7018,
+ "cpl_bytes": 7931,
+ "clearance_mil": 6
+}

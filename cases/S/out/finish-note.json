@@ -1,0 +1,72 @@
+{
+ "case": "S",
+ "board_name": "WB-S 四位加权电阻数模转换",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  2240
+ ],
+ "board": [
+  1610,
+  2240
+ ],
+ "layers": 2,
+ "components": 14,
+ "pads": 23,
+ "tracks": 43,
+ "vias": 16,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (23 pins ↔ 23 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 88.26,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 92.11,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "各输入必须固定在 0 或 3.3 V，四个输入共地。用 0.1% 电阻，输出接高阻表。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：仅 D3 为高电平时理想开路输出 1.76 V。全高时接近 3.3 V。"
+ ],
+ "gerber_bytes": 33500,
+ "bom_bytes": 7005,
+ "cpl_bytes": 7830,
+ "clearance_mil": 6
+}

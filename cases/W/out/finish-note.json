@@ -1,0 +1,72 @@
+{
+ "case": "W",
+ "board_name": "WB-W 双路串口交叉适配",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1240
+ ],
+ "board": [
+  1610,
+  1240
+ ],
+ "layers": 2,
+ "components": 10,
+ "pads": 16,
+ "tracks": 23,
+ "vias": 10,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (16 pins ↔ 16 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 86.04,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 91.6,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "同电平 3.3 V TTL 接口，两个发送端分别送至对端接收端。板上没有 RS232 电平转换。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：发送 9600 波特率的 0x55，逐路测量端口波形。"
+ ],
+ "gerber_bytes": 28973,
+ "bom_bytes": 6866,
+ "cpl_bytes": 7523,
+ "clearance_mil": 6
+}

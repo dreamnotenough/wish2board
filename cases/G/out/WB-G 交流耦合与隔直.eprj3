@@ -1,0 +1,72 @@
+{
+  "name": "WB-G 交流耦合与隔直",
+  "owner_uuid": "2bfd8c086b6d8ca3ba12a8a5cb1c9d23",
+  "creator_uuid": "2bfd8c086b6d8ca3ba12a8a5cb1c9d23",
+  "created_at": "2026-12-13 11:29:49",
+  "updated_at": "2026-12-13 11:29:49",
+  "modifier_uuid": "2bfd8c086b6d8ca3ba12a8a5cb1c9d23",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "82a4794cbf3ac012": {
+        "uuid": "82a4794cbf3ac012",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "217e11fa1de098f8": {
+        "uuid": "217e11fa1de098f8",
+        "name": "Schematic1",
+        "board": "82a4794cbf3ac012",
+        "source": "",
+        "version": "1797132599419",
+        "updateTime": 1797132599419
+      }
+    },
+    "sheets": {
+      "1564256c6c6a642d": {
+        "uuid": "1564256c6c6a642d",
+        "title": "P1",
+        "schematic_uuid": "217e11fa1de098f8",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797132599419",
+        "updateTime": 1797132599419
+      }
+    },
+    "pcbs": {
+      "6c36ae24bfe72559": {
+        "uuid": "6c36ae24bfe72559",
+        "title": "PCB1",
+        "board": "82a4794cbf3ac012",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797132716733",
+        "updateTime": 1797132716733
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "2bfd8c086b6d8ca3ba12a8a5cb1c9d23"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

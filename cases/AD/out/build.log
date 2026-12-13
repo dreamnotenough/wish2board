@@ -1,0 +1,36 @@
+created WB-AD 慢沿延时反相 at F:\嘉立创比赛\studio\done\AD\base
+schematic: 9 parts in 2 blocks across 1 sheet(s), 26 wire segments, 7 power flags, 0 net ports
+library: placing 4 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 9/9 part(s); removed 0 stale footprint(s), moved 9
+  client: placed 7 power flag(s) through the source API
+  client: drew 15 wire chain(s) through the source API
+  client: placed 18/18 designator/name row(s) via updateAttribute
+pcb: 9 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 1210,850 touches nothing
+  lint L008: C1 origin 550,772 is off the 10 mil grid
+  lint L008: R2 origin 450,485 is off the 10 mil grid
+  lint L008: R3 origin 630,407 is off the 10 mil grid
+  lint L008: C2 origin 785,400 is off the 10 mil grid
+  lint L008: J1.1 origin 255,855 is off the 10 mil grid
+  lint L008: J2.1 origin 255,490 is off the 10 mil grid
+  lint L008: Q1.1 origin 935,465 is off the 10 mil grid
+lint score 91/100 (0 error(s), 8 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 14 warn
+  sch drc warn NETOBJECTONGRID: C1
+  sch drc warn NETOBJECTONGRID: R3
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: V5
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GATE1
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+netcheck: OK — schematic ↔ PCB netlists match (19 pins)
+WB-AD 慢沿延时反相.eprj3 at F:\嘉立创比赛\studio\done\AD\base — 9 components, 26 wire segments, lint 91/100, drc 100/100 (placed-only).

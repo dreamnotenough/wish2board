@@ -65,19 +65,22 @@ def prepare(root):
     shutil.copytree(root/'base',out)
     apply(root)
     path=out/'pcb/PCB1.epcb2'
-    write(root/'tracks.json',route(k))
+    plan=read(root/'plan.json') if (root/'plan.json').exists() else None
+    write(root/'tracks.json',{key:plan[key] for key in ('tracks','vias')} if plan else route(k))
     subprocess.run([sys.executable,str(Path(__file__).with_name('epcb_add_copper.py')),'--epcb',str(path),'--tracks',str(root/'tracks.json'),'--apply'],check=True)
     for f in out.rglob('*.bak*'):f.rename(root/(str(f.stat().st_mtime_ns)+f.name))
-    pos={x:POS[x] for x in ['J1','C1','R1','R2']}
-    if k=='R':
-        pos.update(U1=(990,635),C2=(655,269),C3=(755,269),C4=(1290,358),C5=(1390,358),J2=(1480,764),J3=(1560,340),TP1=(795,911),TP2=(1065,911),R3=(945,680))
+    if plan:pos=plan["pos"]
     else:
-        for j in range(1,4 if k=='L' else 5):
-            for ref in ['U3','R5','R6','C5','C4','C3','C7','R7','C6','Q1','R8','D3']:
-                name=ref[0]+str(j*10+int(ref[1:]) if ref[0] in 'RC' else j)
-                x,y=POS[ref]
-                pos[name]=(x+1000*(j-1)-390,y)
-            pos['J'+str(j+1)]=(1390+1000*(j-1),665)
+        pos={x:POS[x] for x in ['J1','C1','R1','R2']}
+        if k=='R':
+            pos.update(U1=(990,635),C2=(655,269),C3=(755,269),C4=(1290,358),C5=(1390,358),J2=(1480,764),J3=(1560,340),TP1=(795,911),TP2=(1065,911),R3=(945,680))
+        else:
+            for j in range(1,4 if k=='L' else 5):
+                for ref in ['U3','R5','R6','C5','C4','C3','C7','R7','C6','Q1','R8','D3']:
+                    name=ref[0]+str(j*10+int(ref[1:]) if ref[0] in 'RC' else j)
+                    x,y=POS[ref]
+                    pos[name]=(x+1000*(j-1)-390,y)
+                pos['J'+str(j+1)]=(1390+1000*(j-1),665)
     lines=[];active=False;ticket=0
     for h,b,raw in records(path):
         ticket=max(ticket,h.get('ticket',0))
@@ -91,14 +94,17 @@ def prepare(root):
         nonlocal ticket
         ticket+=1
         lines.append(encode(dict(type='STRING',ticket=ticket,id=f'wb{ticket:014x}'))+'||'+encode(dict(partitionId='',groupId=0,layerId=3,x=x,y=y,text=label,fontFamily='default',fontSize=size,strokeWidth=6,bold=0,italic=0,origin='LEFT_BOTTOM',angle=0,reverse=False,expansion=0,mirror=False,locked=False,zIndex=-1,specialColor=None))+'|')
-    mark(85,95,'WishBoard    /    '+k+'    2L',50)
-    mark(100,405,'USB-C  5V')
-    if k=='R':
-        mark(1200,105,'J3   3V3    GND');mark(1310,664,'J2   LOAD    GND')
+    if plan:
+        for x,y,size,txt in plan["silk"]:mark(x,y,txt,size)
     else:
-        for i in range(3 if k=='L' else 4):
-            mark(830+1000*i,96,'CH '+str(i+1)+'    /    TLC555',44)
-            mark(1300+1000*i,351,'K    +5V')
+        mark(85,95,'WishBoard    /    '+k+'    2L',50)
+        mark(100,405,'USB-C  5V')
+        if k=='R':
+            mark(1200,105,'J3   3V3    GND');mark(1310,664,'J2   LOAD    GND')
+        else:
+            for i in range(3 if k=='L' else 4):
+                mark(830+1000*i,96,'CH '+str(i+1)+'    /    TLC555',44)
+                mark(1300+1000*i,351,'K    +5V')
     path.write_text('\n'.join(lines)+'\n',encoding='utf8')
     pour(root)
     for script,params in [('netcheck',['--design',root/'design.json']),('drc',['--clearance','6'])]:

@@ -1,0 +1,47 @@
+created WB-U 三色逻辑电平指示 at F:\嘉立创比赛\studio\final\U\base
+schematic: 15 parts in 3 blocks across 1 sheet(s), 39 wire segments, 9 power flags, 0 net ports
+library: placing 6 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 15/15 part(s); removed 0 stale footprint(s), moved 15
+  client: placed 9 power flag(s) through the source API
+  client: drew 21 wire chain(s) through the source API
+  client: placed 30/30 designator/name row(s) via updateAttribute
+pcb: 15 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L008: R1 origin 510,1215 is off the 10 mil grid
+  lint L008: TP1 origin 1100,1291 is off the 10 mil grid
+  lint L008: D1 origin 800,1137 is off the 10 mil grid
+  lint L008: TP2 origin 1100,926 is off the 10 mil grid
+  lint L008: D2 origin 800,772 is off the 10 mil grid
+  lint L008: R3 origin 510,485 is off the 10 mil grid
+  lint L008: TP3 origin 1100,561 is off the 10 mil grid
+  lint L008: D3 origin 800,407 is off the 10 mil grid
+  lint L008: J1.1 origin 255,1220 is off the 10 mil grid
+  lint L008: J2.1 origin 255,855 is off the 10 mil grid
+  lint L008: J5.1 origin 1460,845 is off the 10 mil grid
+  lint L008: J3.1 origin 255,490 is off the 10 mil grid
+lint score 88/100 (0 error(s), 12 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 24 warn
+  sch drc warn NETOBJECTONGRID: TP1
+  sch drc warn NETOBJECTONGRID: TP2
+  sch drc warn NETOBJECTONGRID: TP3
+  sch drc warn NETOBJECTONGRID: D1
+  sch drc warn NETOBJECTONGRID: D2
+  sch drc warn NETOBJECTONGRID: D3
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: LED1
+  sch drc warn NETOBJECTONGRID: LED1
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: LED2
+  sch drc warn NETOBJECTONGRID: LED2
+  sch drc warn NETOBJECTONGRID: GND
+  … 4 more in the report
+netcheck: OK — schematic ↔ PCB netlists match (27 pins)
+WB-U 三色逻辑电平指示.eprj3 at F:\嘉立创比赛\studio\final\U\base — 15 components, 39 wire segments, lint 88/100, drc 100/100 (placed-only).

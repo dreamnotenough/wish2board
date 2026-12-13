@@ -1,0 +1,72 @@
+{
+  "name": "WB-F 双级脉宽平滑",
+  "owner_uuid": "c7907c39b46492f8c1607033ecc17f74",
+  "creator_uuid": "c7907c39b46492f8c1607033ecc17f74",
+  "created_at": "2026-12-13 11:28:52",
+  "updated_at": "2026-12-13 11:28:52",
+  "modifier_uuid": "c7907c39b46492f8c1607033ecc17f74",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "c65a8083d688bfe3": {
+        "uuid": "c65a8083d688bfe3",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "1ea03d79e85ca65b": {
+        "uuid": "1ea03d79e85ca65b",
+        "name": "Schematic1",
+        "board": "c65a8083d688bfe3",
+        "source": "",
+        "version": "1797132542440",
+        "updateTime": 1797132542440
+      }
+    },
+    "sheets": {
+      "4f30b31aaf54fb9b": {
+        "uuid": "4f30b31aaf54fb9b",
+        "title": "P1",
+        "schematic_uuid": "1ea03d79e85ca65b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797132542440",
+        "updateTime": 1797132542440
+      }
+    },
+    "pcbs": {
+      "cde7ffc4cb5e7f52": {
+        "uuid": "cde7ffc4cb5e7f52",
+        "title": "PCB1",
+        "board": "c65a8083d688bfe3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797132636557",
+        "updateTime": 1797132636557
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "c7907c39b46492f8c1607033ecc17f74"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

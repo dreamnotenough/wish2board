@@ -1,0 +1,45 @@
+created WB-V 双通道差分采样滤波 at F:\嘉立创比赛\studio\build\V\base
+schematic: 12 parts in 2 blocks across 1 sheet(s), 30 wire segments, 6 power flags, 0 net ports
+library: placing 4 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 12/12 part(s); removed 0 stale footprint(s), moved 12
+  client: placed 6 power flag(s) through the source API
+  client: drew 16 wire chain(s) through the source API
+  client: placed 24/24 designator/name row(s) via updateAttribute
+pcb: 12 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L008: R1 origin 715,850 is off the 10 mil grid
+  lint L008: TP1 origin 1120,926 is off the 10 mil grid
+  lint L008: TP2 origin 525,926 is off the 10 mil grid
+  lint L008: C1 origin 920,772 is off the 10 mil grid
+  lint L008: R2 origin 715,485 is off the 10 mil grid
+  lint L008: TP3 origin 1120,561 is off the 10 mil grid
+  lint L008: TP4 origin 525,561 is off the 10 mil grid
+  lint L008: C2 origin 920,407 is off the 10 mil grid
+  lint L008: J1.1 origin 255,855 is off the 10 mil grid
+  lint L008: J3.1 origin 1460,845 is off the 10 mil grid
+  lint L008: J2.1 origin 255,490 is off the 10 mil grid
+lint score 89/100 (0 error(s), 11 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 20 warn
+  sch drc warn NETOBJECTONGRID: TP1
+  sch drc warn NETOBJECTONGRID: TP2
+  sch drc warn NETOBJECTONGRID: TP3
+  sch drc warn NETOBJECTONGRID: TP4
+  sch drc warn NETOBJECTONGRID: C1
+  sch drc warn NETOBJECTONGRID: C2
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: OUT1
+  sch drc warn NETOBJECTONGRID: POS
+  sch drc warn NETOBJECTONGRID: OUT1
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: OUT2
+  sch drc warn NETOBJECTONGRID: NEG
+  sch drc warn NETOBJECTONGRID: OUT2
+  sch drc warn NETOBJECTONGRID: GND
+netcheck: OK — schematic ↔ PCB netlists match (20 pins)
+WB-V 双通道差分采样滤波.eprj3 at F:\嘉立创比赛\studio\build\V\base — 12 components, 30 wire segments, lint 89/100, drc 100/100 (placed-only).

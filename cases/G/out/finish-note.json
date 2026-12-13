@@ -1,0 +1,72 @@
+{
+ "case": "G",
+ "board_name": "WB-G 交流耦合与隔直",
+ "status": "prototype",
+ "board_mil": [
+  1560,
+  850
+ ],
+ "board": [
+  1560,
+  850
+ ],
+ "layers": 2,
+ "components": 8,
+ "pads": 14,
+ "tracks": 16,
+ "vias": 13,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 85.15,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 90.91,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "信号源需低内阻，禁止接直流供电负载",
+  "输入和输出共地。仅用于低压信号实验，禁止接市电。",
+  "建议测试：1 kHz、1 Vpp 正弦叠加 1 V 偏置，输出直流均值趋近 0 V"
+ ],
+ "gerber_bytes": 28099,
+ "bom_bytes": 6946,
+ "cpl_bytes": 7422,
+ "clearance_mil": 6
+}

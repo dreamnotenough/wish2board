@@ -1,52 +1,52 @@
 {
  "case": "T",
- "board_name": "5V-3V3-DCDC-buck",
+ "board_name": "WB-T 热敏电阻与参考电压比较",
  "status": "prototype",
  "board_mil": [
-  3000,
-  1700
+  1610,
+  1240
  ],
  "board": [
-  3000,
-  1700
+  1610,
+  1240
  ],
  "layers": 2,
- "components": 13,
- "pads": 32,
- "tracks": 73,
- "vias": 320,
+ "components": 11,
+ "pads": 18,
+ "tracks": 26,
+ "vias": 12,
  "pours": 2,
- "fills": 20,
- "netcheck": "netcheck: OK — schematic and PCB netlists match (32 pins ↔ 32 pads)",
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (18 pins ↔ 18 pads)",
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 87.56,
+   "coverage_pct": 85.57,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
    "net": "GND",
-   "coverage_pct": 93.62,
+   "coverage_pct": 90.46,
    "foreign_via_hits": 0
   }
  },
  "drc_local": {
-  "clearance_mil": 4,
+  "clearance_mil": 6,
   "errors": 0,
   "warnings": 0,
   "score": 100
  },
  "local_drc": {
-  "clearance_mil": 4,
+  "clearance_mil": 6,
   "errors": 0,
   "warnings": 0,
   "score": 100
  },
  "drc_6mil": {
   "clearance_mil": 6,
-  "errors": 4,
+  "errors": 0,
   "warnings": 0,
-  "score": 52
+  "score": 100
  },
  "drc_client": {
   "passed": true,
@@ -61,10 +61,12 @@
   "errors": []
  },
  "notes": [
-  "FREQ 脚尚无定频电阻，补偿网络和电感额定电流待复核。不得按稳压电源投产。",
-  "本地 4 mil 间距检查有 0 条警告。6 mil 间距有 4 条错误，见 drc-6mil.txt。仅作工程探索。"
+  "J1 接 3.3 V，J2 为同网电源监测端，禁止重复供电。J3 接外部 10 kΩ NTC 至地，J4 为固定参考。使用高阻差分表读取 J3 与 J4 的电压差。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：用 10 kΩ 代替 NTC 时两路均约 1.65 V。换成 5 kΩ 时 J3 约 1.10 V，J4 仍约 1.65 V。"
  ],
- "gerber_bytes": 59045,
- "bom_bytes": 7339,
- "cpl_bytes": 7935
+ "gerber_bytes": 30918,
+ "bom_bytes": 6869,
+ "cpl_bytes": 7606,
+ "clearance_mil": 6
 }

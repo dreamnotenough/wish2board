@@ -1,0 +1,72 @@
+{
+  "name": "WB-Z 电流环采样转电压",
+  "owner_uuid": "5047658f11c6b6409c4bfc75de53a540",
+  "creator_uuid": "5047658f11c6b6409c4bfc75de53a540",
+  "created_at": "2026-12-13 11:46:37",
+  "updated_at": "2026-12-13 11:46:37",
+  "modifier_uuid": "5047658f11c6b6409c4bfc75de53a540",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "bd813ed371290142": {
+        "uuid": "bd813ed371290142",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "3a451056194eca17": {
+        "uuid": "3a451056194eca17",
+        "name": "Schematic1",
+        "board": "bd813ed371290142",
+        "source": "",
+        "version": "1797133613649",
+        "updateTime": 1797133613649
+      }
+    },
+    "sheets": {
+      "22f0d8508c2ab996": {
+        "uuid": "22f0d8508c2ab996",
+        "title": "P1",
+        "schematic_uuid": "3a451056194eca17",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797133613649",
+        "updateTime": 1797133613649
+      }
+    },
+    "pcbs": {
+      "3247829ce3eb0daa": {
+        "uuid": "3247829ce3eb0daa",
+        "title": "PCB1",
+        "board": "bd813ed371290142",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797133688854",
+        "updateTime": 1797133688854
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5047658f11c6b6409c4bfc75de53a540"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

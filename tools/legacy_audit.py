@@ -67,12 +67,24 @@ def audit(root):
         shutil.copy2(root/src,out/dst)
     client=dict(passed=True,count=0,rule_set=rev['rule'],errors=[])
     write(out/'drc-client.json',client)
-    notes=[RISKS[k],f"本地 4 mil 间距检查有 {a['warnings']} 条警告。6 mil 间距有 {b['errors']} 条错误，见 drc-6mil.txt。仅作工程探索。"]
+    notes=[RISKS.get(k,'实验板'),f"本地 4 mil 间距检查有 {a['warnings']} 条警告。6 mil 间距有 {b['errors']} 条错误，见 drc-6mil.txt。仅作工程探索。"]
     note=dict(case=k,board_name=design['name'],status='prototype',board_mil=dims,board=dims,layers=2,components=len(refs),
               pads=len(obj('PAD_NET')),tracks=sum(bool(t.get('netName')) for t in obj('LINE')),vias=len(via),pours=2,fills=len(obj('FILL')),
               netcheck=proof.strip().splitlines()[-1],planes=planes,drc_local=a,local_drc=a,drc_6mil=b,drc_client=client,drc=client,
               notes=notes,**{key+'_bytes':len(raw) for key,raw in blobs.items()})
-    if (root/'build.log').exists():
+    if (root/'plan.json').exists():
+        plan=read(root/'plan.json')
+        log=(root/'build.log').read_text('utf8')
+        need('sch drc (client): 0 fatal / 0 error' in log and 'netcheck: OK' in log,'原理图校验失败')
+        need(b['errors']==0,'六密耳有错误')
+        for ref,row in cpl.items():
+            for v,q in zip(row[3:5],design['pcb']['place'][ref][:2]):
+                need(abs(float(v.replace("mm",""))-q*.0254)<.015,ref+' 坐标不符')
+        notes[:]=plan['notes']+['建议测试：'+t for t in plan['test']]
+        note.update(drc_local=b,local_drc=b,clearance_mil=6)
+        for src,dst in [('build.log','build.log'),('6mil.txt','drc.json'),('4mil.txt','drc-4mil.txt')]:
+            shutil.copy2(root/src,out/dst)
+    elif (root/'build.log').exists():
         log=(root/'build.log').read_text('utf8')
         need('sch drc (client): 0 fatal / 0 error' in log and 'netcheck: OK' in log,'原理图未通过')
         need(not b['errors'] and bom['J1'][8]=='C165948','接口或间距异常')

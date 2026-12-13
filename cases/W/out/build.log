@@ -1,0 +1,35 @@
+created WB-W 双路串口交叉适配 at F:\嘉立创比赛\studio\build\W\base
+schematic: 10 parts in 2 blocks across 1 sheet(s), 26 wire segments, 4 power flags, 0 net ports
+library: placing 4 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 10/10 part(s); removed 0 stale footprint(s), moved 10
+  client: placed 4 power flag(s) through the source API
+  client: drew 12 wire chain(s) through the source API
+  client: placed 20/20 designator/name row(s) via updateAttribute
+pcb: 10 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L008: R1 origin 715,850 is off the 10 mil grid
+  lint L008: TP1 origin 1120,926 is off the 10 mil grid
+  lint L008: TP2 origin 525,926 is off the 10 mil grid
+  lint L008: R2 origin 715,485 is off the 10 mil grid
+  lint L008: TP3 origin 1120,561 is off the 10 mil grid
+  lint L008: TP4 origin 525,561 is off the 10 mil grid
+  lint L008: J1.1 origin 255,855 is off the 10 mil grid
+  lint L008: J3.1 origin 1460,845 is off the 10 mil grid
+  lint L008: J2.1 origin 255,490 is off the 10 mil grid
+lint score 91/100 (0 error(s), 9 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 12 warn
+  sch drc warn NETOBJECTONGRID: TP1
+  sch drc warn NETOBJECTONGRID: TP2
+  sch drc warn NETOBJECTONGRID: TP3
+  sch drc warn NETOBJECTONGRID: TP4
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: RXB
+  sch drc warn NETOBJECTONGRID: TXA
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: RXA
+  sch drc warn NETOBJECTONGRID: TXB
+netcheck: OK — schematic ↔ PCB netlists match (16 pins)
+WB-W 双路串口交叉适配.eprj3 at F:\嘉立创比赛\studio\build\W\base — 10 components, 26 wire segments, lint 91/100, drc 100/100 (placed-only).

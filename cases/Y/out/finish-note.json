@@ -1,0 +1,72 @@
+{
+ "case": "Y",
+ "board_name": "WB-Y 双通道开漏接口",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1240
+ ],
+ "board": [
+  1610,
+  1240
+ ],
+ "layers": 2,
+ "components": 12,
+ "pads": 24,
+ "tracks": 33,
+ "vias": 10,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (24 pins ↔ 24 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 84.94,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 91.6,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "外部 5 V 逻辑驱动栅极。漏极由接收设备以 10 kΩ 上拉至 3.3 V。禁止接感性负载。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：输入为低或高时，输出分别应接近 3.3 V 或 0 V。"
+ ],
+ "gerber_bytes": 32107,
+ "bom_bytes": 7022,
+ "cpl_bytes": 7812,
+ "clearance_mil": 6
+}

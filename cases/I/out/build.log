@@ -1,0 +1,17 @@
+created WB-I 低压 ADC 分压前端 at F:\嘉立创比赛\studio\build\I\base
+schematic: 8 parts in 2 blocks across 1 sheet(s), 19 wire segments, 4 power flags, 0 net ports
+library: placing 2 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 8/8 part(s); removed 0 stale footprint(s), moved 8
+  client: placed 4 power flag(s) through the source API
+  client: drew 11 wire chain(s) through the source API
+  client: placed 16/16 designator/name row(s) via updateAttribute
+pcb: 8 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L008: TP1 origin 745,630 is off the 10 mil grid
+  lint L008: J1.1 origin 240,535 is off the 10 mil grid
+  lint L008: J2.1 origin 1460,525 is off the 10 mil grid
+lint score 97/100 (0 error(s), 3 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (14 pins)
+WB-I 低压 ADC 分压前端.eprj3 at F:\嘉立创比赛\studio\build\I\base — 8 components, 19 wire segments, lint 97/100, drc 100/100 (placed-only).

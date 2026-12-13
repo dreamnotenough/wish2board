@@ -1,0 +1,72 @@
+{
+ "case": "AA",
+ "board_name": "WB-AA 双输入或非门",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1740
+ ],
+ "board": [
+  1610,
+  1740
+ ],
+ "layers": 2,
+ "components": 12,
+ "pads": 26,
+ "tracks": 42,
+ "vias": 11,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 85.75,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 93.34,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "两只 MOS 并联下拉。",
+  "端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。",
+  "建议测试：仅当两个输入都为 0 V 时，输出接近 5 V。"
+ ],
+ "gerber_bytes": 32751,
+ "bom_bytes": 7057,
+ "cpl_bytes": 7836,
+ "clearance_mil": 6
+}

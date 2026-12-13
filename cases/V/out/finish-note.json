@@ -1,0 +1,72 @@
+{
+ "case": "V",
+ "board_name": "WB-V 双通道差分采样滤波",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1240
+ ],
+ "board": [
+  1610,
+  1240
+ ],
+ "layers": 2,
+ "components": 12,
+ "pads": 20,
+ "tracks": 27,
+ "vias": 10,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (20 pins ↔ 20 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 85.13,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 91.6,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "两路独立且共地，使用 0.1% 匹配电阻和配对电容。仅用于低压差分前端评估。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：两端同步输入，测量两路输出幅值和相位。标称极点约 1.59 kHz。"
+ ],
+ "gerber_bytes": 30708,
+ "bom_bytes": 6920,
+ "cpl_bytes": 7697,
+ "clearance_mil": 6
+}

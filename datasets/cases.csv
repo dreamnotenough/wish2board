@@ -7,7 +7,25 @@ K,布线变体,锂电呼吸灯-16P-v2,2,20,137,62,6,0,5,0,JLCPCB Capability(Two 
 N,布线变体,锂电呼吸灯-16P-N,2,20,137,62,6,0,5,0,JLCPCB Capability(Two Layers Board),True,64030,7580,8675
 L,扩展原型,3通道低压调光,2,43,238,28,6,0,5,0,JLCPCB Capability(Two Layers Board),True,79309,7562,10268
 M,扩展原型,4通道低压调光,2,56,306,36,6,0,5,0,JLCPCB Capability(Two Layers Board),True,89467,7589,11191
-P,扩展原型,TB6612 双路电机驱动模块,2,13,158,232,4,0,0,31,JLCPCB Capability(Two Layers Board),True,68028,7026,7879
+P,扩展原型,TB6612 双路电机驱动模块,2,13,158,232,4,0,0,0,JLCPCB Capability(Two Layers Board),True,68078,7026,7879
 R,扩展原型,双路电源与压降测量,2,14,64,5,6,0,5,0,JLCPCB Capability(Two Layers Board),True,51327,7322,8057
-Q,扩展原型,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,2,18,168,160,4,0,1,28,JLCPCB Capability(Two Layers Board),True,74577,7418,8361
-T,扩展原型,5V-3V3-DCDC-buck,2,13,73,320,4,0,0,4,JLCPCB Capability(Two Layers Board),True,59045,7339,7935
+Q,扩展原型,STM32 最小系统板（LQFP-48 + 8MHz + LDO）,2,18,169,160,4,0,1,0,JLCPCB Capability(Two Layers Board),True,74660,7417,8360
+F,扩展原型,WB-F 双级脉宽平滑,2,8,16,13,6,0,0,0,JLCPCB Capability(Two Layers Board),True,27769,6991,7427
+G,扩展原型,WB-G 交流耦合与隔直,2,8,16,13,6,0,0,0,JLCPCB Capability(Two Layers Board),True,28099,6946,7422
+H,扩展原型,WB-H 语音频带无源滤波,2,8,16,13,6,0,0,0,JLCPCB Capability(Two Layers Board),True,28350,6992,7436
+I,扩展原型,WB-I 低压 ADC 分压前端,2,8,16,13,6,0,0,0,JLCPCB Capability(Two Layers Board),True,27904,6990,7431
+J,扩展原型,WB-J 双级高通实验,2,8,16,13,6,0,0,0,JLCPCB Capability(Two Layers Board),True,27768,6991,7423
+O,扩展原型,WB-O 双路音频无源混合,2,11,26,12,6,0,0,0,JLCPCB Capability(Two Layers Board),True,31538,6954,7651
+S,扩展原型,WB-S 四位加权电阻数模转换,2,14,43,16,6,0,0,0,JLCPCB Capability(Two Layers Board),True,33500,7005,7830
+U,扩展原型,WB-U 三色逻辑电平指示,2,15,36,11,6,0,0,0,JLCPCB Capability(Two Layers Board),True,34647,7018,7931
+V,扩展原型,WB-V 双通道差分采样滤波,2,12,27,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,30708,6920,7697
+W,扩展原型,WB-W 双路串口交叉适配,2,10,23,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,28973,6866,7523
+X,扩展原型,WB-X 电阻编码按键采样,2,12,34,14,6,0,0,0,JLCPCB Capability(Two Layers Board),True,31514,7006,7713
+Y,扩展原型,WB-Y 双通道开漏接口,2,12,33,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,32107,7022,7812
+Z,扩展原型,WB-Z 电流环采样转电压,2,12,29,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,32307,6961,7724
+T,扩展原型,WB-T 热敏电阻与参考电压比较,2,11,26,12,6,0,0,0,JLCPCB Capability(Two Layers Board),True,30918,6869,7606
+AA,扩展原型,WB-AA 双输入或非门,2,12,42,11,6,0,0,0,JLCPCB Capability(Two Layers Board),True,32751,7057,7836
+AB,主案例,WB-AB 双输入与非门,2,12,40,11,6,0,0,0,JLCPCB Capability(Two Layers Board),True,32804,7057,7836
+AC,扩展原型,WB-AC 微电流输入指示灯,2,9,25,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,30060,7061,7629
+AD,扩展原型,WB-AD 慢沿延时反相,2,9,25,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,30006,7092,7622
+AE,扩展原型,WB-AE 五伏逻辑转三伏三反相,2,8,24,10,6,0,0,0,JLCPCB Capability(Two Layers Board),True,29275,7051,7532

@@ -1,0 +1,72 @@
+{
+  "name": "WB-T 热敏电阻与参考电压比较",
+  "owner_uuid": "6a3073e0919cb8def188e05d65d6bfbb",
+  "creator_uuid": "6a3073e0919cb8def188e05d65d6bfbb",
+  "created_at": "2026-12-13 11:41:59",
+  "updated_at": "2026-12-13 11:41:59",
+  "modifier_uuid": "6a3073e0919cb8def188e05d65d6bfbb",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "d1cd71d5acc340dc": {
+        "uuid": "d1cd71d5acc340dc",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "6702c652f694d3b5": {
+        "uuid": "6702c652f694d3b5",
+        "name": "Schematic1",
+        "board": "d1cd71d5acc340dc",
+        "source": "",
+        "version": "1797133339588",
+        "updateTime": 1797133339588
+      }
+    },
+    "sheets": {
+      "2d8f439de260cecd": {
+        "uuid": "2d8f439de260cecd",
+        "title": "P1",
+        "schematic_uuid": "6702c652f694d3b5",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797133339588",
+        "updateTime": 1797133339588
+      }
+    },
+    "pcbs": {
+      "d1fe3e85d90b606a": {
+        "uuid": "d1fe3e85d90b606a",
+        "title": "PCB1",
+        "board": "d1cd71d5acc340dc",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797133430866",
+        "updateTime": 1797133430866
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "6a3073e0919cb8def188e05d65d6bfbb"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

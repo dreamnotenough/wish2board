@@ -1,10 +1,2 @@
-error D001: track (SW) is 4.6 mil from track (GND) at [1314,1083] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (SW) is 4.6 mil from track (GND) at [1504,1130] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: track (SW) is 4.6 mil from track (GND) at [1662,1115] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-error D001: pad U1.8 (BST) is 5.8 mil from via (VIN5) at [1325,919] — min 6
-  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
-drc 31 pads, 73 tracks, 320 vias, 2 pours
-drc score 52/100 (4 error(s), 0 warning(s))
+drc 14 pads, 26 tracks, 12 vias, 2 pours
+drc score 100/100 (0 error(s), 0 warning(s))

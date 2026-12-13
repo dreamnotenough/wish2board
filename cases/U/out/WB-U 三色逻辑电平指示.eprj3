@@ -1,0 +1,72 @@
+{
+  "name": "WB-U 三色逻辑电平指示",
+  "owner_uuid": "de3a33b3c93be96568b3939302cde743",
+  "creator_uuid": "de3a33b3c93be96568b3939302cde743",
+  "created_at": "2026-12-13 11:38:33",
+  "updated_at": "2026-12-13 11:38:33",
+  "modifier_uuid": "de3a33b3c93be96568b3939302cde743",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "8cc09e4fe59628c3": {
+        "uuid": "8cc09e4fe59628c3",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "1ec346e30e97f737": {
+        "uuid": "1ec346e30e97f737",
+        "name": "Schematic1",
+        "board": "8cc09e4fe59628c3",
+        "source": "",
+        "version": "1797133129411",
+        "updateTime": 1797133129411
+      }
+    },
+    "sheets": {
+      "6e6a87f0b1770e03": {
+        "uuid": "6e6a87f0b1770e03",
+        "title": "P1",
+        "schematic_uuid": "1ec346e30e97f737",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797133129411",
+        "updateTime": 1797133129411
+      }
+    },
+    "pcbs": {
+      "691a6c479a1ba678": {
+        "uuid": "691a6c479a1ba678",
+        "title": "PCB1",
+        "board": "8cc09e4fe59628c3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797133200940",
+        "updateTime": 1797133200940
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "de3a33b3c93be96568b3939302cde743"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

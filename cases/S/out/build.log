@@ -1,0 +1,47 @@
+created WB-S 四位加权电阻数模转换 at F:\嘉立创比赛\studio\build\S\base
+schematic: 14 parts in 4 blocks across 1 sheet(s), 39 wire segments, 5 power flags, 0 net ports
+library: placing 5 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 14/14 part(s); removed 0 stale footprint(s), moved 14
+  client: placed 5 power flag(s) through the source API
+  client: drew 18 wire chain(s) through the source API
+  client: placed 28/28 designator/name row(s) via updateAttribute
+pcb: 14 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 1230,1215 touches nothing
+  lint L010: wire endpoint 1230,850 touches nothing
+  lint L010: wire endpoint 1230,485 touches nothing
+  lint L008: TP1 origin 1150,1656 is off the 10 mil grid
+  lint L008: TP2 origin 540,1656 is off the 10 mil grid
+  lint L008: R2 origin 790,1215 is off the 10 mil grid
+  lint L008: TP3 origin 540,1291 is off the 10 mil grid
+  lint L008: TP4 origin 540,926 is off the 10 mil grid
+  lint L008: R4 origin 790,485 is off the 10 mil grid
+  lint L008: TP5 origin 540,561 is off the 10 mil grid
+  lint L008: J1.1 origin 255,1585 is off the 10 mil grid
+  lint L008: J5.1 origin 1460,1575 is off the 10 mil grid
+  lint L008: J2.1 origin 255,1220 is off the 10 mil grid
+  lint L008: J3.1 origin 255,855 is off the 10 mil grid
+  lint L008: J4.1 origin 255,490 is off the 10 mil grid
+lint score 82/100 (0 error(s), 15 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 18 warn
+  sch drc warn NETOBJECTONGRID: TP1
+  sch drc warn NETOBJECTONGRID: TP2
+  sch drc warn NETOBJECTONGRID: TP3
+  sch drc warn NETOBJECTONGRID: TP4
+  sch drc warn NETOBJECTONGRID: TP5
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: SUM
+  sch drc warn NETOBJECTONGRID: D3
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: D2
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: D1
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: D0
+netcheck: OK — schematic ↔ PCB netlists match (23 pins)
+WB-S 四位加权电阻数模转换.eprj3 at F:\嘉立创比赛\studio\build\S\base — 14 components, 39 wire segments, lint 82/100, drc 100/100 (placed-only).

@@ -1,4 +1,4 @@
-"""用仓库自身数据验证十二个工程和视频，不要求本机安装 EDA。"""
+"""用仓库自身数据验证三十个工程和视频，不要求本机安装 EDA。"""
 import base64,csv,hashlib,io,json,sys,zipfile
 from pathlib import Path
 import openpyxl
@@ -17,7 +17,7 @@ def main():
     Links().feed((ROOT/'index.html').read_text('utf8'))
     with (ROOT/'datasets/cases.csv').open(encoding='utf8') as f:
         rows={r['case']:r for r in csv.DictReader(f)}
-    check(set(rows)==set('ABDEKLMNPQRT'),'案例索引不完整')
+    check(set(rows)==set(list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]),'案例索引不完整')
     for k,row in rows.items():
         case=ROOT/'cases'/k
         out=case/'out'

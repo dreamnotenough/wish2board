@@ -1,0 +1,43 @@
+created WB-O 双路音频无源混合 at F:\嘉立创比赛\studio\build\O\base
+schematic: 11 parts in 2 blocks across 1 sheet(s), 27 wire segments, 6 power flags, 0 net ports
+library: placing 3 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 11/11 part(s); removed 0 stale footprint(s), moved 11
+  client: placed 6 power flag(s) through the source API
+  client: drew 16 wire chain(s) through the source API
+  client: placed 22/22 designator/name row(s) via updateAttribute
+pcb: 11 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 1230,485 touches nothing
+  lint L008: TP1 origin 1150,926 is off the 10 mil grid
+  lint L008: C1 origin 495,850 is off the 10 mil grid
+  lint L008: R2 origin 685,772 is off the 10 mil grid
+  lint L008: R3 origin 1085,772 is off the 10 mil grid
+  lint L008: C2 origin 495,485 is off the 10 mil grid
+  lint L008: R4 origin 950,485 is off the 10 mil grid
+  lint L008: R5 origin 685,407 is off the 10 mil grid
+  lint L008: J1.1 origin 255,855 is off the 10 mil grid
+  lint L008: J3.1 origin 1460,845 is off the 10 mil grid
+  lint L008: J2.1 origin 255,490 is off the 10 mil grid
+lint score 88/100 (0 error(s), 11 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 18 warn
+  sch drc warn NETOBJECTONGRID: TP1
+  sch drc warn NETOBJECTONGRID: R2
+  sch drc warn NETOBJECTONGRID: R3
+  sch drc warn NETOBJECTONGRID: R5
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: SUM
+  sch drc warn NETOBJECTONGRID: N1
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: SUM
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: GND
+  sch drc warn NETOBJECTONGRID: N2
+  sch drc warn NETOBJECTONGRID: GND
+netcheck: OK — schematic ↔ PCB netlists match (21 pins)
+WB-O 双路音频无源混合.eprj3 at F:\嘉立创比赛\studio\build\O\base — 11 components, 27 wire segments, lint 88/100, drc 100/100 (placed-only).

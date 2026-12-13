@@ -1,0 +1,2 @@
+drc 12 pads, 16 tracks, 13 vias, 2 pours
+drc score 100/100 (0 error(s), 0 warning(s))

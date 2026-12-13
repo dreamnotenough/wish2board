@@ -1,0 +1,3 @@
+schematic: 21 pins / 6 nets / 11 parts
+pcb PCB1: 21 pads
+netcheck: OK — schematic and PCB netlists match (21 pins ↔ 21 pads)

@@ -13,7 +13,7 @@
  "layers": 2,
  "components": 18,
  "pads": 88,
- "tracks": 168,
+ "tracks": 169,
  "vias": 160,
  "pours": 2,
  "fills": 26,
@@ -21,7 +21,7 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 79.54,
+   "coverage_pct": 79.55,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
@@ -44,9 +44,9 @@
  },
  "drc_6mil": {
   "clearance_mil": 6,
-  "errors": 28,
+  "errors": 0,
   "warnings": 1,
-  "score": 0
+  "score": 98
  },
  "drc_client": {
   "passed": true,
@@ -62,9 +62,9 @@
  },
  "notes": [
   "复核晶振负载、电源去耦、复位和下载接口。尚未进行下载及起振测试。",
-  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 28 条错误，见 drc-6mil.txt。仅作工程探索。"
+  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。"
  ],
- "gerber_bytes": 74577,
- "bom_bytes": 7418,
- "cpl_bytes": 8361
+ "gerber_bytes": 74660,
+ "bom_bytes": 7417,
+ "cpl_bytes": 8360
 }

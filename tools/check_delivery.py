@@ -5,7 +5,7 @@
 检查项：.eprj3 / pcb/*.epcb2 / sch/**/*.esch2 / Gerber.zip / BOM.xlsx / PCB.png / 原理图.png，
 并比对 pcb 与 sch 的 sha256 是否与 cases/<id>/out 里的一致；数据.json 的客户端 DRC 数一并打印。
 
-用法：python tools/check_delivery.py [A B ...]   # 不给就是 12 块
+用法：python tools/check_delivery.py [A B ...]   # 不给就是 30 块
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
 DST = Path(r"F:/嘉立创比赛/PCB工程")
-CASES = list("ABDEKLMNPQRT")
+CASES = list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]
 
 
 def sha(p: Path) -> str:

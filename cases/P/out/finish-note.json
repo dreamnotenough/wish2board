@@ -21,7 +21,7 @@
  "planes": {
   "TopLayer.GTL": {
    "net": "GND",
-   "coverage_pct": 83.54,
+   "coverage_pct": 83.57,
    "foreign_via_hits": 0
   },
   "BottomLayer.GBL": {
@@ -44,9 +44,9 @@
  },
  "drc_6mil": {
   "clearance_mil": 6,
-  "errors": 31,
+  "errors": 0,
   "warnings": 0,
-  "score": 0
+  "score": 100
  },
  "drc_client": {
   "passed": true,
@@ -62,9 +62,9 @@
  },
  "notes": [
   "尚未进行电机堵转、驱动温升和电源纹波测试。先复核供电去耦和大电流路径。",
-  "本地 4 mil 间距检查有 0 条警告。6 mil 间距有 31 条错误，见 drc-6mil.txt。仅作工程探索。"
+  "本地 4 mil 间距检查有 0 条警告。6 mil 间距有 0 条错误，见 drc-6mil.txt。仅作工程探索。"
  ],
- "gerber_bytes": 68028,
+ "gerber_bytes": 68078,
  "bom_bytes": 7026,
  "cpl_bytes": 7879
 }

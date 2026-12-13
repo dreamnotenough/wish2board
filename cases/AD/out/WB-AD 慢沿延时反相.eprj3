@@ -1,0 +1,72 @@
+{
+  "name": "WB-AD 慢沿延时反相",
+  "owner_uuid": "a0f8378167bf84d21e5cca78ea3bc1f8",
+  "creator_uuid": "a0f8378167bf84d21e5cca78ea3bc1f8",
+  "created_at": "2026-12-13 11:52:41",
+  "updated_at": "2026-12-13 11:52:41",
+  "modifier_uuid": "a0f8378167bf84d21e5cca78ea3bc1f8",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "50c1605b9684c34d": {
+        "uuid": "50c1605b9684c34d",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4bb3c1649c706859": {
+        "uuid": "4bb3c1649c706859",
+        "name": "Schematic1",
+        "board": "50c1605b9684c34d",
+        "source": "",
+        "version": "1797133975940",
+        "updateTime": 1797133975940
+      }
+    },
+    "sheets": {
+      "068cc78ffb06eddf": {
+        "uuid": "068cc78ffb06eddf",
+        "title": "P1",
+        "schematic_uuid": "4bb3c1649c706859",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797133975940",
+        "updateTime": 1797133975940
+      }
+    },
+    "pcbs": {
+      "aaea9b86ed4a614d": {
+        "uuid": "aaea9b86ed4a614d",
+        "title": "PCB1",
+        "board": "50c1605b9684c34d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797134032662",
+        "updateTime": 1797134032662
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "a0f8378167bf84d21e5cca78ea3bc1f8"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose 12 schematic PNGs into one labelled sheet (4x3)."""
+"""把三十张带编号的原理图拼成一页。"""
 from __future__ import annotations
 
 import json
@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ["A", "B", "D", "E", "K", "L", "M", "N", "P", "Q", "R", "T"]
-COL, ROW = 4, 3
+CASES = list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]
+COL, ROW = 5, 6
 CELL_W, CELL_H = 900, 560
 PAD = 18
 HEAD = 30
@@ -69,11 +69,11 @@ def main() -> None:
         sheet.paste(im, (ox, oy))
         d.rectangle([x0 + 4, y0 + 4, x0 + CELL_W - 5, y0 + CELL_H - 5],
                     outline=(40, 52, 66), width=2)
-    out = ROOT / "docs/images/sch-boards-12.png"
+    out = ROOT / "docs/images/sch-boards-30.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out)
     print("wrote", out, sheet.size)
-    dst = Path(r"F:/嘉立创比赛/PCB工程/全部原理图_12块.png")
+    dst = Path(r"F:/嘉立创比赛/PCB工程/全部原理图_30块.png")
     sheet.save(dst)
     print("copied", dst)
 

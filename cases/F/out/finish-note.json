@@ -1,0 +1,72 @@
+{
+ "case": "F",
+ "board_name": "WB-F 双级脉宽平滑",
+ "status": "prototype",
+ "board_mil": [
+  1560,
+  850
+ ],
+ "board": [
+  1560,
+  850
+ ],
+ "layers": 2,
+ "components": 8,
+ "pads": 14,
+ "tracks": 16,
+ "vias": 13,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 85.16,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 90.91,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "20 kHz PWM，负载不低于 1 MΩ",
+  "输入和输出共地。仅用于低压信号实验，禁止接市电。",
+  "建议测试：3.3 V 输入，50% 占空比时空载均值约 1.65 V"
+ ],
+ "gerber_bytes": 27769,
+ "bom_bytes": 6991,
+ "cpl_bytes": 7427,
+ "clearance_mil": 6
+}

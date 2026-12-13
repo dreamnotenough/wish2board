@@ -1,0 +1,72 @@
+{
+ "case": "Z",
+ "board_name": "WB-Z 电流环采样转电压",
+ "status": "prototype",
+ "board_mil": [
+  1610,
+  1240
+ ],
+ "board": [
+  1610,
+  1240
+ ],
+ "layers": 2,
+ "components": 12,
+ "pads": 22,
+ "tracks": 29,
+ "vias": 10,
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (22 pins ↔ 22 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 84.54,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 91.6,
+   "foreign_via_hits": 0
+  }
+ },
+ "drc_local": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "local_drc": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "仅用于共地低端 4 至 20 mA 信号源，两路不隔离。禁止把电压源直接接到采样输入。",
+  "端子 1 为信号，端子 2 为公共地。每个通道均为非隔离电路。",
+  "建议测试：分别输入 4 mA、12 mA 和 20 mA，测量约 0.4、1.2 和 2 V。"
+ ],
+ "gerber_bytes": 32307,
+ "bom_bytes": 6961,
+ "cpl_bytes": 7724,
+ "clearance_mil": 6
+}
