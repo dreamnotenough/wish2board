@@ -18,8 +18,8 @@ GATE_LABEL = {
     "build": ("生成工程", "netcheck / lint / drc / validate"),
     "drc_local": ("本地 DRC（6 mil）", "规则引擎逐条复核"),
     "drc_client": ("客户端 DRC", "嘉立创工艺规则集"),
-    "export": ("导出制造文件", "Gerber / BOM"),
-    "pour": ("内层铺铜（4 层）", "内层平面：边界 / 填充"),
+    "export": ("导出制造文件", "Gerber / BOM / CPL"),
+    "pour": ("铺铜重建", "边界和填充"),
 }
 
 CSS = """
@@ -84,9 +84,13 @@ def summary_line(rep: dict, verdict: bool) -> str:
         return "四道闸门全部通过；内层平面已由脚本填出，Gerber/BOM 齐备。"
     if rep.get("pour_note"):
         return "四道闸门通过；4 层板的内层平面还需在客户端重建一次填充，见下。"
-    return "四道闸门全部通过（含电源核算），已导出可直接下单的制造文件。"
+    return "四道闸门全部通过（含电源核算），已导出制造文件。仍需复核工艺、料号和实物性能。"
 
 def plane_note(rep: dict) -> str:
+    if rep.get("audit"):
+        a = rep["audit"]
+        rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v['net'])}</td><td>{v['coverage_pct']}%</td></tr>" for k,v in a["planes"].items())
+        return "<h2>制造文件铜区检查</h2><table><tr><th>层</th><th>网络</th><th>区域面积占比</th></tr>"+rows+"</table>"+"".join(f"<p>{esc(n)}</p>" for n in a["notes"])
     filled_info = rep.get("planes") or {}
     note = rep.get("pour_note") if not filled_info.get("filled") else ""
     if filled_info.get("filled"):
@@ -131,12 +135,12 @@ def gate_rows(rep: dict) -> str:
             planes = st.get("planes") or []
             if filled:
                 layers = (rep.get("planes") or {}).get("layers") or {}
-                detail = "；".join(f"{'GND' if str(l)=='15' else 'VBAT'} @ 内层 {l}：已填充 {c} 块" for l, c in layers.items())
+                detail = "；".join(f"{'GND' if str(l)=='15' else 'VBAT'} @ 层 {l}：已填充 {c} 块" for l, c in layers.items())
                 ok = True
             else:
                 ok = bool(planes) and all(pl.get("filled") for pl in planes)
             detail = "<br>".join(
-                f'{esc(pl.get("net"))} @ 内层 {esc(pl.get("layer"))}：'
+                f'{esc(pl.get("net"))} @ 层 {esc(pl.get("layer"))}：'
                 f'{"已填充" if pl.get("filled") else "只有边界，未填充"}'
                 for pl in planes) or "没有内层平面"
         elif key == "drc_client":
@@ -147,7 +151,7 @@ def gate_rows(rep: dict) -> str:
             files = st.get("files") or {}
             detail = "<br>".join(f'{esc(k)} · {esc(round(v/1024,1))} KB' for k, v in files.items())
         rows.append(f"<tr><td>{esc(label)}<br><span class='muted'>{esc(note)}</span></td>"
-                    f"<td>{badge(ok)}</td><td>{detail}</td><td class='mono'>{esc(st.get('sec'))} s</td></tr>")
+                    f"<td>{badge(ok)}</td><td>{detail}</td><td class='mono'>{esc(st.get('sec', '—'))}</td></tr>")
     return "".join(rows)
 
 
@@ -244,20 +248,20 @@ def build_refusal_html(case_dir: Path, rep: dict, c: dict) -> Path:
 　·　状态 {badge(False, '—', '拒单')}</div>
 
 <h2>一句话结论</h2>
-<p>这个愿望没有生成工程：它超出了当前能力边界（2 层、已验证的四块链路、12 元起）。
-判定在 <span class="mono">{esc(rep.get('sec'))} s</span> 内完成，没有画一块注定打不了的板。</p>
+<p>这个愿望没有生成工程：它超出了当前能力边界（支持 2、4、6 层定时板，预算筛选下限 12 元）。
+判定在 <span class="mono">{esc(rep.get('sec'))} s</span> 内完成，未调用工程生成器。</p>
 
 <h2>为什么拒</h2>
 {reason_rows(rep)}
 
-<h2>还想要的话，三选一</h2>
+<h2>可选调整</h2>
 {alternative_list(rep)}
 
 <h2>愿望解析</h2>
 <table><tr><th style="width:24%">字段</th><th>值</th></tr>{contract_rows(c)}</table>
 
 <h2>复现</h2>
-<pre>python agent/pipeline.py --case cases/{esc(name)} --model "{esc(rep.get('model', 'Qwen3.8-Flash (0.52x)'))}"</pre>
+<pre>python agent/pipeline.py --case cases/{esc(rep.get("case", name))} --skip-llm</pre>
 
 <div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 cases/{esc(name)}/refusal.json 自动生成，
 数字与原始记录一致。</div>
@@ -295,7 +299,7 @@ def build_failed_html(case_dir: Path, rep: dict, c: dict) -> Path:
 <table><tr><th style="width:24%">字段</th><th>值</th></tr>{contract_rows(c)}</table>
 
 <h2>复现</h2>
-<pre>python agent/pipeline.py --case cases/{esc(name)} --model "{esc(rep.get('model', 'Qwen3.8-Flash (0.52x)'))}"</pre>
+<pre>python agent/pipeline.py --case cases/{esc(rep.get("case", name))} --skip-llm</pre>
 
 <div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 cases/{esc(name)}/report.json 自动生成。</div>
 </body></html>"""
@@ -319,7 +323,8 @@ def build_html(case_dir: Path) -> Path:
     if isinstance(trace, list):
         trace = trace[-1] if trace else {}
     shots = case_dir / "out" / "shots"
-    has_shots = (shots / "sch").exists()
+    sch_src = "shots/P1.png" if (shots/"P1.png").exists() else "shots/sch/P1.png"
+    pcb_src = "shots/pcb.png" if (shots/"pcb.png").exists() else "shots/pcb/pcb.png"
     verdict = rep.get("status") in ("ok", "planes-unfilled")
     status_txt = "生成通过" if verdict else "拒单 / 未通过"
 
@@ -336,12 +341,12 @@ def build_html(case_dir: Path) -> Path:
 {plane_note(rep)}
 <h2>闸门</h2>
 <table><tr><th style="width:24%">闸门</th><th style="width:10%">结果</th>
-<th style="width:48%">明细</th><th>耗时</th></tr>{gate_rows(rep) if verdict else ''}</table>
+<th style="width:48%">明细</th><th>耗时（秒）</th></tr>{gate_rows(rep) if verdict else ''}</table>
 
 <h2>愿望解析</h2>
 <table><tr><th style="width:24%">字段</th><th>值</th></tr>{contract_rows(c)}</table>
-<p class="muted">解析耗时 <span class="mono">{esc(trace.get('latency_s'))} s</span>，
-消耗 <span class="mono">{esc(trace.get('tokens'))}</span> tokens，尝试 <span class="mono">{esc(trace.get('attempt'))}</span> 次。</p>
+<p class="muted">{esc(rep.get("override",""))}</p>
+<p class="muted">{esc("原解析耗时 "+str(trace.get("latency_s"))+" 秒，消耗 "+str(trace.get("tokens"))+" tokens" if trace else "该工程变体没有独立的模型调用记录。")}</p>
 
 <h2>改版差异</h2>
 {diff_block(rep, name)}
@@ -357,15 +362,15 @@ def build_html(case_dir: Path) -> Path:
 
 <h2>产物</h2>
 <div class="grid">
-  <figure><img src="shots/sch/P1.png" alt="原理图"></figure>
-  <figure><img src="shots/pcb/pcb.png" alt="PCB"></figure>
+  <figure><img src="{sch_src}" alt="原理图"></figure>
+  <figure><img src="{pcb_src}" alt="PCB"></figure>
 </div>
 <p class="muted">完整文件在 <span class="mono">cases/{esc(name)}/out/</span>：
-工程 <span class="mono">*.eprj3</span>、<span class="mono">manufacture/</span>（Gerber、BOM）、
-<span class="mono">build.json</span> / <span class="mono">drc-local.json</span> / <span class="mono">drc-client.json</span> / <span class="mono">export.json</span>。</p>
+工程 <span class="mono">*.eprj3</span>、<span class="mono">manufacture/</span>（Gerber、BOM、CPL）、
+<span class="mono">netcheck.txt</span> / <span class="mono">drc.json</span> / <span class="mono">drc-client.json</span> / <span class="mono">export.json</span>。</p>
 
 <h2>复现</h2>
-<pre>python agent/pipeline.py --case cases/{esc(name)} --model "{esc(rep.get('model', 'Qwen3.8-Flash (0.52x)'))}"</pre>
+<pre>python agent/pipeline.py --case cases/{esc(rep.get("case", name))} --skip-llm</pre>
 
 <div class="foot">本报告由 <span class="mono">agent/report_html.py</span> 从 report.json 自动生成；
 数字与 cases/{esc(name)}/report.json 一致，没有人工修改。</div>

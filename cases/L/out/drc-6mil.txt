@@ -1,0 +1,18 @@
+error D001: track (OUT1) is 4.6 mil from track (GND) at [907,382] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (OUT1) is 4.6 mil from track (GND) at [907,382] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (OUT1) is 4.6 mil from track (GND) at [907,382] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VBUS) is 4.6 mil from track (GND) at [297,1137] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VBUS) is 4.6 mil from track (GND) at [297,1137] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VBUS) is 4.6 mil from track (GND) at [297,1137] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VBUS) is 4.6 mil from track (GND) at [297,1137] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+warn D007: 2 pad(s) have no net: J1.A5 J1.B5
+  fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
+drc 97 pads, 345 tracks, 691 vias, 2 pours
+drc score 14/100 (7 error(s), 1 warning(s))

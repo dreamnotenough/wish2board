@@ -94,7 +94,7 @@ def layout(d):
     power('VBAT',(1480,475),(1480,510))
     wire('LED_A',(1480,435),(1480,405))
     wire('LED_K',(1480,365),(1330,365))
-    period='0.48' if tp else '1.02'
+    period=f"{4.8/float(parts['C5']['value'].removesuffix('uF')):.2f}"
     blocks=[('01  USB-C 取电与滤波','5 V 输入   /   CC1、CC2 独立下拉','J1 R1 R2 C1 C2'),
             ('02  锂电池充电','仅接带保护的单节电池   /   核对充电电流与极性','U2 R3 J2'),
             ('03  低压定时器','理论频率 '+period+' Hz   /   高电平占空比约 67%','U3 R5 R6 C5 C4 C3 C7'),

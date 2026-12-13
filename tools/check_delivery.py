@@ -22,7 +22,7 @@ CASES = list("ABDEKLMNPQRT")
 
 
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def check(c: str) -> tuple[bool, str]:
@@ -50,6 +50,10 @@ def check(c: str) -> tuple[bool, str]:
         return False, "pcb 与仓库不一致（未重同步）"
     if sha(schs[0]) != sha(rsch[0]):
         return False, "sch 与仓库不一致（未重同步）"
+    for suffix in ("gerber.zip","bom.xlsx","cpl.xlsx"):
+        a,b = list(d.glob("*"+suffix)),list((src/"manufacture").glob("*"+suffix))
+        if len(a)!=1 or len(b)!=1 or sha(a[0])!=sha(b[0]):
+            return False, f"{suffix} 缺失、重复或与仓库版本不一致"
     for img, ref in (("原理图.png", src / "sch.png"), ("PCB.png", src / "pcb.png")):
         f = d / img
         if ref.exists() and f.exists() and sha(f) != sha(ref):

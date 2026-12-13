@@ -1,21 +1,22 @@
 {
-  "diff": {
-    "board_before": [
-      2150,
-      1250
-    ],
-    "board_after": [
-      2150,
-      1250
-    ],
-    "parts_added": [],
-    "parts_removed": [],
-    "nets_after": 14,
-    "changes": []
-  },
-  "lock": {
-    "ok": true,
-    "checked": [],
-    "errors": []
-  }
+ "diff": {
+  "board_before": [
+   1750,
+   1100
+  ],
+  "board_after": [
+   1750,
+   1100
+  ],
+  "parts_added": [],
+  "parts_removed": [],
+  "nets_after": 14,
+  "changes": []
+ },
+ "lock": {
+  "ok": true,
+  "checked": [],
+  "errors": [],
+  "notes": []
+ }
 }

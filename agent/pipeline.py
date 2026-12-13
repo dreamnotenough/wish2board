@@ -1,7 +1,7 @@
 """一条命令跑完一个案例：解析 → 判可行 → 组合 → 生成/DRC/导出 → 出报告。
 
     python agent/pipeline.py --case cases/A --model "Qwen3.8-Flash (0.52x)"
-    python agent/pipeline.py --case cases/B --contract cases/B/contract.json --skip-llm
+    python agent/pipeline.py --case cases/B --skip-llm
 
 产物都落在 cases/<id>/：
     wish.md        人写的需求
@@ -46,18 +46,19 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
     dst.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    if skip_llm and (case_dir / "contract.json").exists():
+    if skip_llm:
         got = json.loads((case_dir / "contract.json").read_text(encoding="utf-8"))
+        model = got.get("model", "未记录")
         contract, trace = got["contract"], got.get("trace", [])
     else:
         got = parse.parse(wish, model)
         contract, trace = got["contract"], got["trace"]
     dump(dst / "contract.json",
-         {"wish": wish, "model": model, "trace": trace, "contract": contract})
+         got if skip_llm else {"wish": wish, "model": model, "trace": trace, "contract": contract})
 
     feasible = compose.check_feasible(contract)
     if not feasible["ok"]:
-        refusal = {"status": "refused", "reasons": feasible["reasons"],
+        refusal = {"case":case_dir.name, "status": "refused", "reasons": feasible["reasons"],
                    "alternatives": feasible["alternatives"], "contract": contract,
                    "model": model, "sec": round(time.time() - t0, 1)}
         dump(dst / "refusal.json", refusal)
@@ -85,7 +86,8 @@ def run(case_dir: Path, model: str, skip_llm: bool, do_verify: bool) -> dict:
         return {"status": "composed", "diff": built["diff"], "lock": built["lock_report"]}
 
     out = dst / "out"
-    report = verify.verify(case_dir / "design.json", out, name=f"wishboard-{case_dir.name}")
+    report = verify.verify(dst / "design.json", out, name=f"wishboard-{case_dir.name}")
+    report["override"] = got.get("override","")
     report["case"] = case_dir.name
     report["model"] = model
     report["contract"] = contract

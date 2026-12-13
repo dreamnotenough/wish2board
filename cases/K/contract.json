@@ -1,21 +1,32 @@
 {
-  "wish": "",
-  "model": "hand-authored (design.json)",
+  "wish": "沿用 A 的定时链路，连接 Type-C 同名数据脚，不接 USB 控制器。",
+  "model": "工程变体（未调用模型）",
   "trace": [],
   "contract": {
     "name": "锂电呼吸灯-16P-v2",
-    "summary": "?x? mil，? 层，18 个器件",
+    "summary": "沿用 A 的定时链路，连接 Type-C 同名数据脚，不接 USB 控制器。",
     "blocks": [
-      null,
-      null,
-      null
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
     ],
-    "outputs": [],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
     "frequency_hz": 1.0,
-    "max_size_mm": null,
-    "budget_cny": null,
-    "layers": null,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 15,
+    "layers": 2,
     "lock": [],
-    "changes": []
+    "changes": [],
+    "usb_pair": true
   }
 }

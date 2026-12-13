@@ -24,6 +24,8 @@ def edit(p, values, timer=False):
             doc=b['docType']; uid=b['uuid']
         if typ=='META' and doc=='DEVICE':
             meta[uid]=b
+        if doc=='PCB' and typ=='COMPONENT' and b.get('attrs',{}).get('DeviceName'):
+            devices[h['id']]=json.loads(b['attrs']['DeviceName'])['uuid']
         if doc in ('SCH_PAGE','PCB') and typ=='ATTR':
             if b['key']=='Designator':refs[b['parentId']]=b['value']
             elif b['key']=='Device':devices[b['parentId']]=b['value']
@@ -31,7 +33,7 @@ def edit(p, values, timer=False):
     for key,ref in refs.items():
         if ref not in values:continue
         uid=devices[key]; item=meta[uid]
-        if item['title'] not in ('RES','CAP','LED'):continue
+        if item['title'] not in ('RES','CAP','LED','XTAL_2P','HDR_4P','HDR_2P'):continue
         val=values[ref]
         if written.setdefault(uid,val)!=val:raise ValueError(f'{ref} 共享了不同数值的设备')
         item['attributes'].update(Name=val,Value=val)

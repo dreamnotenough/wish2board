@@ -1,0 +1,64 @@
+error D001: track (VM) is 4.6 mil from track (PWMB) at [1529,1026] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VM) is 4.6 mil from track (PWMB) at [1540,1028] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VM) is 4.6 mil from track (PWMB) at [1551,1026] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (VCC) at [1348,676] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.3 mil from track (VCC) at [1350,650] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.3 mil from track (VCC) at [1412,648] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.3 mil from track (VCC) at [1474,650] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (VCC) at [1476,676] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (BO2) at [1476,725] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (BO2) at [1478,751] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.6 mil from track (BO2) at [1478,751] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (BO2) at [1489,753] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.6 mil from track (BO2) at [1489,753] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (BO2) at [1500,751] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.1 mil from track (BO2) at [1502,725] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AIN1) is 4.6 mil from track (VCC) at [1348,949] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AIN1) is 4.6 mil from track (VCC) at [1334,909] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AIN1) is 4.6 mil from track (VCC) at [1231,894] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 4.6 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.8 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.8 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (GND) is 5.8 mil from track (VM) at [1353,1093] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VCC) is 4.6 mil from pad U1.1 (AO1) at [1225,681] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AO1) is 4.6 mil from track (GND) at [1323,779] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AO1) is 4.6 mil from track (GND) at [1323,779] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (AO1) is 5.3 mil from track (GND) at [1323,779] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VM) is 4.3 mil from track (BIN1) at [1472,1078] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VM) is 4.3 mil from track (BIN1) at [1472,1078] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+error D001: track (VM) is 4.3 mil from track (BIN1) at [1472,1078] — min 6
+  fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+drc 48 pads, 158 tracks, 232 vias, 2 pours
+drc score 0/100 (31 error(s), 0 warning(s))

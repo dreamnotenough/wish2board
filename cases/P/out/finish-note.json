@@ -1,42 +1,34 @@
 {
  "case": "P",
- "board": "TB6612 double motor driver module",
- "status": "OK",
- "layers": 2,
- "components": 13,
- "pads": 48,
+ "board_name": "TB6612 双路电机驱动模块",
+ "status": "prototype",
  "board_mil": [
   2800,
   1600
  ],
+ "board": [
+  2800,
+  1600
+ ],
+ "layers": 2,
+ "components": 13,
+ "pads": 48,
  "tracks": 158,
  "vias": 232,
- "fills": 949,
- "netcheck": "OK 48 pins",
- "sch": "v18-style, 50 wires / 48 labels, 3 blocks",
- "local_drc": {
-  "errors": 0,
-  "warnings": 1,
-  "score": 96
- },
- "gerber_bytes": 70081,
- "notes": [
-  "connectors: XH2.54-2PIN straight (JLC ic) + TB6612FNG (C88224 / SSOP-24)",
-  "1600x900 overlapped 8 XH connectors; enlarged to 2800x1600 and nudged U1 by 12/-12 mil -> route 0 error",
-  "router is non-deterministic: same design may leave 1 near-miss; loop route->DRC until 0"
- ],
- "fills_outer": 888,
- "fills_inner": 61,
- "bom_bytes": 6984,
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 0,
-  "pads": 48,
-  "tracks": 158,
-  "vias": 15,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
+ "pours": 2,
+ "fills": 26,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (48 pins ↔ 48 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 83.54,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 84.99,
+   "foreign_via_hits": 0
+  }
  },
  "drc_local": {
   "clearance_mil": 4,
@@ -44,17 +36,35 @@
   "warnings": 0,
   "score": 100
  },
- "score": 100,
- "errors": 0,
- "warnings": 0,
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 31,
+  "warnings": 0,
+  "score": 0
+ },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "errors": []
  },
- "board_name": "TB6612 双路电机驱动模块",
- "project_name": "TB6612 双路电机驱动模块",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "尚未进行电机堵转、驱动温升和电源纹波测试。先复核供电去耦和大电流路径。",
+  "本地 4 mil 间距检查有 0 条警告。6 mil 间距有 31 条错误，见 drc-6mil.txt。仅作工程探索。"
+ ],
+ "gerber_bytes": 68028,
+ "bom_bytes": 7026,
+ "cpl_bytes": 7879
 }

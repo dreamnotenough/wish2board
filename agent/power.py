@@ -62,23 +62,30 @@ def check(design: dict, contract: dict) -> dict:
     c5 = parse_value((_part(design, "C5") or {}).get("value"))
     r3 = parse_value((_part(design, "R3") or {}).get("value"))
 
-    # 1) LED 限流与电阻功耗：用电池放电末端的最坏情况
+    # 1) LED 限流与电阻功耗：低端估算电流，满电估算电阻功耗
     if r8:
         i_led = (VBAT_MIN - VF_LED - VDS_ON) / r8
-        p_r8 = i_led ** 2 * r8
+        p_r8 = (4.2 - VF_LED - VDS_ON) ** 2 / r8
         rows.append(_row(
             "LED 工作电流",
-            f"{i_led * 1000:.1f} mA（R8={r8:g}Ω，{VBAT_MIN}V 最坏情况）",
+            f"{i_led * 1000:.1f} mA（R8={r8:g}Ω，{VBAT_MIN}V 估算）",
             "3–15 mA", 0.003 <= i_led <= 0.015,
             f"I=(Vbat−Vf−Vds)/R=({VBAT_MIN}−{VF_LED}−{VDS_ON})/{r8:g}"))
         rows.append(_row(
             "R8 功耗",
             f"{p_r8 * 1000:.1f} mW",
             f"≤{P_0603 * R_DERATE * 1000:.0f} mW（0603 0.1W 的 50% 降额）",
-            p_r8 <= P_0603 * R_DERATE, "P=I²R"))
+            p_r8 <= P_0603 * R_DERATE, "按满电 4.2V、典型 LED 正向压降估算 P=I²R"))
     else:
         rows.append(_row("LED 限流电阻", "未找到 R8", "必须存在", False, "缺件"))
 
+    timer = _part(design,"U3") or {}
+    pins = timer.get("pins",{})
+    valid = timer.get("ic")=="TLC555CDR" and all(pins.get(i)==n for i,n in {"1":"GND","4":"VBAT","8":"VBAT"}.items())
+    for ref,val in [("C3","100nF"),("C7","10uF")]:
+        cap = _part(design,ref) or {}
+        valid &= cap.get("value")==val and set(cap.get("pins",{}).values())=={"VBAT","GND"}
+    rows.append(_row("定时器电源",timer.get("ic","未知"),"单节锂电 3.3–4.2 V",valid,"TLC555C 供电范围 2–15 V，核对复位、供电与 C3、C7 去耦"))
     # 2) 555 定时频率：设计值 vs 契约值
     if r5 and r6 and c5 and c5 > 0:
         f_calc = 1.44 / ((r5 + 2 * r6) * c5)

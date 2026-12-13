@@ -1,45 +1,34 @@
 {
  "case": "L",
- "status": "OK",
- "layers": 2,
- "components": 36,
- "pads": 97,
+ "board_name": "L-3ch-555",
+ "status": "prototype",
  "board_mil": [
   5800,
   1760
  ],
+ "board": [
+  5800,
+  1760
+ ],
+ "layers": 2,
+ "components": 36,
+ "pads": 97,
  "tracks": 345,
  "vias": 691,
- "fills": 312,
- "silks": 10,
- "netcheck": "OK 95 pins",
- "sch_drc": "100/100 placed-only",
- "local_drc": {
-  "errors": 0,
-  "warnings": 3,
-  "raw": "drc score 92/100 (0 error(s), 3 warning(s))"
- },
- "gerber_bytes": 64316,
- "bom_bytes": 7230,
- "notes": [
-  "布局：每通道上排 RC 计时件、U 居中、下排 Q/LED、右侧输出接口",
-  "铺铜 200 mil 缝合 190 孔、466 块铜皮",
-  "丝印：标题/通道号/OUT 号/J1 标注"
- ],
- "fills_outer": 304,
- "fills_inner": 8,
- "pour_grid": 10,
- "thermal": true,
- "sch": "blocks with titled frames: 00 电源入口 + 每通道一块",
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 1,
-  "pads": 97,
-  "tracks": 345,
-  "vias": 216,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
+ "pours": 2,
+ "fills": 0,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (95 pins ↔ 97 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 87.25,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 93.42,
+   "foreign_via_hits": 0
+  }
  },
  "drc_local": {
   "clearance_mil": 4,
@@ -47,17 +36,35 @@
   "warnings": 1,
   "score": 98
  },
- "score": 98,
- "errors": 0,
- "warnings": 1,
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 7,
+  "warnings": 1,
+  "score": 14
+ },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "errors": []
  },
- "board_name": "L-3ch-555",
- "project_name": "L-3ch-555",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "USB-C 接口 CC1 和 CC2 悬空，缺少下拉，不能保证双头线供电。不得投产。",
+  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 7 条错误，见 drc-6mil.txt。仅作工程探索。"
+ ],
+ "gerber_bytes": 83587,
+ "bom_bytes": 7458,
+ "cpl_bytes": 9693
 }

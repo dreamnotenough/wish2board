@@ -17,10 +17,10 @@ from library import BLOCKS, PROVEN_CHAIN
 ROOT = Path(__file__).resolve().parents[1]
 BASE_DESIGN = ROOT / "examples" / "01-blink555" / "design.json"
 
-# 2150 x 1250 mil
-BOARD_MM = (2150 * 0.0254, 1250 * 0.0254)
+# 1750 x 1100 mil
+BOARD_MM = (1750 * 0.0254, 1100 * 0.0254)
 E6_CAPS = [1.0, 1.5, 2.2, 3.3, 4.7, 6.8, 10.0, 15.0, 22.0]
-FREQ_RANGE = (0.15, 5.0)
+FREQ_RANGE = (0.22, 4.8)
 BUDGET_FLOOR = 12.0
 
 
@@ -43,6 +43,21 @@ def check_feasible(c: dict) -> dict:
         reasons.append({"code": "NOT_IMPLEMENTED",
                         "detail": f"{unproven} 在库里只是登记（planned），没有生成能力"})
 
+    extra = set(blocks) - set(PROVEN_CHAIN) - {"test-point"}
+    if extra and not (unknown or unproven):
+        reasons.append({"code":"UNSUPPORTED_COMBINATION","detail":"独立样例不能并入当前定时板，涉及 "+str(sorted(extra))})
+    outputs = c.get("outputs",[])
+    if len(outputs)>1 or any(o.get("kind","led")!="led" or o.get("behavior","breathing")!="breathing" for o in outputs):
+        reasons.append({"code":"OUTPUT","detail":"当前布局仅支持一路呼吸灯，不支持指定的输出模式"})
+    for change in c.get("changes",[]):
+        if change.get("op")=="set":
+            supported = (change.get("target")=="C5" and change.get("field")=="value"
+                         and change.get("value") in {f"{v:g}uF" for v in E6_CAPS})
+        else:
+            supported = (change.get("id")=="TP1" and change.get("pins")=={"1":"OUT"}
+                         and change.get("symbol")=="TEST_POINT" and change.get("footprint")=="TP0.5")
+        if not supported:
+            reasons.append({"code":"CHANGE","detail":"仅支持调整 C5 标准容值和增加 OUT 测试点 TP1"})
     core = {b for b in blocks if b in PROVEN_CHAIN}
     if core != set(PROVEN_CHAIN):
         missing = sorted(set(PROVEN_CHAIN) - core)
@@ -57,13 +72,13 @@ def check_feasible(c: dict) -> dict:
 
     if c["budget_cny"] < BUDGET_FLOOR:
         reasons.append({"code": "BUDGET",
-                        "detail": f"整板打样+器件约需 {BUDGET_FLOOR:.0f} 元起，收到 {c['budget_cny']} 元"})
+                        "detail": f"预算筛选阈值（非报价）为 {BUDGET_FLOOR:.0f} 元起，收到 {c['budget_cny']} 元"})
 
     w, h = c["max_size_mm"]
     need_w, need_h = BOARD_MM
-    if w + 0.01 < need_w or h + 0.01 < need_h:
+    if w < round(need_w, 2) or h < round(need_h, 2):
         reasons.append({"code": "SIZE",
-                        "detail": f"现有布局最小需要 {need_w:.1f} x {need_h:.1f} mm，收到 {w} x {h} mm"})
+                        "detail": f"现有布局最小需要 {need_w:.2f} x {need_h:.2f} mm，收到 {w} x {h} mm"})
 
     f = c["frequency_hz"]
     if not (FREQ_RANGE[0] <= f <= FREQ_RANGE[1]):
@@ -82,10 +97,10 @@ def _alternatives(reasons: list[dict], c: dict) -> list[str]:
     if "LAYERS" in codes:
         out.append("改成 2 层板：这块板最复杂只到 555 定时，2 层足够，打样也便宜一半以上")
     if "BUDGET" in codes:
-        out.append("把预算放到 15 元（5 元打样档 + 18 个器件），其余需求不变")
+        out.append("把预算放到 15 元（还需按实际 BOM 和板层询价），其余需求不变")
     if "SIZE" in codes:
         w, h = BOARD_MM
-        out.append(f"把板框放到 {w:.0f} x {h:.0f} mm（现有布局的实际占用），不压到更小")
+        out.append(f"把板框放到 {w:.2f} x {h:.2f} mm（现有布局的实际占用），不压到更小")
     if "FREQUENCY" in codes:
         out.append("频率取 1 Hz（4.7 µF）或 0.5 Hz（10 µF），都在 0603 电容可选范围内")
     if not out:
@@ -140,6 +155,19 @@ def compose(c: dict, base: dict | None = None) -> dict:
     if "test-point" in c["blocks"] and not any(p["id"] == "TP1" for p in design["parts"]):
         applied.extend(_apply_change(design, _default_tp()))
 
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from timer_layout import layout
+    from timer_copper import copper
+    if c.get("usb_pair"):
+        next(p for p in design["parts"] if p["id"]=="J1")["pins"]["A6"]="DP"
+    layout(design)
+    parts = {p["id"]:p for p in design["parts"]}
+    design["pcb"].update(copper(parts["J1"]["pins"]["A6"]=="DP","TP1" in parts))
+    for item in applied:
+        if item["op"] == "add_part":
+            for side in ("sch","pcb"):
+                item[side] = design[side]["place"][item["id"]]
     after = _snapshot(design)
     lock_report = _check_lock(c.get("lock", []), before, after)
     diff = {
@@ -153,26 +181,10 @@ def compose(c: dict, base: dict | None = None) -> dict:
     return {"design": design, "diff": diff, "lock_report": lock_report}
 
 
-def _anchor_on_net(design: dict, net: str) -> list | None:
-    """在已有铜箔里找一个该网络的点，用于把新焊盘放上去（避免加件后断网）。"""
-    best = None
-    for t in design["pcb"].get("tracks", []):
-        if t.get("net") != net:
-            continue
-        pts = t.get("points") or []
-        for a, b in zip(pts, pts[1:]):
-            d = abs(a[0] - b[0]) + abs(a[1] - b[1])
-            if best is None or d > best[0]:
-                best = (d, [(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0])
-    if not best:
-        return None
-    return [round(best[1][0], 2), round(best[1][1], 2), 0]
-
-
 def _default_tp() -> dict:
     return {"op": "add_part", "id": "TP1", "symbol": "TEST_POINT", "footprint": "TP0.5",
-            "value": "TP", "pins": {"1": "OUT"}, "pcb_place": [2040, 950, 0],
-            "sch_place": [900, 700, 0]}
+            "value": "TP", "pins": {"1": "OUT"}, "pcb_place": [1110, 320, 0],
+            "sch_place": [980, 425, 0]}
 
 
 def _apply_change(design: dict, ch: dict) -> list[dict]:
@@ -193,14 +205,9 @@ def _apply_change(design: dict, ch: dict) -> list[dict]:
         return []
     part = {"id": pid, "symbol": ch["symbol"], "footprint": ch["footprint"],
             "value": ch["value"], "pins": ch["pins"]}
-    net0 = next(iter(ch["pins"].values()))
     design["parts"].append(part)
-    design["sch"]["place"][pid] = ch.get("sch_place") or [900, 700, 0]
-    # 优先用契约给的位置；契约没给就贴到同网络已有铜箔上，保证电气上真的连上
-    pcb_place = ch.get("pcb_place")
-    if not pcb_place or pcb_place == [2040, 950, 0]:
-        pcb_place = _anchor_on_net(design, net0) or (ch.get("pcb_place") or [2040, 950, 0])
-    design["pcb"]["place"][pid] = pcb_place
+    design["sch"]["place"][pid] = [980,425,0]
+    design["pcb"]["place"][pid] = [1110,320,0]
     # 原理图：一根带网络标签的短线，和库里其它件同样的画法
     net = next(iter(ch["pins"].values()))
     x, y, _ = design["sch"]["place"][pid]

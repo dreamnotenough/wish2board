@@ -1,60 +1,70 @@
 {
  "case": "Q",
- "status": "OK",
- "variant": "v1-minimal-system",
- "layers": 2,
- "components": 18,
- "pads": 88,
+ "board_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
+ "status": "prototype",
+ "board_mil": [
+  2400,
+  1600
+ ],
  "board": [
   2400,
   1600
  ],
+ "layers": 2,
+ "components": 18,
+ "pads": 88,
  "tracks": 168,
  "vias": 160,
- "fills": 359,
- "stitch_vias": 67,
- "netcheck": "OK 59 pins",
- "local_drc": {
-  "errors": 0,
-  "warnings": 2,
-  "score": 94
- },
- "gerber_bytes": 66630,
- "notes": [
-  "STM32F103C8T6(LQFP-48) + 8MHz 晶振 + AMS1117-3.3 + 复位/BOOT0 + 去耦",
-  "J1=5V 输入 2P、J2=SWD 4P、J3=UART 4P（内联排针符号）",
-  "29 个 NC 焊盘无网络（D007 warning），不影响下单"
- ],
- "fills_outer": 351,
- "fills_inner": 8,
- "bom_bytes": 7232,
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 1,
-  "pads": 88,
-  "tracks": 168,
-  "vias": 75,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
+ "pours": 2,
+ "fills": 26,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (59 pins ↔ 88 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 79.54,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 92.14,
+   "foreign_via_hits": 0
+  }
  },
  "drc_local": {
   "clearance_mil": 4,
   "errors": 0,
   "warnings": 1,
-  "score": 97
+  "score": 98
  },
- "score": 97,
- "errors": 0,
- "warnings": 1,
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 1,
+  "score": 98
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 28,
+  "warnings": 1,
+  "score": 0
+ },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "errors": []
  },
- "board_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
- "project_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "复核晶振负载、电源去耦、复位和下载接口。尚未进行下载及起振测试。",
+  "本地 4 mil 间距检查有 1 条警告。6 mil 间距有 28 条错误，见 drc-6mil.txt。仅作工程探索。"
+ ],
+ "gerber_bytes": 74577,
+ "bom_bytes": 7418,
+ "cpl_bytes": 8361
 }

@@ -1,0 +1,296 @@
+{
+ "status": "ok",
+ "audit": {
+  "case": "K",
+  "board_name": "锂电呼吸灯-16P-v2",
+  "layers": 2,
+  "board_mil": [
+   1750,
+   1100
+  ],
+  "components": 20,
+  "pads": 68,
+  "tracks": 137,
+  "vias": 62,
+  "pours": 2,
+  "fills": 0,
+  "netcheck": "netcheck: OK — schematic and PCB netlists match (64 pins ↔ 68 pads)",
+  "drc_local": {
+   "errors": 0,
+   "warnings": 5,
+   "score": 86,
+   "clearance_mil": 6,
+   "findings": [
+    {
+     "level": "warn",
+     "code": "D007",
+     "msg": "4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    }
+   ]
+  },
+  "drc_client": {
+   "passed": true,
+   "count": 0,
+   "rule_set": "JLCPCB Capability(Two Layers Board)"
+  },
+  "drc": {
+   "ok": true,
+   "passed": true,
+   "count": 0,
+   "rule": "JLCPCB Capability(Two Layers Board)",
+   "errors": []
+  },
+  "gerber_bytes": 64049,
+  "bom_bytes": 7580,
+  "cpl_bytes": 8675,
+  "planes": {
+   "TopLayer.GTL": {
+    "net": "GND",
+    "coverage_pct": 70.95,
+    "foreign_via_hits": 0
+   },
+   "BottomLayer.GBL": {
+    "net": "GND",
+    "coverage_pct": 88.03,
+    "foreign_via_hits": 0
+   }
+  },
+  "template": "JLCPCB Capability(Two Layers Board)",
+  "via_gap_mm": 1.8095,
+  "notes": [
+   "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
+   "D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。"
+  ],
+  "errors": 0,
+  "warnings": 5,
+  "score": 86,
+  "clearance_mil": 6
+ },
+ "steps": {
+  "build": {
+   "code": 0,
+   "gates": {
+    "netcheck": "OK — schematic ↔ PCB netlists match (64 pins)",
+    "lint": "69",
+    "drc": "88",
+    "validate": "0 errors, 0 warnings"
+   }
+  },
+  "export": {
+   "code": 0,
+   "files": {
+    "wishboard-K_gerber.zip": 64049,
+    "wishboard-K_bom.xlsx": 7580,
+    "wishboard-K_cpl.xlsx": 8675
+   }
+  },
+  "drc_local": {
+   "errors": 0,
+   "warnings": 5,
+   "score": 86,
+   "clearance_mil": 6,
+   "findings": [
+    {
+     "level": "warn",
+     "code": "D007",
+     "msg": "4 pad(s) have no net: J1.B8 J1.A8 U2.6 U2.7"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    }
+   ]
+  },
+  "drc_client": {
+   "passed": true,
+   "cfg": "JLCPCB Capability(Two Layers Board)"
+  },
+  "pour": {
+   "planes": [
+    {
+     "layer": "TopLayer.GTL",
+     "net": "GND",
+     "filled": true
+    },
+    {
+     "layer": "BottomLayer.GBL",
+     "net": "GND",
+     "filled": true
+    }
+   ]
+  }
+ },
+ "case": "K",
+ "contract": {
+  "name": "锂电呼吸灯-16P-v2",
+  "summary": "沿用 A 的定时链路，连接 Type-C 同名数据脚，不接 USB 控制器。",
+  "blocks": [
+   "usb-c-sink",
+   "li-charger",
+   "timer-555",
+   "led-driver"
+  ],
+  "outputs": [
+   {
+    "id": "LED1",
+    "kind": "led",
+    "behavior": "breathing"
+   }
+  ],
+  "frequency_hz": 1.0,
+  "max_size_mm": [
+   60,
+   40
+  ],
+  "budget_cny": 15,
+  "layers": 2,
+  "lock": [],
+  "changes": [],
+  "usb_pair": true
+ },
+ "power": {
+  "ok": true,
+  "rows": [
+   {
+    "name": "LED 工作电流",
+    "value": "5.7 mA（R8=220Ω，3.3V 估算）",
+    "limit": "3–15 mA",
+    "ok": true,
+    "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
+   },
+   {
+    "name": "R8 功耗",
+    "value": "21.0 mW",
+    "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
+    "ok": true,
+    "note": "按满电 4.2V、典型 LED 正向压降估算 P=I²R"
+   },
+   {
+    "name": "定时器电源",
+    "value": "TLC555CDR",
+    "limit": "单节锂电 3.3–4.2 V",
+    "ok": true,
+    "note": "TLC555C 供电范围 2–15 V，核对复位、供电与 C3、C7 去耦"
+   },
+   {
+    "name": "555 振荡频率",
+    "value": "1.021 Hz（R5=100k, R6=100k, C5=4.7µF）",
+    "limit": "契约 1 Hz，偏差 ≤8%",
+    "ok": true,
+    "note": "f=1.44/((R5+2R6)·C5)"
+   },
+   {
+    "name": "充电电流",
+    "value": "600 mA（R3=2kΩ）",
+    "limit": "100–1000 mA",
+    "ok": true,
+    "note": "Ibat(mA)=1200/Rprog(kΩ)"
+   },
+   {
+    "name": "R3 功耗",
+    "value": "0.72 mW",
+    "limit": "≤50 mW",
+    "ok": true,
+    "note": "P=Vprog²/R，Vprog≈1.2V"
+   },
+   {
+    "name": "VBUS 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C1"
+   },
+   {
+    "name": "VBAT 去耦",
+    "value": "10.0 µF",
+    "limit": "至少 1 µF",
+    "ok": true,
+    "note": "C2"
+   },
+   {
+    "name": "CTRL 去耦",
+    "value": "100 nF",
+    "limit": "至少 100 nF",
+    "ok": true,
+    "note": "C4"
+   },
+   {
+    "name": "整板电流预算",
+    "value": "11.5 mA（LED+555+充电芯片静态）",
+    "limit": "参考：500 mAh 电池约 43 h",
+    "ok": true,
+    "note": "信息项，不参与判定"
+   }
+  ],
+  "summary": "全部在规格内",
+  "inputs": {
+   "VBAT": 3.7,
+   "VF_LED": 2.0,
+   "VDS_ON": 0.05,
+   "R8": 220.0,
+   "R5": 100000.0,
+   "R6": 100000.0,
+   "C5": 4.7e-06,
+   "R3": 2000.0
+  }
+ },
+ "diff": {
+  "board_before": [
+   1750,
+   1100
+  ],
+  "board_after": [
+   1750,
+   1100
+  ],
+  "parts_added": [],
+  "parts_removed": [],
+  "nets_after": 16,
+  "changes": []
+ },
+ "lock": {
+  "ok": true,
+  "checked": [],
+  "errors": [],
+  "notes": []
+ },
+ "model": "工程变体（未调用模型）",
+ "parse_trace": [],
+ "override": ""
+}

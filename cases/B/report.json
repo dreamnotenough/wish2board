@@ -1,65 +1,162 @@
 {
- "design": "F:\\嘉立创比赛\\wish2board\\cases\\B\\design.json",
- "project": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out",
- "steps": {
-  "build": {
-   "code": 0,
-   "sec": 89.7,
-   "gates": {
-    "netcheck": "OK — schematic ↔ PCB netlists match (53 pins)",
-    "lint": "50",
-    "drc": "96",
-    "validate": "0 errors, 0 warnings"
-   },
-   "log": "F:\\嘉立创比赛\\wish2board\\cases\\B\\out\\build.log"
-  },
+ "status": "ok",
+ "audit": {
+  "case": "B",
+  "board_name": "呼吸灯改版",
+  "layers": 2,
+  "board_mil": [
+   1750,
+   1100
+  ],
+  "components": 21,
+  "pads": 68,
+  "tracks": 131,
+  "vias": 62,
+  "pours": 2,
+  "fills": 0,
+  "netcheck": "netcheck: OK — schematic and PCB netlists match (61 pins ↔ 69 pads)",
   "drc_local": {
-   "code": 0,
-   "sec": 0.2,
    "errors": 0,
-   "warnings": 2,
-   "score": 94,
+   "warnings": 5,
+   "score": 86,
+   "clearance_mil": 6,
    "findings": [
     {
-     "code": "D006",
      "level": "warn",
-     "msg": "no copper pour on the board (expected a ground plane)",
-     "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+     "code": "D007",
+     "msg": "8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8"
     },
     {
-     "code": "D007",
      "level": "warn",
-     "msg": "2 pad(s) have no net: U2.6 U2.7",
-     "fix": "re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry"
+     "code": "D010",
+     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
     }
    ]
   },
   "drc_client": {
+   "passed": true,
+   "count": 0,
+   "rule_set": "JLCPCB Capability(Two Layers Board)"
+  },
+  "drc": {
+   "ok": true,
+   "passed": true,
+   "count": 0,
+   "rule": "JLCPCB Capability(Two Layers Board)",
+   "errors": []
+  },
+  "gerber_bytes": 64306,
+  "bom_bytes": 7589,
+  "cpl_bytes": 8764,
+  "planes": {
+   "TopLayer.GTL": {
+    "net": "GND",
+    "coverage_pct": 71.11,
+    "foreign_via_hits": 0
+   },
+   "BottomLayer.GBL": {
+    "net": "GND",
+    "coverage_pct": 88.03,
+    "foreign_via_hits": 0
+   }
+  },
+  "template": "JLCPCB Capability(Two Layers Board)",
+  "via_gap_mm": 1.8095,
+  "notes": [
+   "仅用于带保护的单节锂电池。上电前核对电池座极性、充电倍率与散热。",
+   "D007 包括主动悬空的引脚。D010 以槽长和焊盘短轴比较，需结合实际槽孔方向复核。"
+  ],
+  "errors": 0,
+  "warnings": 5,
+  "score": 86,
+  "clearance_mil": 6
+ },
+ "steps": {
+  "build": {
    "code": 0,
-   "sec": 26.3,
-   "cfg": "JLCPCB Capability(Two Layers Board)",
-   "passed": true
+   "gates": {
+    "netcheck": "OK — schematic ↔ PCB netlists match (61 pins)",
+    "lint": "78",
+    "drc": "88",
+    "validate": "0 errors, 0 warnings"
+   }
   },
   "export": {
    "code": 0,
-   "sec": 23.6,
    "files": {
-    "wishboard-B_gerber.zip": 23248,
-    "wishboard-B_bom.xlsx": 7289
+    "wishboard-B_gerber.zip": 64306,
+    "wishboard-B_bom.xlsx": 7589,
+    "wishboard-B_cpl.xlsx": 8764
    }
   },
-  "shot_sch": {
-   "code": 0,
-   "sec": 24.6
+  "drc_local": {
+   "errors": 0,
+   "warnings": 5,
+   "score": 86,
+   "clearance_mil": 6,
+   "findings": [
+    {
+     "level": "warn",
+     "code": "D007",
+     "msg": "8 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.2 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.1 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.4 has a -5.9 mil annular ring (copper 47.244, drill 59.055) — min 4"
+    },
+    {
+     "level": "warn",
+     "code": "D010",
+     "msg": "pad J1.3 has a 0.0 mil annular ring (copper 47.244, drill 47.244) — min 4"
+    }
+   ]
   },
-  "shot_pcb": {
-   "code": 0,
-   "sec": 26.4
+  "drc_client": {
+   "passed": true,
+   "cfg": "JLCPCB Capability(Two Layers Board)"
+  },
+  "pour": {
+   "planes": [
+    {
+     "layer": "TopLayer.GTL",
+     "net": "GND",
+     "filled": true
+    },
+    {
+     "layer": "BottomLayer.GBL",
+     "net": "GND",
+     "filled": true
+    }
+   ]
   }
  },
- "status": "ok",
  "case": "B",
- "model": "Qwen3.8-Flash (0.52x)",
  "contract": {
   "name": "呼吸灯改版",
   "summary": "0.5Hz呼吸并加定时器输出测试点",
@@ -106,95 +203,41 @@
      "1": "OUT"
     },
     "pcb_place": [
-     2040,
-     950,
+     1110,
+     320,
      0
     ],
     "sch_place": [
-     900,
-     700,
+     980,
+     425,
      0
     ]
    }
   ]
  },
- "diff": {
-  "board_before": [
-   2150,
-   1250
-  ],
-  "board_after": [
-   2150,
-   1250
-  ],
-  "parts_added": [
-   "TP1"
-  ],
-  "parts_removed": [],
-  "nets_after": 14,
-  "changes": [
-   {
-    "op": "set",
-    "target": "C5",
-    "field": "value",
-    "from": "4.7uF",
-    "to": "10uF"
-   },
-   {
-    "op": "add_part",
-    "id": "TP1",
-    "net": "OUT",
-    "pcb": [
-     1532.5,
-     530.09,
-     0
-    ],
-    "sch": [
-     900,
-     700,
-     0
-    ]
-   }
-  ]
- },
- "lock": {
-  "ok": true,
-  "checked": [
-   "board_outline",
-   "mount_holes",
-   "part_placement"
-  ],
-  "errors": [],
-  "notes": [
-   "本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）"
-  ]
- },
- "parse_trace": [
-  {
-   "attempt": 1,
-   "latency_s": 22.1,
-   "tokens": 3608,
-   "chars": 870,
-   "ok": true
-  }
- ],
- "sec": 190.8,
  "power": {
   "ok": true,
   "rows": [
    {
     "name": "LED 工作电流",
-    "value": "5.7 mA（R8=220Ω，3.3V 最坏情况）",
+    "value": "5.7 mA（R8=220Ω，3.3V 估算）",
     "limit": "3–15 mA",
     "ok": true,
     "note": "I=(Vbat−Vf−Vds)/R=(3.3−2.0−0.05)/220"
    },
    {
     "name": "R8 功耗",
-    "value": "7.1 mW",
+    "value": "21.0 mW",
     "limit": "≤50 mW（0603 0.1W 的 50% 降额）",
     "ok": true,
-    "note": "P=I²R"
+    "note": "按满电 4.2V、典型 LED 正向压降估算 P=I²R"
+   },
+   {
+    "name": "定时器电源",
+    "value": "TLC555CDR",
+    "limit": "单节锂电 3.3–4.2 V",
+    "ok": true,
+    "note": "TLC555C 供电范围 2–15 V，核对复位、供电与 C3、C7 去耦"
    },
    {
     "name": "555 振荡频率",
@@ -257,5 +300,67 @@
    "C5": 9.999999999999999e-06,
    "R3": 2000.0
   }
- }
+ },
+ "diff": {
+  "board_before": [
+   1750,
+   1100
+  ],
+  "board_after": [
+   1750,
+   1100
+  ],
+  "parts_added": [
+   "TP1"
+  ],
+  "parts_removed": [],
+  "nets_after": 14,
+  "changes": [
+   {
+    "op": "set",
+    "target": "C5",
+    "field": "value",
+    "from": "4.7uF",
+    "to": "10uF"
+   },
+   {
+    "op": "add_part",
+    "id": "TP1",
+    "net": "OUT",
+    "pcb": [
+     1110,
+     320,
+     0
+    ],
+    "sch": [
+     980,
+     425,
+     0
+    ]
+   }
+  ]
+ },
+ "lock": {
+  "ok": true,
+  "checked": [
+   "board_outline",
+   "mount_holes",
+   "part_placement"
+  ],
+  "errors": [],
+  "notes": [
+   "本设计未在 pcb.mounts 里声明安装孔，mount_holes 这项跳过（有孔设计才会真正比对）"
+  ]
+ },
+ "model": "Qwen3.8-Flash (0.52x)",
+ "parse_trace": [
+  {
+   "attempt": 1,
+   "latency_s": 22.1,
+   "tokens": 3608,
+   "chars": 870,
+   "ok": true
+  }
+ ],
+ "override": "按新版布局调整测试点坐标，原始解析见 contract-original.json"
 }

@@ -44,7 +44,7 @@ SYSTEM = """你是 WishBoard 的需求解析器，只输出 JSON，不要任何�
 6. changes 只在用户说「在上一次的基础上改」时才填，格式二选一：
    {"op": "set", "target": "C5", "field": "value", "value": "10uF"}
    {"op": "add_part", "id": "TP1", "symbol": "TEST_POINT", "footprint": "TP0.5", "value": "TP",
-    "pins": {"1": "OUT"}, "pcb_place": [2040, 950, 0], "sch_place": [900, 700, 0]}
+    "pins": {"1": "OUT"}, "pcb_place": [1110, 320, 0], "sch_place": [980, 425, 0]}
 7. 不许出现上面没列出的字段。只输出一个 JSON 对象。""" % describe()
 
 EXAMPLES = [
@@ -61,7 +61,7 @@ EXAMPLES = [
      '"lock":["board_outline"],'
      '"changes":[{"op":"set","target":"C5","field":"value","value":"10uF"},'
      '{"op":"add_part","id":"TP1","symbol":"TEST_POINT","footprint":"TP0.5","value":"TP",'
-     '"pins":{"1":"OUT"},"pcb_place":[2040,950,0],"sch_place":[900,700,0]}]}'),
+     '"pins":{"1":"OUT"},"pcb_place":[1110,320,0],"sch_place":[980,425,0]}]}'),
 ]
 
 
@@ -76,7 +76,12 @@ def parse(wish: str, model: str, retries: int = 1) -> dict[str, Any]:
     trace: list[dict] = []
     errors: list[str] = []
     for attempt in range(retries + 1):
-        r = llm.chat(model, messages, max_tokens=1200)
+        if model.startswith("ollama:"):
+            from matrix_local import chat
+            r = chat(model.removeprefix("ollama:"),messages)
+            r["usage"] = {"total_tokens": (r.get("prompt_tokens") or 0)+(r.get("completion_tokens") or 0)}
+        else:
+            r = llm.chat(model, messages, max_tokens=1200)
         trace.append({"attempt": attempt + 1, "latency_s": r["latency_s"],
                       "tokens": (r.get("usage") or {}).get("total_tokens"),
                       "chars": len(r["text"] or "")})

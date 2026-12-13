@@ -65,6 +65,9 @@ def client_ready() -> tuple[bool, str]:
 
 
 def verify(design_path: Path, out_dir: Path, name: str = "wishboard") -> dict:
+    if any(p.get("ic") == "TLC555CDR" for p in json.loads(design_path.read_text("utf8"))["parts"]):
+        from timer_pipeline import generate
+        return generate(design_path, out_dir, name, _gates)
     out_dir.mkdir(parents=True, exist_ok=True)
     report: dict = {"design": str(design_path), "project": str(out_dir), "steps": {}}
 

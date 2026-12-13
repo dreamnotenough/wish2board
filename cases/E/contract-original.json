@@ -1,0 +1,39 @@
+{
+  "wish": "做一块锂电池供电、Type-C 充电的 555 呼吸灯板。\n\n要求：5V 输入、呼吸节奏大概 1 秒一次、板子别太大、成本控制在 15 元以内。",
+  "model": "Qwen3.8-Flash (0.52x)",
+  "trace": [
+    {
+      "attempt": 1,
+      "latency_s": 3.54,
+      "tokens": 1582,
+      "chars": 269,
+      "ok": true
+    }
+  ],
+  "contract": {
+    "name": "锂电呼吸灯",
+    "summary": "锂电池供电、Type-C 充电的 555 呼吸灯板",
+    "blocks": [
+      "usb-c-sink",
+      "li-charger",
+      "timer-555",
+      "led-driver"
+    ],
+    "outputs": [
+      {
+        "id": "LED1",
+        "kind": "led",
+        "behavior": "breathing"
+      }
+    ],
+    "frequency_hz": 1.0,
+    "max_size_mm": [
+      60,
+      40
+    ],
+    "budget_cny": 15,
+    "layers": 2,
+    "lock": [],
+    "changes": []
+  }
+}

@@ -1,3 +1,2 @@
-drc 31 pads, 73 tracks, 320 vias, 0 pours
+drc 31 pads, 73 tracks, 320 vias, 2 pours
 drc score 100/100 (0 error(s), 0 warning(s))
-[note] D006 已豁免：本板 GND 用 FILL 矩形铺铜（339 块），非 POLY 平面

@@ -1,41 +1,34 @@
 {
  "case": "T",
- "status": "OK",
- "variant": "mp1584-buck-5v-3v3",
- "layers": 2,
- "components": 13,
+ "board_name": "5V-3V3-DCDC-buck",
+ "status": "prototype",
+ "board_mil": [
+  3000,
+  1700
+ ],
  "board": [
   3000,
   1700
  ],
- "netcheck": "OK 32 pins",
- "local_drc": {
-  "errors": 0,
-  "warnings": 1,
-  "score": 96
- },
- "gerber_bytes": 55046,
- "notes": [
-  "MP1584EN + L1 6.8uH + SS34 + 输入/输出电容 + FB 分压 + EN 上拉 + TP1",
-  "SW 侧器件全部移到 U1 左侧，消除 BST 焊盘擦边（原先 1 个 0.5 mil 错误）",
-  "摆放：U1 居中，L1/D1/C3 在左，VIN/FB/输出在右，J1/J2 贴右侧供电轨"
- ],
+ "layers": 2,
+ "components": 13,
+ "pads": 32,
  "tracks": 73,
  "vias": 320,
- "pads": 31,
- "fills": 400,
- "fills_outer": 359,
- "fills_inner": 41,
- "bom_bytes": 7164,
- "drc": {
-  "mode": "client",
-  "errors": [],
-  "warnings": 0,
-  "pads": 31,
-  "tracks": 73,
-  "vias": 90,
-  "error_details": [],
-  "rule_set": "JLCPCB Capability(Two Layers Board)"
+ "pours": 2,
+ "fills": 20,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (32 pins ↔ 32 pads)",
+ "planes": {
+  "TopLayer.GTL": {
+   "net": "GND",
+   "coverage_pct": 87.56,
+   "foreign_via_hits": 0
+  },
+  "BottomLayer.GBL": {
+   "net": "GND",
+   "coverage_pct": 93.62,
+   "foreign_via_hits": 0
+  }
  },
  "drc_local": {
   "clearance_mil": 4,
@@ -43,17 +36,35 @@
   "warnings": 0,
   "score": 100
  },
- "score": 100,
- "errors": 0,
- "warnings": 0,
+ "local_drc": {
+  "clearance_mil": 4,
+  "errors": 0,
+  "warnings": 0,
+  "score": 100
+ },
+ "drc_6mil": {
+  "clearance_mil": 6,
+  "errors": 4,
+  "warnings": 0,
+  "score": 52
+ },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "error_types": {}
+  "errors": []
  },
- "board_name": "5V-3V3-DCDC-buck",
- "project_name": "5V-3V3-DCDC-buck",
- "version": "v1.0",
- "build_date": "2026-12-13"
+ "drc": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "notes": [
+  "FREQ 脚尚无定频电阻，补偿网络和电感额定电流待复核。不得按稳压电源投产。",
+  "本地 4 mil 间距检查有 0 条警告。6 mil 间距有 4 条错误，见 drc-6mil.txt。仅作工程探索。"
+ ],
+ "gerber_bytes": 59045,
+ "bom_bytes": 7339,
+ "cpl_bytes": 7935
 }

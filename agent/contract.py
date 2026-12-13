@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
 # 允许出现的字段；类型用于粗校验，细校验在 validate() 里
@@ -31,7 +32,7 @@ CHANGE_OPS = {"set", "add_part"}
 
 
 def _is_num(v: Any) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def validate(obj: Any) -> list[str]:
@@ -51,7 +52,9 @@ def validate(obj: Any) -> list[str]:
     for key, value in obj.items():
         if key not in FIELDS:
             continue
-        if key in ("frequency_hz", "budget_cny") and _is_num(value):
+        if key in ("frequency_hz", "budget_cny"):
+            if not _is_num(value):
+                errs.append(f"{key} 必须是有限数值")
             continue
         if key == "layers" and isinstance(value, int) and not isinstance(value, bool):
             continue
@@ -96,7 +99,7 @@ def validate(obj: Any) -> list[str]:
     lock = obj.get("lock")
     if isinstance(lock, list):
         allowed_lock = {"board_outline", "mount_holes", "pin_mapping", "part_placement"}
-        bad_lock = [x for x in lock if x not in allowed_lock]
+        bad_lock = [x for x in lock if not isinstance(x,str) or x not in allowed_lock]
         if bad_lock:
             errs.append(f"lock 只支持 {sorted(allowed_lock)}，收到 {bad_lock}")
 
@@ -113,7 +116,7 @@ def _validate_change(i: int, c: Any) -> list[str]:
     if not isinstance(c, dict):
         return [f"changes[{i}] 必须是对象"]
     op = c.get("op")
-    if op not in CHANGE_OPS:
+    if not isinstance(op,str) or op not in CHANGE_OPS:
         return [f"changes[{i}].op 只能是 {'/'.join(sorted(CHANGE_OPS))}"]
     if op == "set":
         if not c.get("target"):

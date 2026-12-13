@@ -80,6 +80,17 @@ def test_feasible() -> None:
     check("20Hz 被拒", "FREQUENCY" in {r["code"] for r in compose.check_feasible(good_contract(frequency_hz=20))["reasons"]})
 
 
+    for key,opts in [
+        ("非常规改版",dict(changes=[dict(op="add_part",id="U9")])),
+        ("不能混入独立驱动板",dict(blocks=good_contract()["blocks"]+["motor-driver-tb6612"])),
+        ("不能把常亮当呼吸",dict(outputs=[dict(id="D3",behavior="steady")])),
+        ("板宽不足",dict(max_size_mm=[44.44,28]))]:
+        check(key,not compose.check_feasible(good_contract(**opts))["ok"])
+    check("拒绝布尔预算",bool(contract.validate(good_contract(budget_cny=True))))
+    check("拒绝非有限数",bool(contract.validate(good_contract(frequency_hz=float("inf")))))
+    check("刚好放下",compose.check_feasible(good_contract(max_size_mm=[44.45,27.94]))["ok"])
+
+
 def test_compose() -> None:
     print("[组合与频率换算]")
     base = json.loads(compose.BASE_DESIGN.read_text(encoding="utf-8"))
@@ -99,11 +110,9 @@ def test_compose() -> None:
     ids = [p["id"] for p in r3["design"]["parts"]]
     check("加测试点成功", "TP1" in ids)
     tp = r3["design"]["pcb"]["place"]["TP1"]
-    on_copper = any(t["net"] == "OUT" for t in r3["design"]["pcb"]["tracks"])
-    check("测试点落在 OUT 铜箔上（贴铜而非悬空）",
-          any(abs(tp[0] - (a[0] + b[0]) / 2) < 1 and abs(tp[1] - (a[1] + b[1]) / 2) < 1
-              for t in r3["design"]["pcb"]["tracks"] if t["net"] == "OUT"
-              for a, b in zip(t["points"], t["points"][1:])) or on_copper)
+    check("测试点中心与 OUT 走线端点重合",
+          any(list(pt)==tp[:2] for t in r3["design"]["pcb"]["tracks"]
+              if t["net"]=="OUT" for pt in t["points"]))
 
 
 def test_lock() -> None:
