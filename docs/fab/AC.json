@@ -1,17 +1,35 @@
 {
  "case": "AC",
+ "board_name": "WB-AC 微电流输入指示灯",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 25,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2",
-  "J4.MP1",
-  "J4.MP2"
+ "components": 9,
+ "vias": 10,
+ "tracks": 29,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (19 pins ↔ 19 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "NETOBJECTONGRID": 12,
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "V5",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 9,
   "pairs": 36,
@@ -21,18 +39,6 @@
    "R2"
   ],
   "connectors": [
-   {
-    "ref": "J1",
-    "angle": 270,
-    "body_mm": [
-     6.195,
-     21.3614
-    ],
-    "nets": {
-     "1": "V5",
-     "2": "GND"
-    }
-   },
    {
     "ref": "J2",
     "angle": 270,
@@ -58,54 +64,5 @@
     }
    }
   ]
- },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   6.39531,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   0.9144,
-   0.2
-  ]
- ],
- "alerts": [
-  [
-   "warn D007: 6 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J4.MP1 J4.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 6 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "4c5471fb26c2d26ef99540dad67f89745b5799de5787263837fc7fc20d9fbfa7",
- "files": {
-  "sch/Schematic1/P1.esch2": "50fae5a2b63f5c31959d9f86fed8823ac08d44eb3d9b5cc8f5cf13fe4f92df95",
-  "manufacture/wishboard-AC_gerber.zip": "dfa67f9784fcb44bd1ea8247be60b164d6da7c30bc78a7125e8170e6734f2640",
-  "export.json": "f39d3dc9a9dafaf38a0c73217054cc4ac34c95b4272489760b2914c56ee93499"
  }
 }

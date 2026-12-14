@@ -1,40 +1,53 @@
 {
  "case": "Q",
+ "board_name": "STM32 最小系统板（LQFP-48 + 8MHz + LDO）",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 88,
- "nc": [
-  "U1.10",
-  "U1.11",
-  "U1.12",
-  "U1.13",
-  "U1.14",
-  "U1.15",
-  "U1.16",
-  "U1.17",
-  "U1.18",
-  "U1.19",
-  "U1.21",
-  "U1.22",
-  "U1.25",
-  "U1.26",
-  "U1.27",
-  "U1.28",
-  "U1.29",
-  "U1.3",
-  "U1.32",
-  "U1.33",
-  "U1.38",
-  "U1.39",
-  "U1.4",
-  "U1.40",
-  "U1.41",
-  "U1.42",
-  "U1.43",
-  "U1.45",
-  "U1.46"
+ "components": 18,
+ "vias": 154,
+ "tracks": 173,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (59 pins ↔ 88 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "NETOBJECTONGRID": 21,
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
- "mechanical": [],
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "VIN5",
+    "2": "GND"
+   }
+  ],
+  "J2": [
+   "PZ254V-11-04P",
+   {
+    "1": "V33",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "GND"
+   }
+  ],
+  "J3": [
+   "PZ254V-11-04P",
+   {
+    "1": "V33",
+    "2": "UART_TX",
+    "3": "UART_RX",
+    "4": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 18,
   "pairs": 153,
@@ -44,54 +57,5 @@
    "U2"
   ],
   "connectors": []
- },
- "marked": 29,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6096,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3048,
-   0.1
-  ],
-  [
-   "过孔间距",
-   0.48699,
-   0.2
-  ],
-  [
-   "线宽",
-   0.2032,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   1.2192,
-   0.2
-  ]
- ],
- "alerts": [
-  [
-   "warn D007: 29 pad(s) have no net: U1.3 U1.4 U1.10 U1.11 U1.12 U1.13",
-   "原理图明确悬空 29 脚，独立机械固定片 0 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "dbbc94cca0f17fac8f23412e98a5e51542ed2f52bee97e30695b39fd6c11f9bb",
- "files": {
-  "sch/Schematic1/P1.esch2": "92f47b96f3ff63bd5531b97be045bfcf214eacd9d4ccb8e10c523ccc1a7cde77",
-  "manufacture/wishboard-Q_gerber.zip": "084bb610f41386b3f04e4b4ce3b06c730f4195c77e391a82b3db94e7c3e774b7",
-  "export.json": "a8be87fd322c9be3aaffcbabc3d333c224d6e452b4d2bd7e989e24cfece8913f"
  }
 }

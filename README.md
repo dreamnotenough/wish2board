@@ -6,11 +6,15 @@
 
 #嘉立创EDAAI生态热身赛
 
-**30 份可编辑工程**涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
+[40 板复核表](docs/fab/boards.csv) · [9 款 STM32 接线与复现](advanced/README.md) · [直流供电极性](advanced/power.md) · [增量改版记录](advanced/revision.json)
 
-**本次更新**　[AF 环境采集与显示终端](advanced/AF/README.md)独立于 30 个基础案例，包含 STM32F103C8T6 工程、SHT30 与 SSD1306 模块接线、串口例程和已编译 HEX。视频和自动统计仍按基础集展示。
+本轮检查 919 个器件、15,639 对二维包络，6 mil 检查无错误。[112 条本地提示](docs/fab/warnings.csv)和 [324 条原理图提示](docs/fab/schematic.csv)保留供复核。未实物试装或通电。早期截图、视频及生成统计以其当时的版本为准。
 
-88 个双针座改为 C160352 立式贴片。旧 XH 线束不适用。按[装配说明](docs/fab/assembly.md)与[每板引脚表](docs/fab/placement.csv)验收。原理图规则提示另见[逐项记录](docs/fab/schematic.csv)。所有工程仍处于设计验证阶段。
+**40 份可编辑工程**，其中基础集 30 份涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
+
+**环境终端**　[AF 环境采集与显示终端](advanced/AF/README.md)独立于 30 个基础案例，包含 STM32F103C8T6 工程、SHT30 与 SSD1306 模块接线、串口例程和已编译 HEX。视频和自动统计仍按基础集展示。
+
+[新增九款 STM32 板](advanced/README.md)，二、四、六层各三块，配诊断固件和制板文件。[8 块直流输入修订](advanced/power.md)采用 9 个 MX128L 直插端子，Q 和 AF 的 6 组扩展接口也改成直插排针。基础集保留 81 个 PH 贴片座。按[装配说明](docs/fab/assembly.md)与[每板引脚表](docs/fab/placement.csv)验收。原理图规则提示另见[逐项记录](docs/fab/schematic.csv)。所有工程仍处于设计验证阶段。
 
 [30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [逐板工艺复核](docs/fab/README.md) · [66 条警告明细](docs/fab/warnings.csv) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
 

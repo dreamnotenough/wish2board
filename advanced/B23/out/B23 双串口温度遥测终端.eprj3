@@ -1,0 +1,72 @@
+{
+  "name": "B23 双串口温度遥测终端",
+  "owner_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "creator_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "created_at": "2026-12-14 09:11:17",
+  "updated_at": "2026-12-14 09:11:17",
+  "modifier_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "741db687a3dac6b3": {
+        "uuid": "741db687a3dac6b3",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a95e2a060f7c3e63": {
+        "uuid": "a95e2a060f7c3e63",
+        "name": "Schematic1",
+        "board": "741db687a3dac6b3",
+        "source": "",
+        "version": "1797210717934",
+        "updateTime": 1797210717934
+      }
+    },
+    "sheets": {
+      "95fa8c05c0310b44": {
+        "uuid": "95fa8c05c0310b44",
+        "title": "P1",
+        "schematic_uuid": "a95e2a060f7c3e63",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210717934",
+        "updateTime": 1797210717934
+      }
+    },
+    "pcbs": {
+      "aa661fedfbea57bd": {
+        "uuid": "aa661fedfbea57bd",
+        "title": "PCB1",
+        "board": "741db687a3dac6b3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797211609421",
+        "updateTime": 1797211609421
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "9b013f79ec22e2beab6af0ae82cacf61"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

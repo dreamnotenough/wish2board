@@ -1,0 +1,59 @@
+{
+ "case": "B22",
+ "board_name": "B22 四路采集与可编程参考输出",
+ "status": "prototype",
+ "layers": 2,
+ "components": 41,
+ "vias": 52,
+ "tracks": 364,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (131 pins ↔ 167 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 41,
+  "pairs": 820,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160352"
+   }
+  ]
+ }
+}

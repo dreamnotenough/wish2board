@@ -21,8 +21,8 @@
  "parts": [
   {
    "id": "J1",
-   "ic": "B2B-PH-SM4-TB(LF)(SN)",
-   "value": "PH-2P",
+   "ic": "MX128L-3.81-02P-GN01-Cu-Y-A",
+   "value": "MX128L-3.81-02P-GN01-Cu-Y-A",
    "pins": {
     "1": "V5",
     "2": "GND"

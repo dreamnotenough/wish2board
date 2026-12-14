@@ -1,0 +1,72 @@
+{
+  "name": "B63 串口控制混合信号实验台",
+  "owner_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
+  "creator_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
+  "created_at": "2026-12-14 09:17:15",
+  "updated_at": "2026-12-14 09:17:15",
+  "modifier_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "f6f8df27454c6add": {
+        "uuid": "f6f8df27454c6add",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4247e9fb71c5e964": {
+        "uuid": "4247e9fb71c5e964",
+        "name": "Schematic1",
+        "board": "f6f8df27454c6add",
+        "source": "",
+        "version": "1797211076768",
+        "updateTime": 1797211076768
+      }
+    },
+    "sheets": {
+      "77ae84d786dbc176": {
+        "uuid": "77ae84d786dbc176",
+        "title": "P1",
+        "schematic_uuid": "4247e9fb71c5e964",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797211076768",
+        "updateTime": 1797211076768
+      }
+    },
+    "pcbs": {
+      "58811eb0d1dfe4ea": {
+        "uuid": "58811eb0d1dfe4ea",
+        "title": "PCB1",
+        "board": "f6f8df27454c6add",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797211845675",
+        "updateTime": 1797211845675
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "6dae8808ef996e1c651d6bc7b1bd1953"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

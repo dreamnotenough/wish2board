@@ -1,19 +1,35 @@
 {
  "case": "AA",
+ "board_name": "WB-AA 双输入或非门",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 34,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2",
-  "J3.MP1",
-  "J3.MP2",
-  "J4.MP1",
-  "J4.MP2"
+ "components": 12,
+ "vias": 12,
+ "tracks": 45,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "NETOBJECTONGRID": 18,
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "V5",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 12,
   "pairs": 66,
@@ -23,18 +39,6 @@
    "R2"
   ],
   "connectors": [
-   {
-    "ref": "J1",
-    "angle": 270,
-    "body_mm": [
-     6.195,
-     34.0614
-    ],
-    "nets": {
-     "1": "V5",
-     "2": "GND"
-    }
-   },
    {
     "ref": "J2",
     "angle": 270,
@@ -72,54 +76,5 @@
     }
    }
   ]
- },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   6.39531,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   0.9144,
-   0.2
-  ]
- ],
- "alerts": [
-  [
-   "warn D007: 8 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J3.MP1 J3.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 8 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "f7f272beac561377e7b22d1adde56471b0c6774ecdcd81d4566539ff49ee712f",
- "files": {
-  "sch/Schematic1/P1.esch2": "7db6582920a70c62b342bef2b0af42ed298a218eb56e34c5170ab0e6948f539d",
-  "manufacture/wishboard-AA_gerber.zip": "0cbf7cf00ad6c2eef95a30daf0f8a4ce37ac621d9cb6fea1ab83e5d411a42b98",
-  "export.json": "b2ad86204bc6235771909f650370feb35d10262f99fb298bae7cfe40b0925da5"
  }
 }

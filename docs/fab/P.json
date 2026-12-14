@@ -1,27 +1,42 @@
 {
  "case": "P",
+ "board_name": "TB6612 双路电机驱动模块",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 64,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2",
-  "J3.MP1",
-  "J3.MP2",
-  "J4.MP1",
-  "J4.MP2",
-  "J5.MP1",
-  "J5.MP2",
-  "J6.MP1",
-  "J6.MP2",
-  "J7.MP1",
-  "J7.MP2",
-  "J8.MP1",
-  "J8.MP2"
+ "components": 13,
+ "vias": 92,
+ "tracks": 185,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (48 pins ↔ 48 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "NETOBJECTONGRID": 2,
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "VM",
+    "2": "GND"
+   }
+  ],
+  "J2": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "VCC",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 13,
   "pairs": 78,
@@ -31,30 +46,6 @@
    "U1"
   ],
   "connectors": [
-   {
-    "ref": "J1",
-    "angle": 0,
-    "body_mm": [
-     7.62,
-     9.37
-    ],
-    "nets": {
-     "1": "VM",
-     "2": "GND"
-    }
-   },
-   {
-    "ref": "J2",
-    "angle": 0,
-    "body_mm": [
-     7.62,
-     24.61
-    ],
-    "nets": {
-     "1": "VCC",
-     "2": "GND"
-    }
-   },
    {
     "ref": "J3",
     "angle": 0,
@@ -128,54 +119,5 @@
     }
    }
   ]
- },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6096,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3048,
-   0.1
-  ],
-  [
-   "过孔间距",
-   0.49928,
-   0.2
-  ],
-  [
-   "线宽",
-   0.2032,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   1.82999,
-   0.2
-  ]
- ],
- "alerts": [
-  [
-   "warn D007: 16 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J3.MP1 J3.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 16 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "f46a15b7426ac05a307ca1054044d96c43e9b5dbb6acb8581ad8d9138ebb7e44",
- "files": {
-  "sch/Schematic1/P1.esch2": "c4072e3571d7fa92c3e6ba14f90ea4a790a085be7898bb5542ebaa32c7ee6b63",
-  "manufacture/wishboard-P_gerber.zip": "126701e0a8f12560df43eb227bb86d463f4b5501a756aa23127985ce5fe35ccb",
-  "export.json": "5e2d6880bdf2cfd23357cc6b5fdbf529c2cbc38b6148a2fc78feafefb206ee4d"
  }
 }

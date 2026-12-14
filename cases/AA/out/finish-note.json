@@ -2,78 +2,79 @@
  "case": "AA",
  "board_name": "WB-AA 双输入或非门",
  "status": "prototype",
- "board_mil": [
-  1610,
-  1740
- ],
- "board": [
-  1610,
-  1740
- ],
  "layers": 2,
  "components": 12,
- "pads": 26,
- "tracks": 43,
  "vias": 12,
- "pours": 2,
- "fills": 0,
+ "tracks": 45,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (26 pins ↔ 26 pads)",
- "planes": {
-  "TopLayer.GTL": {
-   "net": "GND",
-   "coverage_pct": 79.89,
-   "foreign_via_hits": 0
-  },
-  "BottomLayer.GBL": {
-   "net": "GND",
-   "coverage_pct": 95.51,
-   "foreign_via_hits": 0
-  }
- },
- "drc_local": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "local_drc": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "drc_6mil": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "errors": []
  },
- "drc": {
-  "passed": true,
-  "count": 0,
-  "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "errors": []
+ "schematic": {
+  "NETOBJECTONGRID": 18,
+  "ATTRMATCHCODE": 1
  },
- "notes": [
-  "两只 MOS 并联下拉。",
-  "端子 1 为信号或正电源，端子 2 为公共地。输入为 0 或 5 V，输出接高阻仪表。禁止接外部负载。",
-  "建议测试：仅当两个输入都为 0 V 时，输出接近 5 V。",
-  "6 mil 检查无错误。器件包络最小间距 0.791 mm，最近为 J2 与 R2。",
-  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
-  "J1 的 1 脚接 V5，2 脚接 GND。",
-  "J2 的 1 脚接 IN1，2 脚接 GND。",
-  "J3 的 1 脚接 IN2，2 脚接 GND。",
-  "J4 的 1 脚接 OUT，2 脚接 GND。",
-  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
+ "local": [
+  "D007"
  ],
- "gerber_bytes": 27154,
- "bom_bytes": 7070,
- "cpl_bytes": 7891,
- "clearance_mil": 6
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "V5",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
+ "assembly": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ }
 }

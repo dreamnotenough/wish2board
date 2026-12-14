@@ -1,17 +1,35 @@
 {
  "case": "AE",
+ "board_name": "WB-AE 五伏逻辑转三伏三反相",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 23,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2",
-  "J4.MP1",
-  "J4.MP2"
+ "components": 8,
+ "vias": 10,
+ "tracks": 28,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (17 pins ↔ 17 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "NETOBJECTONGRID": 12,
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "V33",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 8,
   "pairs": 28,
@@ -21,18 +39,6 @@
    "R2"
   ],
   "connectors": [
-   {
-    "ref": "J1",
-    "angle": 270,
-    "body_mm": [
-     6.195,
-     21.3614
-    ],
-    "nets": {
-     "1": "V33",
-     "2": "GND"
-    }
-   },
    {
     "ref": "J2",
     "angle": 270,
@@ -58,54 +64,5 @@
     }
    }
   ]
- },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   6.39531,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   0.9144,
-   0.2
-  ]
- ],
- "alerts": [
-  [
-   "warn D007: 6 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2 J4.MP1 J4.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 6 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "d73e47082ff4b263499365a54dacf1ae1da606f45b2dcd310cd35c35b2700308",
- "files": {
-  "sch/Schematic1/P1.esch2": "a4106d7b16ff126cf208672219b69e09d94950183877fd17c0cb6c201655a98c",
-  "manufacture/wishboard-AE_gerber.zip": "6b9b2707459a8bb9687a1530c279ffab38d7328a7f3858952af99f98aafd2772",
-  "export.json": "74bf59466d5ea0d7f05d19cc23c211f76cfb8ab6339986b2f8ed615a361c1d6e"
  }
 }

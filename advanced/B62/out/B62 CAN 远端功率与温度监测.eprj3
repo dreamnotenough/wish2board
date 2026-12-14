@@ -1,0 +1,72 @@
+{
+  "name": "B62 CAN 远端功率与温度监测",
+  "owner_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "creator_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "created_at": "2026-12-14 09:16:07",
+  "updated_at": "2026-12-14 09:16:07",
+  "modifier_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "ea100fb60f74d84c": {
+        "uuid": "ea100fb60f74d84c",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "feab128f5de12c63": {
+        "uuid": "feab128f5de12c63",
+        "name": "Schematic1",
+        "board": "ea100fb60f74d84c",
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "sheets": {
+      "4223e50d693db6ab": {
+        "uuid": "4223e50d693db6ab",
+        "title": "P1",
+        "schematic_uuid": "feab128f5de12c63",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "pcbs": {
+      "d7e577ccfc8a6440": {
+        "uuid": "d7e577ccfc8a6440",
+        "title": "PCB1",
+        "board": "ea100fb60f74d84c",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797211802150",
+        "updateTime": 1797211802150
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "f97e88572b5d137c2a538f9b65e9d4fb"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

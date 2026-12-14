@@ -1,0 +1,72 @@
+{
+ "case": "B41",
+ "board_name": "B41 低压功耗与温漂记录仪",
+ "status": "prototype",
+ "layers": 4,
+ "components": 45,
+ "vias": 80,
+ "tracks": 490,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (154 pins ↔ 192 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Multiple Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {
+  "1": [
+   "GND",
+   94.94
+  ],
+  "2": [
+   "V33",
+   95.44
+  ]
+ },
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 45,
+  "pairs": 990,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160353"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160354"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1592 @@
+{
+ "A": {
+  "count": 20,
+  "pairs": 190,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AA": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AB": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AC": {
+  "count": 9,
+  "pairs": 36,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AD": {
+  "count": 9,
+  "pairs": 36,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AE": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J2",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "AF": {
+  "count": 22,
+  "pairs": 231,
+  "minimum_mm": 0.268,
+  "nearest": [
+   "C5",
+   "U2"
+  ],
+  "connectors": []
+ },
+ "B": {
+  "count": 21,
+  "pairs": 210,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "B21": {
+  "count": 45,
+  "pairs": 990,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160354"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   }
+  ]
+ },
+ "B22": {
+  "count": 41,
+  "pairs": 820,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160352"
+   }
+  ]
+ },
+ "B23": {
+  "count": 37,
+  "pairs": 666,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160354"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   }
+  ]
+ },
+ "B41": {
+  "count": 45,
+  "pairs": 990,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160353"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160354"
+   }
+  ]
+ },
+ "B42": {
+  "count": 55,
+  "pairs": 1485,
+  "minimum_mm": 0.2854,
+  "nearest": [
+   "C16",
+   "U5"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160353"
+   }
+  ]
+ },
+ "B43": {
+  "count": 41,
+  "pairs": 820,
+  "minimum_mm": 0.2854,
+  "nearest": [
+   "C17",
+   "U6"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160354"
+   },
+   {
+    "ref": "J6",
+    "code": "C160353"
+   }
+  ]
+ },
+ "B61": {
+  "count": 57,
+  "pairs": 1596,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160352"
+   },
+   {
+    "ref": "J7",
+    "code": "C160352"
+   }
+  ]
+ },
+ "B62": {
+  "count": 49,
+  "pairs": 1176,
+  "minimum_mm": 0.2854,
+  "nearest": [
+   "C16",
+   "U5"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160353"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160353"
+   },
+   {
+    "ref": "J7",
+    "code": "C160354"
+   }
+  ]
+ },
+ "B63": {
+  "count": 63,
+  "pairs": 1953,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160352"
+   },
+   {
+    "ref": "J6",
+    "code": "C471518"
+   },
+   {
+    "ref": "J7",
+    "code": "C471518"
+   }
+  ]
+ },
+ "D": {
+  "count": 20,
+  "pairs": 190,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "E": {
+  "count": 20,
+  "pairs": 190,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "F": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.156,
+  "nearest": [
+   "J1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "G": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.2126,
+  "nearest": [
+   "C1",
+   "J1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "H": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.2126,
+  "nearest": [
+   "C1",
+   "J1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "I": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.156,
+  "nearest": [
+   "J1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "J": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.2126,
+  "nearest": [
+   "C1",
+   "J1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "K": {
+  "count": 20,
+  "pairs": 190,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "L": {
+  "count": 43,
+  "pairs": 903,
+  "minimum_mm": 0.5374,
+  "nearest": [
+   "C1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 180,
+    "body_mm": [
+     36.068,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K1"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 180,
+    "body_mm": [
+     61.468,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K2"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 180,
+    "body_mm": [
+     86.868,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K3"
+    }
+   }
+  ]
+ },
+ "M": {
+  "count": 56,
+  "pairs": 1540,
+  "minimum_mm": 0.5374,
+  "nearest": [
+   "C1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 180,
+    "body_mm": [
+     36.068,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K1"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 180,
+    "body_mm": [
+     61.468,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K2"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 180,
+    "body_mm": [
+     86.868,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K3"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 180,
+    "body_mm": [
+     112.268,
+     11.458
+    ],
+    "nets": {
+     "1": "VBUS",
+     "2": "LED_K4"
+    }
+   }
+  ]
+ },
+ "N": {
+  "count": 20,
+  "pairs": 190,
+  "minimum_mm": 0.2868,
+  "nearest": [
+   "C1",
+   "U2"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     21.336,
+     24.864
+    ],
+    "nets": {
+     "1": "VBAT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "O": {
+  "count": 11,
+  "pairs": 55,
+  "minimum_mm": 1.7366,
+  "nearest": [
+   "C1",
+   "J1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "LEFT",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "RIGHT",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "SUM",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "P": {
+  "count": 13,
+  "pairs": 78,
+  "minimum_mm": 3.2335,
+  "nearest": [
+   "C3",
+   "U1"
+  ],
+  "connectors": [
+   {
+    "ref": "J3",
+    "angle": 0,
+    "body_mm": [
+     7.62,
+     37.31
+    ],
+    "nets": {
+     "1": "AIN1",
+     "2": "AIN2"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     9.37
+    ],
+    "nets": {
+     "1": "PWMA",
+     "2": "STBY"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     24.61
+    ],
+    "nets": {
+     "1": "AO1",
+     "2": "AO2"
+    }
+   },
+   {
+    "ref": "J6",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     37.31
+    ],
+    "nets": {
+     "1": "BO1",
+     "2": "BO2"
+    }
+   },
+   {
+    "ref": "J7",
+    "angle": 0,
+    "body_mm": [
+     27.94,
+     8.1
+    ],
+    "nets": {
+     "1": "BIN1",
+     "2": "BIN2"
+    }
+   },
+   {
+    "ref": "J8",
+    "angle": 0,
+    "body_mm": [
+     43.18,
+     8.1
+    ],
+    "nets": {
+     "1": "PWMB",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "Q": {
+  "count": 18,
+  "pairs": 153,
+  "minimum_mm": 0.268,
+  "nearest": [
+   "C5",
+   "U2"
+  ],
+  "connectors": []
+ },
+ "R": {
+  "count": 14,
+  "pairs": 91,
+  "minimum_mm": 0.5374,
+  "nearest": [
+   "C1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "angle": 0,
+    "body_mm": [
+     38.354,
+     24.991
+    ],
+    "nets": {
+     "1": "LOAD",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 0,
+    "body_mm": [
+     39.116,
+     5.8648
+    ],
+    "nets": {
+     "1": "V33",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "S": {
+  "count": 14,
+  "pairs": 91,
+  "minimum_mm": 3.4588,
+  "nearest": [
+   "J5",
+   "TP1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     46.7614
+    ],
+    "nets": {
+     "1": "D3",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     34.0614
+    ],
+    "nets": {
+     "1": "D2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "D1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "D0",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     46.7614
+    ],
+    "nets": {
+     "1": "SUM",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "T": {
+  "count": 11,
+  "pairs": 55,
+  "minimum_mm": 3.6026,
+  "nearest": [
+   "J1",
+   "TP2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "VREF",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "VREF",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT2",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "U": {
+  "count": 15,
+  "pairs": 105,
+  "minimum_mm": 3.331,
+  "nearest": [
+   "J1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     34.0614
+    ],
+    "nets": {
+     "1": "RED",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "GREEN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "BLUE",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     34.0614
+    ],
+    "nets": {
+     "1": "LED1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "LED2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J6",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "LED3",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "V": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 3.6026,
+  "nearest": [
+   "J1",
+   "TP2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "POS",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "NEG",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT2",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "W": {
+  "count": 10,
+  "pairs": 45,
+  "minimum_mm": 3.6026,
+  "nearest": [
+   "J1",
+   "TP2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "TXA",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "TXB",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "RXB",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "RXA",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "X": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 3.4588,
+  "nearest": [
+   "J4",
+   "TP1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     34.0614
+    ],
+    "nets": {
+     "1": "K1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "K2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "K3",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     34.0614
+    ],
+    "nets": {
+     "1": "SUM",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "Y": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 0.791,
+  "nearest": [
+   "J1",
+   "R1"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "IN1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "IN2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT2",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "Z": {
+  "count": 12,
+  "pairs": 66,
+  "minimum_mm": 3.1158,
+  "nearest": [
+   "J1",
+   "R2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     21.3614
+    ],
+    "nets": {
+     "1": "LOOP1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     6.195,
+     8.6614
+    ],
+    "nets": {
+     "1": "LOOP2",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J3",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     21.3614
+    ],
+    "nets": {
+     "1": "OUT1",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 270,
+    "body_mm": [
+     38.199,
+     8.6614
+    ],
+    "nets": {
+     "1": "OUT2",
+     "2": "GND"
+    }
+   }
+  ]
+ }
+}

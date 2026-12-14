@@ -1,0 +1,72 @@
+{
+  "name": "B21 双点温差与四路状态面板",
+  "owner_uuid": "015e70fd9876133c060542108aaa769e",
+  "creator_uuid": "015e70fd9876133c060542108aaa769e",
+  "created_at": "2026-12-14 09:14:44",
+  "updated_at": "2026-12-14 09:14:44",
+  "modifier_uuid": "015e70fd9876133c060542108aaa769e",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "9dbff5112df025a5": {
+        "uuid": "9dbff5112df025a5",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "782e798210b5b931": {
+        "uuid": "782e798210b5b931",
+        "name": "Schematic1",
+        "board": "9dbff5112df025a5",
+        "source": "",
+        "version": "1797210927159",
+        "updateTime": 1797210927159
+      }
+    },
+    "sheets": {
+      "2ce8e1d6115d6416": {
+        "uuid": "2ce8e1d6115d6416",
+        "title": "P1",
+        "schematic_uuid": "782e798210b5b931",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210927159",
+        "updateTime": 1797210927159
+      }
+    },
+    "pcbs": {
+      "3aed1153a6eb20f7": {
+        "uuid": "3aed1153a6eb20f7",
+        "title": "PCB1",
+        "board": "9dbff5112df025a5",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797211569792",
+        "updateTime": 1797211569792
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "015e70fd9876133c060542108aaa769e"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

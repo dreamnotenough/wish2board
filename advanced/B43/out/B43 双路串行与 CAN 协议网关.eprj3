@@ -1,0 +1,72 @@
+{
+  "name": "B43 双路串行与 CAN 协议网关",
+  "owner_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "creator_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "created_at": "2026-12-14 09:14:56",
+  "updated_at": "2026-12-14 09:14:56",
+  "modifier_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "0af45056c0f02edf": {
+        "uuid": "0af45056c0f02edf",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "80e8c211d109f32b": {
+        "uuid": "80e8c211d109f32b",
+        "name": "Schematic1",
+        "board": "0af45056c0f02edf",
+        "source": "",
+        "version": "1797210940406",
+        "updateTime": 1797210940406
+      }
+    },
+    "sheets": {
+      "692ba439b2484694": {
+        "uuid": "692ba439b2484694",
+        "title": "P1",
+        "schematic_uuid": "80e8c211d109f32b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210940406",
+        "updateTime": 1797210940406
+      }
+    },
+    "pcbs": {
+      "fadf45fb12b496f8": {
+        "uuid": "fadf45fb12b496f8",
+        "title": "PCB1",
+        "board": "0af45056c0f02edf",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797211724992",
+        "updateTime": 1797211724992
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

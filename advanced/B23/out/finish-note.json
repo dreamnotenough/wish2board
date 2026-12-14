@@ -1,0 +1,59 @@
+{
+ "case": "B23",
+ "board_name": "B23 双串口温度遥测终端",
+ "status": "prototype",
+ "layers": 2,
+ "components": 37,
+ "vias": 72,
+ "tracks": 403,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (142 pins ↔ 175 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 37,
+  "pairs": 666,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160354"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   }
+  ]
+ }
+}

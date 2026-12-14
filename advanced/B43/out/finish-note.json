@@ -1,0 +1,72 @@
+{
+ "case": "B43",
+ "board_name": "B43 双路串行与 CAN 协议网关",
+ "status": "prototype",
+ "layers": 4,
+ "components": 41,
+ "vias": 78,
+ "tracks": 461,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (158 pins ↔ 190 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Multiple Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {
+  "1": [
+   "GND",
+   95.1
+  ],
+  "2": [
+   "V33",
+   95.26
+  ]
+ },
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 41,
+  "pairs": 820,
+  "minimum_mm": 0.2854,
+  "nearest": [
+   "C17",
+   "U6"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160354"
+   },
+   {
+    "ref": "J6",
+    "code": "C160353"
+   }
+  ]
+ }
+}

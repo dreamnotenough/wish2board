@@ -85,21 +85,21 @@
   },
   {
    "id": "J1",
-   "value": "VM/GND (XH2.54)",
+   "value": "MX128L-3.81-02P-GN01-Cu-Y-A",
    "pins": {
     "1": "VM",
     "2": "GND"
    },
-   "ic": "B2B-PH-SM4-TB(LF)(SN)"
+   "ic": "MX128L-3.81-02P-GN01-Cu-Y-A"
   },
   {
    "id": "J2",
-   "value": "VCC/GND (XH2.54)",
+   "value": "MX128L-3.81-02P-GN01-Cu-Y-A",
    "pins": {
     "1": "VCC",
     "2": "GND"
    },
-   "ic": "B2B-PH-SM4-TB(LF)(SN)"
+   "ic": "MX128L-3.81-02P-GN01-Cu-Y-A"
   },
   {
    "id": "J3",
@@ -983,14 +983,14 @@
  "pcb": {
   "place": {
    "J1": [
+    180,
     300,
-    300,
-    0
+    270
    ],
    "J2": [
-    300,
+    180,
     900,
-    0
+    270
    ],
    "J3": [
     300,

@@ -1,0 +1,84 @@
+{
+ "case": "B62",
+ "board_name": "B62 CAN 远端功率与温度监测",
+ "status": "prototype",
+ "layers": 6,
+ "components": 49,
+ "vias": 90,
+ "tracks": 541,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (170 pins ↔ 207 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Multiple Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {
+  "1": [
+   "GND",
+   94.78
+  ],
+  "2": [
+   "V33",
+   95.11
+  ],
+  "3": [
+   "VBUS",
+   94.41
+  ],
+  "4": [
+   "GND",
+   94.78
+  ]
+ },
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 49,
+  "pairs": 1176,
+  "minimum_mm": 0.2854,
+  "nearest": [
+   "C16",
+   "U5"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160353"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160353"
+   },
+   {
+    "ref": "J7",
+    "code": "C160354"
+   }
+  ]
+ }
+}

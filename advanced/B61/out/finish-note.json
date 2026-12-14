@@ -1,0 +1,84 @@
+{
+ "case": "B61",
+ "board_name": "B61 八路测量与双路电压激励",
+ "status": "prototype",
+ "layers": 6,
+ "components": 57,
+ "vias": 64,
+ "tracks": 486,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (178 pins ↔ 215 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Multiple Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {
+  "1": [
+   "GND",
+   95.32
+  ],
+  "2": [
+   "V33",
+   95.43
+  ],
+  "3": [
+   "VBUS",
+   95.1
+  ],
+  "4": [
+   "GND",
+   95.32
+  ]
+ },
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 57,
+  "pairs": 1596,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   },
+   {
+    "ref": "J6",
+    "code": "C160352"
+   },
+   {
+    "ref": "J7",
+    "code": "C160352"
+   }
+  ]
+ }
+}

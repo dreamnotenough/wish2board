@@ -1,0 +1,84 @@
+{
+ "case": "B63",
+ "board_name": "B63 串口控制混合信号实验台",
+ "status": "prototype",
+ "layers": 6,
+ "components": 63,
+ "vias": 110,
+ "tracks": 607,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (214 pins ↔ 247 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Multiple Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {
+  "1": [
+   "GND",
+   94.5
+  ],
+  "2": [
+   "V33",
+   94.32
+  ],
+  "3": [
+   "VBUS",
+   93.84
+  ],
+  "4": [
+   "GND",
+   94.5
+  ]
+ },
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 63,
+  "pairs": 1953,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C471518"
+   },
+   {
+    "ref": "J5",
+    "code": "C160352"
+   },
+   {
+    "ref": "J6",
+    "code": "C471518"
+   },
+   {
+    "ref": "J7",
+    "code": "C471518"
+   }
+  ]
+ }
+}

@@ -46,7 +46,7 @@ def pour(root):
         lines.append(encode(header)+'||'+encode(b)+'|')
     pcb.write_text('\n'.join(lines)+'\n',encoding='utf8')
 
-def export(root,unchanged_sch=None,full=False):
+def export(root,unchanged_sch=None,full=False,update=False):
     dst=root/'out'
     def node(log,script,*args):
         r=subprocess.run(['node',str(SK/script),*map(str,args)],capture_output=True,encoding='utf8',timeout=900)
@@ -80,6 +80,12 @@ let schBinary='';
 for(let i=0;i<schBytes.length;i+=32768) schBinary+=String.fromCharCode.apply(null,schBytes.subarray(i,i+32768));
 await eda.dmt_EditorControl.openDocument(current.uuid);
 return {...files,review,schRules,schPicture:btoa(schBinary),picture:btoa(binary)};""")
+    if update:
+        js="""const [source]=await eda.dmt_Schematic.getAllSchematicsInfo();
+if(!await eda.pcb_Document.importChanges(source.uuid,true)) throw new Error("原理图变更未导入");
+await new Promise(r=>setTimeout(r,1600));
+await eda.pcb_Document.save();
+""" + js
     (root/'make.js').write_text(js,encoding='utf8')
     node('export.json','eda.js','run','--dir',dst,'--file',root/'make.js','--pcb','--save')
     report=read(root/'export.json')['value']['review']

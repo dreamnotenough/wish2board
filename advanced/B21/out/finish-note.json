@@ -1,0 +1,59 @@
+{
+ "case": "B21",
+ "board_name": "B21 双点温差与四路状态面板",
+ "status": "prototype",
+ "layers": 2,
+ "components": 45,
+ "vias": 82,
+ "tracks": 443,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (153 pins ↔ 191 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007",
+  "D010",
+  "D010",
+  "D010",
+  "D010"
+ ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": [
+  0.381,
+  "Y1",
+  "C9"
+ ],
+ "assembly": {
+  "count": 45,
+  "pairs": 990,
+  "minimum_mm": 0.4017,
+  "nearest": [
+   "C9",
+   "Y1"
+  ],
+  "connectors": [
+   {
+    "ref": "J2",
+    "code": "C160354"
+   },
+   {
+    "ref": "J3",
+    "code": "C160354"
+   },
+   {
+    "ref": "J4",
+    "code": "C160354"
+   },
+   {
+    "ref": "J5",
+    "code": "C471518"
+   }
+  ]
+ }
+}

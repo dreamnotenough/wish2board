@@ -2,80 +2,122 @@
  "case": "P",
  "board_name": "TB6612 双路电机驱动模块",
  "status": "prototype",
- "board_mil": [
-  2800,
-  1600
- ],
- "board": [
-  2800,
-  1600
- ],
  "layers": 2,
  "components": 13,
- "pads": 48,
- "tracks": 184,
- "vias": 94,
- "pours": 2,
- "fills": 15,
+ "vias": 92,
+ "tracks": 185,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (48 pins ↔ 48 pads)",
- "planes": {
-  "TopLayer.GTL": {
-   "net": "GND",
-   "coverage_pct": 76.02,
-   "foreign_via_hits": 0
-  },
-  "BottomLayer.GBL": {
-   "net": "GND",
-   "coverage_pct": 85.81,
-   "foreign_via_hits": 0
-  }
- },
- "drc_local": {
-  "clearance_mil": 4,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "local_drc": {
-  "clearance_mil": 4,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "drc_6mil": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "errors": []
  },
- "drc": {
-  "passed": true,
-  "count": 0,
-  "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "errors": []
+ "schematic": {
+  "NETOBJECTONGRID": 2,
+  "ATTRMATCHCODE": 1
  },
- "notes": [
-  "尚未进行电机堵转、驱动温升和电源纹波测试。先复核供电去耦和大电流路径。",
-  "6 mil 检查无错误。器件包络最小间距 3.233 mm，最近为 C3 与 U1。",
-  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
-  "J1 的 1 脚接 VM，2 脚接 GND。",
-  "J2 的 1 脚接 VCC，2 脚接 GND。",
-  "J3 的 1 脚接 AIN1，2 脚接 AIN2。",
-  "J4 的 1 脚接 PWMA，2 脚接 STBY。",
-  "J5 的 1 脚接 AO1，2 脚接 AO2。",
-  "J6 的 1 脚接 BO1，2 脚接 BO2。",
-  "J7 的 1 脚接 BIN1，2 脚接 BIN2。",
-  "J8 的 1 脚接 PWMB，2 脚接 GND。",
-  "仅作小电流演示。首次用限流源，禁止按驱动芯片额定值推定走线、接口及两路总带载能力。",
-  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
+ "local": [
+  "D007"
  ],
- "gerber_bytes": 63957,
- "bom_bytes": 7029,
- "cpl_bytes": 7951
+ "checks": {
+  "J1": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "VM",
+    "2": "GND"
+   }
+  ],
+  "J2": [
+   "MX128L-3.81-02P-GN01-Cu-Y-A",
+   {
+    "1": "VCC",
+    "2": "GND"
+   }
+  ]
+ },
+ "minimum_mil_box_gap_mm": null,
+ "assembly": {
+  "count": 13,
+  "pairs": 78,
+  "minimum_mm": 3.2335,
+  "nearest": [
+   "C3",
+   "U1"
+  ],
+  "connectors": [
+   {
+    "ref": "J3",
+    "angle": 0,
+    "body_mm": [
+     7.62,
+     37.31
+    ],
+    "nets": {
+     "1": "AIN1",
+     "2": "AIN2"
+    }
+   },
+   {
+    "ref": "J4",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     9.37
+    ],
+    "nets": {
+     "1": "PWMA",
+     "2": "STBY"
+    }
+   },
+   {
+    "ref": "J5",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     24.61
+    ],
+    "nets": {
+     "1": "AO1",
+     "2": "AO2"
+    }
+   },
+   {
+    "ref": "J6",
+    "angle": 0,
+    "body_mm": [
+     63.5,
+     37.31
+    ],
+    "nets": {
+     "1": "BO1",
+     "2": "BO2"
+    }
+   },
+   {
+    "ref": "J7",
+    "angle": 0,
+    "body_mm": [
+     27.94,
+     8.1
+    ],
+    "nets": {
+     "1": "BIN1",
+     "2": "BIN2"
+    }
+   },
+   {
+    "ref": "J8",
+    "angle": 0,
+    "body_mm": [
+     43.18,
+     8.1
+    ],
+    "nets": {
+     "1": "PWMB",
+     "2": "GND"
+    }
+   }
+  ]
+ }
 }
