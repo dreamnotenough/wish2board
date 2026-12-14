@@ -143,8 +143,8 @@ class Board:
    self.cap(q(86,450),small(3),'1nF',a+'OUT')
   if tag=='INA':
    self.ic('INA219AIDR',[G,G,'SDA','SCL',V,G,'SHM','SHP'],q(-125,660),(125,180))
-   self.cap(q(-40,480),small(0))
-   self.custom('R','0.10R 1%','R1206','','1 2',['SHP','SHM'],q(230,467),small(1))
+   self.cap(q(85,610,90),small(0))
+   self.custom('R','0.10R 1%','R1206','','1 2',['SHP','SHM'],q(216,710,270),small(1))
    self.conn(['SHP','SHM',G],q(230,190),(110,54))
   if tag=='CAN':
    self.ic('SN65HVD230DR',['CAN_TX',G,V,'CAN_RX',NC,'CAN_L','CAN_H',G],q(-50,660),(125,185))

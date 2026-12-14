@@ -5,7 +5,7 @@
  "layers": 6,
  "components": 49,
  "vias": 90,
- "tracks": 541,
+ "tracks": 537,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (170 pins ↔ 207 pads)",
  "drc_client": {
   "passed": true,
@@ -26,7 +26,7 @@
  "checks": {
   "1": [
    "GND",
-   94.78
+   94.72
   ],
   "2": [
    "V33",
@@ -38,7 +38,7 @@
   ],
   "4": [
    "GND",
-   94.78
+   94.72
   ]
  },
  "minimum_mil_box_gap_mm": [

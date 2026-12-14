@@ -1,0 +1,5 @@
+model,ok,attempts,first_latency_s,tokens,blocks,frequency_hz,budget_cny,error
+qwen3.5:9b-q4_K_M,True,2,79.46,98,4,1.0,15,
+deepseek-r1:8b,True,1,58.27,1889,4,1.0,15,
+glm4:9b,True,1,11.19,97,4,1.0,15,
+ministral-3:8b,True,1,18.51,162,4,1.0,15,

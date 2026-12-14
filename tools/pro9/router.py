@@ -27,6 +27,13 @@ def route(root,dll):
    dist,s,t=min((math.dist(s,t),s,t) for s in p for t in tree)
    p.remove(s);tree.append(s)
    edges.append((dist-500*(n in ['HSE','OSC','CC1','CC2','SHP','SHM','CAN_H','CAN_L']),n,s,t))
+ # 两条测量线分别从分流器焊盘引出，防止端子主电流经过检测输入端。
+ for n in ('SHP','SHM'):
+  if n not in groups_all:continue
+  points={p['ref']:(round(p['x']/step),round(p['y']/step),0) for p in a if p['net']==n}
+  edges=[e for e in edges if e[1]!=n]
+  for idx,ref in enumerate(('J4','U3')):
+   edges.append((-900+idx,n,points[ref],points['R10']))
  edges.sort()
  def run(s,t,width):
   c=fn(w,h,step,*s,*t,width,ar.ctypes.data_as(ct.POINTER(d)),len(ar),buf,len(buf),500)
@@ -41,6 +48,7 @@ def route(root,dll):
    def closest(p,q):
     return min([p]+nodes[p,n],key=lambda a:math.dist(a,q)+a[2]*35)
    u=closest(s,t);v=closest(t,u)
+   if n in ('SHP','SHM'):u,v=s,t
    goal=16 if n in ('VBUS','SHP','SHM') else 12 if n in ('GND','V33','CAN_H','CAN_L') else 8
    for width in dict.fromkeys([goal,8]):
     path=run(u,v,width)
