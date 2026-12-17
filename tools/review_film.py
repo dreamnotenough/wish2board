@@ -14,6 +14,7 @@ def previous():
   out.parent.mkdir(parents=True,exist_ok=True)
   src=subprocess.check_output(['git','show','80f3453:cases/F/'+name],cwd=ROOT)
   out.write_bytes(src)
+from PIL import ImageFilter
 W,H=1920,1080
 F=50;exe=ff.get_ffmpeg_exe()
 font=functools.lru_cache(None)(font)
@@ -72,11 +73,84 @@ def pins(g,k,rect,u):
   elif r.startswith('J'):text(g,a-263,b,r,28,grey)
  text(g,1035,871,names[0],31,mint);text(g,1510,871,names[1],31,gold)
 load=functools.lru_cache(None)(load)
+order=[1,2,3,12,13,4,5,14,15,16,6,7,17,8,20,9,10,18,19,21,22,23,11]
+X=A/'extended'
+from PIL import ImageOps
+meta.extend([
+('从导航开始','打开 40 板导航.html','筛选  /  新增主控板','浏览工程','本机实录截图'),
+('保留完整目录','用专业版打开工程入口','示例    B22  /  四路采集','项目结构','目录示意'),
+('下载口怎么接','先查脚号，再看网络','J2    /    SWD','核对引脚','按 B22 网表'),
+('认清接线方向','方焊盘为 1 脚','Q   /   5 V 直流输入','供电极性','仅限图示工程'),
+('插针能否装下','查成品孔径和中心距','C5188452   /   直插端子','机械复核','单位   mm'),
+('拆开看六层','两层信号，四层内电源与地','B62   /   叠层分解','内层结构','结构示意'),
+('三份制造资料','同一份设计，同一次导出','out   /   manufacture','制板准备','制板前核对版本'),
+('长槽怎样检查','分开核对长度和宽度','USB-C   /   外壳固定脚','槽孔复核','名义尺寸示意'),
+('追加通信接口','哪些位置保持不变？','B41    →    B62','方案比较','以实际变更表为准'),
+('先别急着上电','先断开电源和外设','检查供电入口和焊点','断电检查','上电前的准备'),
+('限流试机','稳压输出先于串口调试','以 B22 为例','首次通电','预期值，非实测'),
+('自己复现一次','下载解压，按手册操作','Windows    /    PowerShell','本地部署','本机使用')])
+narr.extend((X/'narration.txt').read_text('utf-8-sig').splitlines())
+@functools.lru_cache(None)
+def picture(f,w,h):
+ im=Image.open(f).convert('RGB')
+ return ImageOps.contain(im,(w,h),Image.Resampling.LANCZOS)
+def more(i,u,g,im,stat):
+ def card(y,left,right,on=True):
+  g.rounded_rectangle((900,y-54,1814,y+54),13,fill='#143341' if on else '#102432',outline=mint if on else '#23404c',width=2)
+  text(g,938,y,left,37,ice if on else grey)
+  text(g,1772,y,right,36,mint if on else grey,'rm')
+ def seq(rows):
+  for j,(l,r) in enumerate(rows):card(490+(j-(len(rows)-1)*.5)*141,l,r,u>=j/len(rows))
+ def pic(f,x,y,w,h):
+  a=picture(f,w,h);im.paste(a,(x-a.width//2,y-a.height//2))
+ if i==12:
+  pic(X/f'nav{0 if u<.28 else 1 if u<.59 else 2}.png',1314,513,1010,631)
+  stat('09   /   40','三种层数，每种三款')
+ elif i==13:
+  seq([('B22   /   out','工程目录'),('.eprj3','工程入口'),('sch','原理图'),('pcb','电路板')]);stat('一起复制','请保留原始的目录结构')
+ elif i==14:
+  seq([('01    V33','3.3 V 电压参考'),('02    SWDIO','双向数据'),('03    SWCLK','时钟输入'),('04    GND','公共地')]);stat('不反送电','下载器只感知电压')
+ elif i==15:
+  pic(ROOT/'cases/Q/out/pcb.png',1320,520,992,699)
+  stat('1   正极     2   地','其他板子要另查接线表')
+ elif i==16:
+  for j in range(2):
+   x=1110+443*j
+   g.ellipse((x-105,410,x+105,620),gold);g.ellipse((x-76,439,x+76,591),'#06111a')
+   g.line((x,349,x,705),fill=grey,width=2)
+  g.line((1110,679,1553,679),mint,4);text(g,1332,744,'3.81 mm',43,mint,'mm')
+  text(g,1332,284,'成品孔径   1.30 mm',42,ice,'mm')
+  stat('1.80 mm','焊盘外径   /   单边铜环 0.25 mm')
+ elif i==17:
+  for j,t in enumerate(['顶层信号','地平面','3.3 V','5 V','地平面','底层信号']):
+   x=952;y=int(535+(j-2.5)*(22+77*ease(u*2)))
+   c=[mint,grey,gold,gold,grey,mint][j]
+   g.polygon([(x,y),(x+460,y),(x+600,y-58),(x+140,y-58)],fill='#184046',outline=c,width=4)
+   if u>.35:text(g,1580,y-24,str(j+1)+'  '+t,28,c)
+  stat('GND   /   GND','两侧信号层各自邻近地平面')
+ elif i==18:
+  seq([('BOM   /   物料表','型号与封装'),('CPL   /   坐标表','位置与角度'),('Gerber   /   钻孔','铜层与孔位')]);stat('版本一致','改版之后重新导出')
+ elif i==19:
+  for dy,r,c in [(0,129,gold),(0,64,'#081622')]:
+   g.rounded_rectangle((1150-r,506-r,1386+r,506+r),r,fill=c)
+  g.line((1086,710,1450,710),mint,3);text(g,1268,779,'全长 1.70 mm',39,mint,'mm')
+  text(g,1310,261,'槽宽 0.60 mm',45,ice,'mm');stat('约 0.26 mm','名义端部铜环，仍需板厂复核')
+ elif i==20:
+  seq([('U1   /   主控','型号与位置保留'),('PA11   /   PA12','CAN 收发'),('change.json','核对引脚变化')]);stat('4 层   →   6 层','两个已验证的方案')
+ elif i==21:
+  seq([('第一步','断电并移除外设'),('第二步','核对方向和极性'),('第三步','检查短路和虚焊')]);stat('断电测阻','注意电容充电对读数的影响')
+ elif i==22:
+  seq([('5 V','限流输入'),('3.3 V','稳压输出目标'),('9600  8N1','串口诊断')]);stat('异常先断电','排查电源路径与器件方向')
+ elif i==23:
+  seq([('01    下载','Code → Download ZIP'),('02    解压','打开项目根目录'),('03    运行','python agent/workbench.py')]);stat('127.0.0.1:8765','浏览器打开本机工作台')
+
+
 def frame(i,u):
+ num=order.index(i)+1
  im=background.copy();g=ImageDraw.Draw(im)
  title,subtitle,detail,section,kind=meta[i-1]
  text(g,92,78,'WISHBOARD    /    许愿台',30,mint)
- text(g,1810,78,f'{i:02}   /   11      '+section,30,ice,'rm')
+ text(g,1810,78,f'{num:02}   /   23      '+section,30,ice,'rm')
  g.line((90,134,1825,134),fill='#35515b',width=2)
  text(g,91,310+45*(1-pop(u*7)),title,78)
  text(g,96,422,subtitle,40,grey)
@@ -84,7 +158,8 @@ def frame(i,u):
  text(g,1810,901,kind,24,grey,'rm',False)
  def stat(v,t):
   text(g,96,682,v,66,gold);text(g,98,776,t,31,grey)
- if i in (1,3,10,11):
+ if i>=12:more(i,u,g,im,stat)
+ elif i in (1,3,10,11):
   if i==1:
    shot=eng.shot(-1.2+.67*ease(u),-.36+.56*u,1.08-.33*u,.405,.0,0,u*6)
    stat('0.156 mm','改版前的最小间距')
@@ -136,7 +211,7 @@ def frame(i,u):
  caption=segments[min(len(segments)-1,int(u*len(segments)))]
  text(g,960,970,caption,min(48,1600//len(caption)),ice,'mm',False)
  g.line((90,1040,1825,1040),fill='#35515b',width=4)
- g.line((90,1040,90+1735*(i-1+u)/11,1040),fill=mint,width=5)
+ g.line((90,1040,90+1735*(num-1+u)/23,1040),fill=mint,width=5)
  return im
 def clip(i,preview):
  global eng,segments,sch
@@ -149,21 +224,33 @@ def clip(i,preview):
  t=narr[i-1];candidates=[j+1 for j,ch in enumerate(t) if ch in '。？，！' and j<len(t)-2]
  z=min(candidates,key=lambda j:abs(j-len(t)/2));segments=[t[:z],t[z:]]
  if preview:frame(i,.86).resize((720,405)).save(P/f'pre{i:02}.jpg',quality=94);return
- wav=A/f'wav/{i:02}.wav'
- if not wav.exists():raise FileNotFoundError(wav)
+ wav=X/f'wav/{i-11:02}.wav' if i>=12 else A/f'wav/{i:02}.wav'
+ while not wav.exists():time.sleep(2)
  time.sleep(.3)
  with wave.open(str(wav)) as w:dur=w.getnframes()/w.getframerate()+.45
  n=round(dur*F)
- cmd=[exe,'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r',str(F),'-i','-','-i',str(wav),'-vf',f'fade=in:d=0.16,fade=out:st={dur-.18}:d=0.18,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=8,adelay=170:all=1,apad','-t',str(n/F),'-c:a','aac','-ar','48000','-c:v','libx264','-threads','6','-preset','veryfast','-crf','17',str(P/f'clip{i}.mp4')]
+ cmd=[exe,'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r',str(F),'-i','-','-i',str(wav),'-vf',f'fade=in:d=0.16,fade=out:st={dur-.18}:d=0.18,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=8,adelay=170:all=1,apad','-t',str(n/F),'-c:a','aac','-ar','48000','-c:v','libx264','-threads','6','-preset','veryfast','-crf','17',str(P/f'long{i}.mp4')]
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
  for j in range(n):proc.stdin.write(frame(i,j/(n-1)).tobytes())
  proc.stdin.close();assert proc.wait()==0;print(i,n,flush=True)
 if __name__=='__main__':
  if len(sys.argv)!=2 or sys.argv[1] not in ('render','preview'):raise SystemExit('选择 preview 或 render')
  previous()
- for i in range(1,12):
-  if sys.argv[1]=='render' and (P/f'clip{i}.mp4').exists():continue
+ for i in range(1,24):
+  if sys.argv[1]=='render' and (P/f'long{i}.mp4').exists():continue
   clip(i,sys.argv[1]=='preview')
  if sys.argv[1]=='render':
-  (P/'mix.txt').write_text(''.join(f"file 'clip{i}.mp4'\n" for i in range(1,12)))
-  subprocess.run([exe,'-loglevel','error','-y','-f','concat','-safe','0','-i',P/'mix.txt','-c','copy','-movflags','faststart',P/'wishboard-review.mp4'],check=True)
+  (P/'mix.txt').write_text(''.join(f"file 'long{i}.mp4'\n" for i in order))
+  chapters={1:'装配间距',4:'打开工程',6:'原理图与输入范围',8:'接线与孔径',11:'电流检测与总线布线',13:'六层叠层与增量改版',16:'模型验证与工程总览',18:'制造文件与长槽',20:'上电前检查',22:'本地部署'}
+  times=[0]
+  for i in order:
+   wav=X/f'wav/{i-11:02}.wav' if i>=12 else A/f'wav/{i:02}.wav'
+   with wave.open(str(wav)) as w:times.append(times[-1]+round((w.getnframes()/w.getframerate()+.45)*F)*20)
+  marks=list(chapters)+[len(order)+1]
+  info=';FFMETADATA1\n'
+  for a,b in zip(marks,marks[1:]):
+   start=times[a-1]
+   print(f'{start//60000:02}:{start//1000%60:02} {chapters[a]}')
+   info+=f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={start}\nEND={times[b-1]}\ntitle={chapters[a]}\n'
+  (P/'chapters.txt').write_bytes(info.encode())
+  subprocess.run([exe,'-loglevel','error','-y','-f','concat','-safe','0','-i',P/'mix.txt','-i',P/'chapters.txt','-map','0:v','-map','0:a','-map_chapters','1','-c','copy','-movflags','faststart',P/'wishboard-full.mp4'],check=True)

@@ -1,6 +1,6 @@
 # 从装配空间到总线布线
 
-[观看新版演示](demo/wishboard-review.mp4) · [40 板复核表](fab/boards.csv) · [PCB 提示清单](fab/warnings.csv) · [原理图提示](fab/schematic.csv)
+[观看完整演示](demo/wishboard-full.mp4) · [精简版](demo/wishboard-review.mp4) · [40 板复核表](fab/boards.csv) · [PCB 提示清单](fab/warnings.csv) · [原理图提示](fab/schematic.csv)
 
 本次以提交 `80f3453` 为对照，调整八份 PCB，保留原电路连接、器件型号与板框。原理图的连接关系和印制板网表重新比对。涉及的工程均重新铺铜、运行客户端检查并导出制造文件。
 
@@ -50,8 +50,23 @@ B42、B43 与 B62 把终端电阻与立式 PH 座对齐，移动收发器旁路�
 
 新版演示由本地模型合成中文旁白。板件按工程数据简化建模，轨迹按网络投影。视频没有嵌入上述创作者的画面或音轨。
 
+## 完整版章节
+
+全片约 4 分 05 秒，包含 23 段演示。播放器支持章节时可直接跳转。
+
+- 00:00 装配间距
+- 00:26 打开工程
+- 00:47 原理图与输入范围
+- 01:06 接线与孔径
+- 01:45 电流检测与总线布线
+- 02:03 六层叠层与增量改版
+- 02:35 模型验证与工程总览
+- 02:56 制造文件与长槽
+- 03:20 上电前检查
+- 03:44 本地部署
+
 ## 复现视频
 
-使用包含提交 `80f3453` 的完整 Git 仓库。Windows 需有微软雅黑、Node.js 和支持 OpenGL 的显卡。安装 Python 依赖 Pillow、numpy、moderngl、imageio-ffmpeg 后，在项目根目录运行 `python tools/review_film.py preview` 输出 11 张预览。运行 `python tools/review_film.py render` 生成视频，输出位置为终端打印的临时目录。脚本从旧提交只读提取 F 板的对照数据，不覆盖当前工程。音频与解说词存放在 [review-audio](demo/review-audio) 目录。
+使用包含提交 `80f3453` 的完整 Git 仓库。Windows 需有微软雅黑、Node.js 和支持 OpenGL 的显卡。安装 Python 依赖 Pillow、numpy、moderngl、imageio-ffmpeg 后，在项目根目录运行 `python tools/review_film.py preview` 输出 23 张预览。运行 `python tools/review_film.py render` 生成视频，输出位置为终端打印的临时目录。脚本从旧提交只读提取 F 板的对照数据，不覆盖当前工程。音频与解说词存放在 [review-audio](demo/review-audio) 目录。
 
 如需从旧工程重复移动输入阻容，请在包含旧版 F 至 J 工程的独立副本中运行 [space.py](../tools/pro9/space.py)，并使用新的输出目录。代码检查原始位置，避免在本版工程上重复平移。
