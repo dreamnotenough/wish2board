@@ -1,22 +1,33 @@
 {
  "case": "J",
+ "board_name": "WB-J 双级高通实验",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 16,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2"
+ "components": 8,
+ "vias": 13,
+ "tracks": 18,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.2126,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "C1",
-   "J1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -45,53 +56,10 @@
    }
   ]
  },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   4.27415,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   1.06801,
-   0.2
+ "shift": {
+  "C1": [
+   50,
+   0
   ]
- ],
- "alerts": [
-  [
-   "warn D007: 4 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 4 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "8a01ac885ccd95e0f22964b8ade7237245381c0c3d48e0693ac31461b0667936",
- "files": {
-  "sch/Schematic1/P1.esch2": "eec88d56cc9d9b4c5d0759ebc92f1c10c3390a1347cc078267dd1d42d1289c31",
-  "manufacture/wishboard-J_gerber.zip": "7e8e8784484a7e19be3eb851a9e96ffb195dfd0c25b522a4fa6f9f1a46ba30d7",
-  "export.json": "fdf99ef92db98cdcdcd1feed1d5a095bf7931a89c393e29e4046eb40f2e50bc7"
  }
 }

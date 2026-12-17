@@ -2,76 +2,64 @@
  "case": "I",
  "board_name": "WB-I 低压 ADC 分压前端",
  "status": "prototype",
- "board_mil": [
-  1560,
-  850
- ],
- "board": [
-  1560,
-  850
- ],
  "layers": 2,
  "components": 8,
- "pads": 14,
- "tracks": 18,
  "vias": 13,
- "pours": 2,
- "fills": 0,
+ "tracks": 18,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
- "planes": {
-  "TopLayer.GTL": {
-   "net": "GND",
-   "coverage_pct": 79.07,
-   "foreign_via_hits": 0
-  },
-  "BottomLayer.GBL": {
-   "net": "GND",
-   "coverage_pct": 93.2,
-   "foreign_via_hits": 0
-  }
- },
- "drc_local": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "local_drc": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
- "drc_6mil": {
-  "clearance_mil": 6,
-  "errors": 0,
-  "warnings": 1,
-  "score": 98
- },
  "drc_client": {
   "passed": true,
   "count": 0,
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "errors": []
  },
- "drc": {
-  "passed": true,
-  "count": 0,
-  "rule_set": "JLCPCB Capability(Two Layers Board)",
-  "errors": []
+ "schematic": {
+  "ATTRMATCHCODE": 1
  },
- "notes": [
-  "仅限 0 至 5 V 输入，接高阻 ADC",
-  "输入和输出共地。仅用于低压信号实验，禁止接市电。",
-  "建议测试：输入 5 V，空载稳态输出约 3 V，不提供钳位保护",
-  "6 mil 检查无错误。器件包络最小间距 0.156 mm，最近为 J1 与 R1。",
-  "两针座采用 JST B2B-PH-SM4-TB(LF)(SN)，立创 C160352。配 PHR-2 线端，不能沿用 XH 插头。MP1、MP2 必须焊接固定，保持电气悬空。",
-  "J1 的 1 脚接 IN，2 脚接 GND。",
-  "J2 的 1 脚接 OUT，2 脚接 GND。",
-  "尚未实物验证，先试装并断电检查，确认极性后再限流上电。"
+ "local": [
+  "D007"
  ],
- "gerber_bytes": 22124,
- "bom_bytes": 6997,
- "cpl_bytes": 7488,
- "clearance_mil": 6
+ "checks": {},
+ "minimum_mil_box_gap_mm": null,
+ "assembly": {
+  "count": 8,
+  "pairs": 28,
+  "minimum_mm": 0.4108,
+  "nearest": [
+   "J2",
+   "TP2"
+  ],
+  "connectors": [
+   {
+    "ref": "J1",
+    "angle": 270,
+    "body_mm": [
+     6.068,
+     10.4394
+    ],
+    "nets": {
+     "1": "IN",
+     "2": "GND"
+    }
+   },
+   {
+    "ref": "J2",
+    "angle": 270,
+    "body_mm": [
+     36.675,
+     10.4394
+    ],
+    "nets": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   }
+  ]
+ },
+ "shift": {
+  "R1": [
+   50,
+   0
+  ]
+ }
 }

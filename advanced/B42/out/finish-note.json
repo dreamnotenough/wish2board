@@ -5,7 +5,7 @@
  "layers": 4,
  "components": 55,
  "vias": 94,
- "tracks": 524,
+ "tracks": 527,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (180 pins ↔ 216 pads)",
  "drc_client": {
   "passed": true,
@@ -41,10 +41,10 @@
  "assembly": {
   "count": 55,
   "pairs": 1485,
-  "minimum_mm": 0.2854,
+  "minimum_mm": 0.4017,
   "nearest": [
-   "C16",
-   "U5"
+   "C9",
+   "Y1"
   ],
   "connectors": [
    {

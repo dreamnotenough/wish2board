@@ -1,22 +1,33 @@
 {
  "case": "I",
+ "board_name": "WB-I 低压 ADC 分压前端",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 16,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2"
+ "components": 8,
+ "vias": 13,
+ "tracks": 18,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.156,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "J1",
-   "R1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -45,53 +56,10 @@
    }
   ]
  },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   4.27415,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   1.06801,
-   0.2
+ "shift": {
+  "R1": [
+   50,
+   0
   ]
- ],
- "alerts": [
-  [
-   "warn D007: 4 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 4 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "1120943e667c1f47a97c34f718f808b2db90e8ef9c6ad8a8ce93aa53048c07bb",
- "files": {
-  "sch/Schematic1/P1.esch2": "5b00e905984367a67b4add896bf0d777d188d3332ecfba19ded12ab19655d1bb",
-  "manufacture/wishboard-I_gerber.zip": "431fc00ec12fc9910015db9f2d51293f62a4cb68ba708d824369e0b8414a1779",
-  "export.json": "afedce922764df668b86b482bfaa31ae4734a77a60e94ba49e93e9d67e1643e4"
  }
 }

@@ -9,7 +9,7 @@ def font(n,b=True,mono=False):
  return ImageFont.truetype('C:/Windows/Fonts/'+('consola.ttf' if mono else 'msyhbd.ttc' if b else 'msyh.ttc'),n)
 def read(p):return json.loads(p.read_text('utf-8-sig'))
 def load(k):
- c=Path(__import__('os').environ.get('WISH_CASES',ROOT/'cases'))/k
+ c=Path(__import__('os').environ.get('WISH_CASES',ROOT/('advanced' if len(k)==3 else 'cases')))/k
  p=next((c/'out/pcb').glob('*.epcb2'))
  dest=TMP/(k+'.json')
  if not dest.exists() or dest.stat().st_mtime<p.stat().st_mtime:
@@ -101,6 +101,41 @@ def mesh(ctx,pr,k,layer):
  if layer==1:
   for ref,(x,y,ang) in d['pcb']['place'].items():
    if ref.startswith('TP'):continue
+   if len(k)==3 or k in 'FGHIJ':
+    part=next(i for i in d['parts'] if i['id']==ref)
+    pads=[p for p in data['pads'] if p['ref']==ref]
+    if ref.startswith('J') and 'TYPE-C' not in str(part['value']):
+     n=len(part['pins']);W=78.74*(n-1)+234
+     def ph(dx,dy,z,dxs,dys,H,color):
+      u=complex(dx,dy)*(1j**(ang/90))
+      if ang%180:dxs,dys=dys,dxs
+      box(x+u.real,y+u.imag,z,dxs,dys,H,color)
+     ivory=(.93,.91,.85)
+     ph(0,68,2,W,196,37,ivory)
+     ph(0,68,39,W-32,155,2,(.42,.37,.3))
+     ph(0,154,39,W,23,207,ivory)
+     for sign in [-1,1]:
+      ph(sign*(W/2-12),63,39,24,165,207,ivory)
+      ph(sign*(W/2-49),-18,39,77,20,187,ivory)
+     for i in range(n):
+      xx=78.74*(i-(n-1)/2)
+      ph(xx,68,42,20,20,153,(.99,.75,.39))
+      ph(xx,-69,3,21,100,12,(.8,.84,.84))
+     continue
+    if ref.startswith('U'):
+     key=read(ROOT/'advanced'/k/'choice.json')[ref][1]
+     a,b,c={'LQFP48':(276,276,55),'SO8':(154,193,59),'SOT25':(63,115,42),'DGS10':(118,118,38),'PW16':(173,197,40),'DBV6':(63,115,42)}[key]
+     box(x,y,4,a,b,c,(.075,.105,.13))
+     for pad in pads:
+      px,py=pad['x'],pad['y']
+      pw,phh=pad['pad'][1:3]
+      box(px,py,1,pw*.78,phh*.78,10,(.69,.73,.77))
+      if pad['num']=='1':box(x+(-1 if px<x else 1)*(a*.5-14),y+(-1 if py<y else 1)*(b*.5-14),c+4,9,9,2,(.85,.85,.72))
+     continue
+    if ref.startswith('Y'):
+     box(x,y,2,197,126,39,(.13,.16,.19));box(x,y,41,184,116,6,(.71,.74,.76));continue
+    if part['value']=='0.10R 1%':
+     box(x,y,2,63,126,20,(.16,.18,.18));continue
    if ref=='J2':
     # 按 PH 立式插座的座体、固定片和中心距分别造型。
     shell=(.91,.88,.78);tin=(.76,.8,.81)
@@ -134,7 +169,7 @@ class Engine:
  def __init__(self,k='A',size=(1920,1080)):
   ctx=self.ctx=gl.create_standalone_context()
   self.p=ctx.program(vertex_shader=VS,fragment_shader=FS)
-  self.m=[mesh(ctx,self.p,k,l) for l in ([1,3,4,5,6,2] if k=='E' else [1])]
+  self.m=[mesh(ctx,self.p,k,l) for l in ([1]+list(range(3,load(k)[1]['board']['layers']+1))+[2] if k in ('E','B62') else [1])]
   self.fb=ctx.simple_framebuffer(size,components=4);self.fb.use();ctx.enable(gl.DEPTH_TEST)
  def shot(self,tilt,spin,scale,offset,dy,lift,t):
   self.fb.clear(0,0,0,0)

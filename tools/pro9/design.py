@@ -148,9 +148,9 @@ class Board:
    self.conn(['SHP','SHM',G],q(230,190),(110,54))
   if tag=='CAN':
    self.ic('SN65HVD230DR',['CAN_TX',G,V,'CAN_RX',NC,'CAN_L','CAN_H',G],q(-50,660),(125,185))
-   self.cap(q(-245,640,90),small(0))
-   self.res('120R','CAN_H','CAN_L',q(110,430),small(1))
-   self.conn(['CAN_H','CAN_L',G],q(100,190),(115,54))
+   self.cap(q(-270,660,90),small(0))
+   self.res('120R','CAN_H','CAN_L',q(20,412),small(1))
+   self.conn(['CAN_H','CAN_L',G],q(20,190),(115,54))
   if tag=='RS':
    self.ic('MAX3232IPWR',['C1P','VPLUS','C1N','C2P','C2N','VMINUS','TXB','RXB','RX3','TX3','TX2','RX2','RXA','TXA',G,V],q(0,630),(110,172))
    for i,(a,b,xx,yy) in enumerate([('C1P','C1N',-242,716),('C2P','C2N',-242,547),('VPLUS',G,-350,716),('VMINUS',G,-350,547),(V,G,220,700)]):

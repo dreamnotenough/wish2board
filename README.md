@@ -1,6 +1,6 @@
 # DreamEDA 许愿台 · WishBoard
 
-[新版视频](docs/demo/wishboard-40.mp4) · [Word 查看与部署手册](docs/WishBoard.docx) · [本轮电路和模型验证](docs/review40.md)
+[新版演示](docs/demo/wishboard-review.mp4) · [八板修订与参考资料](docs/dec17.md) · [上一版视频](docs/demo/wishboard-40.mp4) · [Word 查看与部署手册](docs/WishBoard.docx) · [本轮电路和模型验证](docs/review40.md)
 
 **输入一句硬件需求，生成一块可以在嘉立创 EDA 专业版继续编辑的板。** 当前完整生成链路面向 USB-C 充电、单节锂电供电、TLC555 定时和 LED 驱动。第二次许愿可以改变节奏、增加输出测试点并核对锁定项。
 

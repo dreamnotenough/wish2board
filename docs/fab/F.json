@@ -1,22 +1,33 @@
 {
  "case": "F",
+ "board_name": "WB-F 双级脉宽平滑",
+ "status": "prototype",
  "layers": 2,
- "client_rule": "JLCPCB Capability(Two Layers Board)",
- "pins": 16,
- "nc": [],
- "mechanical": [
-  "J1.MP1",
-  "J1.MP2",
-  "J2.MP1",
-  "J2.MP2"
+ "components": 8,
+ "vias": 13,
+ "tracks": 18,
+ "netcheck": "netcheck: OK — schematic and PCB netlists match (14 pins ↔ 14 pads)",
+ "drc_client": {
+  "passed": true,
+  "count": 0,
+  "rule_set": "JLCPCB Capability(Two Layers Board)",
+  "errors": []
+ },
+ "schematic": {
+  "ATTRMATCHCODE": 1
+ },
+ "local": [
+  "D007"
  ],
+ "checks": {},
+ "minimum_mil_box_gap_mm": null,
  "assembly": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.156,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "J1",
-   "R1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -45,53 +56,10 @@
    }
   ]
  },
- "marked": 0,
- "checks": [
-  [
-   "过孔内径",
-   0.3048,
-   0.15
-  ],
-  [
-   "过孔外径",
-   0.6604,
-   0.25
-  ],
-  [
-   "过孔内外径差",
-   0.3556,
-   0.1
-  ],
-  [
-   "过孔间距",
-   4.27415,
-   0.2
-  ],
-  [
-   "线宽",
-   0.3048,
-   0.1
-  ],
-  [
-   "走线焊盘至板边",
-   1.06801,
-   0.2
+ "shift": {
+  "R1": [
+   50,
+   0
   ]
- ],
- "alerts": [
-  [
-   "warn D007: 4 pad(s) have no net: J1.MP1 J1.MP2 J2.MP1 J2.MP2",
-   "原理图明确悬空 0 脚，独立机械固定片 4 个"
-  ]
- ],
- "issues": [],
- "mounts": [],
- "slots": 0,
- "short_slots": 0,
- "sha256": "aa560a083ae03996af03051260b038bc08b74102904e548893c51f3c56c87f9c",
- "files": {
-  "sch/Schematic1/P1.esch2": "aa0e91d9d1ee65d63cb46feb60276bf03a620b0d3c9e897c21f8a9e68648dea0",
-  "manufacture/wishboard-F_gerber.zip": "e370e033e6d99a47e696f2b5c77ffd4204d5db800a7b682c20d728df19e61e69",
-  "export.json": "a5d9a8281b9cba81c9c37a32cb30b9ecdfa62cc01c1d2bbd36b1a2bd1bea237d"
  }
 }

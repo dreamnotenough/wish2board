@@ -369,10 +369,10 @@
  "B42": {
   "count": 55,
   "pairs": 1485,
-  "minimum_mm": 0.2854,
+  "minimum_mm": 0.4017,
   "nearest": [
-   "C16",
-   "U5"
+   "C9",
+   "Y1"
   ],
   "connectors": [
    {
@@ -400,10 +400,10 @@
  "B43": {
   "count": 41,
   "pairs": 820,
-  "minimum_mm": 0.2854,
+  "minimum_mm": 0.4017,
   "nearest": [
-   "C17",
-   "U6"
+   "C9",
+   "Y1"
   ],
   "connectors": [
    {
@@ -466,10 +466,10 @@
  "B62": {
   "count": 49,
   "pairs": 1176,
-  "minimum_mm": 0.2854,
+  "minimum_mm": 0.4017,
   "nearest": [
-   "C16",
-   "U5"
+   "C9",
+   "Y1"
   ],
   "connectors": [
    {
@@ -582,10 +582,10 @@
  "F": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.156,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "J1",
-   "R1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -617,10 +617,10 @@
  "G": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.2126,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "C1",
-   "J1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -652,10 +652,10 @@
  "H": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.2126,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "C1",
-   "J1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -687,10 +687,10 @@
  "I": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.156,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "J1",
-   "R1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
@@ -722,10 +722,10 @@
  "J": {
   "count": 8,
   "pairs": 28,
-  "minimum_mm": 0.2126,
+  "minimum_mm": 0.4108,
   "nearest": [
-   "C1",
-   "J1"
+   "J2",
+   "TP2"
   ],
   "connectors": [
    {
