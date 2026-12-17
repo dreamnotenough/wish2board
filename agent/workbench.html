@@ -34,10 +34,17 @@ async function run(){
  if(a.error){$('result').textContent=a.error;return}
  $('wish').textContent=a.wish.replaceAll('\n\n','\n').replace(/^#.*\n/,'');
  $('result').replaceChildren();
- let row=document.createElement('b');row.textContent=a.ok?'✓　参数检查通过':a.power?'频率偏差超限':'拒绝生成';
+ let row=document.createElement('b');row.textContent=a.ok?'✓　参数检查通过':a.power?(a.lock.ok?a.power.summary:'锁定条件未满足'):'拒绝生成';
  if(!a.ok)row.className='bad';$('result').append(row);
- for(let s of (a.power?['C5　'+a.cap+'　 /　理论频率　'+a.actual+' Hz',a.count+' 个器件　 /　'+a.contract.layers+' 层　 /　44.45 × 27.94 mm',a.diff.parts_added.length?'新增 TP1　 /　OUT　 /　板框未变':'未增加测试点']:a.feasible.reasons.map(r=>r.code))){
+ for(let s of (a.power?['C5　'+a.cap+'　 /　理论频率　'+a.actual+' Hz',a.count+' 个器件　 /　'+a.contract.layers+' 层　 /　44.45 × 27.94 mm',a.diff.parts_added.length?'新增 TP1　 /　OUT　 /　板框未变':'未增加测试点']:a.feasible.reasons.map(r=>r.code==='BUDGET'?'预算低于项目筛选阈值':r.code))){
  let el=document.createElement('span');el.textContent=s;$('result').append(el)}
+ if(a.power){
+  const delta=Math.abs(a.actual/a.contract.frequency_hz-1)*100;
+  const detail=document.createElement('span');
+  detail.textContent='目标 '+a.contract.frequency_hz+' Hz　/　偏差约 '+delta.toFixed(1)+'%　/　容差 '+(100*a.tolerance).toFixed(0)+'%';
+  if(!a.power.ok)detail.style.color='#ffba63';
+  $('result').append(detail);
+ }
  $('why').textContent=a.feasible.reasons.map(r=>r.detail).join('\n\n');$('why').hidden=a.feasible.ok;
  $('photo').hidden=!a.feasible.ok;$('note').textContent='案例 '+k+' 已保存的原始结果　/　'+(k==='C'?'无制造文件':'图片不随参数试算改变');
 }
@@ -45,5 +52,5 @@ function select(v){k=v;let [n,h,b]=presets[k];$('num').textContent='案例　'+k
  for(let el of $('tabs').children)el.classList.toggle('sel',el.dataset.k===k);
  $('report').href='/'+k+'/report.html';for(let m of ['sch','pcb'])$(m).hidden=k==='C';$('photo').removeAttribute('src');if(k!=='C')view('pcb');run()}
 for(let v in presets){let btn=document.createElement('button');btn.textContent='案例 '+v;btn.dataset.k=v;btn.onclick=()=>select(v);$('tabs').append(btn)}
-$('pcb').onclick=()=>view('pcb');$('sch').onclick=()=>view('sch');$('form').onsubmit=e=>{e.preventDefault();run()};$('form').oninput=()=>{$('result').textContent='参数已修改，等待试算。';epoch++};select('A')
+$('pcb').onclick=()=>view('pcb');$('sch').onclick=()=>view('sch');$('form').onsubmit=e=>{e.preventDefault();run()};$('form').oninput=()=>{$('result').textContent='参数已修改，等待试算。';$('why').hidden=true;epoch++};select('A')
 </script></html>

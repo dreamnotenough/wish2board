@@ -20,8 +20,24 @@ jobs:
       - name: 契约 / 拒单 / 组合 / lock 自检
         working-directory: agent
         run: python selftest.py
+      - name: 重放三款助手的首轮与复测记录
+        run: python agent/host_review.py
       - name: 案例 C 拒单可离线复现
         run: python agent/pipeline.py --case cases/C --skip-llm --no-verify
+
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 检查四十份工程与视频
+        run: |
+          python -m pip install openpyxl
+          python tools/check_release.py
+          python tools/gallery.py
+          git diff --exit-code -- index.html docs/boards.md
 
   syntax:
     runs-on: ubuntu-latest

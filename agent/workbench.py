@@ -24,7 +24,7 @@ def preview(k,hz,budget,tp):
     d=r['design']
     pw=power.check(d,c)
     cap=next(p['value'] for p in d['parts'] if p['id']=='C5')
-    output.update(ok=pw['ok'] and r['lock_report']['ok'],cap=cap,actual=round(4.8/float(cap[:-2]),3),
+    output.update(ok=pw['ok'] and r['lock_report']['ok'],cap=cap,tolerance=power.FREQ_TOL,actual=round(4.8/float(cap[:-2]),3),
                   count=len(d['parts']),diff=r['diff'],lock=r['lock_report'],power=pw)
     return output
 

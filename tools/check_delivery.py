@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""交付目录验收：逐板核对 F:/嘉立创比赛/PCB工程/<id>_* 是否齐全且与仓库一致。
+"""交付目录验收：逐板核对 项目同级的 PCB工程/<id>_* 是否齐全且与仓库一致。
 
 检查项：.eprj3 / pcb/*.epcb2 / sch/**/*.esch2 / Gerber.zip / BOM.xlsx / PCB.png / 原理图.png，
-并比对 pcb 与 sch 的 sha256 是否与 cases/<id>/out 里的一致；数据.json 的客户端 DRC 数一并打印。
+并比对 pcb 与 sch 的 sha256 是否与 cases/<id>/out 里的一致；同时检查客户端 DRC 与网表检查记录。
 
-用法：python tools/check_delivery.py [A B ...]   # 不给就是 30 块
+用法：python tools/check_delivery.py [A B ...]   # 不给就是 40 块
 """
 from __future__ import annotations
 
@@ -17,8 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
-DST = Path(r"F:/嘉立创比赛/PCB工程")
+DST = ROOT.parent / "PCB工程"
 CASES = list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]
+ADVANCED = ["AF", "B21", "B22", "B23", "B41", "B42", "B43", "B61", "B62", "B63"]
+CASES += ADVANCED
 
 
 def sha(p: Path) -> str:
@@ -27,40 +29,32 @@ def sha(p: Path) -> str:
 
 def check(c: str) -> tuple[bool, str]:
     cands = [p for p in DST.glob(f"{c}_*") if p.is_dir()]
-    if not cands:
-        return False, "交付目录不存在"
-    d, src = cands[0], ROOT / "cases" / c / "out"
-    pcbs, rp = list((d / "pcb").glob("*.epcb2")), list((src / "pcb").glob("*.epcb2"))
-    schs, rsch = list((d / "sch").rglob("*.esch2")), list((src / "sch").rglob("*.esch2"))
-    need = {
-        ".eprj3": any(d.glob("*.eprj3")),
-        "pcb": bool(pcbs),
-        "sch": bool(schs),
-        "Gerber": any(d.glob("*gerber.zip")),
-        "BOM": any(d.glob("*bom.xlsx")),
-        "PCB.png": (d / "PCB.png").exists(),
-        "原理图.png": (d / "原理图.png").exists(),
-    }
-    missing = [k for k, v in need.items() if not v]
-    if missing:
-        return False, "缺 " + ",".join(missing)
-    if not (pcbs and rp and schs and rsch):
-        return False, "仓库/交付里没有 pcb 或 sch"
-    if sha(pcbs[0]) != sha(rp[0]):
-        return False, "pcb 与仓库不一致（未重同步）"
-    if sha(schs[0]) != sha(rsch[0]):
-        return False, "sch 与仓库不一致（未重同步）"
+    if len(cands) != 1:
+        return False, "交付目录缺失或重复"
+    d, src = cands[0], ROOT / ("advanced" if c in ADVANCED else "cases") / c / "out"
+    for suffix in ("*.eprj3", "pcb/*.epcb2", "sch/**/*.esch2"):
+        def signatures(folder):
+            return {f.relative_to(folder).as_posix(): sha(f) for f in folder.glob(suffix)}
+        actual = signatures(d)
+        if not actual or actual != signatures(src):
+            return False, f"{suffix} 缺失或与仓库不一致"
     for suffix in ("gerber.zip","bom.xlsx","cpl.xlsx"):
         a,b = list(d.glob("*"+suffix)),list((src/"manufacture").glob("*"+suffix))
         if len(a)!=1 or len(b)!=1 or sha(a[0])!=sha(b[0]):
             return False, f"{suffix} 缺失、重复或与仓库版本不一致"
-    for img, ref in (("原理图.png", src / "sch.png"), ("PCB.png", src / "pcb.png")):
+    for img, ref in (("原理图.png", src / "sch.png"), ("pcb.png", src / "pcb.png")):
         f = d / img
-        if ref.exists() and f.exists() and sha(f) != sha(ref):
+        if not (ref.exists() and f.exists()) or sha(f) != sha(ref):
             return False, f"{img} 与仓库渲染不一致（未重同步）"
-    datas = json.loads((d / "数据.json").read_text(encoding="utf-8")) if (d / "数据.json").exists() else {}
-    nerr = len((datas.get("drc") or {}).get("errors") or [])
-    return True, f"client_err={nerr} tracks={datas.get('tracks')} vias={datas.get('vias')}"
+    for name in ("drc-client.json", "netcheck.txt"):
+        if not (src / name).exists() or not (d / name).exists() or sha(src / name) != sha(d / name):
+            return False, f"{name} 检查记录缺失或不一致"
+    drc = json.loads((src / "drc-client.json").read_text(encoding="utf-8-sig"))
+    if drc.get("passed") is not True or drc.get("count") != 0 or drc.get("errors"):
+        return False, "客户端检查未通过"
+    if "netcheck: OK" not in (src / "netcheck.txt").read_text(encoding="utf-8-sig"):
+        return False, "网表检查未通过"
+    return True, "原理图、PCB、制造文件、预览和检查记录一致"
 
 
 def main() -> int:

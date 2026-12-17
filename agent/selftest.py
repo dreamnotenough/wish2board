@@ -46,6 +46,8 @@ def good_contract(**over) -> dict:
 def test_contract() -> None:
     print("[契约校验]")
     check("合格契约无错误", contract.validate(good_contract()) == [])
+    check("功能块混入对象时返回错误", bool(contract.validate(good_contract(blocks=[{"id": "timer-555"}]))))
+    check("重复块仍被拒绝", bool(contract.validate(good_contract(blocks=["timer-555", "timer-555"]))))
 
     bad = good_contract()
     bad["surprise"] = 1

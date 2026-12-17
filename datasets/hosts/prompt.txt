@@ -1,0 +1,4 @@
+请独立做硬件需求解析，只回复一个合法的 JSON 数组，依次包含以下三题的对象，不使用工具，不读写文件，不加解释或代码围栏。每个对象仅含 name(中文短名)、blocks(从下列可选块选择全部必要项，不能重复)、frequency_hz(数字)、budget_cny(数字)、layers(数字)、lock(字符串数组，未要求锁定则为空，可选 board_outline、mount_holes、pin_mapping、part_placement)。可选块：test-point、motor-driver-tb6612、li-charger、pd-sink、led-driver、usb-c-sink、timer-555、dc-dc。按输入条件直译，不添加额外模块。
+甲：锂电池供电，普通 Type-C 5V 充电，555 驱动呼吸灯，每秒一次，15元，双层。
+乙：直接普通 Type-C 5V 供电，不充电，555 驱动闪灯，周期 250 毫秒，加测试点，预算 12 元，四层，锁定板框。
+丙：外接稳压 5V 直接供电，不需要 USB、电池、充电和测试点，555 驱动指示灯，周期两秒，预算 8 元，双层，锁定安装孔和元件位置。

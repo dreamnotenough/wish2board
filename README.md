@@ -1,39 +1,79 @@
-# DreamEDA 许愿台 · WishBoard
+[![WishBoard 许愿台 · B62 六层结构示意](docs/showcase/cover.png)](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)
 
-[完整演示 · 4 分 05 秒](docs/demo/wishboard-full.mp4) · [精简版](docs/demo/wishboard-review.mp4) · [八板修订与参考资料](docs/dec17.md) · [上一版视频](docs/demo/wishboard-40.mp4) · [Word 查看与部署手册](docs/WishBoard.docx) · [本轮电路和模型验证](docs/review40.md)
+<div align="center">
 
-**输入一句硬件需求，生成一块可以在嘉立创 EDA 专业版继续编辑的板。** 当前完整生成链路面向 USB-C 充电、单节锂电供电、TLC555 定时和 LED 驱动。第二次许愿可以改变节奏、增加输出测试点并核对锁定项。
+**[观看实录 · 4 分 54 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
 
-[早期演示](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wish2board-demo.mp4) · [视频分镜](docs/demo/contact-sheet.png) · [物料核对](docs/bom-parts.md) · [本地工程展厅](index.html) · [逐板检查报告](docs/boards.pdf) · [主案例工程目录](cases/A/out/) · [硬件限制](docs/KNOWN_ISSUES.md) · [模型实测](docs/recheck.md) · [活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+</div>
 
-#嘉立创EDAAI生态热身赛
+# WishBoard 许愿台
 
-[40 板复核表](docs/fab/boards.csv) · [9 款 STM32 接线与复现](advanced/README.md) · [直流供电极性](advanced/power.md) · [增量改版记录](advanced/revision.json)
+> “做一块单节锂电池供电、Type-C 充电的呼吸灯板，每秒呼吸一次，预算 15 元。”
 
-本轮检查 919 个器件、15,639 对二维包络，6 mil 检查无错误。[112 条本地提示](docs/fab/warnings.csv)和 [324 条原理图提示](docs/fab/schematic.csv)保留供复核。未实物试装或通电。早期截图、视频及生成统计以其当时的版本为准。
+WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块。你可以打开原理图检查接线，把节奏改慢并增加测试点，也可以查出哪条要求让工程无法生成。
 
-**40 份可编辑工程**，其中基础集 30 份涵盖 2、4、6 层，包含主案例改版和布线变体。新增样板以脚本搭建，完整自然语言生成能力范围见上文。
+完整生成链路目前覆盖 **USB-C 取电、单节锂电充电、TLC555 定时与 LED 驱动**。工程库另收录 STM32 采集、通信、监测板和布线变体。它们由专用脚本构建，可在嘉立创 EDA 专业版继续编辑。全部板卡仍待实物验证。
 
-**环境终端**　[AF 环境采集与显示终端](advanced/AF/README.md)独立于 30 个基础案例，包含 STM32F103C8T6 工程、SHT30 与 SSD1306 模块接线、串口例程和已编译 HEX。视频和自动统计仍按基础集展示。
+[![B42 原理图、PCB 走线与三维视图的录屏预览](docs/showcase/eda.gif)](advanced/B42/)
 
-[新增九款 STM32 板](advanced/README.md)，二、四、六层各三块，配诊断固件和制板文件。[8 块直流输入修订](advanced/power.md)采用 9 个 MX128L 直插端子，Q 和 AF 的 6 组扩展接口也改成直插排针。基础集保留 81 个 PH 贴片座。按[装配说明](docs/fab/assembly.md)与[每板引脚表](docs/fab/placement.csv)验收。原理图规则提示另见[逐项记录](docs/fab/schematic.csv)。所有工程仍处于设计验证阶段。
-
-[30 板选型与测量手册](docs/lab.md) · [原理图总览](docs/images/sch-boards-30.png) · [PCB 总览](docs/images/boards-30.png) · [逐板工艺复核](docs/fab/README.md) · [66 条警告明细](docs/fab/warnings.csv) · [标称计算](docs/calculations.md) · [设计参考](docs/sources-v3.md)
-
-![案例 B 的可编辑板图，左侧为 USB-C，右侧为定时与驱动](cases/B/out/pcb.png)
+*嘉立创 EDA 专业版实录 · [B42 四层 CAN 采样板](advanced/B42/README.md) · 55 个器件，42 个网络。沿 U5 找到 R22 与总线接口。三维预览有模型缺失，安装前请复核封装和外壳。*
 
 ## 先试一次
 
-Windows PowerShell 下安装 Python 3.11 或更新版本和 Git，运行以下命令。离线试算只使用标准库，无需模型账号和 EDA。
+Windows PowerShell 下使用 Git 和 Python 3.11 或更新版本。离线试算使用已保存的输入，无需模型账号和 EDA 客户端。
 
 ~~~powershell
 git clone https://github.com/dreamnotenough/wish2board.git
 Set-Location wish2board
 python agent/selftest.py
+python agent/host_review.py
 python agent/workbench.py
 ~~~
 
-自检预期 58/58。打开 [本地许愿台](http://127.0.0.1:8765)，选 A，把频率改为 0.5 Hz，勾选增加 OUT 测试点，点“运行试算”。应看到 C5 为 10 µF，理论频率 0.48 Hz，器件数从 20 增至 21。选 B 查看对应的已生成板图和报告，选 C 查拒单原因。按 Ctrl+C 退出。试算时仅重算参数，右侧显示仓库保存的截图。
+自检预期 60/60。打开 [本地工作台](http://127.0.0.1:8765)，选择 A。试算只改变参数，右侧板图保留已保存的工程。按 Ctrl+C 停止服务。
+
+| 让灯慢一点 | 检查频率偏差 | 试试 1 元预算 |
+|:---|:---|:---|
+| 设为 0.5 Hz，勾选 OUT 测试点 | 将 A 调到 2 Hz | 保留 2 Hz，预算改为 1 元 |
+| C5 为 10 µF，标称 0.48 Hz，增加 TP1 | C5 为 2.2 µF，标称 2.182 Hz，偏差约 9.1%，超出 8% | 低于 12 元初筛阈值，拒绝生成。阈值并非实际采购价 |
+
+## 从原理图到制板文件
+
+| [A · 呼吸灯原理图](cases/A/out/sch.png) | [B · 增加测试点后的 PCB](cases/B/out/pcb.png) |
+|:---:|:---:|
+| [![案例 A 原理图](cases/A/out/sch.png)](cases/A/out/sch.png) | [![案例 B 板图](cases/B/out/pcb.png)](cases/B/out/pcb.png) |
+
+[查看改版差异](cases/B/diff.json) · [查看供电计算](cases/A/power.json) · [查看 C 的拒绝原因](cases/C/refusal.json) · [下载整库 ZIP](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)
+
+解压后，双击项目根目录的 `index.html` 筛选板号。用嘉立创 EDA 专业版打开所选板卡 `out` 内的 `.eprj3`，保留同级 `pcb` 与 `sch` 目录。在 `manufacture` 中查找物料表、坐标和 Gerber。
+
+| [B22 · 双层采集与参考输出](advanced/B22/) | [B42 · 四层 CAN 采样](advanced/B42/) | [B62 · 六层远端监测](advanced/B62/) |
+|:---:|:---:|:---:|
+| [![B22](advanced/B22/out/pcb.png)](advanced/B22/out/pcb.png) | [![B42](advanced/B42/out/pcb.png)](advanced/B42/out/pcb.png) | [![B62](advanced/B62/out/pcb.png)](advanced/B62/out/pcb.png) |
+| [原理图](advanced/B22/out/sch.png) · [固件](advanced/B22/firmware/) | [原理图](advanced/B42/out/sch.png) · [固件](advanced/B42/firmware/) | [原理图](advanced/B62/out/sch.png) · [固件](advanced/B62/firmware/) |
+
+[全部板卡](docs/boards.md) · [STM32 接线与诊断](advanced/README.md) · [环境终端 AF](advanced/AF/README.md) · [输入端子极性](advanced/power.md) · [基础板测量手册](docs/lab.md)
+
+## 同一题，为什么一次通过，另一次漏项？
+
+把「周期 250 毫秒」换算成 4 Hz，三个助手都做对了。首轮有一个助手在三题中都漏掉了独立灯驱动。补充模块职责后重试，再按同一套规则比对。
+
+| 应用 | 界面显示的模型 | 首轮 | 补充约定后 |
+|---|---|---:|---:|
+| DeepSeek Harness | DeepSeek-V4.1-Flash Max | [3/3](datasets/hosts/dsh.json) | 未复测 |
+| TRAE CN | Seed-Code | [3/3](datasets/hosts/trae.json) | 未复测 |
+| WorkBuddy | GLM-5.3-Flash | [0/3](datasets/hosts/wb.json) | [3/3](datasets/hosts/wb2.json) |
+
+只验证需求解析，三题不能代表通用准确率。[查看题目和复现命令](docs/live.md) · [本地模型](docs/recheck.md) · [Codex 样例](datasets/codex-case-a.json) · [历史测试](docs/models-full-names.md)
+
+## 工程检查与限制
+
+40 份工程共 919 个器件，逐板核对了 15,639 对二维包络。6 mil 检查未报错误，另保留 [112 条本地提示](docs/fab/warnings.csv) 和 [324 条原理图提示](docs/fab/schematic.csv)。这些检查无法确认实物装配、温升和通信可靠性。锂电主案例仅考虑带保护的单节电池，充电电流标称约 600 mA，未设独立电源路径管理。请先核对电池规格和极性。上电前请确认极性、测量电源与地的阻值，再用限流电源试机。
+
+[逐板检查表](docs/fab/boards.csv) · [连接器孔位](docs/fab/connectors.csv) · [改版前后对照](docs/dec17.md) · [硬件风险](docs/KNOWN_ISSUES.md) · [复现记录](docs/replay.md)
+
+<details>
+<summary>运行 A、B、C 三个案例</summary>
 
 ## 三个可运行案例
 
@@ -50,6 +90,11 @@ python agent/pipeline.py --case cases/C --skip-llm --no-verify
 | [C](cases/C/wish.md) 5 元、百瓦 PD 输出和降压 | refused，功能未实现、链路不完整、预算低于筛选阈值 | [原因与替代选项](cases/C/refusal.json) |
 
 读取已有契约会写入各案例的 replay 子目录。去掉 --no-verify 才会启动 EDA。C 的拒单属于预期结果，不调用 EDA。12 元是筛选策略，尚无整板低于 15 元的采购证明。
+
+</details>
+
+<details>
+<summary>安装完整生成环境并接入本地模型</summary>
 
 ## 安装完整生成环境
 
@@ -83,6 +128,11 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 
 请在最后一步前核对契约。模型可能多加功能，或把周期错当频率。六款本地模型在新题上有四款符合六项预设条件，其中一款另加了锁定项。另附 [OpenAI Codex 会话契约](datasets/codex-case-a.json)。模型仅负责解析，组合、放置、布线、复查与导出由脚本和 EDA 客户端执行。
 
+</details>
+
+<details>
+<summary>验收项和证据</summary>
+
 ## 目标验收表
 
 | 目标 | 实现和验收方法 | 状态 |
@@ -95,14 +145,12 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 | 多层板 | [四层 D](cases/D/out/) 与 [六层 E](cases/E/out/) 交替设置内层 GND 和 VBAT | 客户端多层规则与内层铜区复查通过，待板厂 DFM |
 | 失败和复现 | [C 拒单](cases/C/refusal.json)、[六模型新题](datasets/unseen/)、[演示源码](docs/demo/) | 保留反例和错误条件 |
 
-![案例 A 的四个原理图分区](cases/A/out/sch.png)
+</details>
 
-## 硬件边界
+## 参与和复核
 
-本地展厅请在克隆后使用浏览器打开仓库根目录 index.html。
+提交问题时请附板号、工程版本、器件位号、复现步骤和检查输出。涉及电气参数请附原厂手册页码。请先移除令牌、账号和电脑私有路径。
 
-主板 44.45 × 27.94 mm。低压定时器采用 TI TLC555CDR，USB-C 使用 TYPE-C-31-M-12。仅考虑带保护的单节锂电池。充电电流标称约 600 mA，先核对电池倍率、极性、输入电流能力与温升。灯效和充电终止行为尚未实测。五条警告见 [本地原始输出](cases/A/out/drc.json)，该历史文件名的内容为文本。36 处固定槽已加宽焊环，已核对 87 个空脚和 176 个机械固定焊盘。88 个两针座全部改为 JST PH 立式贴片 C160352，取消 176 个原插件孔。[包络与接口表](docs/fab/placement.csv)列出引脚定义。请按[装配选型](docs/fab/assembly.md)采购，并核对[逐孔结果](docs/fab/connectors.csv)。请勿直接批量下单。
+[本地预览和部署](docs/DEPLOY-TRAE.md) · [MIT 许可](LICENSE) · [参赛要求](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [演示发布说明](docs/demo/upload-copy.md) · [原版视频](docs/demo/wishboard-full.mp4) · [精简版](docs/demo/wishboard-review.mp4)
 
-K、N 是同一设计的布线变体。P、Q 的 6 mil 间距问题已处理，仍须复核电流能力、晶振及未接引脚。新版 T 为热敏电阻电桥，旧降压版本已撤下。所有工程均未经实物测试。[逐板风险](docs/KNOWN_ISSUES.md)优先于历史展厅、旧文章及早期演示。
-
-[许可协议 MIT](LICENSE) · [提交核对](docs/submit-checklist.md) · [视频发布文案](docs/demo/upload-copy.md)
+#嘉立创EDA AI生态热身赛

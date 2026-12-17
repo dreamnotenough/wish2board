@@ -68,7 +68,7 @@ def validate(obj: Any) -> list[str]:
         bad = [b for b in blocks if not isinstance(b, str) or not b]
         if bad:
             errs.append(f"blocks 里的元素必须是非空字符串：{bad}")
-        if len(set(blocks)) != len(blocks):
+        elif len(set(blocks)) != len(blocks):
             errs.append("blocks 有重复项")
 
     outs = obj.get("outputs")

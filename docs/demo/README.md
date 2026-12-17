@@ -1,3 +1,9 @@
+# 嘉立创实录版 · 4 分 54 秒
+
+[播放影片](wishboard-live.mp4) · [新素材](live/) · [复测资料](../live.md) · [合成脚本](../../tools/live_film.py)
+
+## 早期版本
+
 # 从一句话到一块板
 
 [1080p 主片](wish2board-demo.mp4) · [720p 轻量版](wish2board-demo-720p.mp4) · [分镜预览](contact-sheet.png) · [检测数据](qc-report.json) · [发布文案](upload-copy.md)
