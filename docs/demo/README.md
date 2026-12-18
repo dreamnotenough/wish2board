@@ -1,12 +1,33 @@
-# 嘉立创实录版 · 3 分 30 秒
+# 繁星若尘 · 许愿台
 
-[播放影片](wishboard-live.mp4) · [新素材](live/) · [复测资料](../live.md) · [合成脚本](../../tools/live_film.py)
+[播放配乐版](wishboard-live.mp4) · [字幕](stars/captions.srt) · [章节](stars/chapters.txt) · [标志](stars/brand.png)
 
-片头展示 B62 的六层结构，随后进入 B42 的工程。00:38 起依次展示 40 块板、间距、槽孔和网格检查，03:25 进入片尾。共 17 章。可用 [剪辑脚本](../../tools/inspection_film.py) 和提交 `f59ad5f` 的同名视频复现剪辑。新增旁白与录音见[复核素材](inspection/)。
+新版共 13 章。对话为真实消息节选重新排版，按键为逻辑动画，三维分层按工程坐标绘制。中文合成旁白，原创程序配乐。未做实板验证。
 
-## 早期版本
+维护时依次运行 tools/stars_film.py、stars_sound.py、stars_mux.py，各脚本参数为同一个工作目录。使用 Windows 中文字体、Python、Pillow、NumPy、SciPy、OpenCV、ModernGL、imageio-ffmpeg 及项目原有 Node.js 环境。同步更换 voice.wav、cue.json、captions.srt 与 chapters.txt。
 
-# 从一句话到一块板
+
+
+
+## 重新生成两版视频
+
+在仓库根目录的 PowerShell 执行以下命令。最后一步合成会更新仓库中的在线版，操作前请保留上一版。
+
+```powershell
+$work = Join-Path $env:TEMP "WishBoardFilm"
+$env:PYTHONUTF8 = "1"
+python tools/stars_film.py $work
+python tools/stars_sound.py $work
+python tools/stars_mux.py $work
+python tools/stars_verify.py $work
+```
+
+全片 210 秒，每秒 50 帧。验证脚本对比两版的 51 段旁白和参考音轨，再逐帧检测字幕区亮度。修改字幕位置后需同步调整检测区域。改时长需同时更新镜头、混音和检测脚本。发布前更新 docs/fab/release-sha256.json 中的在线版摘要，并执行 python tools/check_release.py。
+
+[发布文案与选曲](upload-copy.md)
+
+## 早期版本 · 从一句话到一块板
+
 
 [1080p 主片](wish2board-demo.mp4) · [720p 轻量版](wish2board-demo-720p.mp4) · [分镜预览](contact-sheet.png) · [检测数据](qc-report.json) · [发布文案](upload-copy.md)
 

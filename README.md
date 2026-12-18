@@ -2,7 +2,9 @@
 
 <div align="center">
 
-**[观看实录 · 3 分 30 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
+**[观看演示 · 3 分 30 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
+
+繁星若尘 · [分章与字幕](docs/demo/README.md) · [双层按键](advanced/B21/README.md) · [四层采样](advanced/B42/README.md) · [六层结构](advanced/B62/README.md) · [固件模拟测试](tools/stars_test.py)
 
 </div>
 

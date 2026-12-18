@@ -84,6 +84,26 @@ static void report(const char *name,unsigned a,unsigned r,unsigned size){
     }
     put(' ');
 }
+
+/* ADS1115，单次转换。先核对 OS 和配置回读，再读取转换寄存器。 */
+static void sample_adc(const char *label,unsigned address,uint8_t config) {
+    if(!write3(address,1,config,131)) {
+        print(label); print("=WRITE! "); return;
+    }
+    for(unsigned attempt=0;attempt<20;attempt++) {
+        delay(1000);
+        uint8_t hi=0,lo=0;
+        int ok=start(address*2)&&send_byte(1)&&start(address*2+1)
+            &&recv_byte(&hi,0)&&recv_byte(&lo,1);
+        stop();
+        if(!ok) { print(label); print("=READ! "); return; }
+        if((hi&127)!=(config&127)||lo!=131) {
+            print(label); print("=CONFIG! "); return;
+        }
+        if(hi&128) { report(label,address,0,2); return; }
+    }
+    print(label); print("=TIMEOUT! ");
+}
 static void reset(void) {
     REG(0xe000edfc)|=1u<<24;
     REG(0xe0001000)|=1;
@@ -107,10 +127,10 @@ static void reset(void) {
     for(unsigned cycle=0;;cycle++){
         REG(PORTC+16)=(cycle&1)?(1u<<13):(1u<<29);
         print("B63 "); print(REG(0x40021000)&(1u<<17)?"HSE+ ":"HSE! ");
-        if(write3(72,1,195,131)) { delay(12000); report("A0",72,0,2); } else print("ADC! ");
-        if(write3(72,1,211,131)) { delay(12000); report("A1",72,0,2); } else print("ADC! ");
-        if(write3(72,1,227,131)) { delay(12000); report("A2",72,0,2); } else print("ADC! ");
-        if(write3(72,1,243,131)) { delay(12000); report("A3",72,0,2); } else print("ADC! ");
+        sample_adc("A0",72,195);
+        sample_adc("A1",72,211);
+        sample_adc("A2",72,227);
+        sample_adc("A3",72,243);
         print(write2(76,0,0)?"DAC0=0 ":"DAC0! ");
         write2(32,1,255u^(1u<<(cycle&3u))); report("IO",32,0,1);
         for(unsigned p=0x40004400;p<=0x40004800;p+=1024){if(REG(p)&128)REG(p+4)=85; delay(2000); print(((REG(p)&32)&&REG(p+4)==85)?"RS=55 ":"RS? ");}
