@@ -4,6 +4,6 @@
 
 从一块 55 器件的四层 CAN 板开始，在嘉立创 EDA 专业版里查看原理图、追踪总线，检查三维预览。随后用呼吸灯试算演示超出频率容差和预算不足时程序怎样处理。三个智能助手做同一组题，漏掉驱动模块后留下完整复测记录。
 
-[4 分 59 秒实录](wishboard-live.mp4) · [开源项目](https://github.com/dreamnotenough/wish2board) · [章节与测试条件](../live.md)
+[3 分 30 秒实录](wishboard-live.mp4) · [开源项目](https://github.com/dreamnotenough/wish2board) · [章节与测试条件](../live.md)
 
 画面含本项目录屏、窗口截图和简化的三维示意，中文旁白由本地模型合成。尚未实物验证。

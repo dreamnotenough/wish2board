@@ -1,0 +1,325 @@
+﻿工程,规则,对象,本轮处理,复查结果
+A,ATTRMATCHCODE,J2($1I19),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,R5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,V5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GATE1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GATE2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AA,ATTRMATCHCODE,J1($1I8) J2($1I9) J4($1I11) J3($1I12),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,R5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,V5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GATE1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GATE2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AB,ATTRMATCHCODE,J1($1I8) J2($1I9) J4($1I11) J3($1I12),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,V5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GATE1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AC,ATTRMATCHCODE,J1($1I7) J2($1I8) J4($1I10),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,V5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GATE1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AD,ATTRMATCHCODE,J1($1I7) J2($1I8) J4($1I10),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GATE1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AE,ATTRMATCHCODE,J1($1I6) J2($1I7) J4($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,NRST,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,OSC_OUT,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,OSC_IN,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,LED_K,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,UART_TX,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,UART_RX,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,SWDIO,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,SWCLK,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,BOOT0,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+AF,ATTRMATCHCODE,J1($1I2) J2($1I14) J3($1I15) J4($1I18) J5($1I20),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B,ATTRMATCHCODE,J2($1I20),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B21,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) U4($1I27) J4($1I29) U5($1I30) J5($1I44),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B22,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I27) U4($1I36) J5($1I39),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B23,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) U4($1I27) J4($1I29) U5($1I30) J5($1I36),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B41,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I28) U4($1I29) J5($1I31) U5($1I40) U6($1I42) J6($1I44),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B42,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I27) U4($1I36) J5($1I50) U5($1I51) J6($1I54),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B43,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I31) U4($1I32) U5($1I34) J5($1I36) U6($1I37) J6($1I40),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B61,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I27) U4($1I36) J5($1I38) U5($1I47) J6($1I50) U6($1I52) J7($1I55),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B62,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I28) U4($1I29) J5($1I31) U5($1I40) J6($1I43) U6($1I44) U7($1I46) J7($1I48),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+B63,ATTRMATCHCODE,U2($1I8) J2($1I11) J3($1I12) U3($1I25) J4($1I27) U4($1I36) J5($1I39) U5($1I41) J6($1I47) U6($1I48) J7($1I62),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+D,ATTRMATCHCODE,J2($1I19),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+E,ATTRMATCHCODE,J2($1I19),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+F,ATTRMATCHCODE,J1($1I8) J2($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+G,ATTRMATCHCODE,J1($1I8) J2($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+H,ATTRMATCHCODE,J1($1I8) J2($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+I,ATTRMATCHCODE,J1($1I8) J2($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+J,ATTRMATCHCODE,J1($1I8) J2($1I9),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+K,ATTRMATCHCODE,J2($1I19),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+L,ATTRMATCHCODE,J2($1I38) J3($1I41) J4($1I44),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+M,ATTRMATCHCODE,J2($1I48) J3($1I51) J4($1I54) J5($1I57),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+N,ATTRMATCHCODE,J2($1I19),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,R2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,R5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,SUM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,N1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,SUM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,N2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+O,ATTRMATCHCODE,J1($1I10) J3($1I11) J2($1I12),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+P,NETOBJECTONGRID,VM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+P,NETOBJECTONGRID,VM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+P,ATTRMATCHCODE,J1($1I7) J2($1I8) J3($1I9) J4($1I10) J5($1I11) J6($1I12) J7($1I13) J8($1I14),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,NRST,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,OSC_OUT,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,OSC_IN,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,LED_K,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,UART_TX,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,UART_RX,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,SWDIO,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,SWCLK,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,BOOT0,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,V33,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Q,ATTRMATCHCODE,J1($1I2) J2($1I14) J3($1I15),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+R,ATTRMATCHCODE,J3($1I14) J2($1I15),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,TP4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,TP5,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,SUM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,D3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,D2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,D1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,NETOBJECTONGRID,D0,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+S,ATTRMATCHCODE,J1($1I11) J5($1I12) J2($1I13) J3($1I14) J4($1I15),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,R3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,TP4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,VREF,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,VREF,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+T,ATTRMATCHCODE,J1($1I9) J3($1I10) J2($1I11) J4($1I12),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,D1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,D2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,D3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,LED3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+U,ATTRMATCHCODE,J1($1I11) J4($1I12) J2($1I13) J5($1I14) J3($1I15) J6($1I16),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,TP4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,C2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,POS,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,NEG,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+V,ATTRMATCHCODE,J1($1I10) J3($1I11) J2($1I12) J4($1I13),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TP4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,RXB,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TXA,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,RXA,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,NETOBJECTONGRID,TXB,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+W,ATTRMATCHCODE,J1($1I8) J3($1I9) J2($1I10) J4($1I11),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,TP3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,TP4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,SUM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,K1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,SUM,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,K2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,NETOBJECTONGRID,K3,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+X,ATTRMATCHCODE,J1($1I10) J4($1I11) J2($1I12) J3($1I13),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,R2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,R4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,N1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,N2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Y,ATTRMATCHCODE,J1($1I8) J3($1I9) J2($1I11) J4($1I12),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,R2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,R4,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,TP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,TP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,C1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,C2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,LOOP1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,OUT1,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,LOOP2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,OUT2,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,NETOBJECTONGRID,GND,器件和线端按 5 单位网格归位,嘉立创原理图复查无提示
+Z,ATTRMATCHCODE,J1($1I10) J3($1I11) J2($1I12) J4($1I13),核对商品编号、供应商、型号、厂家、备注与封装名称,嘉立创原理图复查无提示

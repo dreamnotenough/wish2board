@@ -166,10 +166,10 @@
  ],
  "slots": 4,
  "short_slots": 0,
- "sha256": "3b36bd3cb1a4f52abc887563a76ecbbc4bdf823e2361055ca79c36da730b95fc",
+ "sha256": "a67f028ac04a04ae0ae3441194281fb0abff3e9d6e57124c78ffde9919c2f1f8",
  "files": {
-  "sch/Schematic1/P1.esch2": "21c4dcb5ba5c7f88f56686e61bc3d38cf1b89dfdc3682b8bda7940be37381268",
+  "sch/Schematic1/P1.esch2": "972f6fcf9852a140494bae6878ed89e004fb8e237224429b7ae29268cf366acd",
   "manufacture/wishboard-K_gerber.zip": "058af3d93d5c0327eacd0ee4e9ab44c98889d63d8519a9bde3e9521c9780afe5",
-  "export.json": "fd095f5d781781b22420809e7269d3c5c0f4aa8bc0405622aeebe8c29225bd6a"
+  "export.json": "68460347fdf88c84b3916f7c544bda51ecf6405eb0d3a5c2d78566370aa47e61"
  }
 }

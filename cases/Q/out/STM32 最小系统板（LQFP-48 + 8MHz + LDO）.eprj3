@@ -19,32 +19,17 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "9c9797330b024343": {
-        "uuid": "9c9797330b024343",
-        "title": "Board1",
-        "zIndex": 1
-      },
       "aabde63c84f49379": {
         "uuid": "aabde63c84f49379",
         "title": "Board2",
         "zIndex": 2
-      },
-      "0704adf7e6de7aa9": {
-        "uuid": "0704adf7e6de7aa9",
-        "title": "Board3",
-        "zIndex": 3
-      },
-      "6468d869a856665b": {
-        "uuid": "6468d869a856665b",
-        "title": "Board4",
-        "zIndex": 4
       }
     },
     "schematics": {
       "c55d32c5ad5c563d": {
         "uuid": "c55d32c5ad5c563d",
         "name": "Schematic1",
-        "board": "6468d869a856665b",
+        "board": "aabde63c84f49379",
         "source": "",
         "version": "1797063267370",
         "updateTime": 1797063267370

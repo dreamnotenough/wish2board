@@ -553,59 +553,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "8d434a734c2311fc",
-      "sheet": "95fa8c05c0310b44",
-      "name": "U2($1I8)"
-     },
-     {
-      "primitiveId": "a00c4fcde3b0c343",
-      "sheet": "95fa8c05c0310b44",
-      "name": "J2($1I11)"
-     },
-     {
-      "primitiveId": "ea72d49f50ee4eb0",
-      "sheet": "95fa8c05c0310b44",
-      "name": "J3($1I12)"
-     },
-     {
-      "primitiveId": "c1403592e937cc25",
-      "sheet": "95fa8c05c0310b44",
-      "name": "U3($1I25)"
-     },
-     {
-      "primitiveId": "3fc058660b0bf776",
-      "sheet": "95fa8c05c0310b44",
-      "name": "U4($1I27)"
-     },
-     {
-      "primitiveId": "9e00c8f195a5716e",
-      "sheet": "95fa8c05c0310b44",
-      "name": "J4($1I29)"
-     },
-     {
-      "primitiveId": "c8b28df9a5cc32cd",
-      "sheet": "95fa8c05c0310b44",
-      "name": "U5($1I30)"
-     },
-     {
-      "primitiveId": "fb0a9b9370133e16",
-      "sheet": "95fa8c05c0310b44",
-      "name": "J5($1I36)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 1,
+   "source": "93fd0c742b68725891b42affa700707b5eccf3e4fa721cddc0fb4a3357451046",
+   "preview": "17fa89796eed636024d6f784d5a1aa0ea6ab7b2f11ef1110ad7a810cb6e32668",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

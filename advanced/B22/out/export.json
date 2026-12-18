@@ -553,54 +553,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "53cc9d86d98b9238",
-      "sheet": "08221d09a432df3f",
-      "name": "U2($1I8)"
-     },
-     {
-      "primitiveId": "432fbc722800408f",
-      "sheet": "08221d09a432df3f",
-      "name": "J2($1I11)"
-     },
-     {
-      "primitiveId": "e7ab66f0e1db11be",
-      "sheet": "08221d09a432df3f",
-      "name": "J3($1I12)"
-     },
-     {
-      "primitiveId": "faa60bf1ad15a18d",
-      "sheet": "08221d09a432df3f",
-      "name": "U3($1I25)"
-     },
-     {
-      "primitiveId": "a8059a09a9861377",
-      "sheet": "08221d09a432df3f",
-      "name": "J4($1I27)"
-     },
-     {
-      "primitiveId": "c06aaba902f785aa",
-      "sheet": "08221d09a432df3f",
-      "name": "U4($1I36)"
-     },
-     {
-      "primitiveId": "48da4c76ac5b65d2",
-      "sheet": "08221d09a432df3f",
-      "name": "J5($1I39)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 1,
+   "source": "3f69cd426bf583b44b2df630b15c212fc28a692be154dca952e32ddfd84e905a",
+   "preview": "bf460c9cdc21da630abf6c1f8a444f25c96a727975ec87a22102b2608b99f8e3",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

@@ -553,171 +553,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "e9664e39d82bd23a",
-      "sheet": "1068318fea4de808",
-      "name": "TP1"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "b09af29c12705e26",
-      "sheet": "1068318fea4de808",
-      "name": "TP2"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "795a6a9a3318f1cb",
-      "sheet": "1068318fea4de808",
-      "name": "TP3"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "67e05f388032bd42",
-      "sheet": "1068318fea4de808",
-      "name": "TP4"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "0c9a76114cc8a938",
-      "sheet": "1068318fea4de808",
-      "name": "GND"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "1d1300c4af3ac3a3",
-      "sheet": "1068318fea4de808",
-      "name": "GND"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "1d28c689f10b5482",
-      "sheet": "1068318fea4de808",
-      "name": "GND"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "e64ac6bd2352cf18",
-      "sheet": "1068318fea4de808",
-      "name": "RXB"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "72ea9dfd933e7816",
-      "sheet": "1068318fea4de808",
-      "name": "TXA"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "d903f298faf171fc",
-      "sheet": "1068318fea4de808",
-      "name": "GND"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "0f6c82328cf99e13",
-      "sheet": "1068318fea4de808",
-      "name": "RXA"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "164c7e274ef4e324",
-      "sheet": "1068318fea4de808",
-      "name": "TXB"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "89b5768790252f50",
-      "sheet": "1068318fea4de808",
-      "name": "J1($1I8)"
-     },
-     {
-      "primitiveId": "687a6d60be552676",
-      "sheet": "1068318fea4de808",
-      "name": "J3($1I9)"
-     },
-     {
-      "primitiveId": "f3800095e95b5786",
-      "sheet": "1068318fea4de808",
-      "name": "J2($1I10)"
-     },
-     {
-      "primitiveId": "840937e35591a093",
-      "sheet": "1068318fea4de808",
-      "name": "J4($1I11)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 13,
+   "source": "85b81325cdaf0a8f327eae4574c463523ef9b2cdf74ec01466b07ab0cba22f29",
+   "preview": "626afd97afebd1622c8dc5b55d0c0e595a735ac6569535d02f1d59c2c39048a0",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

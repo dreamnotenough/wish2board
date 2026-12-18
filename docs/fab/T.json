@@ -116,10 +116,10 @@
  "mounts": [],
  "slots": 0,
  "short_slots": 0,
- "sha256": "7e4d66f7e73104335bf8f4f1968546a93497b1e9ca0939a598c8560b5b7810f1",
+ "sha256": "c6846a42bdd3872b80fa6819a81e3e680ce9aef5373a8808c62e32672d0994d3",
  "files": {
-  "sch/Schematic1/P1.esch2": "df35e9417ea280feae75010f2252afe160912bf8e1bed39e0f8204992ae31ade",
+  "sch/Schematic1/P1.esch2": "d1493d61d8721895295e3eaac0462aa485a208616ec35cc32ecabf2c2ce90834",
   "manufacture/wishboard-T_gerber.zip": "9c3944143d38fb3a93127ebdbf0538619cd660bfc3903022a0d62436504ede94",
-  "export.json": "cfcf131a610214512e0a439eb40ef3db481dba35387b7f50b54998c5f1b61644"
+  "export.json": "6d052109d7a46bc5a8f7d69d2646fdc4c71b5b9b3f8ad60b064c8c334a4cc305"
  }
 }

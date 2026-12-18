@@ -553,34 +553,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "c1110ad123d83d87",
-      "sheet": "f2a3d447054b8bff",
-      "name": "J2($1I38)"
-     },
-     {
-      "primitiveId": "f09aaa4cf6844a9a",
-      "sheet": "f2a3d447054b8bff",
-      "name": "J3($1I41)"
-     },
-     {
-      "primitiveId": "62ffab56bc5c5991",
-      "sheet": "f2a3d447054b8bff",
-      "name": "J4($1I44)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 1,
+   "source": "6d7c365fb383d69b0c64983ebfd0343d1b7d5f8c51b6b631850719965e6fa9c6",
+   "preview": "cc5b41a425f02c5db64dadfc7623d6befb6fb1ac2badc62d245532a959136f22",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

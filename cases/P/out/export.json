@@ -553,81 +553,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "ef159efa8a17c685",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "VM"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "NETOBJECTONGRID",
-    "primitives": [
-     {
-      "primitiveId": "026018435d1b1135",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "VM"
-     }
-    ]
-   },
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "6ecffce4db0083bf",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J1($1I7)"
-     },
-     {
-      "primitiveId": "867f9d7cd64c597a",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J2($1I8)"
-     },
-     {
-      "primitiveId": "9be6553589e82e35",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J3($1I9)"
-     },
-     {
-      "primitiveId": "e79952bfdbecc135",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J4($1I10)"
-     },
-     {
-      "primitiveId": "ae9e76e4790c0b1f",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J5($1I11)"
-     },
-     {
-      "primitiveId": "ac8f0600c96b44f3",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J6($1I12)"
-     },
-     {
-      "primitiveId": "a3952129e25494cb",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J7($1I13)"
-     },
-     {
-      "primitiveId": "be5fc7e0951fae92",
-      "sheet": "4cfeb56f8b75bd86",
-      "name": "J8($1I14)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 3,
+   "source": "8281a10336f53185f509ce9b4960d139b633dd8603d60c8f1c52fb70f521a57e",
+   "preview": "be305c052793969b67ef0591013386967ebd20218b4853f7c38d74a946fea310",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

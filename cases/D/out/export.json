@@ -716,24 +716,18 @@
    "passed": true,
    "details": []
   },
-  "schRules": [
-   {
-    "type": "warn",
-    "rule": "ATTRMATCHCODE",
-    "primitives": [
-     {
-      "primitiveId": "a1648641bd066366",
-      "sheet": "30fe10e2eec47cc3",
-      "name": "J2($1I19)"
-     }
-    ]
-   }
-  ],
+  "schRules": [],
   "savedDocs": {
    "saved": [
     "PCB1",
     "schematic"
    ]
+  },
+  "schematicReview": {
+   "previous": 1,
+   "source": "f1cea75e0affe07ca53e739c5dbcee219823713ace3e41f91263e0632fe3a526",
+   "preview": "0251f55802350b8a59a4b263fe37b7b4aa696c9d6832b95a92d60ffe04fdd252",
+   "operation": "eda.sch_Drc.check(true,false,true)"
   }
  }
 }

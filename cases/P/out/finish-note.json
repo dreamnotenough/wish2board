@@ -13,10 +13,7 @@
   "rule_set": "JLCPCB Capability(Two Layers Board)",
   "errors": []
  },
- "schematic": {
-  "NETOBJECTONGRID": 2,
-  "ATTRMATCHCODE": 1
- },
+ "schematic": {},
  "local": [
   "D007"
  ],

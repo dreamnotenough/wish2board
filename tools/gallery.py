@@ -28,7 +28,7 @@ def render():
         folder = ('advanced' if adv else 'cases')+'/'+k
         out = folder+'/out'
         entry, = (root/out).glob('*.eprj3')
-        paths = [('原理图',out+'/sch.png'),('PCB',out+'/pcb.png'),('工程文件',entry.relative_to(root).as_posix())]
+        paths = [('原理图',out+'/sch.png'),('PCB',out+'/pcb.png'),('三维',f'docs/3d/{k}.jpg'),('俯视',f'docs/3d/{k}-tilt.jpg'),('工程文件',entry.relative_to(root).as_posix())]
         if (root/folder/'firmware/main.c').is_file():
             paths.append(('固件',folder+'/firmware/main.c'))
         for _,path in paths:
@@ -37,7 +37,7 @@ def render():
         links = ''.join(f'<a href="{escape(path)}">{text}</a>' for text,path in paths)
         title = escape(name)
         cards.append(f'<article data-name="{k} {title}" data-layers="{layers}" data-mcu="{int(adv or k=="Q")}"><a class="pic" href="{out}/pcb.png"><img loading="lazy" src="{out}/pcb.png" alt="{k} 板图"></a><div class="info"><div><span class="id">{k}</span><small>{layers} 层　/　{qty} 个器件</small></div><h3>{title}</h3><div class="actions">{links}</div></div></article>')
-        lines.append(f'| [{k}](../{folder}/) | {name} | {layers} | {qty} | [原理图](../{out}/sch.png) · [PCB](../{out}/pcb.png) · [制造文件](../{out}/manufacture/) |')
+        lines.append(f'| [{k}](../{folder}/) | {name} | {layers} | {qty} | [原理图](../{out}/sch.png) · [PCB](../{out}/pcb.png) · [三维](3d/{k}.jpg) · [第二视角](3d/{k}-tilt.jpg) · [制造文件](../{out}/manufacture/) |')
     template = Path(__file__).with_name('gallery.html').read_text('utf-8-sig')
     (root/'index.html').write_bytes(template.replace('{{cards}}','\n'.join(cards)).encode())
     (root/'docs/boards.md').write_bytes(('\n'.join(lines)+'\n').encode())
