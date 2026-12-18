@@ -1,0 +1,72 @@
+{
+  "name": "L1 水位监测仪",
+  "owner_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "creator_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "created_at": "2026-12-14 09:16:07",
+  "updated_at": "2026-12-14 09:16:07",
+  "modifier_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "3873090147e9bca9": {
+        "uuid": "3873090147e9bca9",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "6aaef0c394a6e704": {
+        "uuid": "6aaef0c394a6e704",
+        "name": "Schematic1",
+        "board": "3873090147e9bca9",
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "sheets": {
+      "819e3b6439957e06": {
+        "uuid": "819e3b6439957e06",
+        "title": "P1",
+        "schematic_uuid": "6aaef0c394a6e704",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "pcbs": {
+      "6b88852d8f9dfb94": {
+        "uuid": "6b88852d8f9dfb94",
+        "title": "PCB1",
+        "board": "3873090147e9bca9",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557563808",
+        "updateTime": 1797557563808
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "f97e88572b5d137c2a538f9b65e9d4fb"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

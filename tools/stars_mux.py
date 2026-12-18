@@ -8,6 +8,8 @@ def mux(v,a,out,web=False):
     subprocess.run(cmd+opts+['-af','aresample=48000,volume=1.18','-c:a','aac','-b:a','192k','-movflags','faststart',str(out)],check=True)
     print(out,out.stat().st_size,flush=True)
 if __name__=='__main__':
+    if any(f.suffix.lower() in (".srt",".ass",".vtt",".sub",".ssa") for f in work.iterdir()):
+        raise ValueError("成片已带字幕，请先将外挂字幕移到独立目录。")
     for s,label in [('wet','配乐版'),('dry','无配乐版')]:
         mux(work/'film.mp4',work/(s+'.wav'),work/f'繁星若尘_许愿台_{label}.mp4')
     mux(work/'film.mp4',work/'wet.wav',d/'wishboard-live.mp4',True)

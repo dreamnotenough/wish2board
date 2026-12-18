@@ -1,14 +1,31 @@
-[![WishBoard 许愿台 · B62 六层结构示意](docs/showcase/cover.png)](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)
-
-<div align="center">
-
-**[观看演示 · 3 分 30 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
-
-繁星若尘 · [分章与字幕](docs/demo/README.md) · [双层按键](advanced/B21/README.md) · [四层采样](advanced/B42/README.md) · [六层结构](advanced/B62/README.md) · [固件模拟测试](tools/stars_test.py)
-
-</div>
-
 # WishBoard 许愿台
+
+用嘉立创 EDA 打开电路，用 STM32 读取传感器，再把测量数据送到浏览器。推荐目录收录 **40 份工程，其中 23 份带 STM32**。另保留 12 份基础实验，便于比较和复现。
+
+[**选测控题目**](labs/README.md)　·　[**浏览工程库**](docs/boards.md)　·　[下载项目](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)　·　[观看演示 · 03:30](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　·　[模型复测](docs/live.md)
+
+| [智能花盆 · 六层](labs/L12/) | [比率式电阻表 · 四层](labs/L2/) | [称重计数 · 双层](labs/L7/) |
+|:---:|:---:|:---:|
+| [![花盆控制器顶层](labs/L12/pcb.png)](labs/L12/) | [![电阻表顶层](labs/L2/pcb.png)](labs/L2/) | [![电子秤顶层](labs/L7/pcb.png)](labs/L7/) |
+| 缺水停泵、浇灌限时、补光 | 比较激励与分压读数 | 去皮、砝码校准、计件 |
+
+## 先跑一次水位实验
+
+<table><tr><td width="52%"><a href="labs/monitor.png"><img src="labs/monitor.png" alt="浏览器显示模拟水位及历史曲线"></a></td><td>
+
+1. 下载并完整解压仓库，用 Edge 或 Chrome 打开 `labs/monitor.html`。
+2. 点 **演示水位曲线**，观察峰值和低限报警，导出 CSV。
+3. 打开 [L1 接线说明](labs/L1/)，核对模块和电平，再用嘉立创 EDA 专业版打开对应工程。
+
+[12 个应用与验收步骤](labs/README.md) · [固件源码](labs/firmware/) · [检查明细](labs/checks.csv)
+
+</td></tr></table>
+
+这些应用从五种已有主板派生，使用 STM32F103C8T6 或 CBT6，传感器、显示和功率驱动按项目外接。预览图根据工程坐标绘制。当前已做静态检查和模拟测试，未验证实板精度与可靠性。
+
+[繁星若尘演示与字幕](docs/demo/README.md) · [原版查看与部署指南](docs/WishBoard.docx) · [六层结构示意](docs/showcase/cover.png)
+
+## 从一句需求生成电路
 
 > “做一块单节锂电池供电、Type-C 充电的呼吸灯板，每秒呼吸一次，预算 15 元。”
 
@@ -20,7 +37,7 @@ WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块�
 
 *嘉立创 EDA 专业版实录 · [B42 四层 CAN 采样板](advanced/B42/README.md) · 55 个器件，42 个网络。沿 U5 找到 R22 与总线接口。55 个器件均已绑定三维模型。*
 
-[逐板查看 40 份三维实录与检查结果](docs/inspection.md) · [查看三维装配与布线复核](docs/3d.md) · [40 板逐板数据](docs/fab/models.csv) · [11 块主控板改版对照](docs/fab/routing.csv)
+[查看原版 40 板的三维实录与检查结果](docs/inspection.md) · [查看三维装配与布线复核](docs/3d.md) · [40 板逐板数据](docs/fab/models.csv) · [11 块主控板改版对照](docs/fab/routing.csv)
 
 *三维预览用于检查方向和空间，打板前请核对外壳、插拔路径和实际料号。*
 
@@ -74,7 +91,7 @@ python agent/workbench.py
 
 ## 工程检查与限制
 
-40 份工程共 919 个器件，逐板核对了 15,639 对二维包络。6 mil 检查未报错误，另保留 [112 条本地提示](docs/fab/warnings.csv) 和 [324 条原理图提示](docs/fab/schematic.csv)。这些检查无法确认实物装配、温升和通信可靠性。锂电主案例仅考虑带保护的单节电池，充电电流标称约 600 mA，未设独立电源路径管理。请先核对电池规格和极性。上电前请确认极性、测量电源与地的阻值，再用限流电源试机。
+原版 40 份工程共 919 个器件，逐板核对了 15,639 对二维包络。6 mil 检查未报错误，另保留 [112 条本地提示](docs/fab/warnings.csv) 和 [324 条原理图提示](docs/fab/schematic.csv)。这些检查无法确认实物装配、温升和通信可靠性。锂电主案例仅考虑带保护的单节电池，充电电流标称约 600 mA，未设独立电源路径管理。请先核对电池规格和极性。上电前请确认极性、测量电源与地的阻值，再用限流电源试机。
 
 [逐板检查表](docs/fab/boards.csv) · [连接器孔位](docs/fab/connectors.csv) · [改版前后对照](docs/dec17.md) · [硬件风险](docs/KNOWN_ISSUES.md) · [复现记录](docs/replay.md)
 

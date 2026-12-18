@@ -1,0 +1,72 @@
+{
+  "name": "L4 湿度联锁控制器",
+  "owner_uuid": "015e70fd9876133c060542108aaa769e",
+  "creator_uuid": "015e70fd9876133c060542108aaa769e",
+  "created_at": "2026-12-14 09:14:44",
+  "updated_at": "2026-12-14 09:14:44",
+  "modifier_uuid": "015e70fd9876133c060542108aaa769e",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "427872ea3461e75f": {
+        "uuid": "427872ea3461e75f",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "be9da20500e80104": {
+        "uuid": "be9da20500e80104",
+        "name": "Schematic1",
+        "board": "427872ea3461e75f",
+        "source": "",
+        "version": "1797210927159",
+        "updateTime": 1797210927159
+      }
+    },
+    "sheets": {
+      "61c285925ca499c7": {
+        "uuid": "61c285925ca499c7",
+        "title": "P1",
+        "schematic_uuid": "be9da20500e80104",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210927159",
+        "updateTime": 1797210927159
+      }
+    },
+    "pcbs": {
+      "08a4696752655473": {
+        "uuid": "08a4696752655473",
+        "title": "PCB1",
+        "board": "427872ea3461e75f",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557390606",
+        "updateTime": 1797557390606
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "015e70fd9876133c060542108aaa769e"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

@@ -32,13 +32,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: 检查四十份工程与视频
+      - name: 复核原始工程、课程板及视频
         run: |
-          python -m pip install openpyxl
+          python -m pip install openpyxl unicorn==2.1.4
+          python labs/firmware/simulate.py
           python tools/check_release.py
           python tools/model_audit.py
+          python tools/check_labs.py
           python tools/gallery.py
-          git diff --exit-code -- index.html docs/boards.md docs/fab/models.csv
+          git diff --exit-code -- index.html docs/boards.md docs/fab/models.csv labs/checks.csv
 
   syntax:
     runs-on: ubuntu-latest

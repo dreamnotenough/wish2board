@@ -44,15 +44,15 @@ footer p{margin-right:auto;max-width:53em}.note{margin-top:32px}a:focus-visible,
 <a href="#boards">工程库</a><a href="#movie">实录</a><a href="docs/WishBoard.docx">操作手册</a><a href="https://github.com/dreamnotenough/wish2board">GitHub ↗</a></nav>
 <div class="hero"><div class="wrap row">
 <div><div class="eyebrow">许愿台　 /　 嘉立创 EDA 专业版</div>
-<h1>从一句需求<br>到可编辑的电路板</h1>
-<p>从一块呼吸灯开始，试着改变闪烁节奏，再核对电容、走线和预算。也可以直接打开 STM32 采集与通信工程。</p>
-<div class="links"><a class="cta" href="#boards">浏览 40 份工程　↓</a><a href="#movie">▶　观看实录　03:30</a></div></div>
+<h1>从水位到照度<br>搭一台测量仪</h1>
+<p>先在浏览器模拟水位变化，再选一块 STM32 板，核对外接模块和串口电平，接入真实数据。12 个测控应用均提供接线图与固件。</p>
+<div class="links"><a class="cta" href="#boards">浏览 40 份工程　↓</a><a href="labs/monitor.html">串口记录仪 ↗</a><a href="#movie">▶　观看演示　03:30</a></div></div>
 <figure><img src="docs/showcase/stack.png" alt="B62 六层板的分层示意"><figcaption>B62　/　CAN 远端功率与温度监测 · 六层示意</figcaption></figure>
 </div></div></header>
 <main><section class="wrap" id="boards">
 <div class="title"><h2>工程库</h2><a href="docs/WishBoard.docx">下载查看与部署手册 ↗</a></div>
-<p>点板图查看走线，选「工程文件」用专业版打开。换电脑时请复制整个工程目录，保留同级的 sch 和 pcb 文件夹。</p>
-<div class="filters"><button aria-pressed="true">全部</button><button>2 层</button><button>4 层</button><button>6 层</button><button>STM32</button>
+<p>课程板使用网表接线图与 PCB 坐标预览。点板图查看走线，选「工程文件」用专业版打开。换电脑时请复制整个工程目录，保留同级的 sch 和 pcb 文件夹。</p>
+<div class="filters"><button aria-pressed="true">推荐</button><button>2 层</button><button>4 层</button><button>6 层</button><button>STM32</button><button>课程测控</button><button>归档</button>
 <input type="search" id="search" placeholder="输入板号或功能，如 B42、采集" aria-label="搜索板号或功能"><span role="status" id="count">40 份工程</span></div>
 <div class="grid" id="cards">{{cards}}</div>
 <p id="empty" hidden>没有匹配的工程。请清空搜索词，或选择全部层数。</p>
@@ -68,7 +68,7 @@ let choice=0;
 function update(){
  let n=0;
  for(const card of cards){
- const matches=choice===0||(choice===4?card.dataset.mcu==='1':Number(card.dataset.layers)===choice*2);
+ const matches=choice===6?!!card.dataset.archive:!card.dataset.archive&&(choice===0||(choice===5?!!card.dataset.lab:choice===4?card.dataset.mcu==='1':Number(card.dataset.layers)===choice*2));
  card.hidden=!matches||!card.dataset.name.toLowerCase().includes(search.value.trim().toLowerCase());
  card.style.display=card.hidden?'none':'';if(!card.hidden)n++;
  }
@@ -76,7 +76,7 @@ function update(){
  document.querySelector('#empty').hidden=n>0;
 }
 filters.forEach((b,i)=>{b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;filters.forEach((v,j)=>v.setAttribute('aria-pressed',i===j));update()}});
-search.oninput=update;
+search.oninput=update;update();
 const clip=document.querySelector('video');
 document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{clip.currentTime=Number(b.dataset.time);clip.play().catch(()=>clip.focus())});
 </script></html>

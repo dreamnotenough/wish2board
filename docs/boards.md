@@ -1,8 +1,27 @@
-# 40 份工程索引
+# 40 份推荐工程和 12 份归档
 
 [演示与复测](live.md) · [检查记录](fab/boards.csv) · [使用手册](WishBoard.docx)
 
 克隆仓库后打开根目录的 `index.html`，可搜索板号，按层数筛选，或直接打开工程。单独下载工程入口会丢失关联数据，请保留完整目录。板卡均未经实物验证。
+
+## 课程测控
+
+五种基板派生出十二个应用。板图按坐标绘制，传感器和执行器按接线说明外接。固件未经上板测试。
+
+| 板号 | 功能 | 主控 | 层数 | 查看 |
+|---|---|---|---:|---|
+| [L12](../labs/L12/) | 智能花盆控制器 | STM32F103CBT6 | 6 | [接线图](../labs/L12/sch.png) · [板图](../labs/L12/pcb.png) · [固件](../labs/firmware/L12.hex) |
+| [L7](../labs/L7/) | 称重计数仪 | STM32F103CBT6 | 2 | [接线图](../labs/L7/sch.png) · [板图](../labs/L7/pcb.png) · [固件](../labs/firmware/L7.hex) |
+| [L1](../labs/L1/) | 水位监测仪 | STM32F103CBT6 | 6 | [接线图](../labs/L1/sch.png) · [板图](../labs/L1/pcb.png) · [固件](../labs/firmware/L1.hex) |
+| [L2](../labs/L2/) | 比率式电阻表 | STM32F103C8T6 | 4 | [接线图](../labs/L2/sch.png) · [板图](../labs/L2/pcb.png) · [固件](../labs/firmware/L2.hex) |
+| [L3](../labs/L3/) | 精密数字温度计 | STM32F103CBT6 | 2 | [接线图](../labs/L3/sch.png) · [板图](../labs/L3/pcb.png) · [固件](../labs/firmware/L3.hex) |
+| [L4](../labs/L4/) | 湿度联锁控制器 | STM32F103C8T6 | 2 | [接线图](../labs/L4/sch.png) · [板图](../labs/L4/pcb.png) · [固件](../labs/firmware/L4.hex) |
+| [L5](../labs/L5/) | 串口数字电压表 | STM32F103C8T6 | 2 | [接线图](../labs/L5/sch.png) · [板图](../labs/L5/pcb.png) · [固件](../labs/firmware/L5.hex) |
+| [L6](../labs/L6/) | 恒照度台灯控制器 | STM32F103CBT6 | 4 | [接线图](../labs/L6/sch.png) · [板图](../labs/L6/pcb.png) · [固件](../labs/firmware/L6.hex) |
+| [L8](../labs/L8/) | 数字照度计 | STM32F103C8T6 | 4 | [接线图](../labs/L8/sch.png) · [板图](../labs/L8/pcb.png) · [固件](../labs/firmware/L8.hex) |
+| [L9](../labs/L9/) | 热电偶测温仪 | STM32F103CBT6 | 4 | [接线图](../labs/L9/sch.png) · [板图](../labs/L9/pcb.png) · [固件](../labs/firmware/L9.hex) |
+| [L10](../labs/L10/) | 矩阵密码锁 | STM32F103CBT6 | 2 | [接线图](../labs/L10/sch.png) · [板图](../labs/L10/pcb.png) · [固件](../labs/firmware/L10.hex) |
+| [L11](../labs/L11/) | 超声测距仪 | STM32F103C8T6 | 2 | [接线图](../labs/L11/sch.png) · [板图](../labs/L11/pcb.png) · [固件](../labs/firmware/L11.hex) |
 
 ## STM32 采集与通信
 
@@ -27,25 +46,13 @@
 | [B](../cases/B/) | 呼吸灯改版 | 2 | 21 | [原理图](../cases/B/out/sch.png) · [PCB](../cases/B/out/pcb.png) · [三维](3d/B.jpg) · [第二视角](3d/B-tilt.jpg) · [制造文件](../cases/B/out/manufacture/) |
 | [D](../cases/D/) | 锂电呼吸灯-4层 | 4 | 20 | [原理图](../cases/D/out/sch.png) · [PCB](../cases/D/out/pcb.png) · [三维](3d/D.jpg) · [第二视角](3d/D-tilt.jpg) · [制造文件](../cases/D/out/manufacture/) |
 | [E](../cases/E/) | 锂电呼吸灯-6层 | 6 | 20 | [原理图](../cases/E/out/sch.png) · [PCB](../cases/E/out/pcb.png) · [三维](3d/E.jpg) · [第二视角](3d/E-tilt.jpg) · [制造文件](../cases/E/out/manufacture/) |
-| [F](../cases/F/) | 双级脉宽平滑 | 2 | 8 | [原理图](../cases/F/out/sch.png) · [PCB](../cases/F/out/pcb.png) · [三维](3d/F.jpg) · [第二视角](3d/F-tilt.jpg) · [制造文件](../cases/F/out/manufacture/) |
-| [G](../cases/G/) | 交流耦合与隔直 | 2 | 8 | [原理图](../cases/G/out/sch.png) · [PCB](../cases/G/out/pcb.png) · [三维](3d/G.jpg) · [第二视角](3d/G-tilt.jpg) · [制造文件](../cases/G/out/manufacture/) |
-| [H](../cases/H/) | 语音频带无源滤波 | 2 | 8 | [原理图](../cases/H/out/sch.png) · [PCB](../cases/H/out/pcb.png) · [三维](3d/H.jpg) · [第二视角](3d/H-tilt.jpg) · [制造文件](../cases/H/out/manufacture/) |
-| [I](../cases/I/) | 低压 ADC 分压前端 | 2 | 8 | [原理图](../cases/I/out/sch.png) · [PCB](../cases/I/out/pcb.png) · [三维](3d/I.jpg) · [第二视角](3d/I-tilt.jpg) · [制造文件](../cases/I/out/manufacture/) |
-| [J](../cases/J/) | 双级高通实验 | 2 | 8 | [原理图](../cases/J/out/sch.png) · [PCB](../cases/J/out/pcb.png) · [三维](3d/J.jpg) · [第二视角](3d/J-tilt.jpg) · [制造文件](../cases/J/out/manufacture/) |
 | [K](../cases/K/) | 锂电呼吸灯-16P-v2 | 2 | 20 | [原理图](../cases/K/out/sch.png) · [PCB](../cases/K/out/pcb.png) · [三维](3d/K.jpg) · [第二视角](3d/K-tilt.jpg) · [制造文件](../cases/K/out/manufacture/) |
 | [L](../cases/L/) | 3通道低压调光 | 2 | 43 | [原理图](../cases/L/out/sch.png) · [PCB](../cases/L/out/pcb.png) · [三维](3d/L.jpg) · [第二视角](3d/L-tilt.jpg) · [制造文件](../cases/L/out/manufacture/) |
 | [M](../cases/M/) | 4通道低压调光 | 2 | 56 | [原理图](../cases/M/out/sch.png) · [PCB](../cases/M/out/pcb.png) · [三维](3d/M.jpg) · [第二视角](3d/M-tilt.jpg) · [制造文件](../cases/M/out/manufacture/) |
 | [N](../cases/N/) | 锂电呼吸灯-16P-N | 2 | 20 | [原理图](../cases/N/out/sch.png) · [PCB](../cases/N/out/pcb.png) · [三维](3d/N.jpg) · [第二视角](3d/N-tilt.jpg) · [制造文件](../cases/N/out/manufacture/) |
-| [O](../cases/O/) | 双路音频无源混合 | 2 | 11 | [原理图](../cases/O/out/sch.png) · [PCB](../cases/O/out/pcb.png) · [三维](3d/O.jpg) · [第二视角](3d/O-tilt.jpg) · [制造文件](../cases/O/out/manufacture/) |
 | [P](../cases/P/) | TB6612 双路电机驱动模块 | 2 | 13 | [原理图](../cases/P/out/sch.png) · [PCB](../cases/P/out/pcb.png) · [三维](3d/P.jpg) · [第二视角](3d/P-tilt.jpg) · [制造文件](../cases/P/out/manufacture/) |
 | [Q](../cases/Q/) | STM32 最小系统板（LQFP-48 + 8MHz + LDO） | 2 | 18 | [原理图](../cases/Q/out/sch.png) · [PCB](../cases/Q/out/pcb.png) · [三维](3d/Q.jpg) · [第二视角](3d/Q-tilt.jpg) · [制造文件](../cases/Q/out/manufacture/) |
 | [R](../cases/R/) | 双路电源与压降测量 | 2 | 14 | [原理图](../cases/R/out/sch.png) · [PCB](../cases/R/out/pcb.png) · [三维](3d/R.jpg) · [第二视角](3d/R-tilt.jpg) · [制造文件](../cases/R/out/manufacture/) |
-| [S](../cases/S/) | 四位加权电阻数模转换 | 2 | 14 | [原理图](../cases/S/out/sch.png) · [PCB](../cases/S/out/pcb.png) · [三维](3d/S.jpg) · [第二视角](3d/S-tilt.jpg) · [制造文件](../cases/S/out/manufacture/) |
-| [T](../cases/T/) | 热敏电阻与参考电压比较 | 2 | 11 | [原理图](../cases/T/out/sch.png) · [PCB](../cases/T/out/pcb.png) · [三维](3d/T.jpg) · [第二视角](3d/T-tilt.jpg) · [制造文件](../cases/T/out/manufacture/) |
-| [U](../cases/U/) | 三色逻辑电平指示 | 2 | 15 | [原理图](../cases/U/out/sch.png) · [PCB](../cases/U/out/pcb.png) · [三维](3d/U.jpg) · [第二视角](3d/U-tilt.jpg) · [制造文件](../cases/U/out/manufacture/) |
-| [V](../cases/V/) | 双通道差分采样滤波 | 2 | 12 | [原理图](../cases/V/out/sch.png) · [PCB](../cases/V/out/pcb.png) · [三维](3d/V.jpg) · [第二视角](3d/V-tilt.jpg) · [制造文件](../cases/V/out/manufacture/) |
-| [W](../cases/W/) | 双路串口交叉适配 | 2 | 10 | [原理图](../cases/W/out/sch.png) · [PCB](../cases/W/out/pcb.png) · [三维](3d/W.jpg) · [第二视角](3d/W-tilt.jpg) · [制造文件](../cases/W/out/manufacture/) |
-| [X](../cases/X/) | 电阻编码按键采样 | 2 | 12 | [原理图](../cases/X/out/sch.png) · [PCB](../cases/X/out/pcb.png) · [三维](3d/X.jpg) · [第二视角](3d/X-tilt.jpg) · [制造文件](../cases/X/out/manufacture/) |
 | [Y](../cases/Y/) | 双通道开漏接口 | 2 | 12 | [原理图](../cases/Y/out/sch.png) · [PCB](../cases/Y/out/pcb.png) · [三维](3d/Y.jpg) · [第二视角](3d/Y-tilt.jpg) · [制造文件](../cases/Y/out/manufacture/) |
 | [Z](../cases/Z/) | 电流环采样转电压 | 2 | 12 | [原理图](../cases/Z/out/sch.png) · [PCB](../cases/Z/out/pcb.png) · [三维](3d/Z.jpg) · [第二视角](3d/Z-tilt.jpg) · [制造文件](../cases/Z/out/manufacture/) |
 | [AA](../cases/AA/) | 双输入或非门 | 2 | 12 | [原理图](../cases/AA/out/sch.png) · [PCB](../cases/AA/out/pcb.png) · [三维](3d/AA.jpg) · [第二视角](3d/AA-tilt.jpg) · [制造文件](../cases/AA/out/manufacture/) |
@@ -53,3 +60,20 @@
 | [AC](../cases/AC/) | 微电流输入指示灯 | 2 | 9 | [原理图](../cases/AC/out/sch.png) · [PCB](../cases/AC/out/pcb.png) · [三维](3d/AC.jpg) · [第二视角](3d/AC-tilt.jpg) · [制造文件](../cases/AC/out/manufacture/) |
 | [AD](../cases/AD/) | 慢沿延时反相 | 2 | 9 | [原理图](../cases/AD/out/sch.png) · [PCB](../cases/AD/out/pcb.png) · [三维](3d/AD.jpg) · [第二视角](3d/AD-tilt.jpg) · [制造文件](../cases/AD/out/manufacture/) |
 | [AE](../cases/AE/) | 五伏逻辑转三伏三反相 | 2 | 8 | [原理图](../cases/AE/out/sch.png) · [PCB](../cases/AE/out/pcb.png) · [三维](3d/AE.jpg) · [第二视角](3d/AE-tilt.jpg) · [制造文件](../cases/AE/out/manufacture/) |
+
+## 归档基础实验
+
+| 板号 | 工程 | 层数 | 器件 | 资料 |
+|---|---|---:|---:|---|
+| [F](../cases/F/) | 双级脉宽平滑 | 2 | 8 | [原理图](../cases/F/out/sch.png) · [PCB](../cases/F/out/pcb.png) · [三维](3d/F.jpg) · [第二视角](3d/F-tilt.jpg) · [制造文件](../cases/F/out/manufacture/) |
+| [G](../cases/G/) | 交流耦合与隔直 | 2 | 8 | [原理图](../cases/G/out/sch.png) · [PCB](../cases/G/out/pcb.png) · [三维](3d/G.jpg) · [第二视角](3d/G-tilt.jpg) · [制造文件](../cases/G/out/manufacture/) |
+| [H](../cases/H/) | 语音频带无源滤波 | 2 | 8 | [原理图](../cases/H/out/sch.png) · [PCB](../cases/H/out/pcb.png) · [三维](3d/H.jpg) · [第二视角](3d/H-tilt.jpg) · [制造文件](../cases/H/out/manufacture/) |
+| [I](../cases/I/) | 低压 ADC 分压前端 | 2 | 8 | [原理图](../cases/I/out/sch.png) · [PCB](../cases/I/out/pcb.png) · [三维](3d/I.jpg) · [第二视角](3d/I-tilt.jpg) · [制造文件](../cases/I/out/manufacture/) |
+| [J](../cases/J/) | 双级高通实验 | 2 | 8 | [原理图](../cases/J/out/sch.png) · [PCB](../cases/J/out/pcb.png) · [三维](3d/J.jpg) · [第二视角](3d/J-tilt.jpg) · [制造文件](../cases/J/out/manufacture/) |
+| [O](../cases/O/) | 双路音频无源混合 | 2 | 11 | [原理图](../cases/O/out/sch.png) · [PCB](../cases/O/out/pcb.png) · [三维](3d/O.jpg) · [第二视角](3d/O-tilt.jpg) · [制造文件](../cases/O/out/manufacture/) |
+| [S](../cases/S/) | 四位加权电阻数模转换 | 2 | 14 | [原理图](../cases/S/out/sch.png) · [PCB](../cases/S/out/pcb.png) · [三维](3d/S.jpg) · [第二视角](3d/S-tilt.jpg) · [制造文件](../cases/S/out/manufacture/) |
+| [T](../cases/T/) | 热敏电阻与参考电压比较 | 2 | 11 | [原理图](../cases/T/out/sch.png) · [PCB](../cases/T/out/pcb.png) · [三维](3d/T.jpg) · [第二视角](3d/T-tilt.jpg) · [制造文件](../cases/T/out/manufacture/) |
+| [U](../cases/U/) | 三色逻辑电平指示 | 2 | 15 | [原理图](../cases/U/out/sch.png) · [PCB](../cases/U/out/pcb.png) · [三维](3d/U.jpg) · [第二视角](3d/U-tilt.jpg) · [制造文件](../cases/U/out/manufacture/) |
+| [V](../cases/V/) | 双通道差分采样滤波 | 2 | 12 | [原理图](../cases/V/out/sch.png) · [PCB](../cases/V/out/pcb.png) · [三维](3d/V.jpg) · [第二视角](3d/V-tilt.jpg) · [制造文件](../cases/V/out/manufacture/) |
+| [W](../cases/W/) | 双路串口交叉适配 | 2 | 10 | [原理图](../cases/W/out/sch.png) · [PCB](../cases/W/out/pcb.png) · [三维](3d/W.jpg) · [第二视角](3d/W-tilt.jpg) · [制造文件](../cases/W/out/manufacture/) |
+| [X](../cases/X/) | 电阻编码按键采样 | 2 | 12 | [原理图](../cases/X/out/sch.png) · [PCB](../cases/X/out/pcb.png) · [三维](3d/X.jpg) · [第二视角](3d/X-tilt.jpg) · [制造文件](../cases/X/out/manufacture/) |

@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>许愿台 · 测控记录仪</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:3vw;background:#071923;color:#e4eeef;font:16px/1.65 'Microsoft YaHei',sans-serif}h1{font-size:clamp(25px,4vw,40px);margin:12px 0}a{color:#7fddce}button,select{border:1px solid #355463;border-radius:6px;font:inherit;padding:7px 13px;background:#11303c;color:inherit;cursor:pointer}button:hover,.hot{background:#84edce;color:#08262a}button:disabled{opacity:.45;cursor:auto}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}section{background:#0e2835;padding:24px;border-radius:12px;margin:20px 0}b{display:block;font:600 clamp(22px,4vw,38px) Consolas,monospace}#v{color:#89eed4;font-size:clamp(38px,7vw,64px)}small,p{color:#a8bec7}canvas{width:100%;height:235px}#alarm{color:#ffcd85}nav{justify-content:flex-start}#live{color:#f8d394}table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}td,th{border-bottom:1px solid #26404c;padding:8px 0}label{cursor:pointer}summary{cursor:pointer}footer{margin-top:20px}
+</style>
+<header><a href="../index.html">← 许愿台　/　工程库</a><span id="live" role="status">未连接</span></header>
+<h1>测控记录仪</h1><nav><button class="hot" id="connect">连接串口</button><button id="demo">演示水位曲线</button><button id="save" disabled>导出 CSV</button><button id="clear">清空记录</button></nav>
+<p>使用 Edge 或 Chrome 打开，按各工程说明区分 RS-232 与 3.3 V 串口。9600 波特，8N1。演示数据与采集数据分开记录。</p>
+<header><strong id="title">等待测量</strong><span id="alarm" role="status"></span></header>
+<section><div><small>当前读数</small><b id="v">—</b></div><div><small>最小</small><b id="min">—</b></div><div><small>最大</small><b id="max">—</b></div><div><small>辅助信息</small><b id="extra">—</b></div><canvas id="plot"></canvas><small id="note">最近 180 个采样点，传感器故障时断开曲线。</small></section>
+<nav id="cmd"><button data-key="1">参数 1</button><button data-key="2">参数 2</button><button data-key="3">参数 3</button><button data-key="r">重置极值</button><button data-key="t">去皮</button><button data-key="c">1 kg 校准</button><button data-key="p">标定单件</button><button data-key="+">湿度阈值 +5%</button><button data-key="-">湿度阈值 −5%</button></nav>
+<p id="msg">命令仅发往已识别的设备。切换参数会影响控制阈值，调试时先断开执行器。</p>
+<table><thead><tr><th>时间</th><th>板号 / 档位</th><th>读数</th><th>状态</th></tr></thead><tbody></tbody></table>
+<footer><small>数据只保存在当前页面，最多保留最近 20,000 条。刷新、切换来源或关闭前请导出。</small></footer>
+<script>
+const q=s=>document.querySelector(s),put=(id,t)=>q('#'+id).textContent=t;
+const units={cm10:[10,'cm'],ohm:[1,'Ω'],C10:[10,'℃'],RH10:[10,'%'],g:[1,'g'],lx:[1,'lx'],V100:[100,'V'],state:[1,''],cm:[1,'cm']};
+const names=['','水位','电阻','温度','加湿控制','电压','光控台灯','电子秤','照度','热电偶','密码锁','测距','智能花盆'];
+const types='- cm10 ohm C10 RH10 V100 lx g lx C10 state cm RH10'.split(' ');
+const states=['低限','高限','传感器故障','显示故障','未校准','缺水'];
+let log=[],series=[],port,reader,timer,last='',source='',stamp=0;
+function buttons(){
+ for(const b of q('#cmd').children)b.disabled=!reader||!last||Date.now()-stamp>5000||('tcp'.includes(b.dataset.key)&&last!=='L7')||('+-'.includes(b.dataset.key)&&last!=='L12');
+ q('#save').disabled=!log.length;
+}
+function graph(){
+ const c=q('canvas'),w=c.width=Math.round(c.clientWidth*2),h=c.height=470,x=c.getContext('2d');
+ const a=series.filter(Number.isFinite);if(!a.length)return;
+ let lo=Math.min(...a),hi=Math.max(...a);if(lo===hi){lo--;hi++}
+ x.font='24px Consolas';x.fillStyle='#b6cdd4';x.strokeStyle='#234655';
+ for(let i=0;i<5;i++){let y=26+104*i;x.fillText(+(hi-(hi-lo)*i/4).toFixed(2),0,y+7);x.beginPath();x.moveTo(98,y);x.lineTo(w,y);x.stroke()}
+ x.beginPath();x.strokeStyle='#89eed4';x.lineWidth=4;let join=false;
+ series.forEach((v,i)=>{if(v===null){join=false;return}let X=100+i*(w-106)/Math.max(1,series.length-1),Y=26+(hi-v)*416/(hi-lo);if(join)x.lineTo(X,Y);else{x.moveTo(X,Y);x.lineTo(X+1,Y)}join=true});x.stroke()
+}
+function ingest(line){
+ const a=line.trim().split(','),[id,level,raw,u,min,max,bits,aux]=a,n=Number(id.slice(1));
+ if(a.length!==8||!/^L([1-9]|1[0-2])$/.test(id)||types[n]!==u||!/^([123])$/.test(level)||![raw,min,max,bits,aux].every(v=>/^-?\d{1,10}$/.test(v))||+bits<0||+bits>255)return false;
+ const [k,s]=units[u],fmt=v=>(v/k).toFixed(Math.log10(k)),fault=bits&20;
+ const alarm=states.map((v,i)=>n===12&&i===1?'浇灌超时锁定':n===11&&i===0?'近距提醒':v).filter((_,i)=>bits&(1<<i)).join('、')||(+bits?'其他告警':'正常');
+ const value=fault?'—':u==='state'?['已关','已开','锁定'][+raw]||'未知':fmt(raw)+' '+s;
+ const ext={1:fmt(aux)+' ℃',4:+aux?'加湿开':'加湿关',6:+aux/10+'%',7:aux+' 件',10:aux+' s',11:aux+' Hz',12:+aux?'泵开':'泵关'};
+ if(last!==id||log.at(-1)?.[3]!==level)series=[];
+ last=id;stamp=Date.now();put('title',id+'　'+names[n]+'　/　参数 '+level);put('v',value);put('min',fault?'—':fmt(min));put('max',fault?'—':fmt(max));put('extra',fault?'—':ext[n]||'—');put('alarm',alarm);
+ series.push(fault?null:raw/k);if(series.length>180)series.shift();graph();
+ let d=new Date();log.push([d.toISOString(),source,...a,alarm]);if(log.length>20000)log.shift();
+ const tr=q('tbody').insertRow(0);for(const t of [d.toLocaleTimeString(),id+' / '+level,value,alarm])tr.insertCell().textContent=t;
+ if(q('tbody').rows.length>6)q('tbody').deleteRow(6);buttons();return true
+}
+function reset(){
+ if(log.length&&!confirm('将清空已有记录，是否继续？'))return false;
+ log=[];series=[];last='';q('tbody').replaceChildren();for(const id of ['v','min','max','extra'])put(id,'—');put('alarm','');put('title','等待测量');graph();buttons();return true
+}
+q('#clear').onclick=reset;
+q('#demo').onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;put('demo','演示水位曲线');put('live','模拟已暂停');q('#connect').disabled=false;return}
+ if(!reset())return;source='模拟';put('demo','暂停演示');put('live','模拟数据 · 未连接硬件');q('#connect').disabled=true;
+ let i=0,l=999,h=0;function next(){const v=Math.round(200+87*Math.sin(i++/14)+21*Math.sin(i/6));l=Math.min(l,v);h=Math.max(h,v);ingest(['L1',1,v,'cm10',l,h,v>300?2:v<100?1:0,227].join(','))}
+ for(let j=0;j<110;j++)next();timer=setInterval(next,500)
+};
+q('#connect').onclick=async()=>{
+ if(reader){await reader.cancel();return}
+ if(!navigator.serial){put('live','请使用支持 Web Serial 的 Edge 或 Chrome');return}
+ if(!reset())return;source='串口';q('#demo').disabled=q('#connect').disabled=true;
+ try{
+ port=await navigator.serial.requestPort();await port.open({baudRate:9600});reader=port.readable.getReader();put('connect','断开串口');q('#connect').disabled=false;put('live','已连接 · 等待数据');
+ const dec=new TextDecoder();let buf='';
+ while(true){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();if(buf.length>512)buf='';for(const line of lines)put('live',ingest(line)?'串口采集中':'收到未识别的数据行')}
+ put('live','已断开')
+ }catch(e){put('live','连接结束 · '+e.message)}
+ finally{reader?.releaseLock();reader=null;await port?.close().catch(()=>{});port=null;q('#demo').disabled=q('#connect').disabled=false;put('connect','连接串口');buttons()}
+};
+q('#cmd').onclick=async e=>{
+ const key=e.target.dataset.key;if(!key||!reader||!port?.writable||e.target.disabled)return;
+ const board=last;if(!confirm('向 '+last+' 发送“'+e.target.textContent+'”？请确认执行器与校准负载状态。'))return;
+ if(board!==last||!reader||!port?.writable||Date.now()-stamp>5000){put('msg','数据已过期，请重新确认。');return}
+ const w=port.writable.getWriter();try{await w.write(new TextEncoder().encode(key));put('msg','已发送，需在设备端核对结果。')}catch{put('msg','发送失败')}finally{w.releaseLock()}
+};
+q('#save').onclick=()=>{
+ const csv=['时间UTC,来源,板号,档位,原始读数,单位编码,原始最低,原始最高,报警位,辅助值,状态',...log.map(r=>r.join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='WishBoard-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+window.onresize=graph;buttons();setInterval(()=>{buttons();if(reader&&last&&Date.now()-stamp>5000)put('live','超过 5 秒未收到数据，当前显示上次读数')},1000)
+</script></html>

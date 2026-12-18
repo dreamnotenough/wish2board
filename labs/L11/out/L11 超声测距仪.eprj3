@@ -1,0 +1,72 @@
+{
+  "name": "L11 超声测距仪",
+  "owner_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "creator_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "created_at": "2026-12-14 09:11:17",
+  "updated_at": "2026-12-14 09:11:17",
+  "modifier_uuid": "9b013f79ec22e2beab6af0ae82cacf61",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "dc2f41cb5c4c41a4": {
+        "uuid": "dc2f41cb5c4c41a4",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "548367e625cd5e01": {
+        "uuid": "548367e625cd5e01",
+        "name": "Schematic1",
+        "board": "dc2f41cb5c4c41a4",
+        "source": "",
+        "version": "1797210717934",
+        "updateTime": 1797210717934
+      }
+    },
+    "sheets": {
+      "f1456330eb4c8755": {
+        "uuid": "f1456330eb4c8755",
+        "title": "P1",
+        "schematic_uuid": "548367e625cd5e01",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210717934",
+        "updateTime": 1797210717934
+      }
+    },
+    "pcbs": {
+      "e3f3d585e3b54c8f": {
+        "uuid": "e3f3d585e3b54c8f",
+        "title": "PCB1",
+        "board": "dc2f41cb5c4c41a4",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557450570",
+        "updateTime": 1797557450570
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "9b013f79ec22e2beab6af0ae82cacf61"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

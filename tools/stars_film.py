@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[1]
 demo=root/'docs/demo'
 assets=demo/'stars'
 live=demo/'live'
-work=Path(sys.argv[1]).resolve()
+work=Path(sys.argv[1]).resolve() if __name__=='__main__' else assets
 work.mkdir(exist_ok=True,parents=True)
 os.environ['WISH_FILM']=str(work)
 from film_board import Engine
