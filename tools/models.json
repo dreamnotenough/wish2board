@@ -1,0 +1,170 @@
+{
+ "RES": {
+  "code": "C25804",
+  "source": "0603WAF1002T5E",
+  "model": "R0603",
+  "uuid": "fc143cca1e79419f9cd78b61e9279f08",
+  "transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+  "rotation": 0
+ },
+ "CAP": {
+  "code": "C14663",
+  "source": "CC0603KRX7R9BB104",
+  "model": "C0603_L1.6-W0.8-H0.8",
+  "uuid": "ac125912035d415993ca9572d50418b1",
+  "transform": "62.992,31.496,0,0,0,0,0,0,0",
+  "rotation": 0
+ },
+ "LED": {
+  "code": "C2286",
+  "source": "KT-0603R",
+  "model": "LED0603_L1.6-W0.8-H0.6",
+  "uuid": "866a33bb88064d05820867a448e6f5fc",
+  "transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
+  "rotation": 0
+ },
+ "WB_R1206_R_1": {
+  "code": "C127703",
+  "source": "1206W4F100MT5E",
+  "model": "R1206_L3.2-W1.6-H0.6",
+  "uuid": "89a1f13db2384da588040e0b3c55bf66",
+  "transform": "125.984,62.992,0,0,0,0,0,0,0",
+  "rotation": 0
+ },
+ "WB_ASFL1_Y_OE": {
+  "code": "C1988434",
+  "source": "ASFL1-8.000MHZ-EK-T",
+  "model": "SMD_5032-4P_L5.0-W3.2-H1.1-P2.54",
+  "uuid": "0d622db4a46c4419b89cbfcb48c192a0",
+  "transform": "196.85,125.984,0,0,0,0,0,0,0",
+  "rotation": 0
+ },
+ "XTAL_2P": {
+  "code": "C115962",
+  "source": "X50328MSB2GI",
+  "model": "CRYSTAL-SMD_L5.0-W3.2",
+  "uuid": "d7c39c66443246ff83c2003c1e1eb6f1",
+  "transform": "196.85,125.984,0,0,0,0,0,0,0",
+  "rotation": 0
+ },
+ "PZ254V-11-04P": {
+  "code": "C492403",
+  "source": "HDR-M_2.54_1x4P",
+  "model": "HDR-TH_4P-P2.54-V-M_1",
+  "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+  "transform": "400.3929,98.425,0,0,0,0,0,0,-118.11",
+  "rotation": 0
+ },
+ "MX128L-3.81-02P-GN01-Cu-Y-A": {
+  "code": "C5188452",
+  "source": "MX128L-3.81-02P-GN01-Cu-Y-A",
+  "model": "CONN-TH_2P-P3.81_MX128L-3.81-GN01-02P-CU-Y-A",
+  "uuid": "3ada76795bf04056bedcd0ec9f9046df",
+  "transform": "300.3931,291.338,0,0,0,0,0,-11.811,-137.795",
+  "rotation": 0
+ },
+ "WB_PH2_J_1": {
+  "code": "C160352",
+  "source": "B2B-PH-SM4-TB(LF)(SN)",
+  "model": "CONN-SMD_B2B-PH-SM4-TB-LF-SN",
+  "uuid": "9b69d1ac0a8e4d5d97a608cb85b10e2f",
+  "transform": "314.96,291.338,0,180,0,0,-0.0,39.1343,0",
+  "rotation": 180
+ },
+ "WB_PH3_J_1": {
+  "code": "C160353",
+  "source": "B3B-PH-SM4-TB(LF)(SN)",
+  "model": "CONN-SMD_PH2.00-LS-3P",
+  "uuid": "6192ead4378b4c1b91341c23a1eca09e",
+  "transform": "393.7,295.275,0,0,0,0,-0.0,36.0633,0",
+  "rotation": 180
+ },
+ "WB_PH4_J_1": {
+  "code": "C160354",
+  "source": "B4B-PH-SM4-TB(LF)(SN)",
+  "model": "CONN-SMD_B4B-PH-SM4-TB-LF-SN",
+  "uuid": "2aab12cc3f1d49b885724ec3c95374da",
+  "transform": "472.44,275.59,0,0,0,0,-0.0,32.0473,0",
+  "rotation": 180
+ },
+ "WB_PH6_J_1": {
+  "code": "C471518",
+  "source": "B6B-PH-SM4-TB(LF)(SN)",
+  "model": "CONN-SMD_PH2.00-LS-6P",
+  "uuid": "febb13a2928746d5baf67bfe185919a6",
+  "transform": "629.92,295.275,0,0,0,0,-0.0,27.7563,0",
+  "rotation": 180
+ },
+ "B2B-PH-SM4-TB(LF)(SN)": {
+  "code": "C160352",
+  "source": "B2B-PH-SM4-TB(LF)(SN)",
+  "model": "CONN-SMD_B2B-PH-SM4-TB-LF-SN",
+  "uuid": "9b69d1ac0a8e4d5d97a608cb85b10e2f",
+  "transform": "314.96,291.338,0,180,0,0,-0.0,39.1343,0",
+  "rotation": 180
+ },
+ "WB_AP2112K": {
+  "code": "C51118",
+  "source": "AP2112K-3.3TRG1",
+  "model": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+  "uuid": "c0f94ce67e934acfa3fe33a5b88e2836",
+  "transform": "114.173,110.236,0,270,0,0,0,0,0",
+  "rotation": 270
+ },
+ "WB_TMP75AIDR": {
+  "code": "C30389",
+  "source": "TMP75AIDR",
+  "model": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+  "uuid": "e81d2f7d937b4a6ab1dca543ff5d56a4",
+  "transform": "192.913,236.22,0,270,0,0,0,0,0",
+  "rotation": 270
+ },
+ "WB_SN65HVD230DR": {
+  "code": "C12084",
+  "source": "SN65HVD230DR",
+  "model": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+  "uuid": "e81d2f7d937b4a6ab1dca543ff5d56a4",
+  "transform": "192.913,236.22,0,270,0,0,0,0,0",
+  "rotation": 270
+ },
+ "WB_DAC7571IDBVR": {
+  "code": "C118112",
+  "source": "DAC7571IDBVR",
+  "model": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+  "uuid": "18da8f6c14a34920b3e136b5c401a119",
+  "transform": "110.73671,114.173,0,0,0,0,-0.001,0.003,0",
+  "rotation": 180
+ },
+ "WB_ADS1115IDGSR": {
+  "code": "C37593",
+  "source": "ADS1115IDGSR",
+  "model": "MSOP-10_L3.0-W3.0-H1.1-LS5.0-P0.50",
+  "uuid": "b42a31f9e1fa4643bc7ea573b9bba7ed",
+  "transform": "118.11,196.85,0,270,0,0,0,0,0",
+  "rotation": 270
+ },
+ "WB_TCA9534PWR": {
+  "code": "C783615",
+  "source": "TCA9534PWR",
+  "model": "TSSOP-16_L5.0-W4.4-H1.0-LS6.4-P0.65",
+  "uuid": "e184b9ae7def452b81228c95a013214c",
+  "transform": "252.188,196.85,0,0,0,0,0,0.005,0",
+  "rotation": 270
+ },
+ "WB_MAX3232IPWR": {
+  "code": "C113205",
+  "source": "MAX3232IPWR",
+  "model": "TSSOP-16_L5.0-W4.4-H1.0-LS6.4-P0.65",
+  "uuid": "e184b9ae7def452b81228c95a013214c",
+  "transform": "252.188,196.85,0,0,0,0,0,0.005,0",
+  "rotation": 270
+ },
+ "WB_INA219AIDR": {
+  "code": "C138706",
+  "source": "INA219AIDR",
+  "model": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+  "uuid": "e81d2f7d937b4a6ab1dca543ff5d56a4",
+  "transform": "192.913,236.22,0,270,0,0,0,0,0",
+  "rotation": 270
+ }
+}

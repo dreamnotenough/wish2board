@@ -36,7 +36,7 @@ def render():
                 raise FileNotFoundError(path)
         links = ''.join(f'<a href="{escape(path)}">{text}</a>' for text,path in paths)
         title = escape(name)
-        cards.append(f'<article data-name="{k} {title}" data-layers="{layers}" data-mcu="{int(adv)}"><a class="pic" href="{out}/pcb.png"><img loading="lazy" src="{out}/pcb.png" alt="{k} 板图"></a><div class="info"><div><span class="id">{k}</span><small>{layers} 层　/　{qty} 个器件</small></div><h3>{title}</h3><div class="actions">{links}</div></div></article>')
+        cards.append(f'<article data-name="{k} {title}" data-layers="{layers}" data-mcu="{int(adv or k=="Q")}"><a class="pic" href="{out}/pcb.png"><img loading="lazy" src="{out}/pcb.png" alt="{k} 板图"></a><div class="info"><div><span class="id">{k}</span><small>{layers} 层　/　{qty} 个器件</small></div><h3>{title}</h3><div class="actions">{links}</div></div></article>')
         lines.append(f'| [{k}](../{folder}/) | {name} | {layers} | {qty} | [原理图](../{out}/sch.png) · [PCB](../{out}/pcb.png) · [制造文件](../{out}/manufacture/) |')
     template = Path(__file__).with_name('gallery.html').read_text('utf-8-sig')
     (root/'index.html').write_bytes(template.replace('{{cards}}','\n'.join(cards)).encode())

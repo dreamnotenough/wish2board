@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**[观看实录 · 4 分 54 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
+**[观看实录 · 4 分 59 秒](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　 · 　[浏览 40 份工程](docs/boards.md)　 · 　[下载查看与部署手册](docs/WishBoard.docx)　 · 　[复核模型答复](docs/live.md)**
 
 </div>
 
@@ -16,7 +16,11 @@ WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块�
 
 [![B42 原理图、PCB 走线与三维视图的录屏预览](docs/showcase/eda.gif)](advanced/B42/)
 
-*嘉立创 EDA 专业版实录 · [B42 四层 CAN 采样板](advanced/B42/README.md) · 55 个器件，42 个网络。沿 U5 找到 R22 与总线接口。三维预览有模型缺失，安装前请复核封装和外壳。*
+*嘉立创 EDA 专业版实录 · [B42 四层 CAN 采样板](advanced/B42/README.md) · 55 个器件，42 个网络。沿 U5 找到 R22 与总线接口。55 个器件均已绑定三维模型。*
+
+[查看三维装配与布线复核](docs/3d.md) · [40 板逐板数据](docs/fab/models.csv) · [11 块主控板改版对照](docs/fab/routing.csv)
+
+*三维预览用于检查方向和空间，打板前请核对外壳、插拔路径和实际料号。*
 
 ## 先试一次
 

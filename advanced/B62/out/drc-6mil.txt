@@ -8,5 +8,5 @@ warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — m
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
 warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
-drc 219 pads, 533 tracks, 84 vias, 6 pours
+drc 219 pads, 544 tracks, 86 vias, 6 pours
 drc score 86/100 (0 error(s), 5 warning(s))

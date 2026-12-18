@@ -77,6 +77,9 @@ def prepare(root):
     widen(pcb)
     from ph_upgrade import install
     install(dest,d,'A')
+    from attach_models import attach
+    for source in (pcb,next(dest.rglob('*.esch2'))):
+        attach(source)
     if d['board']['layers'] in (4,6):
         from multilayer_rules import apply_rules
         template=Path(__file__).resolve().parents[1]/'cases/D/out/export.json'

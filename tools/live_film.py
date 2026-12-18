@@ -18,10 +18,10 @@ heads = ['原理图','PCB 布线','三维预览','同题复测','复测追踪']
 sides = [
     ('07','CAN 物理层','U5  收发器','R22  120 Ω','仅在总线端点装配'),
     ('4 层','B42 采样板','55 个器件','42 个网络','顶层追踪 CAN 线对'),
-    ('3D','裸板与已载入模型','查看接口朝向','核对外壳尺寸','部分器件未显示实体')]
+    ('3D','55 个器件已绑定','查看接口朝向','核对外壳尺寸','外形示意，待实物复核')]
 captions = [('打开嘉立创专业版。','看这张四层板的原理图，左下角就是通信电路。'),
 ('切到电路板，找到右下角的收发器。','顺着这两根线，就能找到总线插座。'),
-('转到三维视图，有些插座没加载模型。','装配间距还得看封装尺寸。'),
+('转到三维视图，先看插座朝向。','再看芯片的第一脚，跟焊盘对不对得上。'),
 ('再换三个智能助手做同一组题。','周期两百五十毫秒，换算过来就是四赫兹。'),
 ('第三个助手漏了灯的驱动模块。','说清楚模块怎么分工，再试一遍，三题都对了。')]
 def card(i):
@@ -72,7 +72,7 @@ def produce(work):
             draw(pic,960,1011,captions[i][j],43,anchor='mm')
             pic.save(work/f'cap{j}.png')
         inputs=['-i',work/'cap0.png','-i',work/'cap1.png','-i',wav]
-        split=dur*[.32,.49,.59,.46,.46][i]
+        split=dur*[.32,.49,.48,.46,.46][i]
         if i<3:
             inputs+=['-i',assets/f'screen{i+1}.mp4']
             filt=f'[3:v]setpts=PTS*{dur/8.6},fps=50,scale=1344:802,pad=1920:1080:60:150:color=black,tpad=stop_mode=clone:stop_duration=1[v];'
@@ -98,8 +98,12 @@ def produce(work):
         '-filter_complex',"color=c=black:s=1920x1080:r=50[v];[v][0:v]overlay[a];[a][1:v]overlay=enable='gte(t,3.3)'[b];[b][2:v]overlay=enable='gte(t,7.3)',fade=in:d=0.14,fade=out:st=11.5:d=0.18[out]",
         '-map','[out]','-map','3:a','-af','loudnorm=I=-16:TP=-1.5:LRA=8,adelay=170:all=1,apad','-t','11.68',*opts,work/'c.mp4')
     base=demo/'wishboard-full.mp4'
-    for side,start,length in [('a',0,167.04),('b',167.04,77.72)]:
-        run('-ss',start,'-i',base,'-map','0:v','-map','0:a','-map_chapters','-1','-t',length,*opts,work/f'{side}.mp4')
+    import review_film as rf
+    rf.P=work
+    for k in (4,6,7,8,10,11):
+        rf.clip(k,False)
+    for name,start,end in [('d',0,47.96),('e',58.64,105.68),('f',123.68,134.2),('g',145.04,167.04),('h',176.2,234.56)]:
+        run('-ss',start,'-i',base,'-map','0:v','-map','0:a','-map_chapters','-1','-t',round(end-start,2),*opts,work/f'{name}.mp4')
     lead=sum(spans[:3])+11680
     extra=sum(spans)+11680
     marks=[(0,'嘉立创专业版实录'),(spans[0],'总线布线'),(sum(spans[:2]),'三维预览'),(sum(spans[:3]),'工作台变更与拒绝生成')]
@@ -109,10 +113,12 @@ def produce(work):
     for (x,title),(y,_) in zip(marks,marks[1:]):
         meta+=f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={x}\nEND={y}\ntitle={title}\n'
     (work/'marks.txt').write_bytes(meta.encode())
-    (work/'list.txt').write_bytes(''.join(f"file '{k}.mp4'\n" for k in '012ca34b').encode())
-    run('-f','concat','-safe','0','-i',work/'list.txt','-i',work/'marks.txt','-map','0:v','-map','0:a','-map_chapters','1','-c','copy','-movflags','faststart',demo/'wishboard-live.mp4')
-    (assets/'chapters.txt').write_bytes(meta.encode())
+    (work/'list.txt').write_bytes(''.join(f"file '{k}.mp4'\n" for k in '0 1 2 c d long4 e long6 long7 f long8 g 3 4 long10 h long11'.split()).encode())
+    run('-f','concat','-safe','0','-i',work/'list.txt','-i',work/'marks.txt','-map','0:v','-map','0:a','-map_chapters','1','-c','copy','-movflags','faststart',work/'base.mp4')
+    (work/'base.txt').write_bytes(meta.encode())
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         produce(Path(tmp))
+        from motion import finish
+        finish(Path(tmp))

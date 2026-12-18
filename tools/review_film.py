@@ -203,7 +203,7 @@ def frame(i,u):
  elif i in (8,9):
   if i==8:stat('1 kΩ   →   2.2 kΩ','原理图与物料表同步')
   else:stat('4  /  4','只检查需求解析')
-  rows=[('元件位置','41 个'),('布线、过孔及网络','583 个'),('网表和 PCB 规则','复验通过')] if i==8 else [('Qwen 3.5','重试后通过'),('DeepSeek R1','首次通过'),('GLM 4','首次通过'),('Ministral 3','首次通过')]
+  rows=[('元件位置','41 个'),('布线、过孔及网络','574 个'),('网表和 PCB 规则','复验通过')] if i==8 else [('Qwen 3.5','重试后通过'),('DeepSeek R1','首次通过'),('GLM 4','首次通过'),('Ministral 3','首次通过')]
   for j,(l,r) in enumerate(rows):
    x=int(914+230*(1-pop((u-.115*j)*4)));y=260+j*143
    g.rounded_rectangle((x,y,x+860,y+113),17,fill='#103244')

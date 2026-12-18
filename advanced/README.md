@@ -29,7 +29,7 @@ python tools/pro9/assembly.py
 
 这条路径按关键词匹配九个固定组合，从冻结的功能块重建输入并比对已复验工程的散列。第二条命令比较两个方案，输出的 `change.json` 记录器件位号、换型、移动与重接网络。锁定项按型号、位置和旋转角检查，不能保证保留用户自行改动的布线。成本只统计 [JLCSearch](https://jlcsearch.tscircuit.com/) 查询到的部分元件单价，美元估算，未计价的位号另列，不含板费、焊接、税费和运费。
 
-[B22 降亮度复验记录](revision.json)已核对 41 个器件和 583 个冻结对象。要在原工程上实际改版，运行 `python tools/pro9/revise.py advanced/B22 ../lowlight`。脚本复制源工程，把 PC13 指示灯 R6 从 1 kΩ 改为 2.2 kΩ，重新导出并按元件唯一标识比对位置、角度、走线、过孔和网络。需本机立创专业版 CLI，环境变量 `LCEDA_PRO_CLI` 指向程序，`EASYEDA_SKILL` 指向 easyeda-eprj3 的 scripts 目录。仓库没有打包第三方客户端和技能。该例只更改限流电阻，其他型号和布局改动应重新验算。
+[B22 降亮度复验记录](revision.json)已核对 41 个器件和 574 个冻结对象。要在原工程上实际改版，运行 `python tools/pro9/revise.py advanced/B22 ../lowlight`。脚本复制源工程，把 PC13 指示灯 R6 从 1 kΩ 改为 2.2 kΩ，重新导出并按元件唯一标识比对位置、角度、走线、过孔和网络。需本机立创专业版 CLI，环境变量 `LCEDA_PRO_CLI` 指向程序，`EASYEDA_SKILL` 指向 easyeda-eprj3 的 scripts 目录。仓库没有打包第三方客户端和技能。该例只更改限流电阻，其他型号和布局改动应重新验算。
 
 全量生成依赖同一套客户端和技能。用 `python tools/pro9/design.py ../work B22` 生成输入，执行 `node "$env:EASYEDA_SKILL/build.js" --design ../work/B22/design.json --dir ../work/B22/base --force --allow-drc --allow-lint` 生成未布线底稿。用 `zig cc -O3 -shared tools/pro9/grid.c -o ../work/grid.dll` 构建寻路器，依次运行下列命令。底稿告警仅允许在放置阶段记录，交付以回读检查结果为准。
 

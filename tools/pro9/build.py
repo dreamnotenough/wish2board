@@ -112,7 +112,10 @@ def build(root,dll):
  for name in ['pcb','sch']:shutil.copytree(src/name,dst/name,dirs_exist_ok=True)
  shutil.copy2(next(src.glob('*.eprj3')),dst)
  pcb=dst/'pcb/PCB1.epcb2'
- for p in [pcb,next(dst.rglob('*.esch2'))]:patch(p,board)
+ from attach_models import attach
+ for p in [pcb,next(dst.rglob('*.esch2'))]:
+  patch(p,board)
+  attach(p)
  subprocess.run(['node',HERE.parent/'epcb_pads.js','--epcb',pcb,'--out',root/'pads.json'],check=True)
  route(root,dll);copper(pcb,root,board)
  for script,args in [('drc',['--clearance','6']),('netcheck',['--design',root/'design.json'])]:

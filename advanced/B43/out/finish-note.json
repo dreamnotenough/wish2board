@@ -4,8 +4,8 @@
  "status": "prototype",
  "layers": 4,
  "components": 41,
- "vias": 70,
- "tracks": 460,
+ "vias": 72,
+ "tracks": 471,
  "netcheck": "netcheck: OK — schematic and PCB netlists match (158 pins ↔ 190 pads)",
  "drc_client": {
   "passed": true,
@@ -26,24 +26,24 @@
  "checks": {
   "1": [
    "GND",
-   95.27
+   95.33
   ],
   "2": [
    "V33",
-   95.37
+   95.23
   ]
  },
  "minimum_mil_box_gap_mm": [
-  0.381,
-  "Y1",
-  "C9"
+  0.483,
+  "R10",
+  "J6"
  ],
  "assembly": {
   "count": 41,
   "pairs": 820,
-  "minimum_mm": 0.4017,
+  "minimum_mm": 0.5736,
   "nearest": [
-   "C9",
+   "C4",
    "Y1"
   ],
   "connectors": [

@@ -36,8 +36,9 @@ jobs:
         run: |
           python -m pip install openpyxl
           python tools/check_release.py
+          python tools/model_audit.py
           python tools/gallery.py
-          git diff --exit-code -- index.html docs/boards.md
+          git diff --exit-code -- index.html docs/boards.md docs/fab/models.csv
 
   syntax:
     runs-on: ubuntu-latest
