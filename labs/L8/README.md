@@ -1,5 +1,7 @@
 # L8 · 数字照度计
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 将光敏头放到测量面，远离数码管漏光。
 
 **STM32F103C8T6　·　4 层　·　154 引脚 / 28 网络 / 45 器件**

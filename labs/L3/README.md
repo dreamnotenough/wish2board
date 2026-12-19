@@ -1,5 +1,7 @@
 # L3 · 精密数字温度计
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 高精度传感头独立放置，避免稳压器和主控发热造成安装偏差。
 
 **STM32F103CBT6　·　2 层　·　142 引脚 / 32 网络 / 37 器件**

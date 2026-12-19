@@ -1,5 +1,7 @@
 # L10 · 矩阵密码锁
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 键盘扫描、状态显示和掉电保存各用独立地址。仅用板上 LED 模拟开锁。
 
 **STM32F103CBT6　·　2 层　·　153 引脚 / 30 网络 / 45 器件**

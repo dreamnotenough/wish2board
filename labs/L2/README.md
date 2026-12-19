@@ -1,5 +1,7 @@
 # L2 · 比率式电阻表
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 用同一颗 ADS1115 依次读取分压点和实际激励，减轻供电电压变化的影响。
 
 **STM32F103C8T6　·　4 层　·　154 引脚 / 28 网络 / 45 器件**

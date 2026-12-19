@@ -1,5 +1,7 @@
 # L9 · 热电偶测温仪
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 利用冷端补偿模块测温，重点检查热电偶极性和接线端温差。
 
 **STM32F103CBT6　·　4 层　·　154 引脚 / 28 网络 / 45 器件**

@@ -32,7 +32,9 @@ def photo(im,p,box,cover=False):
   pic=fit(pic,(w,h))
  else:pic.thumbnail((w,h),Image.Resampling.LANCZOS)
  im.paste(pic,(int(x+(w-pic.width)/2),int(y+(h-pic.height)/2)))
-def board(k,tilt=False):return root/'docs/3d'/(k+('-tilt' if tilt else '')+'.jpg')
+def board(k,tilt=False):
+ if k.startswith('L') and k[1:].isdigit():return root/'labs'/k/'review'/('tilt.jpg' if tilt else 'front.jpg')
+ return root/'docs/3d'/(k+('-tilt' if tilt else '')+'.jpg')
 def path(k,s):return next(root.glob('*/'+k+'/out/'+s+'.png'))
 def brand(im,x,y,n):
  p=Image.open(assets/'brand.png').convert('RGBA').resize((n,n),Image.Resampling.LANCZOS)
@@ -130,10 +132,13 @@ def scene(i,sub=0):
  elif i<=32:
   frame(im,7,'四十板   /   装配复核')
   if i<=30:
-   keys='A B D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF B21 B22 B23 B41 B42 B43 B61 B62 B63'.split()
+   keys='A B D E K L M N P Q R Y Z AA AB AC AD AE AF B21 B22 B23 B41 B42 B43 B61 B62 B63 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 L11 L12'.split()
    for j,k in enumerate(keys[sub*10:sub*10+10]):
     x=85+j%5*354;y=196+j//5*354
-    photo(im,board(k,i==30),(x,y,326,248));text(im,x+7,y+276,k,29,gold,'c')
+    photo(im,board(k,i==30),(x,y,326,248));label=k
+    if k.startswith('L') and k[1:].isdigit():
+     label+='   '+['水位','电阻','温度','加湿控制','电压','光控台灯','电子秤','照度','热电偶','模拟密码锁','测距','智能花盆'][int(k[1:])-1]
+    text(im,x+7,y+276,label,29,gold)
   else:
    for j,k in enumerate(['P','Q']):
     x=103+912*j
@@ -163,8 +168,8 @@ def scene(i,sub=0):
  elif i<=48:
   frame(im,11,'下载与复现   /   硬件尚未实测')
   if i==44:photo(im,assets/'gallery.jpg',(80,175,1130,710))
-  elif i<=47:photo(im,board('B62',i==45) if i!=46 else path('B62','sch'),(84,166,1124,729))
-  if i<=47:plate(im,*[('打开看板','40 份工程',['按层数筛选','查看原理图和板图']),('装配参考','双视角',['检查端子朝向','留出插拔空间']),('保留完整目录','.eprj3',['sch   /   pcb','manufacture']),('打样前','核对实物',['尺寸、极性、引脚','确认生产工艺'])][i-44])
+  elif i<=47:photo(im,board('L12',True) if i==45 else board('L7') if i==47 else root/'labs/L2/review/schematic.png',(84,166,1124,729))
+  if i<=47:plate(im,*[('40 份推荐工程','12 份测控',['两种 STM32 主控','传感器按说明外接']),('L12   /   六层','智能花盆',['水位联锁与超时保护','泵与灯需独立驱动']),('L2   /   四层','电阻表',['保留 sch 和 pcb','用标准电阻标定']),('L7   /   双层','称重计数',['核对外接称重模块','去皮后用砝码校准'])][i-44])
   else:
    text(im,960,416,'软件检查已完成',82,jade,'b','mm')
    text(im,960,597,'焊接、上电与功能仍待实板验证',57,white,'b','mm')

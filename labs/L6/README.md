@@ -1,5 +1,7 @@
 # L6 · 恒照度台灯控制器
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 在工作面放置照度探头，以实际光照反馈调整 PWM。人体存在与计时分开测试。
 
 **STM32F103CBT6　·　4 层　·　158 引脚 / 36 网络 / 41 器件**

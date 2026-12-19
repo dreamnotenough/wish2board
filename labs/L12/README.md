@@ -1,5 +1,7 @@
 # L12 · 智能花盆控制器
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 水泵与补光分路控制，水位输入采用有水接地、断线按缺水处理。
 
 **STM32F103CBT6　·　6 层　·　170 引脚 / 32 网络 / 49 器件**

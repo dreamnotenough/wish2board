@@ -28,7 +28,7 @@ def render():
         layers=d['board']['layers']
         chip=next(x['value'] for x in d['parts'] if x['id']=='U1')
         file,=(root/folder/'out').glob('*.eprj3')
-        paths=[('接线图',folder+'/sch.png'),('PCB',folder+'/pcb.png'),('说明',folder+'/README.md'),('工程文件',file.relative_to(root).as_posix()),('固件','labs/firmware/'+k+'.hex')]
+        paths=[('原理图',folder+'/review/schematic.png'),('三维',folder+'/review/front.jpg'),('旋转',folder+'/review/tilt.jpg'),('PCB',folder+'/pcb.png'),('说明',folder+'/README.md'),('工程文件',file.relative_to(root).as_posix()),('固件','labs/firmware/'+k+'.hex')]
         links=''.join(f'<a href="{path}">{label}</a>' for label,path in paths)
         cards.append(f'<article data-lab="1" data-name="{k} {title} {chip}" data-layers="{layers}" data-mcu="1"><a class="pic" href="{folder}/pcb.png"><img loading="lazy" src="{folder}/pcb.png" alt="{k} PCB 坐标图"></a><div class="info"><div><span class="id">{k}</span><small>{layers} 层 · {chip}</small></div><h3>{title}</h3><div class="actions">{links}</div></div></article>')
         lines.append(f'| [{k}](../{folder}/) | {title} | {chip} | {layers} | [接线图](../{folder}/sch.png) · [板图](../{folder}/pcb.png) · [固件](../labs/firmware/{k}.hex) |')

@@ -46,7 +46,7 @@ def ring(z,p):
     assert min(margins)>=.2
     return round(d,3),round(length,3),*margins
 
-def inspect(k,tmp):
+def inspect(k,tmp,gerber=None):
     src,=ROOT.glob('*/'+k+'/out')
     pcb,=src.glob('pcb/*.epcb2')
     sch,=src.glob('sch/**/*.esch2')
@@ -78,7 +78,7 @@ def inspect(k,tmp):
             desc=NC[part][1]
         checks.append([k,r,n,part,desc])
     assert not expected
-    with zipfile.ZipFile(next((src/'manufacture').glob('*gerber.zip'))) as z:
+    with zipfile.ZipFile(gerber or next((src/'manufacture').glob('*gerber.zip'))) as z:
         for row in raw.splitlines():
             if not row.startswith('warn '):continue
             if row.startswith('warn D007:'):

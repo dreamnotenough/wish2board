@@ -1,5 +1,7 @@
 # L7 · 称重计数仪
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 先建立零点与跨度，再比较重复称量、偏载和单件计数。
 
 **STM32F103CBT6　·　2 层　·　153 引脚 / 30 网络 / 45 器件**

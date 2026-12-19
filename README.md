@@ -17,11 +17,11 @@
 2. 点 **演示水位曲线**，观察峰值和低限报警，导出 CSV。
 3. 打开 [L1 接线说明](labs/L1/)，核对模块和电平，再用嘉立创 EDA 专业版打开对应工程。
 
-[12 个应用与验收步骤](labs/README.md) · [固件源码](labs/firmware/) · [检查明细](labs/checks.csv)
+[12 个应用与验收步骤](labs/README.md) · [固件源码](labs/firmware/) · [检查明细](labs/resolution.csv)
 
 </td></tr></table>
 
-这些应用从五种已有主板派生，使用 STM32F103C8T6 或 CBT6，传感器、显示和功率驱动按项目外接。预览图根据工程坐标绘制。当前已做静态检查和模拟测试，未验证实板精度与可靠性。
+这些应用从五种已有主板派生，使用 STM32F103C8T6 或 CBT6，传感器、显示和功率驱动按项目外接。各板附嘉立创三维双视角与原理图。当前已做静态检查和模拟测试，未验证实板精度与可靠性。
 
 [繁星若尘演示与字幕](docs/demo/README.md) · [原版查看与部署指南](docs/WishBoard.docx) · [六层结构示意](docs/showcase/cover.png)
 

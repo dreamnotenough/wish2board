@@ -1,5 +1,7 @@
 # L11 · 超声测距仪
 
+[嘉立创三维](review/front.jpg) · [旋转视角](review/tilt.jpg) · [原理图](review/schematic.png) · [PCB 视图](review/pcb.jpg) · [客户端记录](review/client.json)
+
 定时器输出占用 PA9，数据改由独立 RS232 通道发送。
 
 **STM32F103C8T6　·　2 层　·　142 引脚 / 32 网络 / 37 器件**
