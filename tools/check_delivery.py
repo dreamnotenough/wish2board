@@ -5,7 +5,7 @@
 检查项：.eprj3 / pcb/*.epcb2 / sch/**/*.esch2 / Gerber.zip / BOM.xlsx / PCB.png / 原理图.png，
 并比对 pcb 与 sch 的 sha256 是否与 cases/<id>/out 里的一致；同时检查客户端 DRC 与网表检查记录。
 
-用法：python tools/check_delivery.py [A B ...]   # 不给就是 40 块
+用法：python tools/check_delivery.py [A B ...]   # 默认检查 40 份推荐工程和 12 份归档
 """
 from __future__ import annotations
 
@@ -20,7 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DST = ROOT.parent / "PCB工程"
 CASES = list("ABDEKNLMPRQFGHIJOSUVWXYZT") + ["AA","AB","AC","AD","AE"]
 ADVANCED = ["AF", "B21", "B22", "B23", "B41", "B42", "B43", "B61", "B62", "B63"]
-CASES += ADVANCED
+from check_labs import retired
+LABS = [f'L{n}' for n in range(1,13)]
+CASES = [k for k in CASES if k not in retired] + ADVANCED + LABS + retired
+ARCHIVE = DST / '_归档_旧版本' / '20261219_基础实验'
 
 
 def sha(p: Path) -> str:
@@ -28,16 +31,29 @@ def sha(p: Path) -> str:
 
 
 def check(c: str) -> tuple[bool, str]:
-    cands = [p for p in DST.glob(f"{c}_*") if p.is_dir()]
+    folder_root = ARCHIVE if c in retired else DST
+    cands = [p for p in folder_root.glob(f"{c}_*") if p.is_dir()]
     if len(cands) != 1:
         return False, "交付目录缺失或重复"
-    d, src = cands[0], ROOT / ("advanced" if c in ADVANCED else "cases") / c / "out"
+    d, src = cands[0], ROOT / ("labs" if c in LABS else "advanced" if c in ADVANCED else "cases") / c / "out"
     for suffix in ("*.eprj3", "pcb/*.epcb2", "sch/**/*.esch2"):
         def signatures(folder):
             return {f.relative_to(folder).as_posix(): sha(f) for f in folder.glob(suffix)}
         actual = signatures(d)
         if not actual or actual != signatures(src):
             return False, f"{suffix} 缺失或与仓库不一致"
+    if c in LABS:
+        for name in ('drc.txt','netcheck.txt','design.json','pcb.png','sch.png','bom.csv',
+                     'review/front.jpg','review/tilt.jpg','review/pcb.jpg','review/schematic.png',
+                     'review/client.json','review/gerber.zip',f'firmware/{c}.hex'):
+            folder = src if name in ('drc.txt','netcheck.txt') else src.parent.parent if name.startswith('firmware/') else src.parent
+            if not (d/name).is_file() or not (folder/name).is_file() or sha(d/name)!=sha(folder/name):
+                return False, f'{name} 缺失或与仓库不一致'
+        client = json.loads((d/'review/client.json').read_text('utf8'))
+        if client['pcb']['passed'] is not True or client['schematic'] != [] or 'netcheck: OK' not in (d/'netcheck.txt').read_text('utf8'):
+            return False, '课程板客户端规则或网表检查未通过'
+        return True, '课程板工程、固件、双视角、Gerber 和检查记录一致'
+
     for suffix in ("gerber.zip","bom.xlsx","cpl.xlsx"):
         a,b = list(d.glob("*"+suffix)),list((src/"manufacture").glob("*"+suffix))
         if len(a)!=1 or len(b)!=1 or sha(a[0])!=sha(b[0]):

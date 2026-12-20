@@ -35,8 +35,8 @@ def verify_hex(f):
     vectors=bytes(flash[0x8000000+i] for i in range(8))
     check(0x20000000<int.from_bytes(vectors[:4],'little')<=0x20005000 and int.from_bytes(vectors[4:],'little')-1 in flash,f)
 def run():
-    refs=list(csv.DictReader(read(root/'docs/fab/resolution.csv').splitlines()))
-    report=['板号,基板,原规则,脚号或数量,基板最小焊环mm,本次复核']
+    refs=list(csv.DictReader(read(labs/'resolution.csv').splitlines()))
+    report=['板号,基板,原规则,脚号或数量,本板最小焊环mm,本次复核']
     hashes=set()
     for i,base in enumerate(bases,1):
         k='L'+str(i);d=labs/k;b=root/'advanced'/base
@@ -49,15 +49,20 @@ def run():
         check(pins(a)==pins(old) and a['board']==old['board'],k+' 连接变化')
         check('netcheck: OK' in read(d/'out/netcheck.txt'),k)
         log=read(d/'out/drc.txt');warnings=[l for l in log.splitlines() if l.startswith('warn ')]
-        original=[v for v in refs if v['工程']==base]
+        original=[v for v in refs if v['工程']==k]
         check('0 error(s)' in log and len(warnings)==len(original)==5,k)
+        client=json.loads(read(d/'review/client.json'))
+        check(client['pcb']['passed'] is True and client['schematic']==[],k+' 客户端检查异常')
+        for name in ('front.jpg','tilt.jpg','pcb.jpg','schematic.png','gerber.zip'):
+            check((d/'review'/name).stat().st_size>10000,k+' 复核文件缺失 '+name)
+        check(sorted(warnings)==sorted(row['原始提示'] for row in original),k+' 提示清单变化')
         for row in original:
             check(row['原始提示'] in warnings,k+row['原始提示'])
             ring='';msg='原理图设计引脚及 PCB 焊盘网络与基板一致，未接用途见 nc.csv'
             if row['规则']=='D010':
                 ring=min(float(row[s+'层焊环mm']) for s in ('顶','底'))
                 check(ring>=.1016,k)
-                msg='槽孔及焊盘几何与基板一致，引用基板 Gerber 复算值'
+                msg='按本板 Gerber 上下铜层与槽孔轴线独立复算'
             report.append(f"{k},{base},{row['规则']},{row['脚号或数量']},{ring},{msg}")
         f=labs/'firmware'/(k+'.hex')
         verify_hex(f);hashes.add(hashlib.sha256(f.read_bytes()).digest())

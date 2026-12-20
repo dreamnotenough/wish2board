@@ -35,7 +35,7 @@
 
 ## 复核范围
 
-- `python tools/check_labs.py` 比较 PCB 实际几何、焊盘网络、设计引脚和静态检查记录，校验 HEX 地址及中断向量。工程的 `out/netcheck.txt`、`out/drc.txt` 保留工具原始结果。
+- `python tools/check_labs.py` 比较 PCB 实际几何、焊盘网络、设计引脚和静态检查记录，校验 HEX 地址及中断向量，并检查本板客户端记录与提示清单。用 `python tools/lab_inspect.py` 从本板 Gerber、网表和坐标重算检查表，需配置嘉立创脚本环境、Node.js、Shapely 2 和 openpyxl。工程的 `out/netcheck.txt`、`out/drc.txt` 保留工具原始结果。
 - 12 份工程在嘉立创 EDA 专业版 4.1.126 中分别打开并旋转三维预览，原理图规则结果均为空，PCB 客户端检查通过。各板 review 目录含两张三维截图、原理图、PCB 视图及独立导出的 Gerber。PCB 截图可能只显示部分画布。
 - [48 个固定槽](resolution.csv)使用各自的上下铜层和实际钻槽轴线复算，短边与槽全长直接相减会误报。另有 12 组[未接焊盘](nc.csv)，对照设计、悬空标记及固定片用途。保留原提示，无需改孔或强行接地。
 - [包络、走线与过孔](assembly.csv)和[有库参考的引脚方向](angles.csv)按实板文件计算。最近均为 C4 与 Y1，二维间距 0.5736 mm。三维截图未见明显干涉，仍需实物验证插拔、盲区和电气性能。
