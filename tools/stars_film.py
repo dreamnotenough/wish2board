@@ -33,7 +33,7 @@ def photo(im,p,box,cover=False):
  else:pic.thumbnail((w,h),Image.Resampling.LANCZOS)
  im.paste(pic,(int(x+(w-pic.width)/2),int(y+(h-pic.height)/2)))
 def board(k,tilt=False):
- if k.startswith('L') and k[1:].isdigit():return root/'labs'/k/'review'/('tilt.jpg' if tilt else 'front.jpg')
+ if k[0] in 'LS' and k[1:].isdigit():return root/('series' if k[0]=='S' else 'integrated')/k/'review'/('tilt.jpg' if tilt else 'front.jpg')
  return root/'docs/3d'/(k+('-tilt' if tilt else '')+'.jpg')
 def path(k,s):return next(root.glob('*/'+k+'/out/'+s+'.png'))
 def brand(im,x,y,n):
@@ -132,7 +132,7 @@ def scene(i,sub=0):
  elif i<=32:
   frame(im,7,'四十板   /   装配复核')
   if i<=30:
-   keys='A B D E K L M N P Q R Y Z AA AB AC AD AE AF B21 B22 B23 B41 B42 B43 B61 B62 B63 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 L11 L12'.split()
+   keys='AF B21 B22 B23 B41 B42 B43 B61 B62 B63'.split()+[f'S{n:02}' for n in range(1,19)]+[f'L{n}' for n in range(1,13)]
    for j,k in enumerate(keys[sub*10:sub*10+10]):
     x=85+j%5*354;y=196+j//5*354
     photo(im,board(k,i==30),(x,y,326,248));label=k
@@ -140,10 +140,8 @@ def scene(i,sub=0):
      label+='   '+['水位','电阻','温度','加湿控制','电压','光控台灯','电子秤','照度','热电偶','模拟密码锁','测距','智能花盆'][int(k[1:])-1]
     text(im,x+7,y+276,label,29,gold)
   else:
-   for j,k in enumerate(['P','Q']):
-    x=103+912*j
-    photo(im,board(k),(x,180,790,555));text(im,x,820,k+'    /    '+('双路电机驱动' if j==0 else 'STM32 最小系统'),42)
-   text(im,960,902,'原理图与 PCB 曾分组存放' if i==31 else '已合并到各自的同一板组',31,jade,'b','mm')
+   photo(im,board('L2',i==32),(76,166,1110,746))
+   plate(im,*[('L2   /   四层','电阻表',['原版需外接基准电阻','测量分压和激励']),('板载基准','1 kΩ',['屏幕接到板上排针','被测电阻仍接端子'])][i-31])
  elif i<=36:
   frame(im,8,'A 板   /   USB-C 固定焊脚 J1.2')
   d.rounded_rectangle((325,192,796,877),235,fill=gold)
@@ -154,10 +152,9 @@ def scene(i,sub=0):
    d.line((x,y,846,y),'#58b8b9',4);text(im,862,y,l,32,jade,'c')
   plate(im,*[('长槽预警','D010',['先看槽孔形状','再核对焊盘尺寸']),('旧算法','短边 − 全长',['两个数不在同一轴上','负值来自误判']),('分轴检查','长轴  /  短轴',['检查中心偏移','同时核对两面铜层']),('最窄焊环','≈ 0.26 mm',['钻孔文件与铜层复算','保留原始提示'])][i-33],x=1150)
  elif i<=39:
-  frame(im,9,'AA 板   /   原理图与网表')
-  pic=Image.open(path('AA','sch'));w,h=pic.size
-  photo(im,pic.crop((int(w*.035),int(h*.10),int(w*.964),int(h*.699))),(83,180,1100,730))
-  plate(im,*[('网格检查','18 处',['器件和线端','偏离原理图网格']),('同步归位','18  →  0',['保留电气连接','复跑原理图规则']),('网表一致','26 个引脚',['26 个焊盘','逐个网络核对'])][i-37])
+  frame(im,9,'S01   /   温差越限报警器')
+  photo(im,board('S01',i==38) if i!=39 else root/'series/S01/review/schematic.png',(78,166,1116,732))
+  plate(im,*[('双点测温','TMP75',['地址 0x48 和 0x49','同一条两线总线']),('温差报警','ΔT',['计算两个测点的差值','越限时点亮指示灯']),('连接检查','网表一致',['核对原理图和焊盘','仍需实测温度误差'])][i-37])
  elif i<=43:
   frame(im,10,'同题复测   /   三份历史答复')
   text(im,106,256,'同样三道题，换三个助手',56)
@@ -168,8 +165,8 @@ def scene(i,sub=0):
  elif i<=48:
   frame(im,11,'下载与复现   /   硬件尚未实测')
   if i==44:photo(im,assets/'gallery.jpg',(80,175,1130,710))
-  elif i<=47:photo(im,board('L12',True) if i==45 else board('L7') if i==47 else root/'labs/L2/review/schematic.png',(84,166,1124,729))
-  if i<=47:plate(im,*[('40 份推荐工程','12 份测控',['两种 STM32 主控','传感器按说明外接']),('L12   /   六层','智能花盆',['水位联锁与超时保护','泵与灯需独立驱动']),('L2   /   四层','电阻表',['保留 sch 和 pcb','用标准电阻标定']),('L7   /   双层','称重计数',['核对外接称重模块','去皮后用砝码校准'])][i-44])
+  elif i<=47:photo(im,board('L12',True) if i==45 else board('L7') if i==47 else root/'integrated/L2/review/schematic.png',(84,166,1124,729))
+  if i<=47:plate(im,*[('40 份推荐工程','12 份测控',['五种 STM32 主控','18 份应用板设计']),('L12   /   六层','智能花盆',['水位联锁与超时保护','泵与灯需独立驱动']),('L2   /   四层','电阻表',['保留 sch 和 pcb','用标准电阻标定']),('L7   /   双层','称重计数',['核对屏幕供电顺序','去皮后用砝码校准'])][i-44])
   else:
    text(im,960,416,'软件检查已完成',82,jade,'b','mm')
    text(im,960,597,'焊接、上电与功能仍待实板验证',57,white,'b','mm')
@@ -240,7 +237,7 @@ def dynamic(frame,t,i,u):
  if 33<=i<=36:
   a=t*1.8
   cv2.circle(frame,(560+int(169*math.sin(a)),534+int(285*math.cos(a))),10,rgb(white),-1,cv2.LINE_AA)
- if i in [22,37,38,45]:
+ if i in [22,39,45]:
   y=185+round(671*ease(u));cv2.line(frame,(85,y),(1184,y),rgb(jade),3)
  if i in [0,2,49,50]:
   for x,y,s,o in stars:

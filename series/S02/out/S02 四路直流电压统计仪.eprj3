@@ -1,0 +1,72 @@
+{
+  "name": "S02 四路直流电压统计仪",
+  "owner_uuid": "274d7231162e768dd98be424895dd468",
+  "creator_uuid": "274d7231162e768dd98be424895dd468",
+  "created_at": "2026-12-14 09:09:14",
+  "updated_at": "2026-12-14 09:09:14",
+  "modifier_uuid": "274d7231162e768dd98be424895dd468",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "bf0933b8dfa358d2": {
+        "uuid": "bf0933b8dfa358d2",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4b5be250b1bfb554": {
+        "uuid": "4b5be250b1bfb554",
+        "name": "Schematic1",
+        "board": "bf0933b8dfa358d2",
+        "source": "",
+        "version": "1797210588490",
+        "updateTime": 1797210588490
+      }
+    },
+    "sheets": {
+      "c03164d3fa0f6da3": {
+        "uuid": "c03164d3fa0f6da3",
+        "title": "P1",
+        "schematic_uuid": "4b5be250b1bfb554",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210588490",
+        "updateTime": 1797210588490
+      }
+    },
+    "pcbs": {
+      "bf282db27214c399": {
+        "uuid": "bf282db27214c399",
+        "title": "PCB1",
+        "board": "bf0933b8dfa358d2",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557420077",
+        "updateTime": 1797557420077
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "274d7231162e768dd98be424895dd468"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

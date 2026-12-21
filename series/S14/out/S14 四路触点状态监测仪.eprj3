@@ -1,0 +1,72 @@
+{
+  "name": "S14 四路触点状态监测仪",
+  "owner_uuid": "03318d52424b47716f8a766f30f20066",
+  "creator_uuid": "03318d52424b47716f8a766f30f20066",
+  "created_at": "2026-12-14 09:13:47",
+  "updated_at": "2026-12-14 09:13:47",
+  "modifier_uuid": "03318d52424b47716f8a766f30f20066",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "f88830997d5e377c": {
+        "uuid": "f88830997d5e377c",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "256836b84fda5de0": {
+        "uuid": "256836b84fda5de0",
+        "name": "Schematic1",
+        "board": "f88830997d5e377c",
+        "source": "",
+        "version": "1797210866960",
+        "updateTime": 1797210866960
+      }
+    },
+    "sheets": {
+      "06424477b54e672a": {
+        "uuid": "06424477b54e672a",
+        "title": "P1",
+        "schematic_uuid": "256836b84fda5de0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210866960",
+        "updateTime": 1797210866960
+      }
+    },
+    "pcbs": {
+      "38372983ea5f01df": {
+        "uuid": "38372983ea5f01df",
+        "title": "PCB1",
+        "board": "f88830997d5e377c",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557328102",
+        "updateTime": 1797557328102
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "03318d52424b47716f8a766f30f20066"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

@@ -5,8 +5,8 @@ from model_audit import scan,root,CATALOG
 from concurrent.futures import ThreadPoolExecutor
 
 library=json.loads((root/'tools/pin_reference.json').read_text('utf8'))
-def test(k):
-    d,=root.glob('*/'+k)
+def test(k,folder=None):
+    d=folder or next((root/x/k for x in ('advanced','cases','labs','series') if (root/x/k).is_dir()))
     f,=d.glob('out/pcb/*.epcb2')
     items=scan(f)[0]
     placement=json.loads((d/'design.json').read_text('utf-8-sig'))['pcb']['place']

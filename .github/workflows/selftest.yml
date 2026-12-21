@@ -39,6 +39,9 @@ jobs:
           python tools/check_release.py
           python tools/model_audit.py
           python tools/check_labs.py
+          python integrated/firmware/simulate.py
+          python series/firmware/simulate.py
+          python tools/stm40.py
           python tools/gallery.py
           git diff --exit-code -- index.html docs/boards.md docs/fab/models.csv labs/checks.csv
 

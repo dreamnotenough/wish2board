@@ -1,29 +1,27 @@
 # WishBoard 许愿台
 
-用嘉立创 EDA 打开电路，用 STM32 读取传感器，再把测量数据送到浏览器。推荐目录收录 **40 份工程，其中 23 份带 STM32**。另保留 12 份基础实验，便于比较和复现。
+从一句需求生成电路，在嘉立创 EDA 里追到每个引脚。推荐库提供 **40 份 STM32 工程**，覆盖 5 种主控型号和双层、四层、六层 PCB。部分应用共用硬件布局，按板号区分测量任务和固件。
 
-[**选测控题目**](labs/README.md)　·　[**浏览工程库**](docs/boards.md)　·　[下载项目](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)　·　[观看演示 · 03:30](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　·　[模型复测](docs/live.md)
+[**浏览 40 份工程**](docs/boards.md)　·　[下载完整项目](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)　·　[观看演示 · 03:30](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　·　[模型复测](docs/live.md)
 
-| [智能花盆 · 六层](labs/L12/) | [比率式电阻表 · 四层](labs/L2/) | [称重计数 · 双层](labs/L7/) |
+| [温差报警 · 双层](series/S01/) | [比率式电阻表 · 四层](integrated/L2/) | [智能花盆 · 六层](integrated/L12/) |
 |:---:|:---:|:---:|
-| [![花盆控制器顶层](labs/L12/pcb.png)](labs/L12/) | [![电阻表顶层](labs/L2/pcb.png)](labs/L2/) | [![电子秤顶层](labs/L7/pcb.png)](labs/L7/) |
-| 缺水停泵、浇灌限时、补光 | 比较激励与分压读数 | 去皮、砝码校准、计件 |
+| [![双温度传感器](series/S01/review/tilt.jpg)](series/S01/) | [![电阻表](integrated/L2/review/tilt.jpg)](integrated/L2/) | [![花盆控制器](integrated/L12/review/tilt.jpg)](integrated/L12/) |
+| 两路 TMP75 测温，带回差报警 | 用板上 1 kΩ 电阻作参考 | 温湿度与光照采集，分别控制泵和灯 |
 
-## 先跑一次水位实验
+## 从哪里开始
 
-<table><tr><td width="52%"><a href="labs/monitor.png"><img src="labs/monitor.png" alt="浏览器显示模拟水位及历史曲线"></a></td><td>
+- **做课程实验**　[12 份集成测控工程](integrated/)提供接线、显示和校准说明。无需硬件时，用 Edge 或 Chrome 打开解压后的 `labs/monitor.html`，选择“演示水位曲线”查看模拟数据。
+- **做仪器与通信实验**　[18 份应用工程](series/)包含电压统计、串行回环、电流越限监视等任务。用串口终端读取结果。
+- **研究布线**　从 [10 份主控基础工程](advanced/) 中打开 [B42](advanced/B42/)，对照原理图、铜层和三维视图查看 CAN 接口。
 
-1. 下载并完整解压仓库，用 Edge 或 Chrome 打开 `labs/monitor.html`。
-2. 点 **演示水位曲线**，观察峰值和低限报警，导出 CSV。
-3. 打开 [L1 接线说明](labs/L1/)，核对模块和电平，再用嘉立创 EDA 专业版打开对应工程。
+下载后完整解压，用嘉立创 EDA 专业版打开对应目录里的 `.eprj3`，保留同级 pcb 和 sch 文件夹。集成版和旧版即使板号相同，固件和接线也不能混用。旧版仍在 [labs](labs/) 和 [cases](cases/) 中供复现。
 
-[12 个应用与验收步骤](labs/README.md) · [固件源码](labs/firmware/) · [检查明细](labs/resolution.csv)
+## 打样前核对
 
-</td></tr></table>
+新增 30 份工程共 1,465 个器件，已核对 35,785 对二维包络。独立检查器给出的 150 条提示均保留原文，长槽按钻孔和上下层铜皮复算，空脚按引脚用途复核。直插 OLED 需另核实屏体高度和引脚顺序。尚未完成实板装配、温升和精度测试。
 
-这些应用从五种已有主板派生，使用 STM32F103C8T6 或 CBT6，传感器、显示和功率驱动按项目外接。各板附嘉立创三维双视角与原理图。当前已做静态检查和模拟测试，未验证实板精度与可靠性。
-
-[繁星若尘演示与字幕](docs/demo/README.md) · [原版查看与部署指南](docs/WishBoard.docx) · [六层结构示意](docs/showcase/cover.png)
+[逐板数据](docs/fab/stm40.csv) · [原始提示及判定](docs/fab/stm40-slots.csv) · [空脚用途](docs/fab/stm40-nc.csv) · [器件方向](docs/fab/stm40-angles.csv) · [视频与字幕](docs/demo/) · [原版部署指南](docs/WishBoard.docx)
 
 ## 从一句需求生成电路
 

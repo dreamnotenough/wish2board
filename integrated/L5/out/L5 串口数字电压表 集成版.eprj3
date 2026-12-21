@@ -1,0 +1,72 @@
+{
+  "name": "L5 串口数字电压表 集成版",
+  "owner_uuid": "725feb21e2e897a2775dbc12a62e1892",
+  "creator_uuid": "725feb21e2e897a2775dbc12a62e1892",
+  "created_at": "2026-12-20 20:44:46",
+  "updated_at": "2026-12-20 20:44:46",
+  "modifier_uuid": "725feb21e2e897a2775dbc12a62e1892",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "770dab6299d72cb8": {
+        "uuid": "770dab6299d72cb8",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "0fb0cedfe49d87e9": {
+        "uuid": "0fb0cedfe49d87e9",
+        "name": "Schematic1",
+        "board": "770dab6299d72cb8",
+        "source": "",
+        "version": "1797770748099",
+        "updateTime": 1797770748099
+      }
+    },
+    "sheets": {
+      "06a2809937fa2148": {
+        "uuid": "06a2809937fa2148",
+        "title": "P1",
+        "schematic_uuid": "0fb0cedfe49d87e9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797770748099",
+        "updateTime": 1797770748099
+      }
+    },
+    "pcbs": {
+      "ef83825f1c15d959": {
+        "uuid": "ef83825f1c15d959",
+        "title": "PCB1",
+        "board": "770dab6299d72cb8",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797770808691",
+        "updateTime": 1797770808691
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "725feb21e2e897a2775dbc12a62e1892"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

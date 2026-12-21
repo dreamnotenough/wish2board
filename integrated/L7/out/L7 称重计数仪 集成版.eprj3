@@ -1,0 +1,72 @@
+{
+  "name": "L7 称重计数仪 集成版",
+  "owner_uuid": "9ca16528abb08c4b9ea13b58850624a3",
+  "creator_uuid": "9ca16528abb08c4b9ea13b58850624a3",
+  "created_at": "2026-12-20 20:46:22",
+  "updated_at": "2026-12-20 20:46:23",
+  "modifier_uuid": "9ca16528abb08c4b9ea13b58850624a3",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "ec747af6b75c96a0": {
+        "uuid": "ec747af6b75c96a0",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "933357ca43a99011": {
+        "uuid": "933357ca43a99011",
+        "name": "Schematic1",
+        "board": "ec747af6b75c96a0",
+        "source": "",
+        "version": "1797770838461",
+        "updateTime": 1797770838461
+      }
+    },
+    "sheets": {
+      "fafb7ac6a2a81b5d": {
+        "uuid": "fafb7ac6a2a81b5d",
+        "title": "P1",
+        "schematic_uuid": "933357ca43a99011",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797770838461",
+        "updateTime": 1797770838461
+      }
+    },
+    "pcbs": {
+      "87e33c7ce582de59": {
+        "uuid": "87e33c7ce582de59",
+        "title": "PCB1",
+        "board": "ec747af6b75c96a0",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797770949203",
+        "updateTime": 1797770949203
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "9ca16528abb08c4b9ea13b58850624a3"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

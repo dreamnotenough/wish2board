@@ -46,8 +46,8 @@ def ring(z,p):
     assert min(margins)>=.2
     return round(d,3),round(length,3),*margins
 
-def inspect(k,tmp,gerber=None):
-    src,=ROOT.glob('*/'+k+'/out')
+def inspect(k,tmp,gerber=None,folder=None):
+    src=(folder or next((ROOT/x/k for x in ('advanced','cases','labs','series') if (ROOT/x/k).is_dir())))/'out'
     pcb,=src.glob('pcb/*.epcb2')
     sch,=src.glob('sch/**/*.esch2')
     design=src.parent/'design.json'

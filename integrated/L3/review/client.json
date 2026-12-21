@@ -1,0 +1,42 @@
+{
+  "source": "a0092d74c1bf3cb5f3e27c885e858ea1dd744c26658389981dfe1fb15f358719",
+  "pcb": {
+    "cfgName": "JLCPCB Capability(Two Layers Board)",
+    "cfgKeys": [
+      "config",
+      "name"
+    ],
+    "passed": true,
+    "count": null,
+    "sample": null
+  },
+  "schematic": [],
+  "export": [
+    {
+      "step": "listPcb",
+      "count": 1,
+      "names": [
+        "PCB1"
+      ]
+    },
+    {
+      "step": "openPcb",
+      "tabId": "2e3843a099216916@c0f3221ffb9187efb539fcba2153d76427b234e27b3b21322db9f77ce7aa90e4"
+    },
+    {
+      "step": "gerber",
+      "name": "wishboard_gerber",
+      "size": 105386
+    },
+    {
+      "step": "bom",
+      "name": "wishboard_bom.xlsx",
+      "size": 7964
+    },
+    {
+      "step": "cpl",
+      "name": "wishboard_cpl",
+      "size": 10483
+    }
+  ]
+}

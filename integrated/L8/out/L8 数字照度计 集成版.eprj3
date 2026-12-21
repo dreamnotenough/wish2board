@@ -1,0 +1,72 @@
+{
+  "name": "L8 数字照度计 集成版",
+  "owner_uuid": "921b86804d50c016d7f8b40e320e8324",
+  "creator_uuid": "921b86804d50c016d7f8b40e320e8324",
+  "created_at": "2026-12-20 20:44:46",
+  "updated_at": "2026-12-20 20:44:46",
+  "modifier_uuid": "921b86804d50c016d7f8b40e320e8324",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "f70a11ec34706158": {
+        "uuid": "f70a11ec34706158",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "9ee169d3a9409fda": {
+        "uuid": "9ee169d3a9409fda",
+        "name": "Schematic1",
+        "board": "f70a11ec34706158",
+        "source": "",
+        "version": "1797770748527",
+        "updateTime": 1797770748527
+      }
+    },
+    "sheets": {
+      "47466422b7aa4fc0": {
+        "uuid": "47466422b7aa4fc0",
+        "title": "P1",
+        "schematic_uuid": "9ee169d3a9409fda",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797770748527",
+        "updateTime": 1797770748527
+      }
+    },
+    "pcbs": {
+      "3e59685b34a80f4d": {
+        "uuid": "3e59685b34a80f4d",
+        "title": "PCB1",
+        "board": "f70a11ec34706158",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797770807839",
+        "updateTime": 1797770807839
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "921b86804d50c016d7f8b40e320e8324"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

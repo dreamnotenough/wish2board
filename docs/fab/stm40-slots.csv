@@ -1,0 +1,151 @@
+﻿板号,规则,脚号或数量,判定,钻宽mm,槽长mm,顶层焊环mm,底层焊环mm,原始提示
+S01,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S01,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S01,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S01,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S01,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S02,D007,44,设计、无连接标记和逐脚用途一致,,,,,warn D007: 44 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S02,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S02,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S02,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S02,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S03,D007,41,设计、无连接标记和逐脚用途一致,,,,,warn D007: 41 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S03,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S03,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S03,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S03,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S04,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S04,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S04,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S04,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S04,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S05,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S05,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S05,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S05,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S05,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S06,D007,42,设计、无连接标记和逐脚用途一致,,,,,warn D007: 42 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S06,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S06,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S06,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S06,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S07,D007,49,设计、无连接标记和逐脚用途一致,,,,,warn D007: 49 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S07,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S07,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S07,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S07,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S08,D007,49,设计、无连接标记和逐脚用途一致,,,,,warn D007: 49 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S08,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S08,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S08,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S08,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S09,D007,45,设计、无连接标记和逐脚用途一致,,,,,warn D007: 45 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S09,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S09,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S09,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S09,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S10,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S10,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S10,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S10,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S10,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S11,D007,44,设计、无连接标记和逐脚用途一致,,,,,warn D007: 44 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S11,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S11,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S11,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S11,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S12,D007,41,设计、无连接标记和逐脚用途一致,,,,,warn D007: 41 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S12,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S12,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S12,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S12,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S13,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S13,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S13,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S13,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S13,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S14,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S14,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S14,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S14,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S14,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S15,D007,42,设计、无连接标记和逐脚用途一致,,,,,warn D007: 42 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S15,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S15,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S15,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S15,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S16,D007,49,设计、无连接标记和逐脚用途一致,,,,,warn D007: 49 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S16,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S16,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S16,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S16,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S17,D007,49,设计、无连接标记和逐脚用途一致,,,,,warn D007: 49 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S17,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S17,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S17,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S17,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S18,D007,45,设计、无连接标记和逐脚用途一致,,,,,warn D007: 45 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+S18,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+S18,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S18,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+S18,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L1,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L1,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L1,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L1,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L1,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L2,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L2,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L2,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L2,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L2,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L3,D007,41,设计、无连接标记和逐脚用途一致,,,,,warn D007: 41 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L3,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L3,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L3,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L3,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L4,D007,49,设计、无连接标记和逐脚用途一致,,,,,warn D007: 49 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L4,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L4,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L4,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L4,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L5,D007,45,设计、无连接标记和逐脚用途一致,,,,,warn D007: 45 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L5,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L5,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L5,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L5,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L6,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L6,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L6,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L6,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L6,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L7,D007,50,设计、无连接标记和逐脚用途一致,,,,,warn D007: 50 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L7,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L7,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L7,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L7,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L8,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L8,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L8,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L8,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L8,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L9,D007,48,设计、无连接标记和逐脚用途一致,,,,,warn D007: 48 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L9,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L9,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L9,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L9,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L10,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L10,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L10,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L10,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L10,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L11,D007,43,设计、无连接标记和逐脚用途一致,,,,,warn D007: 43 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L11,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L11,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L11,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L11,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L12,D007,46,设计、无连接标记和逐脚用途一致,,,,,warn D007: 46 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+L12,D010,J1.2,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"
+L12,D010,J1.1,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.25982,0.25982,"warn D010: pad J1.1 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L12,D010,J1.4,长槽按上下铜层和实际钻孔复算,0.6,1.7,0.2598,0.2598,"warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — min 4"
+L12,D010,J1.3,长槽按上下铜层和实际钻孔复算,0.6,1.4,0.25972,0.25972,"warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4"

@@ -1,0 +1,33 @@
+# L11 超声测距仪 集成版
+
+[嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
+
+**2 层 · 46 个器件**　[工程目录](out/) · [板上用料](bom.csv) · [固件](../firmware/L11.hex) · [编译、串口与校准](../firmware/README.md)
+
+## 板载功能与外接件
+
+U1 STM32F103C8T6、U2 AP2112K-3.3TRG1、U3 TMP75AIDR、U4 TMP75AIDR、U5 MAX3232IPWR、Q1 AO3400A。
+
+SRF08 0x70，板载 MOS 开关经 J7 接无源蜂鸣器，J3.2 不接线，TIM1 CH2 输出。外接 SRF08，5 V 总线先做双向电平转换。J7 接无源蜂鸣器，J3.2 已作蜂鸣信号，不要接串口，通信使用 J5 的 RS-232。
+
+输出为低边开关。负载正端与独立低压电源正端同接 1 脚，负端接 2 脚，电源地接 3 脚。先用限流 3.3 V 和带串联电阻的 LED 做空载控制验证。实际负载前须核验电流、温升、续流保护和关断状态。涉及水的设备必须增加独立缺水与超时断电联锁。
+
+## 显示与装配
+
+屏位使用 PZ254V 四针接口，焊接 3.3 V、0.96 英寸 SSD1306 屏组件，地址 0x3C，顺序必须是 GND、VCC、SCL、SDA。屏组件另购，核对不超过 27 × 27 mm 的外廓，底面抬高至少 3 mm，避开下方电容。三维图显示连接位，未建屏体模型。
+
+| 接口 | 规格 | 针脚与网络 |
+|---|---|---|
+| J1 | TYPE-C-31-M-12 | A1B12 GND · B1A12 GND · A4B9 VBUS · B4A9 VBUS · A5 CC1 · B5 CC2 · A6 NC · B6 NC · A7 NC · B7 NC · A8 NC · B8 NC · 1 GND · 2 GND · 3 GND · 4 GND |
+| J2 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SWDIO · 3 SWCLK · 4 GND |
+| J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
+| J4 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SCL · 3 SDA · 4 GND |
+| J5 | B6B-PH-SM4-TB(LF)(SN) | 1 TXA · 2 RXA · 3 GND · 4 GND · 5 TXB · 6 RXB |
+| J6 | PZ254V-11-04P | 1 GND · 2 V33 · 3 SCL · 4 SDA |
+| J7 | B3B-PH-SM4-TB(LF)(SN) | 1 PUART_TX · 2 DUART_TX · 3 GND |
+
+## 调试
+
+先断开负载，J1 限流供电，核对 V33，J2 用 SWD 下载本板固件。串口 9600、8N1。使用 USB 转 RS-232。
+
+10–200 cm。低于 100/50/20 cm 鸣叫，高于 110/60/30 cm 停止，频率 440/556/660 Hz。这些是设计参数，尚未实板验证。打样前重查器件规格、电平、屏体高度和安装方向。

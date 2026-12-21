@@ -1,0 +1,72 @@
+{
+  "name": "S17 双向电流越限监视仪",
+  "owner_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "creator_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "created_at": "2026-12-14 09:16:07",
+  "updated_at": "2026-12-14 09:16:07",
+  "modifier_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a0f5cabe42d7a6eb": {
+        "uuid": "a0f5cabe42d7a6eb",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "9b1f8d6cd9593ee6": {
+        "uuid": "9b1f8d6cd9593ee6",
+        "name": "Schematic1",
+        "board": "a0f5cabe42d7a6eb",
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "sheets": {
+      "e51dc7df9aec41c7": {
+        "uuid": "e51dc7df9aec41c7",
+        "title": "P1",
+        "schematic_uuid": "9b1f8d6cd9593ee6",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797211009419",
+        "updateTime": 1797211009419
+      }
+    },
+    "pcbs": {
+      "38765a75c6b32597": {
+        "uuid": "38765a75c6b32597",
+        "title": "PCB1",
+        "board": "a0f5cabe42d7a6eb",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557563808",
+        "updateTime": 1797557563808
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "f97e88572b5d137c2a538f9b65e9d4fb"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

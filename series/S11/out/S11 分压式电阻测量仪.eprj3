@@ -1,0 +1,72 @@
+{
+  "name": "S11 分压式电阻测量仪",
+  "owner_uuid": "274d7231162e768dd98be424895dd468",
+  "creator_uuid": "274d7231162e768dd98be424895dd468",
+  "created_at": "2026-12-14 09:09:14",
+  "updated_at": "2026-12-14 09:09:14",
+  "modifier_uuid": "274d7231162e768dd98be424895dd468",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "94d250d325fd2cb5": {
+        "uuid": "94d250d325fd2cb5",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a3622dfc139bc469": {
+        "uuid": "a3622dfc139bc469",
+        "name": "Schematic1",
+        "board": "94d250d325fd2cb5",
+        "source": "",
+        "version": "1797210588490",
+        "updateTime": 1797210588490
+      }
+    },
+    "sheets": {
+      "229eb0494a2ce6cb": {
+        "uuid": "229eb0494a2ce6cb",
+        "title": "P1",
+        "schematic_uuid": "a3622dfc139bc469",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210588490",
+        "updateTime": 1797210588490
+      }
+    },
+    "pcbs": {
+      "8c84b0c1eaac0915": {
+        "uuid": "8c84b0c1eaac0915",
+        "title": "PCB1",
+        "board": "94d250d325fd2cb5",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557420077",
+        "updateTime": 1797557420077
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "274d7231162e768dd98be424895dd468"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

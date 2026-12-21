@@ -1,0 +1,72 @@
+{
+  "name": "S06 双口温度巡检仪",
+  "owner_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "creator_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "created_at": "2026-12-14 09:14:56",
+  "updated_at": "2026-12-14 09:14:56",
+  "modifier_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "3be1c8d9814091ae": {
+        "uuid": "3be1c8d9814091ae",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "e32570a226d52151": {
+        "uuid": "e32570a226d52151",
+        "name": "Schematic1",
+        "board": "3be1c8d9814091ae",
+        "source": "",
+        "version": "1797210940406",
+        "updateTime": 1797210940406
+      }
+    },
+    "sheets": {
+      "936f0493f4ed825b": {
+        "uuid": "936f0493f4ed825b",
+        "title": "P1",
+        "schematic_uuid": "e32570a226d52151",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797210940406",
+        "updateTime": 1797210940406
+      }
+    },
+    "pcbs": {
+      "b3d8ac6f01ea0a50": {
+        "uuid": "b3d8ac6f01ea0a50",
+        "title": "PCB1",
+        "board": "3be1c8d9814091ae",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797557515580",
+        "updateTime": 1797557515580
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
