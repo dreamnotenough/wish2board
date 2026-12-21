@@ -1,0 +1,10 @@
+{
+  "model": "ministral-3:8b",
+  "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+  "runtime": {
+    "version": "0.33.2"
+  },
+  "prompt_sha256": "905792aff1e87661644fb3be539bda73f2c434443e95c4f097cc5867a8febe14",
+  "date": "2026-12-21T05:42:58.7864735Z",
+  "stop": "stop"
+}

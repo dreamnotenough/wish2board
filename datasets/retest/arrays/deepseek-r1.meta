@@ -1,0 +1,10 @@
+{
+  "model": "deepseek-r1:8b",
+  "digest": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+  "runtime": {
+    "version": "0.33.2"
+  },
+  "prompt_sha256": "905792aff1e87661644fb3be539bda73f2c434443e95c4f097cc5867a8febe14",
+  "date": "2026-12-21T05:46:06.6168962Z",
+  "stop": "length"
+}

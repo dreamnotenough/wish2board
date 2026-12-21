@@ -1,4 +1,4 @@
-warn D007: 44 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
+warn D007: 42 pad(s) have no net: J1.B8 J1.B7 J1.A6 J1.A7 J1.B6 J1.A8
   fix: re-run build.js --force — PCB pad nets come from parts[].pins; a pad with no net means its pin mapping lost an entry
 warn D010: pad J1.2 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
@@ -8,5 +8,5 @@ warn D010: pad J1.4 has a -7.5 mil annular ring (copper 52, drill 66.9291) — m
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
 warn D010: pad J1.3 has a -1.6 mil annular ring (copper 52, drill 55.1181) — min 4
   fix: grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 4 mil
-drc 175 pads, 357 tracks, 50 vias, 2 pours
+drc 163 pads, 333 tracks, 42 vias, 2 pours
 drc score 86/100 (0 error(s), 5 warning(s))

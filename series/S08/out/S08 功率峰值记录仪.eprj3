@@ -1,10 +1,10 @@
 {
   "name": "S08 功率峰值记录仪",
-  "owner_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
-  "creator_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
-  "created_at": "2026-12-14 09:16:07",
-  "updated_at": "2026-12-14 09:16:07",
-  "modifier_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "owner_uuid": "a512f71ed235b71015f1ca32fa4c35c9",
+  "creator_uuid": "a512f71ed235b71015f1ca32fa4c35c9",
+  "created_at": "2026-12-21 13:40:28",
+  "updated_at": "2026-12-21 13:40:28",
+  "modifier_uuid": "a512f71ed235b71015f1ca32fa4c35c9",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "fb11e9d4e603a282": {
-        "uuid": "fb11e9d4e603a282",
+      "80a40b20d9daab8e": {
+        "uuid": "80a40b20d9daab8e",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "dab58c29344c0b1d": {
-        "uuid": "dab58c29344c0b1d",
+      "172db769a153e0c2": {
+        "uuid": "172db769a153e0c2",
         "name": "Schematic1",
-        "board": "fb11e9d4e603a282",
+        "board": "80a40b20d9daab8e",
         "source": "",
-        "version": "1797211009419",
-        "updateTime": 1797211009419
+        "version": "1797831716598",
+        "updateTime": 1797831716598
       }
     },
     "sheets": {
-      "0faef6060441d05c": {
-        "uuid": "0faef6060441d05c",
+      "73a7bc97c111b385": {
+        "uuid": "73a7bc97c111b385",
         "title": "P1",
-        "schematic_uuid": "dab58c29344c0b1d",
+        "schematic_uuid": "172db769a153e0c2",
         "zIndex": 1,
         "source": "",
-        "version": "1797211009419",
-        "updateTime": 1797211009419
+        "version": "1797831716598",
+        "updateTime": 1797831716598
       }
     },
     "pcbs": {
-      "342aeaf415bef8a7": {
-        "uuid": "342aeaf415bef8a7",
+      "adb494d568fd5485": {
+        "uuid": "adb494d568fd5485",
         "title": "PCB1",
-        "board": "fb11e9d4e603a282",
+        "board": "80a40b20d9daab8e",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557563808",
-        "updateTime": 1797557563808
+        "version": "1797832014870",
+        "updateTime": 1797832014870
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "f97e88572b5d137c2a538f9b65e9d4fb"
+      "uuid": "a512f71ed235b71015f1ca32fa4c35c9"
     },
     "simSchematics": {},
     "simulations": {}

@@ -1,8 +1,12 @@
 # WishBoard 许愿台
 
-从一句需求生成电路，在嘉立创 EDA 里追到每个引脚。推荐库提供 **40 份 STM32 工程**，覆盖 5 种主控型号和双层、四层、六层 PCB。部分应用共用硬件布局，按板号区分测量任务和固件。
+许愿台把中文硬件需求拆成电路模块，检查预算和约束，生成嘉立创 EDA 可编辑工程。输入条件有冲突时，工具会给出拒绝原因。自动生成范围和预制板库分开说明。
 
-[**浏览 40 份工程**](docs/boards.md)　·　[下载完整项目](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)　·　[观看演示 · 03:30](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　·　[模型复测](docs/live.md)
+[三个可运行案例](#三个可运行案例) · [目标验收表](#目标验收表) · [模型复测与原始答复](datasets/retest/) · [按位号查三维模型](docs/fab/assembly40.csv) · [电路取舍与参考资料](docs/special.md)
+
+**40 份 STM32 示例**　18 份仪器与通信配置按信号路径重新选取电路，12 份测控工程绑定汉昇 SSD1315 屏体，另有 10 份主控基础工程。部分任务仍共享主控、测量前端和接口。尚未实板验证。
+
+[**浏览 40 份工程**](docs/boards.md)　·　[下载完整项目](https://github.com/dreamnotenough/wish2board/archive/refs/heads/main.zip)　·　[视频简介与复现](docs/demo/)　·　[观看演示 · 03:30](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4)　·　[模型复测](docs/live.md)
 
 | [温差报警 · 双层](series/S01/) | [比率式电阻表 · 四层](integrated/L2/) | [智能花盆 · 六层](integrated/L12/) |
 |:---:|:---:|:---:|
@@ -19,7 +23,7 @@
 
 ## 打样前核对
 
-新增 30 份工程共 1,465 个器件，已核对 35,785 对二维包络。独立检查器给出的 150 条提示均保留原文，长槽按钻孔和上下层铜皮复算，空脚按引脚用途复核。直插 OLED 需另核实屏体高度和引脚顺序。尚未完成实板装配、温升和精度测试。
+本轮 30 份工程共 1,268 个器件，核对了 27,258 对二维包络。独立检查器的 150 条提示保留原文和判定。直插 OLED 需另核实屏体高度和引脚顺序。尚未完成实板装配、温升和精度测试。
 
 [逐板数据](docs/fab/stm40.csv) · [原始提示及判定](docs/fab/stm40-slots.csv) · [空脚用途](docs/fab/stm40-nc.csv) · [器件方向](docs/fab/stm40-angles.csv) · [视频与字幕](docs/demo/) · [原版部署指南](docs/WishBoard.docx)
 
@@ -34,6 +38,8 @@ WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块�
 [![B42 原理图、PCB 走线与三维视图的录屏预览](docs/showcase/eda.gif)](advanced/B42/)
 
 *嘉立创 EDA 专业版实录 · [B42 四层 CAN 采样板](advanced/B42/README.md) · 55 个器件，42 个网络。沿 U5 找到 R22 与总线接口。55 个器件均已绑定三维模型。*
+
+**三维预览缺件时**　先确认客户端联网，等模型加载后旋转视角，检查连接器、屏幕后方的器件。可在 [1,723 个位号](docs/fab/assembly40.csv) 中查模型编号，与原理图、PCB 的器件属性比对。运行 `python tools/assembly40.py` 可复查绑定。表中 28 种模型按外形复用，无法证明原厂尺寸或装配公差。
 
 [查看原版 40 板的三维实录与检查结果](docs/inspection.md) · [查看三维装配与布线复核](docs/3d.md) · [40 板逐板数据](docs/fab/models.csv) · [11 块主控板改版对照](docs/fab/routing.csv)
 
@@ -84,6 +90,8 @@ python agent/workbench.py
 | DeepSeek Harness | DeepSeek-V4.1-Flash Max | [3/3](datasets/hosts/dsh.json) | 未复测 |
 | TRAE CN | Seed-Code | [3/3](datasets/hosts/trae.json) | 未复测 |
 | WorkBuddy | GLM-5.3-Flash | [0/3](datasets/hosts/wb.json) | [3/3](datasets/hosts/wb2.json) |
+
+12 月 21 日[新一轮复测](datasets/retest/)中，WorkBuddy 的 MiniMax-M4-Highspeed 和 TRAE 的 Seed-2.2-Turbo 首轮各通过 3 题。DeepSeek-V4.1-Flash High 首轮通过 2 题，补充约定后通过 3 题。
 
 只验证需求解析，三题不能代表通用准确率。[查看题目和复现命令](docs/live.md) · [本地模型](docs/recheck.md) · [Codex 样例](datasets/codex-case-a.json) · [历史测试](docs/models-full-names.md)
 

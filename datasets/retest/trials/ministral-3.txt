@@ -1,0 +1,1 @@
+{"name":"甲","blocks":["li-charger","timer-555","led-driver"],"frequency_hz":1,"budget_cny":15,"layers":2,"lock":["board_outline"]}

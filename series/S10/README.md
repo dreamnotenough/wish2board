@@ -2,7 +2,7 @@
 
 [嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
 
-STM32F101C8T6　/　2 层　/　45 个器件
+STM32F101C8T6　/　2 层　/　40 个器件
 
 [嘉立创工程目录](out/) · [板上物料](bom.csv) · [固件](../firmware/S10.hex) · [程序入口](../firmware/main.c)
 
@@ -21,13 +21,12 @@ STM32F101C8T6　/　2 层　/　45 个器件
 | J1 | TYPE-C-31-M-12 | A1B12 GND · B1A12 GND · A4B9 VBUS · B4A9 VBUS · A5 CC1 · B5 CC2 · A6 NC · B6 NC · A7 NC · B7 NC · A8 NC · B8 NC · 1 GND · 2 GND · 3 GND · 4 GND |
 | J2 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SWDIO · 3 SWCLK · 4 GND |
 | J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
-| J4 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SCL · 3 SDA · 4 GND |
 | J5 | B6B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 IN4 · 3 IN5 · 4 IN6 · 5 IN7 · 6 GND |
 
-## 选型与验证
+## 专用电路与验证
 
-由 B21 布局派生，保留原网络与走线。主控采用 [STM32F101C8T6 · C8343](https://item.szlcsc.com/8836.html)，LQFP48，7 × 7 mm，0.5 mm 脚距。[原厂产品资料](https://www.st.com/en/microcontrollers-microprocessors/stm32f101c8.html)。
+U5 TCA9534PWR。由原版 45 件调整至 40 件，沿用原有位号便于比对。移除的位号为 C10、C11、J4、U3、U4。
 
-R11 从 47k 改为 10k、R13 从 47k 改为 10k、R15 从 47k 改为 10k、R17 从 47k 改为 10k。采购前核实阻容封装、耐压、功率和公差。通用陶瓷电容选 10 V 以上 X7R 或 X5R 并检查直流偏压影响。
+[查看材料](bom.csv) · [核对网表](out/netcheck.txt) · [原始检查提示](out/drc.txt)
 
-[原理图与 PCB 网表](out/netcheck.txt)一致。[6 mil 静态检查](out/drc.txt)保留 USB-C 固定槽与未连接焊盘提示。焊环按实际钻槽轴向复算，未接引脚不可随意接地。尚未实物验证，打样前核对插接方向、工艺和外壳空间。
+请按本版接线表使用。样机未实测，限流上电，禁止接市电。

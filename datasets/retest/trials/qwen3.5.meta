@@ -1,0 +1,10 @@
+{
+  "model": "qwen3.5:9b-q4_K_M",
+  "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "runtime": {
+    "version": "0.33.2"
+  },
+  "prompt_sha256": "905792aff1e87661644fb3be539bda73f2c434443e95c4f097cc5867a8febe14",
+  "date": "2026-12-21T05:42:00.5258125Z",
+  "stop": "length"
+}

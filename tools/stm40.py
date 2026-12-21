@@ -87,7 +87,7 @@ def check_reports(keys):
         require(all(t[3].strip() and t[-1].startswith('warn '+t[1]+':') for t in records),k+' 缺判定或编号错误')
         if k in courses:
             parts=read(d/'design.json')['parts']
-            screen,=[p for p in parts if p['value']=='PZ254V-11-04P']
+            screen,=[p for p in parts if p['value']=='HS96L03W2C03']
             expected='J8' if k in ('L1','L12') else 'J7' if k in ('L2','L6','L8','L9') else 'J6'
             require(screen['id']==expected and screen['pins']==dict(zip('1234',['GND','V33','SCL','SDA'])),k+' 屏座与装配说明不一致')
             ext=[p['id'] for p in parts if p['id'].startswith('J') and p['pins']==dict(zip('1234',['V33','SCL','SDA','GND']))]

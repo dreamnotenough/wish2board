@@ -1140,9 +1140,9 @@
    "id": "J5"
   },
   {
-   "value": "PZ254V-11-04P",
+   "value": "HS96L03W2C03",
    "symbol": {
-    "name": "HDR_4P",
+    "name": "HS96L03W2C03",
     "designator": "J",
     "pitch": 100,
     "pins": [
@@ -1153,7 +1153,7 @@
     ]
    },
    "footprint": {
-    "name": "PZ254V-11-04P",
+    "name": "OLED-TH_L27.8-W27.2-P2.54_C9900033791",
     "designator": "J",
     "pads": [
      [
@@ -1451,7 +1451,7 @@
   },
   {
    "title": "08  称重桥采集",
-   "desc": "J7：正激励   正信号   负信号   地",
+   "desc": "汉昇 HS96L03W2C03  /  3.3 V  /  0x3C",
    "parts": [
     "U6",
     "J7",

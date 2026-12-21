@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "name": "呼吸灯",
+      "blocks": [
+        "li-charger",
+        "pd-sink",
+        "test-point",
+        "led-driver",
+        "555"
+      ],
+      "frequency_hz": 15,
+      "budget_cny": 15,
+      "layers": 2
+    },
+    {
+      "name": "闪灯",
+      "blocks": [
+        "usb-c-sink",
+        "555",
+        "test-point"
+      ],
+      "frequency_hz": 250,
+      "budget_cny": 12,
+      "layers": 4,
+      "lock": [
+        "board_outline"
+      ]
+    },
+    {
+      "name": "指示灯",
+      "blocks": [
+        "dc-dc"
+      ],
+      "frequency_hz": 2,
+      "budget_cny": 8,
+      "layers": 2,
+      "lock": [
+        "mount_holes",
+        "part_placement"
+      ]
+    }
+  ]
+}

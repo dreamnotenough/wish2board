@@ -1,5 +1,5 @@
 {
-  "source": "9bdc3abc8351c31798e9b9b730bb314c33b43d360a900fdee5121a15a7a3bd24",
+  "source": "b53329931827d8766d46c1c2272a7347146c16960fe382fd571f6e7e2a79ddd3",
   "pcb": {
     "cfgName": "JLCPCB Capability(Multiple Layers Board)",
     "cfgKeys": [
@@ -21,22 +21,22 @@
     },
     {
       "step": "openPcb",
-      "tabId": "e5e0b8c6c7e7abf5@a93586539dc2229d02917b4217666701440d900b187130125806b8e9c0eebf63"
+      "tabId": "e5e0b8c6c7e7abf5@790ddde974579cb5d46c61cb6edb98031996356b14c4f7fa924e610065bf0ebb"
     },
     {
       "step": "gerber",
       "name": "wishboard_gerber",
-      "size": 170104
+      "size": 157598
     },
     {
       "step": "bom",
       "name": "wishboard_bom.xlsx",
-      "size": 8144
+      "size": 8196
     },
     {
       "step": "cpl",
       "name": "wishboard_cpl",
-      "size": 11145
+      "size": 11177
     }
   ]
 }

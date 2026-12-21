@@ -1,3 +1,3 @@
-schematic: 180 pins / 42 nets / 55 parts
-pcb PCB1: 216 pads
-netcheck: OK — schematic and PCB netlists match (180 pins ↔ 216 pads)
+schematic: 164 pins / 38 nets / 51 parts
+pcb PCB1: 201 pads
+netcheck: OK — schematic and PCB netlists match (164 pins ↔ 201 pads)

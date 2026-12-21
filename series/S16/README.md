@@ -2,7 +2,7 @@
 
 [嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
 
-STM32F101CBT6　/　6 层　/　57 个器件
+STM32F101CBT6　/　6 层　/　47 个器件
 
 [嘉立创工程目录](out/) · [板上物料](bom.csv) · [固件](../firmware/S16.hex) · [程序入口](../firmware/main.c)
 
@@ -23,13 +23,11 @@ J4.2 至 J4.5 对应 0 至 3 号通道，J5.2 至 J5.5 对应 4 至 7 号。各�
 | J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
 | J4 | B6B-PH-SM4-TB(LF)(SN) | 1 GND · 2 INA0 · 3 INA1 · 4 INA2 · 5 INA3 · 6 GND |
 | J5 | B6B-PH-SM4-TB(LF)(SN) | 1 GND · 2 INB0 · 3 INB1 · 4 INB2 · 5 INB3 · 6 GND |
-| J6 | B2B-PH-SM4-TB(LF)(SN) | 1 D0OUT · 2 GND |
-| J7 | B2B-PH-SM4-TB(LF)(SN) | 1 D1OUT · 2 GND |
 
-## 选型与验证
+## 专用电路与验证
 
-由 B61 布局派生，保留原网络与走线。主控采用 [STM32F101CBT6 · C46607](https://item.szlcsc.com/47611.html)，LQFP48，7 × 7 mm，0.5 mm 脚距。[原厂产品资料](https://www.st.com/en/microcontrollers-microprocessors/stm32f101cb.html)。
+U3 ADS1115IDGSR、U4 ADS1115IDGSR。由原版 57 件调整至 47 件，沿用原有位号便于比对。移除的位号为 C20、C21、C22、C23、J6、J7、R18、R19、U5、U6。
 
-C11 从 10nF 改为 47nF、C12 从 10nF 改为 47nF、C13 从 10nF 改为 47nF、C14 从 10nF 改为 47nF、C16 从 10nF 改为 47nF、C17 从 10nF 改为 47nF、C18 从 10nF 改为 47nF、C19 从 10nF 改为 47nF。采购前核实阻容封装、耐压、功率和公差。通用陶瓷电容选 10 V 以上 X7R 或 X5R 并检查直流偏压影响。
+[查看材料](bom.csv) · [核对网表](out/netcheck.txt) · [原始检查提示](out/drc.txt)
 
-[原理图与 PCB 网表](out/netcheck.txt)一致。[6 mil 静态检查](out/drc.txt)保留 USB-C 固定槽与未连接焊盘提示。焊环按实际钻槽轴向复算，未接引脚不可随意接地。尚未实物验证，打样前核对插接方向、工艺和外壳空间。
+请按本版接线表使用。样机未实测，限流上电，禁止接市电。

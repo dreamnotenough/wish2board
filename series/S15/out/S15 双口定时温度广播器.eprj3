@@ -1,10 +1,10 @@
 {
   "name": "S15 双口定时温度广播器",
-  "owner_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
-  "creator_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
-  "created_at": "2026-12-14 09:14:56",
-  "updated_at": "2026-12-14 09:14:56",
-  "modifier_uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee",
+  "owner_uuid": "43bfa15f19c28b021f259a8faca042d0",
+  "creator_uuid": "43bfa15f19c28b021f259a8faca042d0",
+  "created_at": "2026-12-21 13:46:27",
+  "updated_at": "2026-12-21 13:46:28",
+  "modifier_uuid": "43bfa15f19c28b021f259a8faca042d0",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "bbc49f725fcb938f": {
-        "uuid": "bbc49f725fcb938f",
+      "bd4758425eaac67e": {
+        "uuid": "bd4758425eaac67e",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "e6b2a3c876960f75": {
-        "uuid": "e6b2a3c876960f75",
+      "8f73425221183fff": {
+        "uuid": "8f73425221183fff",
         "name": "Schematic1",
-        "board": "bbc49f725fcb938f",
+        "board": "bd4758425eaac67e",
         "source": "",
-        "version": "1797210940406",
-        "updateTime": 1797210940406
+        "version": "1797832080538",
+        "updateTime": 1797832080538
       }
     },
     "sheets": {
-      "3675a9079c16aa46": {
-        "uuid": "3675a9079c16aa46",
+      "f506b9400afb1014": {
+        "uuid": "f506b9400afb1014",
         "title": "P1",
-        "schematic_uuid": "e6b2a3c876960f75",
+        "schematic_uuid": "8f73425221183fff",
         "zIndex": 1,
         "source": "",
-        "version": "1797210940406",
-        "updateTime": 1797210940406
+        "version": "1797832080538",
+        "updateTime": 1797832080538
       }
     },
     "pcbs": {
-      "c1199680c05038ae": {
-        "uuid": "c1199680c05038ae",
+      "f8743f69011885ee": {
+        "uuid": "f8743f69011885ee",
         "title": "PCB1",
-        "board": "bbc49f725fcb938f",
+        "board": "bd4758425eaac67e",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557515580",
-        "updateTime": 1797557515580
+        "version": "1797833053774",
+        "updateTime": 1797833053774
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "4afc9d02da7fe6bb5f41f5ff0cf44cee"
+      "uuid": "43bfa15f19c28b021f259a8faca042d0"
     },
     "simSchematics": {},
     "simulations": {}

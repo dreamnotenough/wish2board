@@ -2,7 +2,7 @@
 
 [嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
 
-STM32F103CBT6　/　6 层　/　63 个器件
+STM32F103CBT6　/　6 层　/　45 个器件
 
 [嘉立创工程目录](out/) · [板上物料](bom.csv) · [固件](../firmware/S09.hex) · [程序入口](../firmware/main.c)
 
@@ -21,15 +21,13 @@ STM32F103CBT6　/　6 层　/　63 个器件
 | J1 | TYPE-C-31-M-12 | A1B12 GND · B1A12 GND · A4B9 VBUS · B4A9 VBUS · A5 CC1 · B5 CC2 · A6 NC · B6 NC · A7 NC · B7 NC · A8 NC · B8 NC · 1 GND · 2 GND · 3 GND · 4 GND |
 | J2 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SWDIO · 3 SWCLK · 4 GND |
 | J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
-| J4 | B6B-PH-SM4-TB(LF)(SN) | 1 GND · 2 INA0 · 3 INA1 · 4 INA2 · 5 INA3 · 6 GND |
 | J5 | B2B-PH-SM4-TB(LF)(SN) | 1 D0OUT · 2 GND |
-| J6 | B6B-PH-SM4-TB(LF)(SN) | 1 TXA · 2 RXA · 3 GND · 4 GND · 5 TXB · 6 RXB |
 | J7 | B6B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 IN4 · 3 IN5 · 4 IN6 · 5 IN7 · 6 GND |
 
-## 选型与验证
+## 专用电路与验证
 
-由 B63 布局派生，保留原网络与走线。主控采用 [STM32F103CBT6 · C8304](https://item.szlcsc.com/8796.html)，LQFP48，7 × 7 mm，0.5 mm 脚距。[原厂产品资料](https://www.st.com/en/microcontrollers-microprocessors/stm32f103cb.html)。
+U4 DAC7571IDBVR、U6 TCA9534PWR。由原版 63 件调整至 45 件，沿用原有位号便于比对。移除的位号为 C10、C11、C12、C13、C14、C17、C18、C19、C20、C21、J4、J6、R10、R11、R12、R13、U3、U5。
 
-R16 从 47k 改为 10k、R18 从 47k 改为 10k、R20 从 47k 改为 10k、R22 从 47k 改为 10k、C16 从 1nF 改为 4.7nF。采购前核实阻容封装、耐压、功率和公差。通用陶瓷电容选 10 V 以上 X7R 或 X5R 并检查直流偏压影响。
+[查看材料](bom.csv) · [核对网表](out/netcheck.txt) · [原始检查提示](out/drc.txt)
 
-[原理图与 PCB 网表](out/netcheck.txt)一致。[6 mil 静态检查](out/drc.txt)保留 USB-C 固定槽与未连接焊盘提示。焊环按实际钻槽轴向复算，未接引脚不可随意接地。尚未实物验证，打样前核对插接方向、工艺和外壳空间。
+请按本版接线表使用。样机未实测，限流上电，禁止接市电。

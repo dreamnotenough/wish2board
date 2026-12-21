@@ -789,9 +789,9 @@
    "id": "C15"
   },
   {
-   "value": "PZ254V-11-04P",
+   "value": "HS96L03W2C03",
    "symbol": {
-    "name": "HDR_4P",
+    "name": "HS96L03W2C03",
     "designator": "J",
     "pitch": 100,
     "pins": [
@@ -802,7 +802,7 @@
     ]
    },
    "footprint": {
-    "name": "PZ254V-11-04P",
+    "name": "OLED-TH_L27.8-W27.2-P2.54_C9900033791",
     "designator": "J",
     "pads": [
      [
@@ -1241,7 +1241,7 @@
   },
   {
    "title": "08  照明输出",
-   "desc": "1 外部正极   /   2 负载低端   /   3 地",
+   "desc": "汉昇 HS96L03W2C03  /  3.3 V  /  0x3C",
    "parts": [
     "R19",
     "R20",

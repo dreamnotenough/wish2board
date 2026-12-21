@@ -1,10 +1,10 @@
 {
   "name": "S10 四路消抖事件计数器",
-  "owner_uuid": "015e70fd9876133c060542108aaa769e",
-  "creator_uuid": "015e70fd9876133c060542108aaa769e",
-  "created_at": "2026-12-14 09:14:44",
-  "updated_at": "2026-12-14 09:14:44",
-  "modifier_uuid": "015e70fd9876133c060542108aaa769e",
+  "owner_uuid": "6692434e5b04f89d6411705b1218164e",
+  "creator_uuid": "6692434e5b04f89d6411705b1218164e",
+  "created_at": "2026-12-21 13:43:34",
+  "updated_at": "2026-12-21 13:43:35",
+  "modifier_uuid": "6692434e5b04f89d6411705b1218164e",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "ec59ed56d08d4e3c": {
-        "uuid": "ec59ed56d08d4e3c",
+      "0c7f4ab41b61dd71": {
+        "uuid": "0c7f4ab41b61dd71",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "9e42f10221baed4a": {
-        "uuid": "9e42f10221baed4a",
+      "bf89a99a6e525cb0": {
+        "uuid": "bf89a99a6e525cb0",
         "name": "Schematic1",
-        "board": "ec59ed56d08d4e3c",
+        "board": "0c7f4ab41b61dd71",
         "source": "",
-        "version": "1797210927159",
-        "updateTime": 1797210927159
+        "version": "1797831928467",
+        "updateTime": 1797831928467
       }
     },
     "sheets": {
-      "635cc250a5ddd156": {
-        "uuid": "635cc250a5ddd156",
+      "a694cf550ed61110": {
+        "uuid": "a694cf550ed61110",
         "title": "P1",
-        "schematic_uuid": "9e42f10221baed4a",
+        "schematic_uuid": "bf89a99a6e525cb0",
         "zIndex": 1,
         "source": "",
-        "version": "1797210927159",
-        "updateTime": 1797210927159
+        "version": "1797831928467",
+        "updateTime": 1797831928467
       }
     },
     "pcbs": {
-      "6d21792db2897bc1": {
-        "uuid": "6d21792db2897bc1",
+      "01665c7eac2a2330": {
+        "uuid": "01665c7eac2a2330",
         "title": "PCB1",
-        "board": "ec59ed56d08d4e3c",
+        "board": "0c7f4ab41b61dd71",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557390606",
-        "updateTime": 1797557390606
+        "version": "1797832875805",
+        "updateTime": 1797832875805
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "015e70fd9876133c060542108aaa769e"
+      "uuid": "6692434e5b04f89d6411705b1218164e"
     },
     "simSchematics": {},
     "simulations": {}

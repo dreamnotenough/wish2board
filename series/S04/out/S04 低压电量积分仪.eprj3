@@ -1,10 +1,10 @@
 {
   "name": "S04 低压电量积分仪",
-  "owner_uuid": "8e57f957d882867248492b53630e55c5",
-  "creator_uuid": "8e57f957d882867248492b53630e55c5",
-  "created_at": "2026-12-14 09:12:37",
-  "updated_at": "2026-12-14 09:12:37",
-  "modifier_uuid": "8e57f957d882867248492b53630e55c5",
+  "owner_uuid": "3bad1361db69568793cd08d8f7840f8a",
+  "creator_uuid": "3bad1361db69568793cd08d8f7840f8a",
+  "created_at": "2026-12-21 13:37:56",
+  "updated_at": "2026-12-21 13:37:57",
+  "modifier_uuid": "3bad1361db69568793cd08d8f7840f8a",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "7cea739780ec8d9e": {
-        "uuid": "7cea739780ec8d9e",
+      "fb04bc82af27b9ad": {
+        "uuid": "fb04bc82af27b9ad",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "d09e5c8a22f836a5": {
-        "uuid": "d09e5c8a22f836a5",
+      "6ca94e4f69b3ae4e": {
+        "uuid": "6ca94e4f69b3ae4e",
         "name": "Schematic1",
-        "board": "7cea739780ec8d9e",
+        "board": "fb04bc82af27b9ad",
         "source": "",
-        "version": "1797210799917",
-        "updateTime": 1797210799917
+        "version": "1797831561949",
+        "updateTime": 1797831561949
       }
     },
     "sheets": {
-      "58b5dcb677847df8": {
-        "uuid": "58b5dcb677847df8",
+      "505bb38219b97943": {
+        "uuid": "505bb38219b97943",
         "title": "P1",
-        "schematic_uuid": "d09e5c8a22f836a5",
+        "schematic_uuid": "6ca94e4f69b3ae4e",
         "zIndex": 1,
         "source": "",
-        "version": "1797210799917",
-        "updateTime": 1797210799917
+        "version": "1797831561949",
+        "updateTime": 1797831561949
       }
     },
     "pcbs": {
-      "8d6dbc89da3f265d": {
-        "uuid": "8d6dbc89da3f265d",
+      "77b93ad926a2cfac": {
+        "uuid": "77b93ad926a2cfac",
         "title": "PCB1",
-        "board": "7cea739780ec8d9e",
+        "board": "fb04bc82af27b9ad",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557360242",
-        "updateTime": 1797557360242
+        "version": "1797831791723",
+        "updateTime": 1797831791723
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "8e57f957d882867248492b53630e55c5"
+      "uuid": "3bad1361db69568793cd08d8f7840f8a"
     },
     "simSchematics": {},
     "simulations": {}

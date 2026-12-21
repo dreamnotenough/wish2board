@@ -1,10 +1,10 @@
 {
   "name": "S14 四路触点状态监测仪",
-  "owner_uuid": "03318d52424b47716f8a766f30f20066",
-  "creator_uuid": "03318d52424b47716f8a766f30f20066",
-  "created_at": "2026-12-14 09:13:47",
-  "updated_at": "2026-12-14 09:13:47",
-  "modifier_uuid": "03318d52424b47716f8a766f30f20066",
+  "owner_uuid": "3882540a41b6ab2f3d2cf3ecfe9b89fe",
+  "creator_uuid": "3882540a41b6ab2f3d2cf3ecfe9b89fe",
+  "created_at": "2026-12-21 13:43:15",
+  "updated_at": "2026-12-21 13:43:15",
+  "modifier_uuid": "3882540a41b6ab2f3d2cf3ecfe9b89fe",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "f88830997d5e377c": {
-        "uuid": "f88830997d5e377c",
+      "f47f86b20ad1bdab": {
+        "uuid": "f47f86b20ad1bdab",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "256836b84fda5de0": {
-        "uuid": "256836b84fda5de0",
+      "9336366e71b1f353": {
+        "uuid": "9336366e71b1f353",
         "name": "Schematic1",
-        "board": "f88830997d5e377c",
+        "board": "f47f86b20ad1bdab",
         "source": "",
-        "version": "1797210866960",
-        "updateTime": 1797210866960
+        "version": "1797831893561",
+        "updateTime": 1797831893561
       }
     },
     "sheets": {
-      "06424477b54e672a": {
-        "uuid": "06424477b54e672a",
+      "e5deee7bc60a29a7": {
+        "uuid": "e5deee7bc60a29a7",
         "title": "P1",
-        "schematic_uuid": "256836b84fda5de0",
+        "schematic_uuid": "9336366e71b1f353",
         "zIndex": 1,
         "source": "",
-        "version": "1797210866960",
-        "updateTime": 1797210866960
+        "version": "1797831893561",
+        "updateTime": 1797831893561
       }
     },
     "pcbs": {
-      "38372983ea5f01df": {
-        "uuid": "38372983ea5f01df",
+      "275d0a6a820d73c0": {
+        "uuid": "275d0a6a820d73c0",
         "title": "PCB1",
-        "board": "f88830997d5e377c",
+        "board": "f47f86b20ad1bdab",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557328102",
-        "updateTime": 1797557328102
+        "version": "1797833000253",
+        "updateTime": 1797833000253
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "03318d52424b47716f8a766f30f20066"
+      "uuid": "3882540a41b6ab2f3d2cf3ecfe9b89fe"
     },
     "simSchematics": {},
     "simulations": {}

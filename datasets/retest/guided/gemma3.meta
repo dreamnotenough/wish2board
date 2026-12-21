@@ -1,0 +1,10 @@
+{
+  "model": "gemma3:4b",
+  "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "runtime": {
+    "version": "0.33.2"
+  },
+  "prompt_sha256": "9e7c2f19018ea24b5d11a593733efb610057104e0015a743a06258fbded71216",
+  "date": "2026-12-21T05:47:30.3240041Z",
+  "stop": "stop"
+}

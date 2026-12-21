@@ -1,0 +1,2 @@
+{"name":"甲","blocks":["li-charger","usb-c-sink","timer-555","led-driver"],"frequency_hz":1,"budget_cny":15,"layers":2,"lock":[]  
+}

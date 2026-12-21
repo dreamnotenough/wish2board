@@ -1,10 +1,10 @@
 {
   "name": "S18 串口可编程电压源",
-  "owner_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
-  "creator_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
-  "created_at": "2026-12-14 09:17:15",
-  "updated_at": "2026-12-14 09:17:15",
-  "modifier_uuid": "6dae8808ef996e1c651d6bc7b1bd1953",
+  "owner_uuid": "8b57feea3299b18b4a819c7a7ddfb109",
+  "creator_uuid": "8b57feea3299b18b4a819c7a7ddfb109",
+  "created_at": "2026-12-21 13:40:28",
+  "updated_at": "2026-12-21 13:40:28",
+  "modifier_uuid": "8b57feea3299b18b4a819c7a7ddfb109",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "3378b72f8c65b1c8": {
-        "uuid": "3378b72f8c65b1c8",
+      "459c86c099068715": {
+        "uuid": "459c86c099068715",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "1a07f3df54427c77": {
-        "uuid": "1a07f3df54427c77",
+      "7902d1d74b791449": {
+        "uuid": "7902d1d74b791449",
         "name": "Schematic1",
-        "board": "3378b72f8c65b1c8",
+        "board": "459c86c099068715",
         "source": "",
-        "version": "1797211076768",
-        "updateTime": 1797211076768
+        "version": "1797831723245",
+        "updateTime": 1797831723245
       }
     },
     "sheets": {
-      "43a8e1e4afbca483": {
-        "uuid": "43a8e1e4afbca483",
+      "e6079dee18526c68": {
+        "uuid": "e6079dee18526c68",
         "title": "P1",
-        "schematic_uuid": "1a07f3df54427c77",
+        "schematic_uuid": "7902d1d74b791449",
         "zIndex": 1,
         "source": "",
-        "version": "1797211076768",
-        "updateTime": 1797211076768
+        "version": "1797831723245",
+        "updateTime": 1797831723245
       }
     },
     "pcbs": {
-      "b9069b8375e6dcb0": {
-        "uuid": "b9069b8375e6dcb0",
+      "17b217476afeb37c": {
+        "uuid": "17b217476afeb37c",
         "title": "PCB1",
-        "board": "3378b72f8c65b1c8",
+        "board": "459c86c099068715",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557601017",
-        "updateTime": 1797557601017
+        "version": "1797832450164",
+        "updateTime": 1797832450164
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "6dae8808ef996e1c651d6bc7b1bd1953"
+      "uuid": "8b57feea3299b18b4a819c7a7ddfb109"
     },
     "simSchematics": {},
     "simulations": {}

@@ -2,7 +2,7 @@
 
 [嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
 
-STM32F103C8T6　/　4 层　/　45 个器件
+STM32F103C8T6　/　4 层　/　40 个器件
 
 [嘉立创工程目录](out/) · [板上物料](bom.csv) · [固件](../firmware/S13.hex) · [程序入口](../firmware/main.c)
 
@@ -12,7 +12,7 @@ STM32F103C8T6　/　4 层　/　45 个器件
 
 两只采样端对地均须在 0 至 3.3 V。正向电流 10 至 100 mA。毫欧为显示单位，125 µV 量化、异步采样与偏置使结果不具备毫欧级精度。
 
-**电流回路**　J4 测量侧与 USB 供电侧共地。只接 0 至 5 V 低压直流，分流器 0.10 Ω、1%，外部电源限流不超过 100 mA。禁止将 J4.1、J4.2 直接跨接在电源两端。
+**电流回路**　J4 测量侧与 USB 供电侧共地。只接 0 至 3.3 V 低压直流，分流器 0.10 Ω、1%，外部电源限流不超过 100 mA。禁止将 J4.1、J4.2 直接跨接在电源两端。
 
 ## 接口与上电
 
@@ -25,12 +25,11 @@ STM32F103C8T6　/　4 层　/　45 个器件
 | J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
 | J4 | B3B-PH-SM4-TB(LF)(SN) | 1 SHP · 2 SHM · 3 GND |
 | J5 | B6B-PH-SM4-TB(LF)(SN) | 1 GND · 2 INA0 · 3 INA1 · 4 INA2 · 5 INA3 · 6 GND |
-| J6 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 SCL · 3 SDA · 4 GND |
 
-## 选型与验证
+## 专用电路与验证
 
-由 B41 布局派生，保留原网络与走线。主控采用 [STM32F103C8T6 · C8734](https://item.szlcsc.com/9243.html)，LQFP48，7 × 7 mm，0.5 mm 脚距。[原厂产品资料](https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html)。
+U3 INA219AIDR、U4 ADS1115IDGSR。由原版 45 件调整至 40 件，沿用原有位号便于比对。移除的位号为 C16、C17、J6、U5、U6。
 
-R11 从 1k 改为 100R、R12 从 1k 改为 100R、C12 从 10nF 改为 220nF、C13 从 10nF 改为 220nF。采购前核实阻容封装、耐压、功率和公差。通用陶瓷电容选 10 V 以上 X7R 或 X5R 并检查直流偏压影响。
+[查看材料](bom.csv) · [核对网表](out/netcheck.txt) · [原始检查提示](out/drc.txt)
 
-[原理图与 PCB 网表](out/netcheck.txt)一致。[6 mil 静态检查](out/drc.txt)保留 USB-C 固定槽与未连接焊盘提示。焊环按实际钻槽轴向复算，未接引脚不可随意接地。尚未实物验证，打样前核对插接方向、工艺和外壳空间。
+请按本版接线表使用。样机未实测，限流上电，禁止接市电。

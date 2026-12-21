@@ -1,10 +1,10 @@
 {
   "name": "S05 模拟量报警面板",
-  "owner_uuid": "03318d52424b47716f8a766f30f20066",
-  "creator_uuid": "03318d52424b47716f8a766f30f20066",
-  "created_at": "2026-12-14 09:13:47",
-  "updated_at": "2026-12-14 09:13:47",
-  "modifier_uuid": "03318d52424b47716f8a766f30f20066",
+  "owner_uuid": "2c7f1c13c925a4c058ef621d6e122423",
+  "creator_uuid": "2c7f1c13c925a4c058ef621d6e122423",
+  "created_at": "2026-12-21 13:46:43",
+  "updated_at": "2026-12-21 13:46:44",
+  "modifier_uuid": "2c7f1c13c925a4c058ef621d6e122423",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "cb554af028d3b776": {
-        "uuid": "cb554af028d3b776",
+      "45d9caf407a6afb9": {
+        "uuid": "45d9caf407a6afb9",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "9a1d40adcfcdf1ab": {
-        "uuid": "9a1d40adcfcdf1ab",
+      "9ef109496a10c0a1": {
+        "uuid": "9ef109496a10c0a1",
         "name": "Schematic1",
-        "board": "cb554af028d3b776",
+        "board": "45d9caf407a6afb9",
         "source": "",
-        "version": "1797210866960",
-        "updateTime": 1797210866960
+        "version": "1797832100871",
+        "updateTime": 1797832100871
       }
     },
     "sheets": {
-      "ccaa5d6743289bbd": {
-        "uuid": "ccaa5d6743289bbd",
+      "5b374421292341fd": {
+        "uuid": "5b374421292341fd",
         "title": "P1",
-        "schematic_uuid": "9a1d40adcfcdf1ab",
+        "schematic_uuid": "9ef109496a10c0a1",
         "zIndex": 1,
         "source": "",
-        "version": "1797210866960",
-        "updateTime": 1797210866960
+        "version": "1797832100871",
+        "updateTime": 1797832100871
       }
     },
     "pcbs": {
-      "f38124b2c176e363": {
-        "uuid": "f38124b2c176e363",
+      "6f0cb4fb0205a760": {
+        "uuid": "6f0cb4fb0205a760",
         "title": "PCB1",
-        "board": "cb554af028d3b776",
+        "board": "45d9caf407a6afb9",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557328102",
-        "updateTime": 1797557328102
+        "version": "1797832696479",
+        "updateTime": 1797832696479
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "03318d52424b47716f8a766f30f20066"
+      "uuid": "2c7f1c13c925a4c058ef621d6e122423"
     },
     "simSchematics": {},
     "simulations": {}

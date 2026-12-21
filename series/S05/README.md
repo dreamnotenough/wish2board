@@ -2,7 +2,7 @@
 
 [嘉立创原理图](review/schematic.png) · [PCB](review/pcb.jpg) · [三维](review/front.jpg) · [旋转](review/tilt.jpg) · [规则记录](review/client.json) · [钻孔及铜层](review/gerber.zip)
 
-STM32F103C6T6A　/　4 层　/　55 个器件
+STM32F103C6T6A　/　4 层　/　51 个器件
 
 [嘉立创工程目录](out/) · [板上物料](bom.csv) · [固件](../firmware/S05.hex) · [程序入口](../firmware/main.c)
 
@@ -12,7 +12,7 @@ J4.2 至 J4.5 接四路低阻信号，J4.1 接地。每路从 2.3 V 升到 2.6 V
 
 限 0 至 3.3 V。报警阈值为高于 2.5 V，低于 2.4 V 释放，不能用作负载硬件过压保护。
 
-**预留 CAN**　当前应用不发送或接收 CAN 帧。J6 不接总线，120 Ω 终端电阻仅在后续固件启用并处于总线末端时安装。
+
 
 ## 接口与上电
 
@@ -25,12 +25,11 @@ J4.2 至 J4.5 接四路低阻信号，J4.1 接地。每路从 2.3 V 升到 2.6 V
 | J3 | B4B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 UART_TX · 3 UART_RX · 4 GND |
 | J4 | B6B-PH-SM4-TB(LF)(SN) | 1 GND · 2 INA0 · 3 INA1 · 4 INA2 · 5 INA3 · 6 GND |
 | J5 | B6B-PH-SM4-TB(LF)(SN) | 1 V33 · 2 IN4 · 3 IN5 · 4 IN6 · 5 IN7 · 6 GND |
-| J6 | B3B-PH-SM4-TB(LF)(SN) | 1 CAN_H · 2 CAN_L · 3 GND |
 
-## 选型与验证
+## 专用电路与验证
 
-由 B42 布局派生，保留原网络与走线。主控采用 [STM32F103C6T6A · C8303](https://item.szlcsc.com/8795.html)，LQFP48，7 × 7 mm，0.5 mm 脚距。[原厂产品资料](https://www.st.com/en/microcontrollers-microprocessors/stm32f103c6.html)。
+U3 ADS1115IDGSR、U4 TCA9534PWR。由原版 55 件调整至 51 件，沿用原有位号便于比对。移除的位号为 C16、J6、R22、U5。
 
-C11 从 10nF 改为 47nF、C12 从 10nF 改为 47nF、C13 从 10nF 改为 47nF、C14 从 10nF 改为 47nF、R14 从 1k 改为 680R、R16 从 1k 改为 680R、R18 从 1k 改为 680R、R20 从 1k 改为 680R。采购前核实阻容封装、耐压、功率和公差。通用陶瓷电容选 10 V 以上 X7R 或 X5R 并检查直流偏压影响。
+[查看材料](bom.csv) · [核对网表](out/netcheck.txt) · [原始检查提示](out/drc.txt)
 
-[原理图与 PCB 网表](out/netcheck.txt)一致。[6 mil 静态检查](out/drc.txt)保留 USB-C 固定槽与未连接焊盘提示。焊环按实际钻槽轴向复算，未接引脚不可随意接地。尚未实物验证，打样前核对插接方向、工艺和外壳空间。
+请按本版接线表使用。样机未实测，限流上电，禁止接市电。

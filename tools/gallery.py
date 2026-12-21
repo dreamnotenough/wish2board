@@ -4,7 +4,7 @@ import csv,re
 from stm40 import root,read,advanced,series,courses
 
 def render():
-    cards=[];lines=['# 40 份 STM32 工程','','[演示](demo/README.md) · [新板装配与走线](fab/stm40.csv) · [槽孔复核](fab/stm40-slots.csv) · [未接引脚](fab/stm40-nc.csv)','',
+    cards=[];lines=['# 40 份 STM32 工程','','[演示](demo/README.md) · [新板装配与走线](fab/stm40.csv) · [槽孔复核](fab/stm40-slots.csv) · [未接引脚](fab/stm40-nc.csv) · [按位号查三维模型](fab/assembly40.csv)','',
     '完整解压后用嘉立创 EDA 专业版打开对应 out 目录下的 .eprj3。保留相邻的 sch 与 pcb。尚未实板验证，先核对接线、模块版本和供电。']
     def section(title):
         lines.extend(['','## '+title,'','| 板号 | 应用 | 主控 | 层数 | 器件 | 资料 |','|---|---|---|---:|---:|---|'])

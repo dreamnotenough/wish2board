@@ -21,7 +21,9 @@ jobs:
         working-directory: agent
         run: python selftest.py
       - name: 重放三款助手的首轮与复测记录
-        run: python agent/host_review.py
+        run: |
+          python agent/host_review.py
+          python agent/retest.py
       - name: 案例 C 拒单可离线复现
         run: python agent/pipeline.py --case cases/C --skip-llm --no-verify
 
@@ -42,6 +44,7 @@ jobs:
           python integrated/firmware/simulate.py
           python series/firmware/simulate.py
           python tools/stm40.py
+          python tools/assembly40.py
           python tools/gallery.py
           git diff --exit-code -- index.html docs/boards.md docs/fab/models.csv labs/checks.csv
 

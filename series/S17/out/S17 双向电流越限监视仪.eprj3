@@ -1,10 +1,10 @@
 {
   "name": "S17 双向电流越限监视仪",
-  "owner_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
-  "creator_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
-  "created_at": "2026-12-14 09:16:07",
-  "updated_at": "2026-12-14 09:16:07",
-  "modifier_uuid": "f97e88572b5d137c2a538f9b65e9d4fb",
+  "owner_uuid": "9df85b4540f07ca1fdf5c4bdfe727f25",
+  "creator_uuid": "9df85b4540f07ca1fdf5c4bdfe727f25",
+  "created_at": "2026-12-21 13:40:39",
+  "updated_at": "2026-12-21 13:40:39",
+  "modifier_uuid": "9df85b4540f07ca1fdf5c4bdfe727f25",
   "content": "",
   "archive": false,
   "cbb_project": 0,
@@ -19,48 +19,48 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "a0f5cabe42d7a6eb": {
-        "uuid": "a0f5cabe42d7a6eb",
+      "d4a01ddca1246291": {
+        "uuid": "d4a01ddca1246291",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "9b1f8d6cd9593ee6": {
-        "uuid": "9b1f8d6cd9593ee6",
+      "6bff625a448c9ea6": {
+        "uuid": "6bff625a448c9ea6",
         "name": "Schematic1",
-        "board": "a0f5cabe42d7a6eb",
+        "board": "d4a01ddca1246291",
         "source": "",
-        "version": "1797211009419",
-        "updateTime": 1797211009419
+        "version": "1797831734311",
+        "updateTime": 1797831734311
       }
     },
     "sheets": {
-      "e51dc7df9aec41c7": {
-        "uuid": "e51dc7df9aec41c7",
+      "880378e353284ac0": {
+        "uuid": "880378e353284ac0",
         "title": "P1",
-        "schematic_uuid": "9b1f8d6cd9593ee6",
+        "schematic_uuid": "6bff625a448c9ea6",
         "zIndex": 1,
         "source": "",
-        "version": "1797211009419",
-        "updateTime": 1797211009419
+        "version": "1797831734311",
+        "updateTime": 1797831734311
       }
     },
     "pcbs": {
-      "38765a75c6b32597": {
-        "uuid": "38765a75c6b32597",
+      "72bc2150bbee2922": {
+        "uuid": "72bc2150bbee2922",
         "title": "PCB1",
-        "board": "a0f5cabe42d7a6eb",
+        "board": "d4a01ddca1246291",
         "parent_uuid": "",
         "source": "",
-        "version": "1797557563808",
-        "updateTime": 1797557563808
+        "version": "1797832343573",
+        "updateTime": 1797832343573
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "f97e88572b5d137c2a538f9b65e9d4fb"
+      "uuid": "9df85b4540f07ca1fdf5c4bdfe727f25"
     },
     "simSchematics": {},
     "simulations": {}

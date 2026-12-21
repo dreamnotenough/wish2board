@@ -1,6 +1,6 @@
 # 40 份 STM32 工程
 
-[演示](demo/README.md) · [新板装配与走线](fab/stm40.csv) · [槽孔复核](fab/stm40-slots.csv) · [未接引脚](fab/stm40-nc.csv)
+[演示](demo/README.md) · [新板装配与走线](fab/stm40.csv) · [槽孔复核](fab/stm40-slots.csv) · [未接引脚](fab/stm40-nc.csv) · [按位号查三维模型](fab/assembly40.csv)
 
 完整解压后用嘉立创 EDA 专业版打开对应 out 目录下的 .eprj3。保留相邻的 sch 与 pcb。尚未实板验证，先核对接线、模块版本和供电。
 
@@ -25,24 +25,24 @@
 
 | 板号 | 应用 | 主控 | 层数 | 器件 | 资料 |
 |---|---|---|---:|---:|---|
-| [S01](../series/S01/) | 温差越限报警器 | STM32F103CBT6 | 2 | 45 | [原理图](../series/S01/review/schematic.png) · [PCB](../series/S01/review/pcb.jpg) · [三维](../series/S01/review/front.jpg) · [接线](../series/S01/README.md) · [固件](../series/firmware/S01.hex) |
-| [S02](../series/S02/) | 四路直流电压统计仪 | STM32F103C6T6A | 2 | 41 | [原理图](../series/S02/review/schematic.png) · [PCB](../series/S02/review/pcb.jpg) · [三维](../series/S02/review/front.jpg) · [接线](../series/S02/README.md) · [固件](../series/firmware/S02.hex) |
-| [S03](../series/S03/) | 双口串行回环测试仪 | STM32F103CBT6 | 2 | 37 | [原理图](../series/S03/review/schematic.png) · [PCB](../series/S03/review/pcb.jpg) · [三维](../series/S03/review/front.jpg) · [接线](../series/S03/README.md) · [固件](../series/firmware/S03.hex) |
-| [S04](../series/S04/) | 低压电量积分仪 | STM32F103CBT6 | 4 | 45 | [原理图](../series/S04/review/schematic.png) · [PCB](../series/S04/review/pcb.jpg) · [三维](../series/S04/review/front.jpg) · [接线](../series/S04/README.md) · [固件](../series/firmware/S04.hex) |
-| [S05](../series/S05/) | 模拟量报警面板 | STM32F103C6T6A | 4 | 55 | [原理图](../series/S05/review/schematic.png) · [PCB](../series/S05/review/pcb.jpg) · [三维](../series/S05/review/front.jpg) · [接线](../series/S05/README.md) · [固件](../series/firmware/S05.hex) |
-| [S06](../series/S06/) | 双口温度巡检仪 | STM32F103CBT6 | 4 | 41 | [原理图](../series/S06/review/schematic.png) · [PCB](../series/S06/review/pcb.jpg) · [三维](../series/S06/review/front.jpg) · [接线](../series/S06/README.md) · [固件](../series/firmware/S06.hex) |
-| [S07](../series/S07/) | 双路阶梯扫描源 | STM32F103CBT6 | 6 | 57 | [原理图](../series/S07/review/schematic.png) · [PCB](../series/S07/review/pcb.jpg) · [三维](../series/S07/review/front.jpg) · [接线](../series/S07/README.md) · [固件](../series/firmware/S07.hex) |
-| [S08](../series/S08/) | 功率峰值记录仪 | STM32F103C6T6A | 6 | 49 | [原理图](../series/S08/review/schematic.png) · [PCB](../series/S08/review/pcb.jpg) · [三维](../series/S08/review/front.jpg) · [接线](../series/S08/README.md) · [固件](../series/firmware/S08.hex) |
-| [S09](../series/S09/) | 按键选档电压源 | STM32F103CBT6 | 6 | 63 | [原理图](../series/S09/review/schematic.png) · [PCB](../series/S09/review/pcb.jpg) · [三维](../series/S09/review/front.jpg) · [接线](../series/S09/README.md) · [固件](../series/firmware/S09.hex) |
-| [S10](../series/S10/) | 四路消抖事件计数器 | STM32F101C8T6 | 2 | 45 | [原理图](../series/S10/review/schematic.png) · [PCB](../series/S10/review/pcb.jpg) · [三维](../series/S10/review/front.jpg) · [接线](../series/S10/README.md) · [固件](../series/firmware/S10.hex) |
-| [S11](../series/S11/) | 分压式电阻测量仪 | STM32F103C6T6A | 2 | 41 | [原理图](../series/S11/review/schematic.png) · [PCB](../series/S11/review/pcb.jpg) · [三维](../series/S11/review/front.jpg) · [接线](../series/S11/README.md) · [固件](../series/firmware/S11.hex) |
-| [S12](../series/S12/) | 串行报文统计仪 | STM32F103C8T6 | 2 | 37 | [原理图](../series/S12/review/schematic.png) · [PCB](../series/S12/review/pcb.jpg) · [三维](../series/S12/review/front.jpg) · [接线](../series/S12/README.md) · [固件](../series/firmware/S12.hex) |
-| [S13](../series/S13/) | 低压导线压降测试仪 | STM32F103C8T6 | 4 | 45 | [原理图](../series/S13/review/schematic.png) · [PCB](../series/S13/review/pcb.jpg) · [三维](../series/S13/review/front.jpg) · [接线](../series/S13/README.md) · [固件](../series/firmware/S13.hex) |
-| [S14](../series/S14/) | 四路触点状态监测仪 | STM32F103C6T6A | 4 | 55 | [原理图](../series/S14/review/schematic.png) · [PCB](../series/S14/review/pcb.jpg) · [三维](../series/S14/review/front.jpg) · [接线](../series/S14/README.md) · [固件](../series/firmware/S14.hex) |
-| [S15](../series/S15/) | 双口定时温度广播器 | STM32F103C8T6 | 4 | 41 | [原理图](../series/S15/review/schematic.png) · [PCB](../series/S15/review/pcb.jpg) · [三维](../series/S15/review/front.jpg) · [接线](../series/S15/README.md) · [固件](../series/firmware/S15.hex) |
-| [S16](../series/S16/) | 八路信号极差分析仪 | STM32F101CBT6 | 6 | 57 | [原理图](../series/S16/review/schematic.png) · [PCB](../series/S16/review/pcb.jpg) · [三维](../series/S16/review/front.jpg) · [接线](../series/S16/README.md) · [固件](../series/firmware/S16.hex) |
-| [S17](../series/S17/) | 双向电流越限监视仪 | STM32F103C6T6A | 6 | 49 | [原理图](../series/S17/review/schematic.png) · [PCB](../series/S17/review/pcb.jpg) · [三维](../series/S17/review/front.jpg) · [接线](../series/S17/README.md) · [固件](../series/firmware/S17.hex) |
-| [S18](../series/S18/) | 串口可编程电压源 | STM32F103C8T6 | 6 | 63 | [原理图](../series/S18/review/schematic.png) · [PCB](../series/S18/review/pcb.jpg) · [三维](../series/S18/review/front.jpg) · [接线](../series/S18/README.md) · [固件](../series/firmware/S18.hex) |
+| [S01](../series/S01/) | 温差越限报警器 | STM32F103CBT6 | 2 | 44 | [原理图](../series/S01/review/schematic.png) · [PCB](../series/S01/review/pcb.jpg) · [三维](../series/S01/review/front.jpg) · [接线](../series/S01/README.md) · [固件](../series/firmware/S01.hex) |
+| [S02](../series/S02/) | 四路直流电压统计仪 | STM32F103C6T6A | 2 | 36 | [原理图](../series/S02/review/schematic.png) · [PCB](../series/S02/review/pcb.jpg) · [三维](../series/S02/review/front.jpg) · [接线](../series/S02/README.md) · [固件](../series/firmware/S02.hex) |
+| [S03](../series/S03/) | 双口串行回环测试仪 | STM32F103CBT6 | 2 | 32 | [原理图](../series/S03/review/schematic.png) · [PCB](../series/S03/review/pcb.jpg) · [三维](../series/S03/review/front.jpg) · [接线](../series/S03/README.md) · [固件](../series/firmware/S03.hex) |
+| [S04](../series/S04/) | 低压电量积分仪 | STM32F103CBT6 | 4 | 29 | [原理图](../series/S04/review/schematic.png) · [PCB](../series/S04/review/pcb.jpg) · [三维](../series/S04/review/front.jpg) · [接线](../series/S04/README.md) · [固件](../series/firmware/S04.hex) |
+| [S05](../series/S05/) | 模拟量报警面板 | STM32F103C6T6A | 4 | 51 | [原理图](../series/S05/review/schematic.png) · [PCB](../series/S05/review/pcb.jpg) · [三维](../series/S05/review/front.jpg) · [接线](../series/S05/README.md) · [固件](../series/firmware/S05.hex) |
+| [S06](../series/S06/) | 双口温度巡检仪 | STM32F103CBT6 | 4 | 36 | [原理图](../series/S06/review/schematic.png) · [PCB](../series/S06/review/pcb.jpg) · [三维](../series/S06/review/front.jpg) · [接线](../series/S06/README.md) · [固件](../series/firmware/S06.hex) |
+| [S07](../series/S07/) | 双路阶梯扫描源 | STM32F103CBT6 | 6 | 35 | [原理图](../series/S07/review/schematic.png) · [PCB](../series/S07/review/pcb.jpg) · [三维](../series/S07/review/front.jpg) · [接线](../series/S07/README.md) · [固件](../series/firmware/S07.hex) |
+| [S08](../series/S08/) | 功率峰值记录仪 | STM32F103C6T6A | 6 | 29 | [原理图](../series/S08/review/schematic.png) · [PCB](../series/S08/review/pcb.jpg) · [三维](../series/S08/review/front.jpg) · [接线](../series/S08/README.md) · [固件](../series/firmware/S08.hex) |
+| [S09](../series/S09/) | 按键选档电压源 | STM32F103CBT6 | 6 | 45 | [原理图](../series/S09/review/schematic.png) · [PCB](../series/S09/review/pcb.jpg) · [三维](../series/S09/review/front.jpg) · [接线](../series/S09/README.md) · [固件](../series/firmware/S09.hex) |
+| [S10](../series/S10/) | 四路消抖事件计数器 | STM32F101C8T6 | 2 | 40 | [原理图](../series/S10/review/schematic.png) · [PCB](../series/S10/review/pcb.jpg) · [三维](../series/S10/review/front.jpg) · [接线](../series/S10/README.md) · [固件](../series/firmware/S10.hex) |
+| [S11](../series/S11/) | 分压式电阻测量仪 | STM32F103C6T6A | 2 | 38 | [原理图](../series/S11/review/schematic.png) · [PCB](../series/S11/review/pcb.jpg) · [三维](../series/S11/review/front.jpg) · [接线](../series/S11/README.md) · [固件](../series/firmware/S11.hex) |
+| [S12](../series/S12/) | 串行报文统计仪 | STM32F103C8T6 | 2 | 32 | [原理图](../series/S12/review/schematic.png) · [PCB](../series/S12/review/pcb.jpg) · [三维](../series/S12/review/front.jpg) · [接线](../series/S12/README.md) · [固件](../series/firmware/S12.hex) |
+| [S13](../series/S13/) | 低压导线压降测试仪 | STM32F103C8T6 | 4 | 40 | [原理图](../series/S13/review/schematic.png) · [PCB](../series/S13/review/pcb.jpg) · [三维](../series/S13/review/front.jpg) · [接线](../series/S13/README.md) · [固件](../series/firmware/S13.hex) |
+| [S14](../series/S14/) | 四路触点状态监测仪 | STM32F103C6T6A | 4 | 40 | [原理图](../series/S14/review/schematic.png) · [PCB](../series/S14/review/pcb.jpg) · [三维](../series/S14/review/front.jpg) · [接线](../series/S14/README.md) · [固件](../series/firmware/S14.hex) |
+| [S15](../series/S15/) | 双口定时温度广播器 | STM32F103C8T6 | 4 | 36 | [原理图](../series/S15/review/schematic.png) · [PCB](../series/S15/review/pcb.jpg) · [三维](../series/S15/review/front.jpg) · [接线](../series/S15/README.md) · [固件](../series/firmware/S15.hex) |
+| [S16](../series/S16/) | 八路信号极差分析仪 | STM32F101CBT6 | 6 | 47 | [原理图](../series/S16/review/schematic.png) · [PCB](../series/S16/review/pcb.jpg) · [三维](../series/S16/review/front.jpg) · [接线](../series/S16/README.md) · [固件](../series/firmware/S16.hex) |
+| [S17](../series/S17/) | 双向电流越限监视仪 | STM32F103C6T6A | 6 | 29 | [原理图](../series/S17/review/schematic.png) · [PCB](../series/S17/review/pcb.jpg) · [三维](../series/S17/review/front.jpg) · [接线](../series/S17/README.md) · [固件](../series/firmware/S17.hex) |
+| [S18](../series/S18/) | 串口可编程电压源 | STM32F103C8T6 | 6 | 30 | [原理图](../series/S18/review/schematic.png) · [PCB](../series/S18/review/pcb.jpg) · [三维](../series/S18/review/front.jpg) · [接线](../series/S18/README.md) · [固件](../series/firmware/S18.hex) |
 
 ## 主控基础平台 · 10 份
 
