@@ -69,6 +69,31 @@ def deep(k,tmp):
     summary=[k,chip,a['board']['layers'],len(items),g['pairs'],g['minimum_mm'],' / '.join(g['nearest']),length,vias,len(angles),len(nc),len(rows),' '.join(missing) or '无']
     print(*summary,flush=True)
     return [summary],rows,nc,angles
+def check_reports(keys):
+    # 保留检查器的原始输出，逐条比对，防止漏记、重复或套用旧版结论。
+    def table(name):
+        with (root/'docs/fab'/('stm40'+name+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+            return list(csv.reader(f))[1:]
+    summary=table('')
+    require(collections.Counter(row[0] for row in summary)==collections.Counter(keys),'复核表板号不一致')
+    reports=table('-slots')
+    for k in keys:
+        d=folder(k)
+        lines=(d/'out/drc.txt').read_text('utf-8-sig').splitlines()
+        warnings=[s.strip() for s in lines if s.startswith('warn ')]
+        records=[row for row in reports if row[0]==k]
+        row,=[t for t in summary if t[0]==k]
+        require(len(records)==int(row[11]) and collections.Counter(warnings)==collections.Counter(t[-1] for t in records),k+' 提示与复核表不符')
+        require(all(t[3].strip() and t[-1].startswith('warn '+t[1]+':') for t in records),k+' 缺判定或编号错误')
+        if k in courses:
+            parts=read(d/'design.json')['parts']
+            screen,=[p for p in parts if p['value']=='PZ254V-11-04P']
+            expected='J8' if k in ('L1','L12') else 'J7' if k in ('L2','L6','L8','L9') else 'J6'
+            require(screen['id']==expected and screen['pins']==dict(zip('1234',['GND','V33','SCL','SDA'])),k+' 屏座与装配说明不一致')
+            ext=[p['id'] for p in parts if p['id'].startswith('J') and p['pins']==dict(zip('1234',['V33','SCL','SDA','GND']))]
+            port='J7' if k=='L1' else 'J6' if k in ('L2','L8','L9') else 'J5' if k=='L6' else 'J4'
+            require(ext==([] if k=='L12' else [port]),k+' 扩展口与接线说明不一致')
+
 def main():
     keys=[k for k in sys.argv[1:] if not k.startswith('--')]
     data=[[],[],[],[]]
@@ -81,5 +106,6 @@ def main():
         for rows,name,header in zip(data,['stm40','stm40-slots','stm40-nc','stm40-angles'],['板号 主控 层数 器件数 配对数 最小间距mm 最近位号 线长mm 过孔数 参考方向数 未接焊盘数 原始提示数 无模型位号','板号 规则 脚号或数量 判定 钻宽mm 槽长mm 顶层焊环mm 底层焊环mm 原始提示','板号 位号 焊盘 型号 判定依据','板号 位号 器件 参考编号 放置角度 模型补偿角 引脚数 最大径向角差']):
             with (root/'docs/fab'/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
                 w=csv.writer(f,lineterminator='\n');w.writerow(header.split());w.writerows(rows)
+    if not keys:check_reports(series+courses)
     print('检查通过',len(keys) or 30)
 if __name__=='__main__':main()

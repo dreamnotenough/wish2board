@@ -53,6 +53,6 @@ python agent/host_review.py datasets/hosts/wb2.json
 
 ## 更新工程目录与封面
 
-在根目录运行 `python tools/gallery.py`，按复核表生成展厅与 GitHub 工程索引。安装 openpyxl 后运行 `python tools/check_release.py` 校验 40 份工程、制造数据、实录视频和相对链接。若工程发生改变，先进行完整工程复核，再更新发布散列。
+在根目录运行 `python tools/gallery.py`，按复核表生成展厅与 GitHub 工程索引。安装 openpyxl 后运行 `python tools/check_release.py` 校验原版 40 份工程、制造数据、实录视频和相对链接。再运行 `python tools/stm40.py`，核对新增 30 份工程、客户端记录、原始提示、屏座和扩展口。两组检查一起覆盖当前推荐库。若工程发生改变，先进行完整工程复核，再更新发布散列。
 
 封面生成依赖 Windows 微软雅黑、Segoe UI、Node.js、Pillow、numpy、moderngl 和 imageio-ffmpeg。运行 `python tools/showcase.py` 可从 B62 几何和 B42 录屏重建首页插图。
