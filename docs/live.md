@@ -1,6 +1,6 @@
 # 三款智能助手如何解析同一组硬件需求
 
-[下载演示视频](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4) · [完整题目](../datasets/hosts/prompt.txt) · [判分程序](../agent/host_review.py) · [工程列表](boards.md)
+[新版演示](desktop/desktop.mp4) · [历史演示](https://github.com/dreamnotenough/wish2board/raw/refs/heads/main/docs/demo/wishboard-live.mp4) · [完整题目](../datasets/hosts/prompt.txt) · [判分程序](../agent/host_review.py) · [工程列表](boards.md)
 
 2026 年 12 月 17 日，通过三款桌面应用分别新建对话，粘贴同一份题目，复制应用返回的 JSON。没有让助手打开项目或修改工程。模型名按应用选择器或回复标签记录。宿主没有给出不可变的后端版本号，后续同名服务的结果可能变化。
 

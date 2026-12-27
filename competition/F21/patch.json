@@ -1,0 +1,43 @@
+{
+  "pcb": {
+    "cfgName": "JLCPCB Capability(Two Layers Board)",
+    "cfgKeys": [
+      "config",
+      "name"
+    ],
+    "passed": true,
+    "count": null,
+    "sample": null
+  },
+  "schematic": [],
+  "parts": 36,
+  "before": {
+    "C11": "100nF",
+    "C12": "100nF",
+    "C13": "100nF",
+    "C14": "100nF"
+  },
+  "after": {
+    "C11": "1uF",
+    "C12": "4.7uF",
+    "C13": "1uF",
+    "C14": "4.7uF"
+  },
+  "locks": [
+    "R1",
+    "R2"
+  ],
+  "geometry_locked": true,
+  "networks_locked": true,
+  "original_sha256": [
+    "0a71c6b5e46228cb3867acabf2bc2d7e070895daf945d90796d605629400e9fa",
+    "bf077cee9401fe7c04e1015251144bd1eb8c5c8b14335300568887d287a4a1ad",
+    "34d5310e1cf2ebd78eab9965d4e648c43398aca61921b66c3c53d6a7729041e3"
+  ],
+  "revised_sha256": [
+    "0a71c6b5e46228cb3867acabf2bc2d7e070895daf945d90796d605629400e9fa",
+    "7612cf9c4c71f16a33e2bc436c25e0780c6b006ad33cafba19613c16fb6b1820",
+    "7031ea1d46840e5316139d29a61752565ec6088ccf801ea5ea6556491c576c8c"
+  ],
+  "note": "仅更新阻容标称值，打样前复核料号、耐压、功耗、容差和受影响功能。"
+}

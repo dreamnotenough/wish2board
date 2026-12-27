@@ -101,6 +101,10 @@ def audit(root,images=True):
     note=dict(case=b,board_name=design['name'],layers=count,board_mil=[design['board'][k] for k in ('width','height')],components=len(refs),pads=pads,tracks=nlines,vias=nvias,pours=npours,
               fills=0,netcheck=proof.strip().splitlines()[-1],drc_local=local,drc_client=dict(passed=True,count=0,rule_set=c['rule']),drc=check,
               gerber_bytes=len(blobs['gerber']),bom_bytes=len(blobs['bom']),cpl_bytes=len(blobs['cpl']),planes=info,template=c['wanted'],via_gap_mm=round(gap,4),notes=notes,**local)
+    if images:
+        from resolve_pcb import verify_timer
+        note['resolution']=verify_timer(root)
+        need(note['resolution']['checked']==warnings,'提示数与复核条目数不一致')
     write(out/'finish-note.json',note)
     print(b,proof.strip().splitlines()[-1],info)
     return note,sizes

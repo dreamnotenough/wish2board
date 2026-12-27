@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>许愿台 · 硬件设计工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 'Microsoft YaHei UI',sans-serif;background:#f1f4f6;color:#152d38}aside{background:#0c2431;color:#e0f0f4;width:248px;position:fixed;inset:0 auto 0 0;padding:33px 21px;display:flex;flex-direction:column;overflow:auto}logo{font-size:25px;letter-spacing:3px;font-weight:700}aside small,.brand{font:12px Consolas;letter-spacing:2px;color:#86dbcb}nav{margin:48px 0}nav div{padding:15px 10px;color:#8da7b5;border-radius:9px}nav b{font:16px Consolas;margin-right:16px;color:#7999a9}nav .on{background:#204253;color:white}nav .on b,.past b{color:#80e2ce}aside section{margin-top:auto;font-size:13px;color:#aac3cc}main{margin-left:248px;padding:28px 5vw 70px;max-width:1420px}header,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{border-bottom:1px solid #d1dce1;padding-bottom:18px}h1{font-size:30px;letter-spacing:1px;margin:26px 0 0}h2{font-size:18px;margin:0 0 14px}p{margin:6px 0 18px;color:#506774}article{background:white;padding:24px 28px;border:1px solid #dce4e8;border-radius:14px;margin:18px 0}label{display:block;font-size:14px;font-weight:600;margin:13px 0 6px}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #c8d4d8;border-radius:7px;background:white;padding:10px 13px;max-width:100%}input,select,textarea{width:100%}textarea{resize:vertical}button{transition:background .14s,box-shadow .14s,transform .12s;cursor:pointer;font-weight:600}button:hover{border-color:#018473;color:#00695c}button.primary{background:#006f63;border-color:#006f63;color:white;padding:11px 22px}button:disabled{opacity:.55;cursor:wait}input:focus,textarea:focus,select:focus{outline:2px solid #6fb9ac}input[type=checkbox]{width:auto;accent-color:#006f63}#recent{width:210px}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.modes button{padding:17px;text-align:left}.modes small{font-weight:400;display:block;color:#506774;margin-top:6px}.modes .sel{background:#e6f6f1;color:#006456;border:2px solid #00806e;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.grow{flex:1;min-width:160px}details,.tip,.warn{font-size:14px;padding:14px;background:#e6f3f1;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}.warn,#error{background:#fff0df;color:#8f3b16;white-space:pre-wrap;overflow-wrap:anywhere}#error:not(:empty){padding:16px;margin:14px 0;border-radius:7px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #dce4e8}th{position:sticky;top:0;background:#f1f6f7}td{overflow-wrap:anywhere}.scroll{max-height:345px;overflow:auto}small{color:#526877}#extra{padding:7px 0}#notice{font-size:14px;color:#006f63}#busy{padding:36px 0}progress{width:100%;accent-color:#00766b}aside button{background:transparent;color:white;border-color:#456370;width:100%;margin:6px 0}aside button:hover{color:#94f1d9}a{color:#00766b}#filebox button{font-weight:400;font-size:14px;text-align:left;overflow-wrap:anywhere}#filebox{display:flex;flex-wrap:wrap;gap:10px}#checks label{font-weight:400}.bar{margin-top:20px}[hidden]{display:none!important}@media(max-width:970px){aside{width:175px;padding:23px 10px}main{margin-left:175px;padding:15px 3vw}nav b{margin-right:7px}.modes{grid-template-columns:1fr}article{padding:16px}}
+button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #2ca78c;outline-offset:3px}
+#picture{display:block;max-height:420px;max-width:100%;margin:auto;cursor:zoom-in}#picture.zoom{max-width:none;max-height:none;cursor:zoom-out}#canvas{overflow:auto;max-height:62vh;background:#142b36;border-radius:8px}button.primary:hover{background:#005043}#filebox{margin-top:14px}#filebox button:hover{background:#e0f5f0}
+/*DESK_CSS*/
+</style>
+<aside><logo><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 11l16 9 16-9-16-9zM2 18l16 9 16-9M2 25l16 9 16-9"/><circle cx="18" cy="11" r="2.5"/></svg> 许愿台</logo><small>WISHBOARD</small><div id="sys"></div><div class="row"><button onclick="post('launch_eda')">启动嘉立创 EDA</button><button onclick="post('root')">工作目录</button><button onclick="settingsPanel()">设置</button></div></aside>
+<main><header><div><small id="eyebrow"></small><h1></h1><p id="intro"></p></div><div class="row"><select id="recent" aria-label="历史版本" onchange="load(this.value)"></select><button id="reset" onclick="location.reload()">＋ 新建项目</button></div></header>
+<div id="error" role="alert"></div>
+<dialog id="modal"><div class="row"><h2 id="mTitle"></h2><button onclick="$('modal').close()" class="close" aria-label="关闭">×</button></div><section id="mBody"></section></dialog>
+<nav aria-label="设计流程"></nav>
+<div id="first"><div class="modes">
+<button onclick="choose('timer')">定时电路设计<small>按频率选型 · 自动布线</small></button>
+<button onclick="choose('mcu')">STM32 与竞赛<small>43 份板型 · 含竞赛训练板</small></button>
+<button onclick="choose('patch')">原工程改版<small>改值或换料 · 保留布线</small></button>
+<button onclick="choose('signal')">信号调理设计<small>按指标组合 1 至 4 路</small></button>
+<button onclick="choose('lamp')">四层沙漏灯<small>四线扫描 · 12 颗红灯</small></button></div>
+<div id="workspace"><article id="brief"><h2>目标与约束</h2>
+<label>需要实现什么功能？如何验收？</label>
+<textarea id="wish" rows="3" maxlength="1200">做一块 Type-C 充电的单节锂电 555 定时灯，输出频率约 1 Hz，预算 15 元。</textarea>
+<div class="row"><button id="suggest" onclick="suggest()">从需求提取参数</button><button onclick="ai()">本机模型辅助选型</button><span id="notice"></span></div>
+<div id="extra"></div>
+<div id="lamp"><div class="grid"><label>灯距 / mm<input id="pitch" type="number" min="10" max="16" step="0.1" value="11"></label><label>峰值上限 / mA<input id="ma" type="number" min="1" max="6" step="0.1" value="3"></label><label>计时 / 秒<input id="seconds" type="number" min="3" max="3600" value="30"></label></div><p>外接四路 3.3 V 三态 GPIO。未集成主控或姿态传感器，翻转由外部信号触发。请按实际灯珠复核正向压降、反向耐压和亮度。</p></div>
+<div id="timer"><div class="grid">
+<div><label>目标频率 / Hz</label><input id="hz" type="number" value="1" step="0.01"></div>
+<div><label>预算 / 元</label><input id="budget" type="number" value="15"></div>
+<div><label>铜层数</label><select id="layers"><option>2</option><option>4</option><option>6</option></select></div></div>
+<label><input id="tp" type="checkbox"> 在 OUT 增加 TP1 测试点</label><small>USB-C 5 V 输入 · 单节锂电 · 44.45 × 27.94 mm · 标称频率偏差限值 8%。预算仅供筛选，采购须另询价。</small></div>
+<div id="mcu"><label>选择基础电路与主控</label><select id="board" onchange="boardInfo()"></select><p id="info"></p><label>主串口波特率</label><select id="baud"><option>9600</option><option>4800</option><option>19200</option></select><small>使用已布线的原生工程和配套固件。变更波特率需要 ARM GCC。改动硬件参数可在输出后继续改版。</small></div>
+<div id="signal"><label>成品板宽 / mm</label><input id="width" type="number" min="25.4" max="80" step="0.01" value="32"><p>每路写一行，也可用分号分隔。可写“两路 500 Hz 低通”或“分压 5 V 转 3 V”。按标准值选配，标称偏差不超过 5%。双层共地，低内阻源、高阻负载，分压仅用于采样。请复核负载、容差及额定值。</p></div>
+<div id="patch"><label>原生工程文件夹或 .eprj3 路径，.epro2 仅支持只读检查</label><div class="row"><input class="grow" id="source" oninput="$('inv').replaceChildren();$('drcResult').replaceChildren()" placeholder="例如 D:\Boards\S01"><button onclick="pickFile(0)">选择工程</button><button onclick="inspect()">检查工程</button><button onclick="runDRC(this)">原生 DRC</button></div><div id="drcResult" aria-live="polite"></div><div id="inv"></div><div class="row"><button onclick="example()">载入示例 A</button><label>555 自动调频 / Hz</label><input style="width:155px" id="target" type="number" step="0.01" placeholder="可选，如 2"></div><p>自动模式请留空改值清单。按引脚连接识别定时阻容，优先少换件，再选偏差较小的方案。标称偏差上限 8%。</p>
+<div class="grid"><div><label>改值清单</label><input id="changes" placeholder="C5=10uF, R5=100k"></div><div><label>额外锁定位号</label><input id="locks" placeholder="R1, R2"></div></div><p>通用阻容写 R6=27k。有采购料号的阻容可写 R6=@R4，采用本板 R4 的同封装物料。两种改法请分开操作。锁定现有走线、网络、封装、位置与板框。新版本另存，不覆盖源文件。</p></div>
+<label><input id="confirmed" type="checkbox"> 已核对目标、参数和限制，按表单值生成。</label>
+<div class="bar"><small>Ctrl + Enter  确认需求</small><button title="Ctrl + Enter" class="primary" id="plan" onclick="review()">确认需求，开始选型 →</button></div>
+</article><div id="rail"><section class="ink"><div class="rtitle"><span id="pvTitle"></span><span id="pvTag"></span></div><div id="liveView"></div><div id="pvText"></div><div id="playCtl" hidden><button id="flip" onclick="flipGlass()">翻转</button><button onclick="pauseGlass()" id="pauseGlass">暂停</button><button onclick="clockStart()">重置</button></div></section>
+<article class="launch"><h2>快捷检查</h2><button onclick="inspectOpen()">审查原工程 <span>↗</span></button><button onclick="inspectOpen(true)">原生 PCB 规则检查 <span>↗</span></button><button onclick="costPanel()">BOM 成本核算 <span>↗</span></button></article>
+</div></div>
+<details id="prefs"><summary>连接嘉立创 EDA 与本机模型</summary><label>嘉立创 EDA 专业版程序路径</label><div class="row"><input class="grow" id="eda"><button onclick="setting()">保存路径</button></div><label>本机 Ollama 模型名</label><input id="model" value="qwen3.5:9b-q4_K_M"><p>仅在点击辅助选型后向本机 11434 端口发送需求。生成与改版需 Node.js 和已运行的专业版客户端。</p><label>底栏动效</label><select id="motion" onchange="motionPick(this.value)"></select><p>可随系统设置减少动态效果。只可返回已解锁的步骤。</p></details>
+</div>
+<div id="content"></div></main><script>
+const $=id=>document.getElementById(id),val=id=>$(id).value,esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let mode='timer',catalog=[],state={},req={},step=0,checked=false
+const labels=['确认需求','器件选型','原理图复核','PCB 与制造','打样准备','实测与记录']
+const intros=['选择项目来源，确认可执行的设计参数。','检查器件与预期指标，再启动工程任务。','对照原理图和需求，逐项检查电源、信号与接口。','检查封装方向、走线、铜层及制造文件。','核对实物料号和板厂工艺，导出打样资料。','拿到实板后填入真实测量值，保留每轮测试结果。']
+function fail(e){$('error').textContent=e.message||String(e);document.querySelector('main').scrollTo(0,0)}
+window.onunhandledrejection=e=>{e.preventDefault();fail(e.reason)}
+async function post(op,data={}){
+ let r=await fetch('/'+op,{method:'POST',headers:{'X-Session':location.pathname.slice(1),'Content-Type':'application/json'},body:JSON.stringify(data)})
+ let v=await r.json();if(v.error)throw Error(v.error);return v.data
+}
+function page(n){
+ step=n;activateStep(n)
+ document.querySelector('h1').textContent=labels[n];$('intro').textContent=intros[n];$('first').hidden=n!==0;$('content').innerHTML='';$('error').textContent='';document.querySelector('main').scrollTo(0,0)
+}
+function choose(k,keep=false){
+ mode=k;['timer','mcu','patch','signal','lamp'].forEach((x,i)=>{$(x).hidden=x!==k;document.querySelectorAll('.modes button')[i].classList.toggle('sel',x===k)})
+ if(!keep)$('wish').value=k==='lamp'?'设计四层沙漏灯，12 颗红灯，灯距 11 mm，峰值上限 3 mA，计时 30 秒。':k==='signal'?'一路低通 1 kHz；一路高通 200 Hz；分压 5 V 转 3 V':k==='mcu'?('按所选板型生成 '+catalog.find(x=>x.id===val('board')).name+'，核对主控与接口。'):k==='patch'?'保留板框、网络和已有走线，只修改指定阻容参数。':'做一块 Type-C 充电的单节锂电 555 定时灯，输出频率约 1 Hz，预算 15 元。'
+ clockStart();live();$('confirmed').checked=false;$('extra').textContent='';$('notice').textContent=''
+}
+function boardInfo(){let a=catalog.find(x=>x.id===val('board'));if(val('wish').startsWith('按所选板型生成 '))$('wish').value='按所选板型生成 '+a.name+'，核对主控与接口。';$('info').textContent=a.description+' · '+a.size_mm.join(' × ')+' mm';$('baud').disabled=/^[ABFPK]/.test(a.id);$('baud').value='9600'}
+function suggestValues(obj){
+ if(obj.board==='TIMER'){choose('timer',true);for(let k of ['hz','budget','layers'])if(Number(obj[k])>0)$(k).value=obj[k]}
+ else if(catalog.some(b=>b.id===obj.board)){choose('mcu',true);$('board').value=obj.board;boardInfo()}
+ live();$('extra').textContent=(obj.reason||'请核实建议与需求是否一致。')
+}
+async function suggest(){let w=val('wish'),f=w.match(/([\d.]+)\s*(赫兹|hz)/i),b=w.match(/([\d.]+)\s*元/),l=w.match(/([246])\s*层/)
+ if(/沙漏/.test(w)){let p=await post('extract',{wish:w});choose('lamp',true);for(let k of ['pitch','ma','seconds'])$(k).value=p[k];clockStart();live();$('extra').textContent='采用外接主控方案，核对 4 层、12 灯、三态 GPIO 及单灯电流。';return}
+ if(/低通|高通|分压/.test(w)){let p=await post('extract',{wish:w});choose('signal',true);if(/宽/.test(w))$('width').value=p.width;let v=await post('plan',{mode,wish:w,width:val('width')});$('extra').textContent=v.summary;return}
+ if(/555|定时灯|呼吸灯/.test(w)){suggestValues({board:'TIMER',hz:f?.[1],budget:b?.[1],layers:l?.[1]});if(/增加测试点|加测试点|增加 TP1|加 TP1/.test(w))$('tp').checked=true;live()}
+ else {let a=await post('suggest',{wish:w});if(!a.length)throw Error('未匹配可用板型，请手动选择并核对需求');suggestValues({board:a[0].id,reason:'建议板号 '+a.slice(0,3).map(v=>v.id+' '+v.name).join('、')})}}
+async function ai(){if(/低通|高通|分压|沙漏/.test(val('wish')))return suggest();$('notice').textContent='正在请求本机模型…';try{suggestValues(await post('model',{model:val('model'),wish:val('wish')}))}finally{$('notice').textContent=''}}
+async function example(){$('source').value=await post('example');$('drcResult').textContent='';$('confirmed').checked=false;$('changes').value='';await inspect()}
+async function inspect(){
+ let source=val('source');$('inv').textContent='正在读取工程…'
+ try{
+ let r=await post('inspect',{source});if(source!==val('source'))return
+ $('inv').innerHTML='<div class="'+(r.errors.length?'warn':'tip')+'">'+esc(r.pages+' 页原理图 · '+r.boards+' 张 PCB · '+r.tracks+' 段走线 · '+r.status)+(r.errors.length?'<br>'+r.errors.slice(0,20).map(esc).join('<br>'):'')+(r.errors.length>20?'<br>共 '+r.errors.length+' 项，显示前 20 项':'')+'</div>'+table(Object.entries(r.parts).map(([ref,pair])=>[ref,...pair]),['位号','参数','采购料号'])+(r.pins.length?'<details><summary>核对一致的引脚</summary>'+table(r.pins,['位号','脚号','名称','网络'])+'</details>':'')
+ }catch(e){$('inv').textContent='';throw e}
+}
+function sys(c){$('eda').value=c.eda;$('sys').textContent='专业版 '+(c.ready?'已定位':'待设置')+' · Node '+(c.node?'已安装':'未找到')+' · Skill '+(c.skill?'就绪':'未找到')}
+async function setting(){sys(await post('eda',{path:val('eda')}))}
+function table(rows,heads){return '<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+async function review(){if($("plan").disabled)return;$("plan").disabled=true;try{
+ if(!$('confirmed').checked)throw Error('请先核对并勾选需求确认。')
+ req={mode,tp:$('tp').checked};for(let k of ['wish','board','hz','budget','layers','source','locks','target','changes','baud','width','pitch','ma','seconds'])req[k]=val(k)
+ let r=await post('plan',req);req.sha=r.sha;lastPlan=r;state={};page(1)
+ $('content').innerHTML='<article><h2>'+esc(req.wish)+'</h2><div class="'+(r.ok?'tip':'warn')+'">'+esc(r.summary)+'</div>'+table(r.items,mode==='patch'?['位号','现值','目标值']:['位号','参数','器件'])+'</article><div class="bar"><button onclick="page(0)">← 修改需求</button>'+(r.ok?'<button id="generate" class="primary" onclick="generate()">确认选型，生成工程 →</button>':'<span>超限，暂不能生成</span>')+'</div>'
+ showCanvas(r)
+}finally{$("plan").disabled=false}
+}
+async function generate(){
+ $('generate').disabled=true
+ try{await post('build',req);await waitJob()}catch(e){$('generate').disabled=false;throw e}
+}
+async function waitJob(){
+ running=true;compact=false
+ page(1);$('reset').disabled=$('recent').disabled=true
+ for(;;){state=await post('job');if(state.status!=='busy')break
+ drawJob(state)
+ await new Promise(ok=>setTimeout(ok,1800))}
+ running=false;$('reset').disabled=$('recent').disabled=false;refreshHistory()
+ show()
+}
+async function load(id){if(id&&!running){lastPlan=null;state=await post('load',{id});show()}}
+function show(){if(state.status==='error'){page(0);fail(state.message);return}checked=!!state.packed;stage(state.packed?5:2)}
+function openfile(file=''){return post('open',{id:state.id,file})}
+function checkRows(arr){return '<div id="checks">'+arr.map(t=>'<label><input type="checkbox"> '+esc(t)+'</label>').join('')+'</div>'}
+function verify(){if(document.querySelector('#checks input:not(:checked)'))throw Error('请先逐项核对，确认后勾选对应检查项。')}
+function advance(){try{verify();checked=true;stage(step+1)}catch(e){fail(e)}}
+function stage(n){
+ page(n);let s=state
+ let body='<article><h2>'+esc(s.summary)+'</h2><p>'+esc(s.wish)+'</p><small>'+esc(s.id)+'</small><div id="filebox"></div></article>'
+ if((n===2||n===3)&&s.review)body+='<div class="'+(s.review.errors.length?'warn':'tip')+'">'+esc(s.review.status+' · '+s.review.tracks+' 段走线 · '+s.review.vias+' 个过孔')+(s.review.errors.length?'<br>打包暂停，详见 review.json<br>'+s.review.errors.slice(0,5).map(esc).join('<br>'):'')+'</div>'
+ if(n===2)body+='<article>'+checkRows(['已打开原理图并核对位号和器件参数','电源方向、接口脚序与信号连接符合目标'])+'</article>'
+ if(n===3)body+='<article>'+checkRows(['核对板框、定位、器件方向和插拔空间','检查布线、铜层、规则报告及保留的提示','已查看 BOM、坐标与钻孔，确认使用同一版本'])+'</article>'
+ if(n===4)body+='<article><h2>打样前最后确认</h2><p>先比对外形、层数、板厚、最小线距、过孔及阻焊。板厂上传时只选资料包中的完整 Gerber ZIP，勿上传整个资料包。贴片再单独提交 BOM 与 CPL。</p>'+checkRows(['已复核器件采购规格、电气额定值与板厂工艺'])+'<div class="tip">只整理文件，不会代下单。<a href="https://www.jlc.com/" target="_blank" rel="noreferrer">打开嘉立创官网</a></div></article>'
+ if(n===5)body+='<article><h2>样板测试</h2><p>先断电检查短路和极性，再按板级说明限流上电。先测供电，后测功能。超限、过热或异常电流时立即断电排查。</p><input id="serial" placeholder="样板编号与仪表"><div id="measures"></div><div class="row"><button onclick="measure()">增加测量项</button><button class="primary" onclick="record(this)">保存实测 CSV</button></div><div id="result"></div></article>'
+ $('content').innerHTML=body+'<div class="bar"><div class="row"><button onclick="openfile()">打开版本目录</button>'+(n>2?'<button onclick="stage('+(n-1)+')">上一步</button>':'')+'</div>'+(n<4?'<button class="primary" id="advance" onclick="advance()">下一步 →</button>':n===4?'<button class="primary" id="pack" onclick="pack()">整理打样包，进入测试 →</button>':'')+'</div>'
+ for(let f of s.files.filter(x=>n===2?/led_map|hourglass|驱动说明|review|board_pins|check_pins|verified_pins|esch|sch.*png|schematic|eprj3|wiring|comparison.csv|patch.json|README/i.test(x):n===3?/led_map|驱动说明|review|verified_pins|pcb.*png|pcb.jpg|front.jpg|tilt.jpg|eprj3|drc|netcheck|comparison.csv|patch.json|bom|cpl|gerber|client.json|finish-note/i.test(x):/zip|xlsx|wiring|led_map|hourglass|驱动说明|review|board_pins|check_pins|verified_pins|README|hex|test.csv/i.test(x))){let b=document.createElement('button');b.textContent=f;b.onclick=()=>openfile(f);$('filebox').append(b)}
+ if(n===5)measure()
+ if(s.files.some(f=>/bom.xlsx$/i.test(f))){let btn=document.createElement('button');btn.textContent='核算本版物料成本';btn.onclick=()=>costPanel(s.id);$('filebox').before(btn)}
+ if(n===2||n===3){
+  let image=s.files.find(x=>n===2?/sch.*png/i.test(x):/pcb.*(jpg|png)/i.test(x))
+  if(image){
+   let box=document.createElement('section');box.innerHTML='<div id="canvas"><img id="picture" alt="正在读取工程图" onclick="this.classList.toggle(&quot;zoom&quot;)"></div><small>单击切换原始尺寸，放大后可滚动查看。请在嘉立创内核对网络和尺寸。</small>'
+   $('filebox').before(box);let el=$('picture');post('picture',{id:s.id,file:image}).then(src=>el.src=src)
+  }
+ }
+}
+async function pack(){verify();let btn=$("pack");btn.disabled=true;try{let x=await post('pack',{id:state.id,sch:checked,pcb:checked});state.packed=true;stage(5);$('intro').textContent='已导出 '+x.path}finally{btn.disabled=false}}
+function measure(){let d=document.createElement('div');d.className='grid';d.style.margin='12px 0';d.innerHTML=['项目','单位','下限','上限','实测值'].map((x,i)=>'<input placeholder="'+x+'" '+(i>1?'type="number" step="any"':'')+'>').join('');$('measures').append(d)}
+async function record(btn){btn.disabled=true;try{let records=[...document.querySelectorAll('#measures .grid')].map(d=>[...d.children].map(x=>x.value));let r=await post('test',{id:state.id,serial:val('serial'),records});$('result').innerHTML=table(r.lines,['项目','单位','下限','上限','实测值','判定'])+'<p>'+esc(r.path)+'</p>'}finally{btn.disabled=false}}
+/*DESK_JS*/
+async function init(){setupDesk();let r=await post('init');catalog=r.catalog;sys(r.config);$('board').replaceChildren(...catalog.map(a=>new Option(a.id+'　'+a.name+'　·　'+a.chip+'　·　'+a.layers+' 层',a.id)));boardInfo()
+ $('recent').replaceChildren(new Option('历史版本',''),...r.history.map(x=>new Option(x,x)));page(0);choose('timer')
+ if((await post('job')).status==='busy')await waitJob()
+ setInterval(()=>post('job'),30000)}
+$('first').addEventListener('input',e=>{if(e.target.id!=='confirmed'){$('confirmed').checked=false;live()}})
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey&&e.key==='Enter'&&step===0&&!$('modal').open){e.preventDefault();$('plan').click()}
+ if(e.key==='Escape'&&$('picture'))$('picture').classList.remove('zoom')
+})
+init()
+</script></html>

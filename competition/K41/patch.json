@@ -1,0 +1,39 @@
+{
+  "pcb": {
+    "cfgName": "JLCPCB Capability(Multiple Layers Board)",
+    "cfgKeys": [
+      "config",
+      "name"
+    ],
+    "passed": true,
+    "count": null,
+    "sample": null
+  },
+  "schematic": [],
+  "parts": 47,
+  "before": {
+    "R12": "100R",
+    "R13": "100k"
+  },
+  "after": {
+    "R12": "330R",
+    "R13": "47k"
+  },
+  "locks": [
+    "R1",
+    "R2"
+  ],
+  "geometry_locked": true,
+  "networks_locked": true,
+  "original_sha256": [
+    "9f938747acf3a361c68d39eb4f95433f27330a12da2d01e5dc2d1f607ace6b9b",
+    "681404567446448b3547ab050b074f668ac96993326af220efab6b77391198f4",
+    "9abf8aa5d5c6317782847f8f0cd42fa83a67708846a237b4d57ea2cf75f4f959"
+  ],
+  "revised_sha256": [
+    "9f938747acf3a361c68d39eb4f95433f27330a12da2d01e5dc2d1f607ace6b9b",
+    "d7dd3f08eccb2d88c1ff6133914c1d36dc87417fe2a4c98a8be1c3f48c64b8b9",
+    "52d6c661b091c3f58417dc6a6ffbad3a010ebdacb13b0086a76644b18c4e9db2"
+  ],
+  "note": "仅更新阻容标称值，打样前复核料号、耐压、功耗、容差和受影响功能。"
+}
