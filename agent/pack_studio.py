@@ -29,7 +29,7 @@ with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=2) as z:
     # 只携带实际生成、选型和复查用到的工具，排除实验脚本与个人构建记录。
     for module in ('attach_models check_inner_planes device_values epcb_add_copper legacy_audit legacy_planes multilayer_rules ph_upgrade resolve_pcb slot_review timer_audit timer_copper timer_layout timer_prepare').split():
         z.write(app/'tools'/(module+'.py'),'app/tools/'+module+'.py')
-    for module in ('boardreview bomcost compose contract desktools hourglass library mcuengine nativepatch power signalboard start_studio stockchange studio timer_pipeline verify workbench').split():
+    for module in ('boardreview bomcost compose contract desktools hourglass library mcuengine nativepatch nativeparts retune power signalboard start_studio stockchange studio timer_pipeline verify workbench').split():
         z.write(app/'agent'/(module+'.py'),'app/agent/'+module+'.py')
     for f in ('tools/epcb_pads.js','tools/models.json','tools/native_planes.js','tools/signal_planes.js','tools/export.js','examples/01-blink555/drc_client.js','examples/01-blink555/design.json','docs/desktop/licenses/OpenSSL.txt'):
         z.write(app/f,'app/'+f)

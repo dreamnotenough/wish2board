@@ -1,6 +1,6 @@
 # 许愿台 · 从一句话到一块板
 
-[播放实操片](../desktop/desktop.mp4) · [中文字幕](../desktop/desktop.srt) · [跟着操作](../desktop/) · [桌面版下载](https://github.com/dreamnotenough/wish2board/releases/tag/v1.1.0)
+[播放实操片](../desktop/desktop.mp4) · [中文字幕](../desktop/desktop.srt) · [跟着操作](../desktop/) · [桌面版下载](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)
 
 锁住 C5 后，如何把板子调到接近 2 Hz？从定时灯改版开始，接着做一块带低通、高通和采样分压的板子，再对照嘉立创 EDA 的图纸、网表和生产资料。
 
@@ -18,7 +18,7 @@
 03:30 打样资料和模拟超限记录
 ~~~
 
-片长 3 分 52.96 秒。需求输入、频率试算、预算筛选和三路信号板入口已换用桌面版 v1.1.0 画面，部分工程复核沿用早期录屏。旁白使用剪映“曼波讲故事”合成，保留原创配乐和中文字幕。片中有工程画面、测试记录重排和模拟输入，未实板验证。换料和料号核对使用 [JLC-DFM-Agent](https://github.com/zhu778/jlc-dfm-agent) 与 [OhmWatch](https://github.com/Austin176/ohmwatch) 的公开测试样例，第三方内容权利归原作者。
+片长 3 分 52.96 秒。网页和版本附件均为 1920 × 1080 横屏、每秒 25 帧，含 52 句嵌入字幕。新功能见[桌面版 1.2.0 复核](../desktop/verification-v1.2.md)。需求输入、频率试算、预算筛选和三路信号板入口已换用桌面版 v1.1.0 画面，部分工程复核沿用早期录屏。旁白使用剪映“曼波讲故事”合成，保留原创配乐和中文字幕。片中有工程画面、测试记录重排和模拟输入，未实板验证。换料和料号核对使用 [JLC-DFM-Agent](https://github.com/zhu778/jlc-dfm-agent) 与 [OhmWatch](https://github.com/Austin176/ohmwatch) 的公开测试样例，第三方内容权利归原作者。
 
 #嘉立创EDA AI生态热身赛
 

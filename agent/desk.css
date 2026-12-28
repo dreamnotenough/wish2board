@@ -94,3 +94,11 @@ textarea{height:77px;min-height:68px}#brief .bar{margin-top:9px}
 .launch{margin-top:12px}
 nav{margin:8px auto 12px;padding:8px}nav button,nav button.on{height:45px}
 }
+
+#channelPanel{margin:18px 0;padding-bottom:10px;border-bottom:1px solid #c5d8d6}
+.netTarget{border-top:1px solid #dfe8e8;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.netTarget small{display:block}
+.netTarget .row{display:flex;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.netTarget label{font-size:13px;flex:1;min-width:92px;max-width:148px;margin:0}
+.netTarget input{width:100%;min-width:0}
+@media(max-width:740px){.netTarget .row{flex-basis:100%;justify-content:flex-start}}

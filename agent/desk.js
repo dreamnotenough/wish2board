@@ -81,9 +81,9 @@ function live(){
   view='<strong>'+esc(a.id)+'</strong><h3>'+esc(a.name)+'</h3><p>'+esc(a.chip)+'</p>'
   caption=a.layers+' 层   ·   '+a.size_mm.join(' × ')+' mm'
  }else if(mode==='signal'){
-  let s=val('wish').split(/[；;，、,\n]/).map(v=>v.trim()).filter(Boolean)
+  let s=val('wish').split(/[；;、\n]/).map(v=>v.trim()).filter(Boolean)
   view=s.slice(0,4).map((v,i)=>'<p>0'+(i+1)+'  ━  '+esc(v.slice(0,25))+'</p>').join('')
-  caption='板宽 '+val('width')+' mm  ·  双层共地  ·  高阻负载'
+  caption=val('width')+' × '+(val('height')||'自动')+' mm  ·  '+(val('inputSide')==='right'?'右':'左')+'侧输入  ·  双层共地'
  }else{
   view='<p>✓　板框和器件位置</p><p>✓　原有网络与铜线</p><p>✓　封装和自定义属性</p>'
   caption='附加锁定   '+(val('locks')||'暂未指定')

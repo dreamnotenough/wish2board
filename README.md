@@ -4,21 +4,25 @@
 
 [三个可运行案例](#三个可运行案例) · [目标验收表](#目标验收表) · [模型复测与原始答复](datasets/retest/) · [按位号查三维模型](docs/fab/assembly40.csv) · [电路取舍与参考资料](docs/special.md)
 
-## Windows 桌面版 1.1
+## Windows 桌面版 1.2.0
 
-[**下载桌面版**](https://github.com/dreamnotenough/wish2board/releases/download/v1.1.0/WishBoard-x64.exe) · [安装与复现](docs/desktop/) · [实操片 03:53](docs/desktop/desktop.mp4) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.1.0)
+[**下载桌面版**](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe) · [安装与复现](docs/desktop/) · [实操片 03:53](docs/desktop/desktop.mp4) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)
+
+[下载新板和改版样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Examples.zip) · [查看多工程复核与适用条件](docs/desktop/verification-v1.2.md)
 
 先确认需求，再核对选型、原理图和 PCB，最后整理打样资料、记录测试结果。需安装 Node.js 和嘉立创 EDA 专业版。无需模型密钥即可试用规则选型。
 
 | 想做什么 | 可复现的结果 |
 |---|---|
 | 将 1 kHz 低通、200 Hz 高通和 5 V 到 3 V 采样分压放到同一块板 | 搜索标准阻容，组合各通道，画原理图并生成双层共地布线。支持一至四路 |
+| 5 V 转 3 V，滤波 100 Hz，负载 100 kΩ，输入静态电流不超过 0.3 mA | 标称 3.0022 V、100.404 Hz、166.48 µA。可改板宽、板高和输入方向 |
+| 在原三路板锁定 C1、R2、R3 | 调到 500 Hz、300 Hz 和 2.5 V，只改 R1、C2、R4，输出工程重新识别并复算 |
 | 给自己的 555 板改频率 | 在[示例 A](cases/A/out/) 上锁住 C5，设为 2 Hz，R6 从 100 kΩ 改为 27 kΩ，标称约 1.989 Hz，高电平占比约 82.5% |
 | 做一块四层沙漏灯 | [原生工程与驱动](docs/desktop/example/)含 12 颗红灯，外接四个三态 GPIO。52 脚、16 个网络，原生规则与独立检查通过 |
 | 从已有主控板起步 | 40 份 STM32 工程和 3 个派生方案，[双档采集](competition/F21/)、[在位联锁](competition/K41/)和[功耗记录](competition/P41/) |
 | 单独做复查 | 工程逐脚核对、原生 PCB 规则检查、BOM 物料成本核算。可追溯定时板的[未接脚](docs/desktop/review_nc.csv)及[长槽焊环](docs/desktop/review_slots.csv) |
 
-改版只写副本，限能完整解析的单页单板 `.eprj3` 阻容改值、同板同封装换料和部分 555 电路调频。`.epro2` 仅支持只读检查。库外的新芯片和复杂拓扑仍需单独设计。当前完成软件与导出文件验证，未完成实板测试。
+改版只写副本，限能完整解析的单页单板 `.eprj3` 阻容改值、同板同封装换料、独立无源通道调参和部分 555 电路调频。`.epro2` 仅支持只读检查。库外的新芯片和复杂拓扑仍需单独设计。当前完成软件与导出文件验证，未完成实板测试。
 
 [![许愿台桌面版的需求确认与四层沙漏灯预览](docs/desktop/app.png)](docs/desktop/)
 

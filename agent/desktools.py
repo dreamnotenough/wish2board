@@ -36,14 +36,18 @@ def extract(text):
         mins=value(r'([\d.]+)\s*(?:分钟|分|min\b)',0)
         return dict(mode='lamp',pitch=value(r'(?:灯距|间距)\s*([\d.]+)',11),ma=value(r'([\d.]+)\s*(?:mA|毫安)',3),
                     seconds=secs+60*mins if re.search(r'\d\s*(?:秒|s\b|分|min\b)',text,re.I) else 30)
-    if any(word in text for word in ('低通','高通','分压')):
+    if any(word in text for word in ('低通','高通','分压','时间常数','延时')):
         width=value(r'(?:板宽|宽度|宽)\s*([\d.]+)\s*(?:mm|毫米)',32)
-        return dict(mode='signal',width=width)
+        sides=re.findall(r'([左右])(?:侧|边)?输入',text)
+        ensure(len(set(sides))<=1,'请指定一种输入接口方向')
+        height=value(r'(?:板高|高度)\s*([\d.]+)\s*(?:mm|毫米)',None)
+        return dict(mode='signal',width=width,height=height,inputSide='right' if '右' in sides else 'left')
     return {}
 
 def signal_text(text):
     # 只处理明确给出的结构与尺寸，其他限制留给用户确认。
     text=re.sub(r'(?:板宽|宽度|宽)\s*[\d.]+\s*(?:mm|毫米)','',text,flags=re.I)
+    text=re.sub(r'(?:板高|高度)\s*[\d.]+\s*(?:mm|毫米)|[左右](?:侧|边)?输入','',text,flags=re.I)
     text=re.sub(r'^(?:请帮我|帮我|我想)?(?:自动)?(?:做|设计|画|生成)(?:一块|一个)?(?:双层|两层|2层)?(?:信号调理板|滤波板)?[，,：: ]*','',text)
     return text.replace('再加一路','；一路').replace('加一路','；一路').replace('加上','；').replace('、','；').replace('，再来','；')
 

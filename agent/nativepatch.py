@@ -1,7 +1,9 @@
 """将通用阻容值补丁应用到原生工程副本；所有几何和网络均强制锁定。"""
 import base64
+from collections import Counter
 import hashlib
 import io
+import math
 import json
 import os
 from pathlib import Path
@@ -66,18 +68,22 @@ def parse(data):
             if key in ('Name', 'Value'):
                 overrides.append((i, b))
     eligible = {}
+    device_counts = Counter(links.values())
+    label_counts = Counter(labels.values())
     for part, ref in labels.items():
         if not re.fullmatch('[RC][0-9]+', ref or '') or part in frozen:
             continue
-        dev = links[part]
+        dev = links.get(part)
+        if not dev or dev not in devices:
+            continue
         row, meta = devices[dev]
-        attr = meta['attributes']
-        if (meta['title'] != {'R': 'RES', 'C': 'CAP'}[ref[0]] or
+        attr = meta.get('attributes') or {}
+        if (meta.get('title') != {'R': 'RES', 'C': 'CAP'}[ref[0]] or
                 not attr.get('Value') or attr.get('Value') != attr.get('Name') or
                 attr.get('Supplier Part') or attr.get('Manufacturer Part') or
-                list(links.values()).count(dev) != 1):
+                device_counts[dev] != 1):
             continue
-        ensure(list(labels.values()).count(ref) == 1, ref+' 位号重复')
+        ensure(label_counts[ref] == 1, ref+' 位号重复')
         eligible[ref] = (attr['Value'], row, meta, part)
     return lines, eligible, overrides, nets
 
@@ -177,14 +183,12 @@ return {drc,rules,png:btoa(bin),...files};
             ensure(z.namelist() and z.testzip() is None, name+' 文件校验失败')
         (folder/(name+'.'+ext)).write_bytes(data)
     (dest/'sch.png').write_bytes(base64.b64decode(value['png'], validate=True))
-    rows = list(openpyxl.load_workbook(io.BytesIO((folder/'bom.xlsx').read_bytes()), read_only=True).active.values)
-    bom = {ref.strip(): row[5] for row in rows[1:] if row[3] for ref in row[3].split(',')}
+    bom = _bom(dest)
     for ref, val in changes.items():
-        ensure(bom.get(ref) == val, ref+' 导出物料表数值不一致')
+        ensure(ref in bom and bom[ref][2] == val, ref+' 导出物料表数值不一致')
     if codes:
-        materials = {ref.strip():row[8] for row in rows[1:] if row[3] for ref in row[3].split(',')}
         for ref,code in codes.items():
-            ensure(materials.get(ref)==code,ref+' 导出料号与换料目标不一致')
+            ensure(ref in bom and bom[ref][5] == code,ref+' 导出料号与换料目标不一致')
     if capture:
         return normalized
     return {'pcb': value['drc'], 'schematic': value['rules'], 'parts': len(bom)}
@@ -219,45 +223,104 @@ def patch(source, dest, changes, locks):
     paths = files(source)
     original = [p.read_bytes() for p in paths]
     values = inventory(source)
+    # 锁定只需图板都能确认位号。带精度标注的采样电阻等仍不可自动改值。
+    if set(locks) - values.keys():
+        import boardreview
+        sheets, boards = boardreview.read_pair(source)
+        ensure(len(sheets)==len(boards)==1 and set(locks) <= sheets[0].refs.keys() & boards[0].refs.keys()
+               and all(re.fullmatch('[RC][0-9]+', r) for r in locks), '有锁定位号不在图板内')
     for k, v in changes.items():
         ensure(k in values, k+' 不是可改值的独立通用阻容')
         ensure(k not in locks, k+' 已锁定')
-        number(k, v)
-        ensure(v != values[k], k+' 未改变')
+        ensure(not math.isclose(number(k, v), number(k, values[k]), rel_tol=1e-12), k+' 标称值没有变化')
     before = {k: values[k] for k in changes}
+    updated = [original[0]]
+    for data in original[1:]:
+        new, _ = rewrite(data, changes, before)
+        prove(data, new, changes, before)
+        updated.append(new)
+    result = dict(before=before, after=changes, locks=locks,
+                  note='仅更新阻容标称值，打样前复核料号、耐压、功耗、容差和受影响功能。')
+    try:
+        upper, lower, cap = timing_parts(source, values)
+        def frequency(v):
+            return round(1.44/((number(upper,v[upper])+2*number(lower,v[lower]))*number(cap,v[cap])),6)
+        result.update(before_hz=frequency(values), after_hz=frequency({**values, **changes}))
+    except ValueError:
+        pass
+    return publish(source, dest, paths, original, updated, result)
+
+
+def _bom(root):
+    path = root/'manufacture/bom.xlsx'
+    wb = openpyxl.load_workbook(io.BytesIO(path.read_bytes()), read_only=True)
+    try:
+        rows = list(wb.active.values)
+    finally:
+        wb.close()
+    ensure(rows and len(rows[0]) >= 9 and rows[0][3:6] == ('Designator', 'Footprint', 'Value')
+           and rows[0][8] == 'Supplier Part', '导出的物料表列结构与预期不符')
+    parts = {}
+    for row in rows[1:]:
+        if not row[3]:
+            continue
+        for s in str(row[3]).split(','):
+            ref = s.strip()
+            ensure(ref and ref not in parts, '物料表位号重复或为空 '+ref)
+            parts[ref] = (row[2], *row[4:])
+    return parts
+
+
+def publish(source, dest, paths, original, updated, result):
+    """在两个临时副本上分别做原生检查，仅在整套核对通过后发布新目录。"""
+    import boardreview
+    dest = Path(dest).resolve()
+    ensure(not dest.exists() and not dest.is_relative_to(source), '新版须另存到原工程外尚不存在的目录')
+    ensure(files(source) == paths and [p.read_bytes() for p in paths] == original, '原图在准备改版时发生变化')
+    ensure(updated[0] == original[0], '工程索引发生变化')
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent, ignore_cleanup_errors=True) as tmp:
-        root = Path(tmp)/'native'
-        root.mkdir()
-        updated = [original[0]]
-        for data in original[1:]:
-            new, _ = rewrite(data, changes, before)
-            prove(data, new, changes, before)
-            updated.append(new)
-        for p, content in zip(paths, updated):
-            target = root/p.relative_to(source)
-            target.parent.mkdir(exist_ok=True, parents=True)
-            target.write_bytes(content)
-        result = export_native(root, Path(tmp)/'export.js', changes)
-        def digest(data):
-            return [hashlib.sha256(block).hexdigest() for block in data]
-        ensure([p.read_bytes() for p in paths] == original, '原工程有并发修改，请重新打开')
-        for p, content in zip(paths, updated):
-            (root/p.relative_to(source)).write_bytes(content)
-        ensure(inventory(root) == {**values, **changes}, '回读参数与改版要求不一致')
-        result.update(before=before, after=changes, locks=locks, geometry_locked=True,
-                      networks_locked=True, original_sha256=digest(original), revised_sha256=digest(updated),
-                      note='仅更新阻容标称值，打样前复核料号、耐压、功耗、容差和受影响功能。')
-        try:
-            upper,lower,cap=timing_parts(source,values)
-        except ValueError:
-            pass
-        else:
-            def frequency(v):
-                return round(1.44/((number(upper,v[upper])+2*number(lower,v[lower]))*number(cap,v[cap])),6)
-            result.update(before_hz=frequency(values), after_hz=frequency({**values, **changes}))
-        (root/'patch.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8')
+        old, out = Path(tmp)/'baseline', Path(tmp)/'native'
+        for root, blocks in [(old, original), (out, updated)]:
+            for path, data in zip(paths, blocks):
+                target = root/path.relative_to(source)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+        a, b = boardreview.inspect(old), boardreview.inspect(out)
+        for label, report in [('原板', a), ('新版', b)]:
+            ensure(not report['errors'] and report['pins'], label+'图板待复核。'+'、'.join(report['errors'][:3]))
+        # 料号对应符号的引脚枚举顺序可能不同，逐项比较位号、脚号、脚名、网络和重复次数。
+        ensure(Counter(map(tuple, a['pins'])) == Counter(map(tuple, b['pins'])), '引脚名称、物理脚号或网络改变')
+        ensure((a['tracks'], a['vias']) == (b['tracks'], b['vias']), '走线或过孔数量改变')
+        values = result['after']
+        codes = {k:v['code'] for k,v in result.get('new_parts', {}).items()}
+        expected = dict(a['parts'])
+        for ref, value in values.items():
+            ensure(ref not in result['locks'], ref+' 已锁定')
+            expected[ref] = [value, codes.get(ref, '通用阻容')]
+        ensure(expected == b['parts'], '换料或改值回读与要求不一致')
+        baseline = export_native(old, Path(tmp)/'before.js', {}, capture=True)
+        checked = export_native(out, Path(tmp)/'after.js', values, codes=codes, baseline=baseline)
+        first, second = _bom(old), _bom(out)
+        ensure(first.keys() == second.keys(), '物料表位号集合变化')
+        for ref, row in first.items():
+            if ref in values:
+                ensure(row[1] == second[ref][1], ref+' 封装变化')
+                if ref in codes:
+                    donor = result['new_parts'][ref]['donor']
+                    ensure(second[ref] == first[donor], ref+' 导出物料与供料器件不一致')
+            else:
+                ensure(row == second[ref], ref+' 未授权物料变化')
+        ensure([p.read_bytes() for p in files(out)] == updated, '导出后图纸意外变化')
+        def digest(blocks):
+            return [hashlib.sha256(block).hexdigest() for block in blocks]
+        result.update(checked, previous_warnings=len(baseline), verified_pins=len(a['pins']),
+                      tracks=a['tracks'], vias=a['vias'], verified_bom=len(second),
+                      geometry_locked=True, networks_locked=True,
+                      original_sha256=digest(original), revised_sha256=digest(updated))
+        (out/'patch.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8')
         staged = Path(tmp)/'verified'
-        shutil.copytree(root, staged)
+        shutil.copytree(out, staged)
+        ensure(files(source) == paths and [p.read_bytes() for p in paths] == original, '原工程有并发修改，请重新打开')
         staged.rename(dest)
         return result

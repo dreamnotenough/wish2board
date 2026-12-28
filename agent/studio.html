@@ -13,8 +13,8 @@ button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #
 <div id="first"><div class="modes">
 <button onclick="choose('timer')">定时电路设计<small>按频率选型 · 自动布线</small></button>
 <button onclick="choose('mcu')">STM32 与竞赛<small>43 份板型 · 含竞赛训练板</small></button>
-<button onclick="choose('patch')">原工程改版<small>改值或换料 · 保留布线</small></button>
-<button onclick="choose('signal')">信号调理设计<small>按指标组合 1 至 4 路</small></button>
+<button onclick="choose('patch')">原工程改版<small>按网络调参 · 同封装换料</small></button>
+<button onclick="choose('signal')">信号调理设计<small>滤波 · 分压 · RC 延时</small></button>
 <button onclick="choose('lamp')">四层沙漏灯<small>四线扫描 · 12 颗红灯</small></button></div>
 <div id="workspace"><article id="brief"><h2>目标与约束</h2>
 <label>需要实现什么功能？如何验收？</label>
@@ -28,9 +28,10 @@ button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #
 <div><label>铜层数</label><select id="layers"><option>2</option><option>4</option><option>6</option></select></div></div>
 <label><input id="tp" type="checkbox"> 在 OUT 增加 TP1 测试点</label><small>USB-C 5 V 输入 · 单节锂电 · 44.45 × 27.94 mm · 标称频率偏差限值 8%。预算仅供筛选，采购须另询价。</small></div>
 <div id="mcu"><label>选择基础电路与主控</label><select id="board" onchange="boardInfo()"></select><p id="info"></p><label>主串口波特率</label><select id="baud"><option>9600</option><option>4800</option><option>19200</option></select><small>使用已布线的原生工程和配套固件。变更波特率需要 ARM GCC。改动硬件参数可在输出后继续改版。</small></div>
-<div id="signal"><label>成品板宽 / mm</label><input id="width" type="number" min="25.4" max="80" step="0.01" value="32"><p>每路写一行，也可用分号分隔。可写“两路 500 Hz 低通”或“分压 5 V 转 3 V”。按标准值选配，标称偏差不超过 5%。双层共地，低内阻源、高阻负载，分压仅用于采样。请复核负载、容差及额定值。</p></div>
-<div id="patch"><label>原生工程文件夹或 .eprj3 路径，.epro2 仅支持只读检查</label><div class="row"><input class="grow" id="source" oninput="$('inv').replaceChildren();$('drcResult').replaceChildren()" placeholder="例如 D:\Boards\S01"><button onclick="pickFile(0)">选择工程</button><button onclick="inspect()">检查工程</button><button onclick="runDRC(this)">原生 DRC</button></div><div id="drcResult" aria-live="polite"></div><div id="inv"></div><div class="row"><button onclick="example()">载入示例 A</button><label>555 自动调频 / Hz</label><input style="width:155px" id="target" type="number" step="0.01" placeholder="可选，如 2"></div><p>自动模式请留空改值清单。按引脚连接识别定时阻容，优先少换件，再选偏差较小的方案。标称偏差上限 8%。</p>
-<div class="grid"><div><label>改值清单</label><input id="changes" placeholder="C5=10uF, R5=100k"></div><div><label>额外锁定位号</label><input id="locks" placeholder="R1, R2"></div></div><p>通用阻容写 R6=27k。有采购料号的阻容可写 R6=@R4，采用本板 R4 的同封装物料。两种改法请分开操作。锁定现有走线、网络、封装、位置与板框。新版本另存，不覆盖源文件。</p></div>
+<div id="signal"><div class="grid"><div><label for="width">板宽 / mm</label><input id="width" type="number" min="25.4" max="80" step="0.01" value="32"></div><div><label for="height">板高 / mm</label><input id="height" type="number" min="17.526" max="160" step="0.001" placeholder="按通道自动计算"></div><div><label for="inputSide">输入接口</label><select id="inputSide"><option value="left">左侧输入</option><option value="right">右侧输入</option></select></div></div><p>每行一路或用分号分隔，最多四路。可指定负载、源阻抗、固定阻容和允许偏差。双层共地，分压仅用于高阻采样，RC 延时表示阶跃响应的时间常数。</p>
+<div class="row"><button onclick="useSignal(0)">带负载的分压滤波</button><button onclick="useSignal(1)">固定电容与延时</button><button onclick="useSignal(2)">三路独立信号</button></div></div>
+<div id="patch"><label>原生工程文件夹或 .eprj3 路径，.epro2 仅支持只读检查</label><div class="row"><input class="grow" id="source" oninput="changeSource()" placeholder="例如 D:\Boards\S01"><button onclick="pickFile(0)">选择工程</button><button onclick="inspect()">检查工程</button><button onclick="runDRC(this)">原生 DRC</button></div><div id="drcResult" aria-live="polite"></div><div id="channelPanel" hidden></div><div id="inv"></div><div class="row"><button onclick="example()">载入示例 A</button><label>555 自动调频 / Hz</label><input style="width:155px" id="target" type="number" step="0.01" placeholder="可选，如 2"></div><p>自动模式请留空改值清单。按引脚连接识别定时阻容，优先少换件，再选偏差较小的方案。标称偏差上限 8%。</p>
+<div class="grid"><div><label>改值清单</label><input id="changes" placeholder="C5=10uF, R5=100k"></div><div><label>额外锁定位号</label><input id="locks" placeholder="R1, R2"></div></div><p>通用阻容写 R6=27k。带料号的阻容可填目标值自动查找同板同封装物料，也可写 R6=@R4 指定来源。两种改法请分开操作。同板匹配只核对阻容值、封装和引脚，须另查耐压、功耗、容差、介质与温度等级。锁定现有走线、网络、封装、位置与板框。新版本另存，不覆盖源文件。</p></div>
 <label><input id="confirmed" type="checkbox"> 已核对目标、参数和限制，按表单值生成。</label>
 <div class="bar"><small>Ctrl + Enter  确认需求</small><button title="Ctrl + Enter" class="primary" id="plan" onclick="review()">确认需求，开始选型 →</button></div>
 </article><div id="rail"><section class="ink"><div class="rtitle"><span id="pvTitle"></span><span id="pvTag"></span></div><div id="liveView"></div><div id="pvText"></div><div id="playCtl" hidden><button id="flip" onclick="flipGlass()">翻转</button><button onclick="pauseGlass()" id="pauseGlass">暂停</button><button onclick="clockStart()">重置</button></div></section>
@@ -65,16 +66,56 @@ function suggestValues(obj){
  live();$('extra').textContent=(obj.reason||'请核实建议与需求是否一致。')
 }
 async function suggest(){let w=val('wish'),f=w.match(/([\d.]+)\s*(赫兹|hz)/i),b=w.match(/([\d.]+)\s*元/),l=w.match(/([246])\s*层/)
+ if(mode==='patch'&&val('source').trim()){await inspect();$('extra').textContent='已读取工程。请按实际网络填写调参目标，或指定改值清单。';return}
  if(/沙漏/.test(w)){let p=await post('extract',{wish:w});choose('lamp',true);for(let k of ['pitch','ma','seconds'])$(k).value=p[k];clockStart();live();$('extra').textContent='采用外接主控方案，核对 4 层、12 灯、三态 GPIO 及单灯电流。';return}
- if(/低通|高通|分压/.test(w)){let p=await post('extract',{wish:w});choose('signal',true);if(/宽/.test(w))$('width').value=p.width;let v=await post('plan',{mode,wish:w,width:val('width')});$('extra').textContent=v.summary;return}
+ if(/低通|高通|分压|时间常数|延时/.test(w)){let p=await post('extract',{wish:w});choose('signal',true);if(/宽/.test(w))$('width').value=p.width;if(p.height!=null)$('height').value=p.height;if(/[左右](?:侧|边)?输入/.test(w))$('inputSide').value=p.inputSide;live();let v=await post('plan',{mode,wish:w,width:val('width'),height:val('height'),inputSide:val('inputSide')});$('extra').textContent=v.summary;return}
  if(/555|定时灯|呼吸灯/.test(w)){suggestValues({board:'TIMER',hz:f?.[1],budget:b?.[1],layers:l?.[1]});if(/增加测试点|加测试点|增加 TP1|加 TP1/.test(w))$('tp').checked=true;live()}
  else {let a=await post('suggest',{wish:w});if(!a.length)throw Error('未匹配可用板型，请手动选择并核对需求');suggestValues({board:a[0].id,reason:'建议板号 '+a.slice(0,3).map(v=>v.id+' '+v.name).join('、')})}}
-async function ai(){if(/低通|高通|分压|沙漏/.test(val('wish')))return suggest();$('notice').textContent='正在请求本机模型…';try{suggestValues(await post('model',{model:val('model'),wish:val('wish')}))}finally{$('notice').textContent=''}}
-async function example(){$('source').value=await post('example');$('drcResult').textContent='';$('confirmed').checked=false;$('changes').value='';await inspect()}
+async function ai(){if(mode==='patch'&&val('source').trim())return suggest();if(/低通|高通|分压|时间常数|延时|沙漏/.test(val('wish')))return suggest();$('notice').textContent='正在请求本机模型…';try{suggestValues(await post('model',{model:val('model'),wish:val('wish')}))}finally{$('notice').textContent=''}}
+function useSignal(i){
+ const options=['分压滤波 5 V 转 3 V 100 Hz，负载 100 kΩ，静态电流 ≤ 0.3 mA','RC 延时 10 ms；低通 1 kHz 固定电容 10 nF','低通 1 kHz；高通 200 Hz；分压 5 V 转 3 V']
+ $('wish').value=options[i];$('wish').dispatchEvent(new Event('input',{bubbles:true}));return suggest()
+}
+function changeSource(){
+ clearInspection()
+ for(let id of ['target','changes','locks'])$(id).value=''
+}
+function clearInspection(){
+ for(let id of ['channelPanel','inv','drcResult'])$(id).replaceChildren()
+ $('channelPanel').hidden=true;delete $('channelPanel').dataset.sha;$('confirmed').checked=false
+}
+function renderChannels(r){
+ let el=$('channelPanel')
+ if(r.sha)el.dataset.sha=r.sha
+ if(!r.channels?.length)return
+ el.hidden=false
+ el.innerHTML='<h3>按网络调参</h3><p>仅列出引脚核对一致、由接插件引出的独立通用阻容。留空即可保留。按低内阻源、高阻负载计算，偏差只计标称值。请勿同时填写手动清单或 555 调频。</p>'+r.channels.map(c=>{
+  const divider=c.kind==='分压'
+  return '<section class="netTarget" data-id="'+esc(c.id)+'"><div><b>'+esc(c.kind+' · '+c.src+' → '+c.out)+'</b><small>'+esc(c.refs.map((r,j)=>r+' '+c.values[j]).join('　')+' · '+c.ground)+'</small></div><div class="row">'+(divider?'<label>输入 / V<input class="netVin" type="number" step="any" min="0" max="5" placeholder="实际输入"></label>':'')+'<label>'+ (divider?'输出 / V':'截止频率 / Hz')+'<input class="netGoal" type="number" min="0" step="any" placeholder="保持原值"></label><label>允许偏差 / %<input class="netTol" type="number" min="0.01" max="5" step="any" value="5"></label></div></section>'
+ }).join('')
+}
+function readTargets(){
+ return [...document.querySelectorAll('.netTarget')].filter(el=>el.querySelector('.netGoal').value||el.querySelector('.netVin')?.value).map(el=>({id:el.dataset.id,vin:el.querySelector('.netVin')?.value,target:el.querySelector('.netGoal').value,tolerance:el.querySelector('.netTol').value}))
+}
+function resultsPanel(r){
+ const n=x=>Number(x).toLocaleString('zh-CN',{maximumSignificantDigits:6,useGrouping:false})
+ if(r.tuning?.length)return '<h3>通道复算</h3>'+table(r.tuning.map(t=>[t.out+' · '+t.kind,n(t.target)+' '+t.unit,n(t.before)+' → '+n(t.after)+' '+t.unit,n(t.error_pct)+'%',t.locked.join('、')||'无']),['输出','目标','原值 → 新值','标称偏差','锁定'])
+ if(!r.calculations?.length)return ''
+ return '<h3>各路计算结果</h3>'+table(r.calculations.map(c=>{
+  let values=[]
+  if(c.output_v!=null)values.push(n(c.output_v)+' V')
+  if(c.cutoff_hz!=null)values.push(n(c.cutoff_hz)+' Hz')
+  if(c.tau_ms!=null)values.push(n(c.tau_ms)+' ms')
+  if(c.dc_current_ma!=null)values.push(n(c.dc_current_ma)+' mA')
+  if(c.passband_gain!=null)values.push('通带增益 '+n(c.passband_gain))
+  return [c.channel+' · '+c.kind,c.refs.join('、'),values.join(' · '),n(c.error*100)+'%',n(c.tolerance*100)+'%']
+ }),['通道','器件','标称结果','最大偏差','允许偏差'])+'<small>负载与源阻抗是计算条件，不加入器件清单。请另行核对器件公差、功率和耐压。</small>'
+}
+async function example(){$('source').value=await post('example');changeSource();await inspect()}
 async function inspect(){
- let source=val('source');$('inv').textContent='正在读取工程…'
+ clearInspection();let source=val('source');$('inv').textContent='正在读取工程…'
  try{
- let r=await post('inspect',{source});if(source!==val('source'))return
+ let r=await post('inspect',{source});if(source!==val('source'))return;renderChannels(r)
  $('inv').innerHTML='<div class="'+(r.errors.length?'warn':'tip')+'">'+esc(r.pages+' 页原理图 · '+r.boards+' 张 PCB · '+r.tracks+' 段走线 · '+r.status)+(r.errors.length?'<br>'+r.errors.slice(0,20).map(esc).join('<br>'):'')+(r.errors.length>20?'<br>共 '+r.errors.length+' 项，显示前 20 项':'')+'</div>'+table(Object.entries(r.parts).map(([ref,pair])=>[ref,...pair]),['位号','参数','采购料号'])+(r.pins.length?'<details><summary>核对一致的引脚</summary>'+table(r.pins,['位号','脚号','名称','网络'])+'</details>':'')
  }catch(e){$('inv').textContent='';throw e}
 }
@@ -83,9 +124,10 @@ async function setting(){sys(await post('eda',{path:val('eda')}))}
 function table(rows,heads){return '<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 async function review(){if($("plan").disabled)return;$("plan").disabled=true;try{
  if(!$('confirmed').checked)throw Error('请先核对并勾选需求确认。')
- req={mode,tp:$('tp').checked};for(let k of ['wish','board','hz','budget','layers','source','locks','target','changes','baud','width','pitch','ma','seconds'])req[k]=val(k)
+ req={mode,tp:$('tp').checked};for(let k of ['wish','board','hz','budget','layers','source','locks','target','changes','baud','width','height','inputSide','pitch','ma','seconds'])req[k]=val(k)
+ if(mode==='patch'){req.targets=readTargets();req.inspected=$('channelPanel').dataset.sha}
  let r=await post('plan',req);req.sha=r.sha;lastPlan=r;state={};page(1)
- $('content').innerHTML='<article><h2>'+esc(req.wish)+'</h2><div class="'+(r.ok?'tip':'warn')+'">'+esc(r.summary)+'</div>'+table(r.items,mode==='patch'?['位号','现值','目标值']:['位号','参数','器件'])+'</article><div class="bar"><button onclick="page(0)">← 修改需求</button>'+(r.ok?'<button id="generate" class="primary" onclick="generate()">确认选型，生成工程 →</button>':'<span>超限，暂不能生成</span>')+'</div>'
+ $('content').innerHTML='<article><h2>'+esc(req.wish)+'</h2><div class="'+(r.ok?'tip':'warn')+'">'+esc(r.summary)+'</div>'+resultsPanel(r)+table(r.items,mode==='patch'?['位号','现值','目标值']:['位号','参数',mode==='signal'?'引脚与网络':'器件'])+'</article><div class="bar"><button onclick="page(0)">← 修改需求</button>'+(r.ok?'<button id="generate" class="primary" onclick="generate()">确认选型，生成工程 →</button>':'<span>超限，暂不能生成</span>')+'</div>'
  showCanvas(r)
 }finally{$("plan").disabled=false}
 }

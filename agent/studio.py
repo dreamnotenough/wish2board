@@ -36,7 +36,7 @@ def settings():
 settings()
 from workbench import preview
 import compose
-import mcuengine, nativepatch, boardreview, stockchange, signalboard, hourglass, desktools
+import mcuengine, nativepatch, boardreview, retune, signalboard, hourglass, desktools
 
 def original(s):
     require(s.strip().strip('"'),'请填写原工程路径')
@@ -86,9 +86,20 @@ def plan(d):
         require('沙漏' in d['wish'],'请填写沙漏灯板需求')
         desktools.extract(d['wish'])
         return hourglass.compose(d)
-    if mode=='signal':return signalboard.compose(desktools.signal_text(d['wish']),d.get('width',26.67))
+    if mode=='signal':
+        params=desktools.extract(d['wish'])
+        width=d.get('width',params.get('width',26.67))
+        height=d.get('height') or params.get('height')
+        side=d.get('inputSide',params.get('inputSide','left'))
+        if re.search(r'(?:板宽|宽度|宽)\s*[\d.]+\s*(?:mm|毫米)',d['wish'],re.I):
+            require(math.isclose(float(width),params['width']),'板宽与文字需求不同，请提取参数或修正输入')
+        if params.get('height') is not None:
+            require(math.isclose(float(height),params['height']),'板高与文字需求不同，请提取参数或修正输入')
+        if re.search('[左右](?:侧|边)?输入',d['wish']):
+            require(side==params['inputSide'],'输入方向与文字需求不同，请提取参数或修正输入')
+        return signalboard.compose(desktools.signal_text(d['wish']),width,height,side)
     if mode=='timer':
-        require(not re.search(r'沙漏|低通|高通|分压|STM32|ESP32|WS2812|MPU6050',d['wish'],re.I),
+        require(not re.search(r'沙漏|低通|高通|分压|延时|时间常数|STM32|ESP32|WS2812|MPU6050',d['wish'],re.I),
                 '当前选的是 555 定时灯。请先从需求提取参数，核对电路类型和控制方式。')
         require(re.search(r'555|定时|闪烁|闪灯|频闪|振荡|方波|呼吸灯|赫兹|[0-9]\s*Hz',d['wish'],re.I),
                 '当前模式只生成 555 定时灯，请说明定时需求或选择匹配的设计方式。')
@@ -122,12 +133,25 @@ def plan(d):
     signature=digest(src)
     review=boardreview.inspect(src)
     require(not review['errors'] and review['pins'],'请先解决图板核对项。'+'、'.join(review['errors'][:3]))
-    stock='@' in d['changes']
+    targets=d.get('targets',[])
+    require(isinstance(targets,list),'通道目标格式无效')
+    stock=False
+    if d['changes'].strip():
+        import nativeparts
+        stock=nativeparts.is_stock(src,d['changes'])
+    tuning=[]
+    if targets or d.get('inspected'):
+        require(signature==d.get('inspected'),'原工程已变化，请重新检查工程后设置目标')
+    if targets:
+        require(not d['changes'].strip() and not d.get('target','').strip(),'通道调参、555 调频与手动改值请分开操作')
     inv={r:' · '.join(pair) for r,pair in review['parts'].items()} if stock else nativepatch.inventory(src)
     changes={}
     locks=[x for x in re.split(r'[,，;；\s]+',d['locks'].upper()) if x]
-    require(set(locks)<=inv.keys(),'额外锁定仅填可读阻容位号，用逗号隔开')
+    require(set(locks)<=review['parts'].keys(),'额外锁定仅填可读阻容位号，用逗号隔开')
     note=''
+    if targets:
+        changes,tuning=retune.solve(review,inv,targets,locks)
+        note='按引脚连接识别通道，优先少换件。按低内阻源、高阻负载复算，未计元件容差。'
     if d.get('target','').strip():
         require(not d['changes'].strip(),'自动调频和手动改值只能选一种')
         changes,note=tune(src,inv,locks,d['target'])
@@ -138,8 +162,10 @@ def plan(d):
         require(sep and ref in inv and val.strip() and ref not in changes,'改值格式或位号错误，请按 R1=10k 填写，勿重复')
         require(ref not in locks,ref+' 已锁定，拒绝修改')
         if stock:
-            val=val.strip().upper()
-            require(re.fullmatch('@[RC][0-9]+',val),'请统一按 R6=@R4 格式指定已有物料')
+            val=val.strip()
+            if val.startswith('@'):
+                val=val.upper()
+                require(re.fullmatch('@[RC][0-9]+',val),'请写已有位号，如 R6=@R4')
         else:
             nativepatch.number(ref,val.strip())
         require(inv[ref]!=val.strip(),ref+' 的值没有变化')
@@ -147,11 +173,12 @@ def plan(d):
     require(changes,'请至少指定一个改值')
     shown=changes
     if stock:
-        old,new=stockchange.prepare(src,changes,locks)
-        shown={ref:p['value']+' · '+p['code'] for ref,p in new.items()}
-        note='采用同板已有物料，须复核功率、耐压和容差。'
+        old,new=nativeparts.prepare(src,changes,locks)
+        shown={ref:p['value']+' · '+p['code']+' · 取自 '+p['donor'] for ref,p in new.items()}
+        note='采用同板已有物料，请复核功率、耐压、容差、介质和温度等级。'
     require(signature==digest(src),'原工程在读取时发生变化')
-    return dict(ok=True,source=str(src),sha=signature,changes=changes,locks=locks,stock=stock,
+    inv = {**{k:' · '.join(review['parts'][k]) for k in locks}, **inv}
+    return dict(ok=True,source=str(src),sha=signature,changes=changes,locks=locks,stock=stock,tuning=tuning,
         summary=note+'  '+ '、'.join(f'{k} {inv[k]} → {v}' for k,v in shown.items())+' · 布局、网络和走线锁定',items=[[k,inv[k],shown.get(k,'锁定' if k in locks else '保留')] for k in sorted(inv,key=lambda k:(k not in changes,k not in locks,k))])
 
 def artifacts(out):
@@ -199,7 +226,11 @@ def build(d, folder, progress):
         require(not folder.is_relative_to(src),'输出目录不能在原工程中')
         require(v['sha']==d['sha'],'原工程已变化，请重新确认选型')
         progress('在副本上更新参数并复查网络、走线与锁定项')
-        result=(stockchange if v['stock'] else nativepatch).patch(src,out,v['changes'],v['locks'])
+        if v['stock']:
+            import nativeparts
+            result=nativeparts.patch(src,out,v['changes'],v['locks'])
+        else:
+            result=nativepatch.patch(src,out,v['changes'],v['locks'])
         rows=[['位号','原值','新版','原料号','新料号','处理方式']]
         for k,(val,code) in boardreview.inspect(src,False)['parts'].items():
             rows.append([k,val,result['after'].get(k,val),code,result.get('new_parts',{}).get(k,{}).get('code',code),
@@ -214,6 +245,13 @@ def build(d, folder, progress):
     if mode!='mcu':
         require(not review['errors'] and review['pins'],'图板逐脚核对未通过。'+'、'.join(review['errors'][:3]))
     progress('整理交付文件并核对版本散列')
+    if v.get('tuning'):
+        verified=retune.verify(v['tuning'],review,nativepatch.inventory(out))
+        save(out/'retune.json',verified)
+        result['tuning']=verified
+        v['summary']+=' · 已从新版图板回读 '+str(len(verified))+' 路标称参数'
+    if v.get('calculations'):
+        save(out/'selection-math.json',v['calculations'])
     files=artifacts(out)
     require(len(list(out.glob('*.eprj3')))==1 and list(out.rglob('*.esch2')) and list(out.rglob('*.epcb2')), '缺少完整原生工程')
     save(folder/'result.json',result)
@@ -306,7 +344,20 @@ def act(op,d):
         src=Path(raw).expanduser().resolve()
         require(src.is_dir() or src.suffix.lower() in ('.eprj3','.epro2'),'请选择工程目录或原生工程文件')
         require(src.exists(),'工程文件不存在')
-        return boardreview.inspect(src)
+        if src.suffix.lower()=='.epro2':
+            return boardreview.inspect(src)
+        root=src.parent if src.is_file() else src
+        sig=digest(root)
+        info=boardreview.inspect(src)
+        if info['pins'] and not info['errors']:
+            try:
+                values=nativepatch.inventory(root)
+                info['channels']=retune.channels(info,values)
+            except ValueError as exc:
+                info['channelNote']=str(exc)
+        require(sig==digest(root),'工程在检查时发生变化，请重新读取')
+        info['sha']=sig
+        return info
     if op=='inventory':return nativepatch.inventory(original(d['source']))
     if op=='plan':
         v=plan(d)
