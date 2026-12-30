@@ -1,3 +1,5 @@
+> **历史资料。** 下方的数字、视频地址和发布步骤仅适用于早期版本。当前请使用[参赛演示](https://dreamnotenough.github.io/wish2board/)、[提交前核对](submit-checklist.md)和[视频简介](demo/upload-copy.md)。正式话题为 `#嘉立创EDA AI生态热身赛`。
+
 # Trae CN 的站点与模型（本机实测）
 
 ## 〇、已经上线了（2026-12-10 15:41 复核）

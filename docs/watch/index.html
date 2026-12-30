@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>许愿台 · 从一句话到一块板｜嘉立创 EDA 参赛演示</title>
+<meta name="description" content="许愿台实操演示。复现定时灯的预算拦截与锁定改版，核对三路信号板、制造文件和模拟测试。#嘉立创EDA AI生态热身赛">
+<meta name="theme-color" content="#071a23">
+<link rel="stylesheet" href="watch.css">
+<script src="watch.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="主导航">
+    <a href="./" class="brand"><svg width="33" height="35" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9 16 2 30 9 16 16Z M2 16 16 23 30 16 M2 23 16 30 30 23"/></svg>许愿台 <span>WishBoard</span></a>
+    <a href="lab.html">在线实验</a>
+    <a href="#replay">跟做示例</a>
+    <a href="https://github.com/dreamnotenough/wish2board">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="theater" aria-labelledby="title">
+    <div class="wrap">
+      <div class="intro">
+        <div><p class="topic">#嘉立创EDA AI生态热身赛</p>
+        <h1 id="title">锁住电容，定时灯还能调到 <em>2 Hz</em> 吗？</h1></div>
+        <div class="facts">04:22　/　1080p　/　中文字幕</div>
+      </div>
+      <div class="stage">
+        <div class="screen">
+          <video playsinline controls preload="metadata" poster="cover.jpg" src="review.mp4" aria-label="许愿台硬件设计与改版实操" aria-describedby="description">请使用下方链接下载演示片。</video>
+          <button id="start" type="button" hidden aria-label="播放参赛演示"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></button>
+        </div>
+        <aside aria-labelledby="chapter-title">
+          <div class="rail-head"><h2 id="chapter-title">演示章节</h2><span id="position">01 / 15</span></div>
+          <ol id="chapters">
+            <li><button type="button" data-time="0" aria-current="true"><span>00:00</span>从封装间距说起</button></li>
+            <li><button type="button" data-time="13.18"><span>00:13</span>试算频率和预算</button></li>
+            <li><button type="button" data-time="42.38"><span>00:42</span>锁住 C5，改到 2 Hz</button></li>
+            <li><button type="button" data-time="68.88"><span>01:08</span>设计三路信号板</button></li>
+            <li><button type="button" data-time="92.16"><span>01:32</span>在图纸和 PCB 上找接口</button></li>
+            <li><button type="button" data-time="111.74"><span>01:51</span>调整四层板的装配间距</button></li>
+            <li><button type="button" data-time="129.44"><span>02:09</span>检查六层板的采样时序</button></li>
+            <li><button type="button" data-time="146.24"><span>02:26</span>逐条复核五条提示</button></li>
+            <li><button type="button" data-time="174.02"><span>02:54</span>比对引脚与采购料号</button></li>
+            <li><button type="button" data-time="194.16"><span>03:14</span>复测三个助手的答案</button></li>
+            <li><button type="button" data-time="210.34"><span>03:30</span>打样文件与模拟超限</button></li>
+            <li><button type="button" data-time="232.96"><span>03:53</span>新版能力与限制</button></li>
+            <li><button type="button" data-time="240.16"><span>04:00</span>安装与示例路径</button></li>
+            <li><button type="button" data-time="247.36"><span>04:07</span>复现锁定冲突</button></li>
+            <li><button type="button" data-time="254.56"><span>04:14</span>核对改版结果与源码</button></li>
+          </ol>
+        </aside>
+      </div>
+      <div class="downloads">
+        <p id="description">实操使用 v1.1.0 与早期录屏。03:53 起补充 v1.2.0 的能力、限制和复现方法。</p>
+        <a href="review.mp4" download>下载参赛片 ↓</a>
+        <a href="review.srt" download>字幕 ↓</a>
+        <a href="https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Demo.mp4">原版备用下载</a>
+      </div>
+      <p id="fallback" role="alert" hidden>视频暂时无法播放。请下载参赛片，或选择上方原版备用下载。</p>
+    </div>
+  </section>
+  <section id="replay" class="wrap" aria-labelledby="how">
+    <div class="try"><span>无需安装，浏览器即可试用</span><a href="lab.html#timer">调频并导出原生工程 →</a><a href="lab.html#climate">温湿度报警实验 →</a><a href="audit.html">逐焊盘复核 →</a></div>
+    <div class="headline"><h2 id="how">跟做一次锁定改版</h2><a class="action" href="WishBoard-A.zip" download>下载示例 A ↓</a></div>
+    <p class="lead">从同一块定时灯出发，先验证软件会阻止误改，再核对换一颗电阻后的结果。</p>
+    <ol class="steps">
+      <li><h3>打开示例 A</h3>在 Windows x64 安装 Node.js，启动嘉立创 EDA 专业版和<a href="https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe">许愿台桌面版</a>。完整解压示例 A，保留相邻的 sch 和 pcb 目录。在“原工程改版”选中 .eprj3，点“检查工程”。</li>
+      <li><h3>试一次冲突</h3>在“额外锁定位号”填 <code>C5</code>，尝试手动改为 <code>C5=10uF</code>。应看到冲突提示。清空手动改值，继续锁定 C5，将自动调频目标填为 <code>2</code> Hz，再生成副本。</li>
+      <li><h3>对照改版副本</h3>电容应保持 4.7 µF，R6 从 100 kΩ 改为 27 kΩ。标称频率从 1.021 Hz 变为 1.989 Hz，高电平占空比从 66.7% 增至 82.5%。核对占空比是否适合实际负载。</li>
+    </ol>
+    <div class="boundary">
+      <h2>哪些结果已验证？</h2>
+      <div>
+        <p>许愿台面向做课程设计和样板验证的硬件开发者。桌面版已支持需求拆解、约束选型、原生图板生成、阻容改版、制造资料和测试记录。v1.2.0 增加按负载选型和独立无源通道锁定调参。</p>
+        <p>自动求解限于可识别的电路与完整工程。视频中 3.68 V 为模拟输入，尚未焊接上电。原理图和 PCB 检查不能替代实板验证。</p>
+        <a href="https://github.com/dreamnotenough/wish2board/tree/main/docs/desktop">桌面版说明 ↗</a>
+        <a href="https://github.com/dreamnotenough/wish2board/tree/main/docs/parts">原厂手册与引脚 ↗</a>
+        <a href="https://github.com/dreamnotenough/wish2board#三个可运行案例">离线案例 ↗</a>
+        <a href="https://github.com/dreamnotenough/wish2board#目标验收表">目标验收表 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">许愿台 · 旁白由剪映“曼波讲故事”合成，片中包含工程实录、分层示意和重排的测试记录。<a href="https://github.com/dreamnotenough/wish2board/tree/main/docs/demo">样例来源与版本说明 ↗</a></div></footer>
+</body>
+</html>

@@ -1,12 +1,89 @@
-# WishBoard 许愿台
+# 许愿台 WishBoard
 
-许愿台把中文硬件需求拆成电路模块，检查预算和约束，生成嘉立创 EDA 可编辑工程。输入条件有冲突时，工具会给出拒绝原因。自动生成范围和预制板库分开说明。
+#嘉立创EDA AI生态热身赛
 
-[三个可运行案例](#三个可运行案例) · [目标验收表](#目标验收表) · [模型复测与原始答复](datasets/retest/) · [按位号查三维模型](docs/fab/assembly40.csv) · [电路取舍与参考资料](docs/special.md)
+许愿台把中文需求变成嘉立创 EDA 可编辑工程。输入预算、目标频率和不能动的器件，先看选型与偏差，再生成原理图、PCB 和制造文件。遇到锁定冲突、物料不一致或超出支持范围的需求，软件会停下并说明原因。
+
+[**免安装试用**](https://dreamnotenough.github.io/wish2board/lab.html) · [**▶ 在线看参赛演示 · 04:22**](https://dreamnotenough.github.io/wish2board/)　·　[**下载 Windows 桌面版 1.2.0**](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe)　·　[安装与使用](docs/desktop/)　·　[三个可运行案例](#三个可运行案例)　·　[目标验收表](#目标验收表)
+
+| 从哪里开始 | 如何验证 |
+|---|---|
+| [00:37　预算拦截](https://dreamnotenough.github.io/wish2board/#t=37.37) | 将预算改为 1 元，检查停止生成的原因。12 元是筛选阈值，采购价格需另核 |
+| [00:42　锁定改版](https://dreamnotenough.github.io/wish2board/#t=42.38) | [下载示例 A](https://dreamnotenough.github.io/wish2board/WishBoard-A.zip)，完整解压后打开 cases/A/out 的工程。锁住 C5 再调到 2 Hz，核对 R6 和占空比 |
+| [01:08　三路设计](https://dreamnotenough.github.io/wish2board/#t=68.88) | 把低通、高通和采样分压放在同一块板上，对照原理图与物料表 |
+| [03:53　版本与复现](https://dreamnotenough.github.io/wish2board/#t=232.96) | 片中主体使用 v1.1.0 和早期录屏。片尾说明当前能力及安装步骤，另有 [v1.2.0 工程复核](docs/desktop/verification-v1.2.md) |
+
+[下载参赛视频](https://dreamnotenough.github.io/wish2board/review.mp4) · [备用下载，原版 03:53](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Demo.mp4) · [字幕和章节](docs/demo/) · [源码入口](agent/pipeline.py) · [模型原始答复](datasets/retest/)
+
+**验证范围**　本项目已验证软件流程、工程文件和标称计算。视频中的 3.68 V 是模拟输入，尚未焊接上电。自动设计仅覆盖已实现的电路，工程库中的成品板不代表均可从任意描述自动生成。
+
+## 先在浏览器里试
+
+| 体验 | 可复核的结果 |
+|---|---|
+| [定时灯改版](https://dreamnotenough.github.io/wish2board/lab.html#timer) | 锁住 C5，将目标改到 2 Hz。对照波形和占空比，下载仅改 R6 的可编辑工程副本。再锁住 R6，检查冲突拦截 |
+| [温湿度报警](https://dreamnotenough.github.io/wish2board/lab.html#climate) | 超过 30 ℃ 报警，回到 29 ℃ 保持，降至 27 ℃ 解除。手机浏览器可导入串口日志。[STM32 固件与接线](examples/climate/) |
+| [逐焊盘看差异](https://dreamnotenough.github.io/wish2board/audit.html) | 读取 A、B 原生图板并比对网络。保留 68 条原映射，增加 TP1.1。模拟把 R8.1 从 VBAT 改接 GND，检查能否拦截 |
+| [查手册与接线](docs/parts/) | 从 TI TLC555 的引脚表、推荐范围和计算式核对图板及阻容值，列出与参考电路的差异 |
+
+这几个入口无需配置模型。网页只对示例 A 生成副本，温湿度页面提供模拟输入和文件回放。网页不会运行 EDA，也不会把模拟数据当作传感器实测值。新实验见[使用与验证](docs/lab-online.md)。
+
+## 三个可运行案例
+
+安装 [Git](https://git-scm.com/downloads) 和 [Python 3.11 或更高版本](https://www.python.org/downloads/)。以下离线测试使用保存的需求契约，只需 Python 标准库，无需模型账号、Node.js 或 EDA 客户端。在 Windows PowerShell 运行，已克隆的用户直接从仓库根目录执行 Python 命令。
+
+~~~powershell
+git clone https://github.com/dreamnotenough/wish2board.git
+Set-Location wish2board
+python agent/selftest.py
+python agent/pipeline.py --case cases/A --skip-llm --no-verify
+python agent/pipeline.py --case cases/B --skip-llm --no-verify
+python agent/pipeline.py --case cases/C --skip-llm --no-verify
+~~~
+
+自检预期 **60/60**。各案例的实际输出保存在 `cases/<编号>/replay/`。按下表检查状态与文件内容，C 按预期拒绝时也会返回退出码 0。
+
+| 输入 | 预期结果 | 本次输出和仓库内的对照资料 |
+|---|---|---|
+| [A 定时灯](cases/A/wish.md) · 1 Hz，15 元 | `composed`，C5 为 4.7 µF，标称 1.021 Hz | `power.json` · [参考计算](cases/A/power.json) |
+| [B 从 A 改版](cases/B/wish.md) · 降至 0.5 Hz，增加测试点 | `composed`，C5 为 10 µF，标称 0.480 Hz，TP1 接 OUT。板框和原器件位置保持不变，无安装孔，跳过孔位检查 | `diff.json` · [参考差异](cases/B/diff.json) |
+| [C 超范围需求](cases/C/wish.md) · 5 元、100 W USB PD 与降压 | `refused`，功能尚未实现、链路不完整、预算不足。3 条原因、2 条建议，未生成工程 | `refusal.json` 和 `out/report.html` · [参考原因](cases/C/refusal.json) |
+
+**再试两种层数**　以下两例均应返回 `composed`。检查各自 `replay/design.json` 的 `board.layers`，D 为 4，E 为 6。四层板本身不会触发 C 的拒绝。
+
+~~~powershell
+python agent/pipeline.py --case cases/D --skip-llm --no-verify
+python agent/pipeline.py --case cases/E --skip-llm --no-verify
+~~~
+
+`--skip-llm` 读取已有契约，`--no-verify` 只做判定和设计组合。要复核原生工程、DRC 与制造文件，请按下方[完整环境](#安装完整生成环境)运行。可对照[已有回放](docs/replay.md)和[案例说明](cases/)。
+
+## 一条命令复核改版
+
+在仓库根目录运行 `python tools/review_demo.py`，打开 `scratch/review-demo/index.html`。报告按位号、脚号列出网络差异，分别展示合法改动和内存中模拟的误改。无需模型、EDA 或第三方包。[复核范围与反例](docs/review-demo.md)
+
+执行 `python tools/check_parts.py --self-test` 可检查手册、图板映射和错误输入。检查通过后仍须处理输出中的人工复核提示。
+
+## 目标验收表
+
+| 目标 | 实现和验收方法 | 状态 |
+|---|---|---|
+| 拆解需求、选型、预算与结构筛选 | [契约](agent/contract.py)校验字段，[组合器](agent/compose.py)核对功能、层数、预算和板框 | 命令行案例覆盖定时链路，桌面版另支持下列独立信号通道 |
+| 输出原理图、PCB、BOM 与制造数据 | [生成器](agent/timer_pipeline.py)构建工程，[制造检查](tools/timer_audit.py)核对位号、坐标、接口槽孔和铜区 | A、B、D、E 已实际回放 |
+| 增量改版 | 对比 A 和 B 的器件、位置和网络，改 C5 并增加 TP1 | 设计数据增量变更，重新生成工程 |
+| 保留锁定项 | 对照修改前后的板框、引脚网络及位置 | B 锁定板框和原有位置，无安装孔，跳过孔位检查 |
+| 电气和制造复查 | [电源核算](agent/power.py)、原理图检查、网表对照、6 mil 本地检查、客户端 DRC、Gerber 反查 | 本地 0 错误、5 警告，未做实物测试 |
+| 多层板 | [四层 D](cases/D/out/) 与 [六层 E](cases/E/out/) 交替设置内层 GND 和 VBAT | 客户端多层规则与内层铜区复查通过，待板厂 DFM |
+| 失败和复现 | [C 拒单](cases/C/refusal.json)、[六模型新题](datasets/unseen/)、[演示说明](docs/demo/) | 保留反例和错误条件 |
+| 按负载设计信号板 | [新建板复现](docs/desktop/verification-v1.2.md)输入 5 V 转 3 V、100 Hz、100 kΩ 负载，核对生成结果 | 标称 3.0022 V、100.404 Hz、166.48 µA |
+| 在原生图板上调参 | [三路改版](docs/desktop/verification-v1.2.md)锁住 C1、R2、R3，核对变动位号和输出回读 | 只改 R1、C2、R4。标称 482.288 Hz、294.731 Hz、2.500 V |
+| 制造资料与测试记录 | [打样与实测说明](docs/desktop/#打样与实测)核对 Gerber、BOM、坐标文件，并输入 3.68 V | 上限 3.45 V 时记录超限。仅验证模拟流程 |
+| 图板变更与资料依据 | [逐脚报告](https://dreamnotenough.github.io/wish2board/audit.html)与 [TLC555 手册核对](docs/parts/) | A、B 原生文件核对及模拟误改拦截，范围限当前样例 |
+| 温湿度回差 | [滑动读数](https://dreamnotenough.github.io/wish2board/lab.html#climate)或导入串口记录 | 模拟与固件逻辑分开验证，待实板测试 |
 
 ## Windows 桌面版 1.2.0
 
-[**下载桌面版**](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe) · [安装与复现](docs/desktop/) · [实操片 03:53](docs/desktop/desktop.mp4) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)
+[安装与复现](docs/desktop/) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)
 
 [下载新板和改版样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Examples.zip) · [查看多工程复核与适用条件](docs/desktop/verification-v1.2.md)
 
@@ -35,6 +112,8 @@
 | [![双温度传感器](series/S01/review/tilt.jpg)](series/S01/) | [![电阻表](integrated/L2/review/tilt.jpg)](integrated/L2/) | [![花盆控制器](integrated/L12/review/tilt.jpg)](integrated/L12/) |
 | 两路 TMP75 测温，带回差报警 | 用板上 1 kΩ 电阻作参考 | 温湿度与光照采集，分别控制泵和灯 |
 
+[按位号查三维模型](docs/fab/assembly40.csv) · [电路取舍与参考资料](docs/special.md)
+
 ## 从哪里开始
 
 - **做课程实验**　[12 份集成测控工程](integrated/)提供接线、显示和校准说明。无需硬件时，用 Edge 或 Chrome 打开解压后的 `labs/monitor.html`，选择“演示水位曲线”查看模拟数据。
@@ -55,7 +134,7 @@
 
 WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块。你可以打开原理图检查接线，把节奏改慢并增加测试点，也可以查出哪条要求让工程无法生成。
 
-下文的定时电路命令行示例覆盖 **USB-C 取电、单节锂电充电、TLC555 定时与 LED 驱动**。工程库另收录 STM32 采集、通信、监测板和布线变体。它们由专用脚本构建，可在嘉立创 EDA 专业版继续编辑。全部板卡仍待实物验证。
+上方的定时电路命令行示例覆盖 **USB-C 取电、单节锂电充电、TLC555 定时与 LED 驱动**。工程库另收录 STM32 采集、通信、监测板和布线变体。它们由专用脚本构建，可在嘉立创 EDA 专业版继续编辑。全部板卡仍待实物验证。
 
 [![B42 原理图、PCB 走线与三维视图的录屏预览](docs/showcase/eda.gif)](advanced/B42/)
 
@@ -71,17 +150,14 @@ WishBoard 把这句话拆成供电、充电、定时和 LED 驱动四个模块�
 
 桌面版用户可直接按[使用说明](docs/desktop/)操作。以下命令用于原有的定时板工作台。
 
-Windows PowerShell 下使用 Git 和 Python 3.11 或更新版本。离线试算使用已保存的输入，无需模型账号和 EDA 客户端。
+完成上方离线案例后，在仓库根目录继续运行。
 
 ~~~powershell
-git clone https://github.com/dreamnotenough/wish2board.git
-Set-Location wish2board
-python agent/selftest.py
 python agent/host_review.py
 python agent/workbench.py
 ~~~
 
-自检预期 60/60。打开 [本地工作台](http://127.0.0.1:8765)，选择 A。试算只改变参数，右侧板图保留已保存的工程。按 Ctrl+C 停止服务。
+打开 [本地工作台](http://127.0.0.1:8765)，选择 A。试算只改变参数，右侧板图保留已保存的工程。按 Ctrl+C 停止服务。
 
 | 让灯慢一点 | 检查频率偏差 | 试试 1 元预算 |
 |:---|:---|:---|
@@ -125,30 +201,6 @@ python agent/workbench.py
 
 [逐板检查表](docs/fab/boards.csv) · [连接器孔位](docs/fab/connectors.csv) · [改版前后对照](docs/dec17.md) · [硬件风险](docs/KNOWN_ISSUES.md) · [复现记录](docs/replay.md)
 
-<details>
-<summary>运行 A、B、C 三个案例</summary>
-
-## 三个可运行案例
-
-~~~powershell
-python agent/pipeline.py --case cases/A --skip-llm --no-verify
-python agent/pipeline.py --case cases/B --skip-llm --no-verify
-python agent/pipeline.py --case cases/C --skip-llm --no-verify
-~~~
-
-| 案例与输入 | 预期结果 | 可核对的结果 |
-|---|---|---|
-| [A](cases/A/wish.md) 单节锂电，约 1 Hz，预算 15 元 | composed，C5 为 4.7 µF，标称 1.021 Hz | [原理图](cases/A/out/sch.png) · [电源核算](cases/A/power.json) · [制造文件](cases/A/out/manufacture/) |
-| [B](cases/B/wish.md) 降至 0.5 Hz，加输出测试点 | composed，TP1 位于 OUT 端点，板框及已有器件位置不变 | [改版差异](cases/B/diff.json) · [网表](cases/B/out/netcheck.txt) · [工程](cases/B/out/) |
-| [C](cases/C/wish.md) 5 元、百瓦 PD 输出和降压 | refused，功能未实现、链路不完整、预算低于筛选阈值 | [原因与替代选项](cases/C/refusal.json) |
-
-读取已有契约会写入各案例的 replay 子目录。去掉 --no-verify 才会启动 EDA。C 的拒单属于预期结果，不调用 EDA。12 元是筛选策略，尚无整板低于 15 元的采购证明。
-
-</details>
-
-<details>
-<summary>安装完整生成环境并接入本地模型</summary>
-
 ## 安装完整生成环境
 
 在以上基础上安装 Node.js、[嘉立创 EDA 专业版](https://pro.lceda.cn/)和 [easyeda-eprj3-skill](https://github.com/easyeda/easyeda-eprj3-skill)。本机验证版本为专业版 4.1.126 和生成工具 2.2.11。启动客户端，按本机安装位置设置两个路径。
@@ -163,11 +215,12 @@ python agent/pipeline.py --case cases/A --skip-llm
 python agent/pipeline.py --case cases/B --skip-llm
 python agent/pipeline.py --case cases/D --skip-llm
 python agent/pipeline.py --case cases/E --skip-llm
+python tools/check_inner_planes.py D/replay E/replay
 python tools/check_inner_planes.py D E
 python tools/check_release.py
 ~~~
 
-预期四次生成均为 ok。请保留整个 out 目录，用专业版打开其中的 .eprj3。制造文件在 manufacture，原理图和 PCB 的可编辑数据分别在 sch 和 pcb。用浏览器打开 report.html 看汇总。一次回放约三分钟，依本机环境而定。[复测数据](docs/replay.md)
+带 D/replay 和 E/replay 的命令检查刚生成的内层数据。后两条命令检查已入库的文件。此处命令行工具的 EASYEDA_SKILL 指向含 scripts 的仓库根目录。桌面版从源码启动时则需指向 scripts 目录。预期四次生成均为 ok。请保留整个 out 目录，用专业版打开其中的 .eprj3。制造文件在 manufacture，原理图和 PCB 的可编辑数据分别在 sch 和 pcb。用浏览器打开 report.html 看汇总。一次回放约三分钟，依本机环境而定。[复测数据](docs/replay.md)
 
 要试新需求，可以使用已安装的 Ollama 和已下载的本地模型。在仓库下创建独立目录，避免覆盖现有案例。默认模型接口配置见 [agent/llm.py](agent/llm.py)，下面的命令只使用本地模型。
 
@@ -181,29 +234,8 @@ python agent/pipeline.py --case scratch/myboard --skip-llm
 
 请在最后一步前核对契约。模型可能多加功能，或把周期错当频率。六款本地模型在新题上有四款符合六项预设条件，其中一款另加了锁定项。另附 [OpenAI Codex 会话契约](datasets/codex-case-a.json)。模型仅负责解析，组合、放置、布线、复查与导出由脚本和 EDA 客户端执行。
 
-</details>
-
-<details>
-<summary>验收项和证据</summary>
-
-## 目标验收表
-
-| 目标 | 实现和验收方法 | 状态 |
-|---|---|---|
-| 拆解需求、选型、预算与结构筛选 | [契约](agent/contract.py)校验字段，[组合器](agent/compose.py)核对功能、层数、预算和板框 | 仅覆盖已实现的定时链路 |
-| 输出原理图、PCB、BOM 与制造数据 | [生成器](agent/timer_pipeline.py)构建工程，[制造检查](tools/timer_audit.py)核对位号、坐标、接口槽孔和铜区 | A、B、D、E 已实际回放 |
-| 增量改版 | 对比 A 和 B 的器件、位置和网络，改 C5 并增加 TP1 | 设计数据增量变更，重新生成工程 |
-| 保留锁定项 | 对照修改前后的板框、引脚网络及位置 | B 锁定板框和原有位置，无安装孔，跳过该项 |
-| 电气和制造复查 | [电源核算](agent/power.py)、原理图检查、网表对照、6 mil 本地检查、客户端 DRC、Gerber 反查 | 本地 0 错误、5 警告，未做实物测试 |
-| 多层板 | [四层 D](cases/D/out/) 与 [六层 E](cases/E/out/) 交替设置内层 GND 和 VBAT | 客户端多层规则与内层铜区复查通过，待板厂 DFM |
-| 失败和复现 | [C 拒单](cases/C/refusal.json)、[六模型新题](datasets/unseen/)、[演示源码](docs/demo/) | 保留反例和错误条件 |
-
-</details>
-
 ## 参与和复核
 
 提交问题时请附板号、工程版本、器件位号、复现步骤和检查输出。涉及电气参数请附原厂手册页码。请先移除令牌、账号和电脑私有路径。
 
-[本地预览和部署](docs/DEPLOY-TRAE.md) · [MIT 许可](LICENSE) · [参赛要求](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [演示发布说明](docs/demo/upload-copy.md) · [原版视频](docs/demo/wishboard-full.mp4) · [精简版](docs/demo/wishboard-review.mp4)
-
-#嘉立创EDA AI生态热身赛
+[本地预览和部署](docs/DEPLOY-TRAE.md) · [MIT 许可](LICENSE) · [参赛要求](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [演示发布说明](docs/demo/upload-copy.md) · [参赛演示与版本记录](docs/demo/)

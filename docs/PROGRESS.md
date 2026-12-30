@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # 当前交付 · 2026 年 12 月 17 日
 
 [首页](../README.md) · [工程索引](boards.md) · [三款助手复测与视频](live.md)

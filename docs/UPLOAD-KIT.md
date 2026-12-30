@@ -1,3 +1,5 @@
+> **历史资料。** 下方的数字、视频地址和发布步骤仅适用于早期版本。当前请使用[参赛演示](https://dreamnotenough.github.io/wish2board/)、[提交前核对](submit-checklist.md)和[视频简介](demo/upload-copy.md)。正式话题为 `#嘉立创EDA AI生态热身赛`。
+
 # 最后一步：视频投稿与站点重部署（照抄即可）
 
 ## 1. 文件在哪

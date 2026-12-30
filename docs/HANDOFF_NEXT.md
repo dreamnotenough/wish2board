@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # 交接给下一个 Agent（2026-12-11 20:00）
 
 > 目标不变：让用户对「视频 / 12 块 PCB + 原理图 / 交付目录」满意，并最终按用户自己 EDA 工程里的真实规范画板。

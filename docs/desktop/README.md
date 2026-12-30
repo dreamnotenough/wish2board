@@ -1,6 +1,6 @@
 # 许愿台桌面版使用说明
 
-[下载 Windows x64 桌面版](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe) · [发布记录与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0) · [依赖与许可](THIRD_PARTY_NOTICES.md)
+[在线参赛演示 · 04:22](https://dreamnotenough.github.io/wish2board/) · [下载 Windows x64 桌面版](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe) · [发布记录与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0) · [依赖与许可](THIRD_PARTY_NOTICES.md)
 
 [按负载设计与改版记录](verification-v1.2.md) · [下载配套样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Examples.zip)
 
@@ -74,9 +74,9 @@
 
 ## 复现片中关键结果
 
-实操片用 v1.1.0 演示定时灯的频率试算、预算筛选和三路信号板入口。部分后续复核沿用早期录屏。[打开实操片与章节](../demo/README.md)。
+实操片用 v1.1.0 演示定时灯的频率试算、预算筛选和三路信号板入口。部分后续复核沿用早期录屏。[直接看锁定改版](https://dreamnotenough.github.io/wish2board/#t=42.38) · [片尾安装与复现](https://dreamnotenough.github.io/wish2board/#t=232.96) · [字幕与章节](../demo/README.md)。
 
-- **锁定 C5**。载入示例 A，额外锁定填 C5，手动改值填 C5=10uF，确认应拒绝。清空改值，自动调频填 2，保留锁定。R6 从 100 kΩ 变为 27 kΩ，C5 仍为 4.7 µF。标称频率从 1.021 到 1.989 Hz，高电平占空比从 66.7% 到 82.5%。未计电容直流偏压、温漂及元件容差。
+- **锁定 C5**。先[下载示例 A](https://dreamnotenough.github.io/wish2board/WishBoard-A.zip)并完整解压，载入 cases/A/out 中的 .eprj3，额外锁定填 C5，手动改值填 C5=10uF，确认应拒绝。清空改值，自动调频填 2，保留锁定。R6 从 100 kΩ 变为 27 kΩ，C5 仍为 4.7 µF。标称频率从 1.021 到 1.989 Hz，高电平占空比从 66.7% 到 82.5%。未计电容直流偏压、温漂及元件容差。
 - **另一份原板**。[B 原板](../../cases/B/out/)的定时电容是 10 µF。锁定 C5，目标 0.7 Hz，R6 变为 56 kΩ，标称 0.679 Hz。请勿与新增 TP1 的 1.45 Hz 工程混用制造文件。
 - **五条原始提示**。新建 TP1 定时板的 D007 涉及 6 个 USB 数据或边带脚、2 个未用充电状态脚和 2 个固定片。[review_nc.csv](review_nc.csv) 列出逐脚用途。四条 D010 对照 G85 钻槽和两面铜层复算，最小焊环约 0.25973 mm，详见 [review_slots.csv](review_slots.csv)。原提示保留在报告中，其他板子要按自身几何重新复核。
 - **固件核对**。完整逐脚核对后可查看 verified_pins.csv。对能识别的主控，board_pins.h 给出封装物理脚号，check_pins.c 可用 ARM GCC 编译，命令为 `arm-none-eabi-gcc -fsyntax-only check_pins.c`。S01 串口发送映射为 PA9、物理第 30 脚。只改头文件中的 30 为 31，原配套检查文件会拒绝。不能检测同时被改错的两个文件，也不能替代复用配置、固件联调和上板测试。

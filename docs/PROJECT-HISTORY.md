@@ -1,3 +1,5 @@
+> **历史资料。** 下方的数字、视频地址和发布步骤仅适用于早期版本。当前请使用[参赛演示](https://dreamnotenough.github.io/wish2board/)、[提交前核对](submit-checklist.md)和[视频简介](demo/upload-copy.md)。正式话题为 `#嘉立创EDA AI生态热身赛`。
+
 # DreamEDA 许愿台 · WishBoard —— 项目全历史与内容总览
 
 > 生成日期：2026-12-17　｜　汇总范围：`F:\嘉立创比赛` 工作区 + GitHub 仓库 `dreamnotenough/wish2board`（540 次提交，2026-12-05 → 2026-12-17）

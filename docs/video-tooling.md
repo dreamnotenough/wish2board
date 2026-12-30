@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # 视频工具调研：素材、配音、字幕、剪辑宿主
 
 这一页记录「做演示视频时到底能用什么」，以及每个选项**实测到哪一步**。

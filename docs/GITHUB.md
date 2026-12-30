@@ -1,4 +1,4 @@
-> **历史记录，已由第二版替代。** 当前安装、参赛、视频和安全限制请以[项目首页](../README.md)、[实测数据](../docs/replay.md)和[硬件复查](../docs/KNOWN_ISSUES.md)为准。下文旧版参数、发布状态与下单结论均不再适用。
+> **早期仓库设置记录。** 下方的站点地址、版本号和操作命令均为历史示例。当前资料请查看[播放页](https://dreamnotenough.github.io/wish2board/)、[桌面版发行说明](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)、[提交前核对](submit-checklist.md)和[硬件复查](KNOWN_ISSUES.md)。
 
 # GitHub 仓库设置（一次性，需有 push 权限的账号执行）
 

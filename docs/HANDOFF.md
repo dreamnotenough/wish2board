@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # DreamEDA 许愿台 · 会话交接文档（给下一个 AI Agent）
 
 > 生成时间：2026-12-11 10:30，**最后更新 2026-12-12 01:45**（Asia/Shanghai）

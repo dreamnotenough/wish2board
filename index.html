@@ -31,7 +31,7 @@ article{border:1px solid #d7dfdc;background:white;border-radius:10px;overflow:hi
 .actions{margin-top:auto;border-top:1px solid #e0e8e4;display:flex;gap:16px;padding-top:15px;color:#136059;font-weight:600;flex-wrap:wrap;font-size:15px}
 #movie{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
 video{width:100%;border-radius:8px;background:#000;display:block}#movie h2{margin:15px 0}
-#movie button{display:block;color:#8be6cb;border:none;padding:6px 0;text-align:left}
+#movie .chapters{max-height:296px;overflow-y:auto}#movie button{display:block;color:#8be6cb;border:none;padding:6px 0;text-align:left}
 #movie button:hover{color:#fff;background:transparent;text-decoration:underline}
 #movie p{font-size:15px;margin-bottom:14px}footer{border-top:1px solid #cfdbd8;padding:32px 0;font-size:14px}
 footer p{margin-right:auto;max-width:53em}.note{margin-top:32px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #dd9655;outline-offset:4px}
@@ -46,7 +46,7 @@ footer p{margin-right:auto;max-width:53em}.note{margin-top:32px}a:focus-visible,
 <div><div class="eyebrow">许愿台　 /　 嘉立创 EDA 专业版</div>
 <h1>40 份 STM32 工程<br>从传感到控制</h1>
 <p>12 份集成测控、18 份仪器与通信应用、10 份主控平台。按型号或功能找板，再对照原理图、布线与三维装配。</p>
-<div class="links"><a class="cta" href="https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe">下载 Windows 版 1.2.0</a><a href="labs/monitor.html">串口记录仪 ↗</a><a href="#movie">▶　观看演示　03:53</a></div></div>
+<div class="links"><a class="cta" href="https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe">下载 Windows 版 1.2.0</a><a href="labs/monitor.html">串口记录仪 ↗</a><a href="#movie">▶　观看演示　04:22</a></div></div>
 <figure><img src="docs/showcase/stack.png" alt="B62 六层板的分层示意"><figcaption>B62　/　CAN 远端功率与温度监测 · 六层示意</figcaption></figure>
 </div></div></header>
 <main><section class="wrap" id="boards">
@@ -138,10 +138,12 @@ footer p{margin-right:auto;max-width:53em}.note{margin-top:32px}a:focus-visible,
 <article hidden data-archive="1" data-group="cases" data-layers="2" data-name="Z 电流环采样转电压 —"><a class="pic" href="docs/3d/Z.jpg"><img loading="lazy" src="docs/3d/Z.jpg" alt="Z 三维预览"></a><div class="info"><div><span class="id">Z</span><small>2 层 · 12 件 · —</small></div><h3>电流环采样转电压</h3><div class="actions"><a href="cases/Z/out/sch.png">原理图</a><a href="cases/Z/out/pcb.png">PCB</a><a href="docs/3d/Z.jpg">三维</a><a href="docs/3d/Z-tilt.jpg">旋转</a><a href="cases/Z/out/WB-Z 电流环采样转电压.eprj3">工程</a></div></div></article></div>
 <p id="empty" hidden>没有匹配的工程。请清空搜索词，或选择全部层数。</p>
 <p class="note">桌面版支持按负载选阻容、调整输入方向、锁定原板通道改值，也能生成定时电路和四层沙漏灯。此处收录 40 份 STM32 基础工程，实物待测。</p></section>
-<div class="dark"><section id="movie" class="wrap"><video controls playsinline preload="metadata" poster="docs/desktop/cover.jpg" src="docs/desktop/desktop.mp4"></video>
-<div><div class="eyebrow">演示实录　 /　 03:53</div><h2>在工程里看结果</h2>
-<p>片中使用 1.1.0 和早期界面。从锁住 C5 改频率开始，看三路信号板如何生成，再逐条核对打样前的五条提示。</p>
-<button data-time="13.18">00:13　参数试算</button><button data-time="42.38">00:42　锁定改版</button><button data-time="68.88">01:08　三路新板</button><button data-time="92.16">01:32　定位接口</button><button data-time="111.74">01:51　四层布局</button><button data-time="129.44">02:09　六层采样</button><button data-time="146.24">02:26　五条提示</button><button data-time="174.02">02:54　引脚与料号</button><button data-time="194.16">03:14　历史复测</button><button data-time="210.34">03:30　打样与测试</button></div></section></div>
+<div class="dark"><section id="movie" class="wrap"><video controls playsinline preload="metadata" poster="docs/desktop/cover.jpg" src="docs/watch/review.mp4"></video>
+<div><div class="eyebrow">演示实录　 /　 04:22</div><h2>在工程里看结果</h2>
+<p>#嘉立创EDA AI生态热身赛</p>
+<p>跟做一次锁定改版，再复查三路信号板。主体沿用 v1.1.0 和早期界面，片尾附 v1.2.0 安装、适用条件与复现步骤。尚未实板验证。</p>
+<p><a href="https://dreamnotenough.github.io/wish2board/">在线观看与示例下载 ↗</a> · <a href="docs/watch/review.mp4" download>保存视频 ↓</a></p>
+<div class="chapters"><button data-time="0">00:00　从封装间距说起</button><button data-time="13.18">00:13　试算频率和预算</button><button data-time="42.38">00:42　锁住 C5，改到 2 Hz</button><button data-time="68.88">01:08　设计三路信号板</button><button data-time="92.16">01:32　在图纸和 PCB 上找接口</button><button data-time="111.74">01:51　调整四层板的装配间距</button><button data-time="129.44">02:09　检查六层板的采样时序</button><button data-time="146.24">02:26　逐条复核五条提示</button><button data-time="174.02">02:54　比对引脚与采购料号</button><button data-time="194.16">03:14　复测三个助手的答案</button><button data-time="210.34">03:30　打样文件与模拟超限</button><button data-time="232.96">03:53　新版能力与限制</button><button data-time="240.16">04:00　安装与示例路径</button><button data-time="247.36">04:07　复现锁定冲突</button><button data-time="254.56">04:14　核对改版结果与源码</button></div></div></section></div>
 </main><footer class="wrap"><p>使用限流电源试机。接线前请核对封装、极性和额定电压。</p><a href="docs/fab/stm40.csv">30 份新板检查表</a><a href="https://github.com/dreamnotenough/wish2board/blob/main/docs/live.md">模型验证 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 <script>
 const cards=[...document.querySelectorAll('article')],filters=[...document.querySelectorAll('.filters button')],search=document.querySelector('#search');
@@ -159,5 +161,5 @@ function update(){
 filters.forEach((b,i)=>{b.setAttribute('aria-pressed',i===choice);b.onclick=()=>{choice=i;filters.forEach((v,j)=>v.setAttribute('aria-pressed',i===j));update()}});
 search.oninput=update;update();
 const clip=document.querySelector('video');
-document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{clip.currentTime=Number(b.dataset.time);clip.play().catch(()=>clip.focus())});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{clip.currentTime=Number(b.dataset.time);if(clip.getBoundingClientRect().top<0)clip.scrollIntoView({block:'center'});clip.play().catch(()=>clip.focus())});
 </script></html>

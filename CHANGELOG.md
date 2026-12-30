@@ -1,5 +1,18 @@
 # 变更记录
 
+## 2026-12-30 · 在线实验与参赛演示
+
+- 新增[浏览器实验](docs/lab-online.md)，可下载示例 A 的改版工程副本、试跑温湿度报警并导入串口日志。
+- 增加[集成版 L4 报警固件](examples/climate/)、[手册核查](docs/parts/)及[原生图板逐脚核查](docs/review-demo.md)。保留桌面版 1.2.0 和原发行附件。
+
+- [观看参赛片](https://dreamnotenough.github.io/wish2board/)，15 个章节可跳转。保留原片，追加安装、锁定改版、版本范围和实板限制说明。
+- 首页展开案例与目标验收表，提供单独的[示例 A](https://dreamnotenough.github.io/wish2board/WishBoard-A.zip)，统一拒绝原因和层数说明。
+
+## 1.2.0 · 2026-12-28
+
+- [桌面版](docs/desktop/)支持按源阻抗、负载和静态电流条件选型，可设置板宽、板高和输入方向。
+- 识别独立无源低通、高通及分压网络，锁定元件后按目标求值，重新读取输出工程核对结果。[适用条件与六个工程](docs/desktop/verification-v1.2.md)。
+
 ## 1.1.0 · 2026-12-27
 
 - [桌面版](docs/desktop/)串起需求、选型、原理图、PCB、打样和测试，可独立核算 BOM 与运行原生 PCB 检查。

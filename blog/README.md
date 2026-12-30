@@ -1,3 +1,5 @@
+> **早期博客部署记录。** 下方的站点和操作步骤仅供回顾。当前参赛视频请打开[播放页](https://dreamnotenough.github.io/wish2board/)，发布材料见[提交前核对](../docs/submit-checklist.md)。
+
 # 复盘文章（发布说明）
 
 - `wish2board-retro.md`：正文源文件，带 Hexo front-matter（title/date/tags/categories），可直接放进 Hexo 的 `source/_posts/`。

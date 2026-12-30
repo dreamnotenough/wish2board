@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # 图片 / 视频生成接入（豆包 + MiniMax）
 
 > 状态：**两条链路都已打通到"提交即生成"，当前卡在账号额度**。本文记录模型 id、参数、复现命令与失败证据，

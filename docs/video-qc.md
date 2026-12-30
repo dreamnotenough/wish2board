@@ -1,3 +1,5 @@
+> **早期版本记录。** 当前版本请查看[项目首页](../README.md)、[参赛演示](https://dreamnotenough.github.io/wish2board/)与[复现步骤](reproducibility.md)。
+
 # 视频终检（2026-12-10）
 
 成片：`docs/demo/wish2board-demo.mp4`（720p 部署版另存 `docs/demo/` 下）。

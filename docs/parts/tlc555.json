@@ -1,0 +1,119 @@
+{
+  "part": "TLC555CDR",
+  "package": "SOIC-8",
+  "datasheet": {
+    "title": "TLC555 CMOS Timer",
+    "manufacturer": "Texas Instruments",
+    "document": "SLFS043K",
+    "revision": "2026-01",
+    "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+    "reference_file_sha256": "18595d6adcc30d45c14fcf6eee24f23c971025e469560ed2cd21617c180a4eef",
+    "references": {
+      "pins": "第 3 页图 4-1 与表 4-1，D 封装顶视图",
+      "operating_conditions": "第 4 页第 5.3 节，TLC555C 工作条件",
+      "timing": "第 15 页图 6-5、式 (4) 与 (6)，第 16 页误差说明",
+      "bypass": "第 24 页第 7.3 和 7.4 节，电源旁路与布局",
+      "orderable": "2026-09-18 封装附录第 1 页，TLC555CDR"
+    }
+  },
+  "operating_conditions": {
+    "supply_v": [
+      2,
+      15
+    ],
+    "ambient_c": [
+      0,
+      70
+    ]
+  },
+  "timing": {
+    "frequency_hz": "1.44 / ((RA + 2*RB) * C)",
+    "high_fraction": "(RA + RB) / (RA + 2*RB)",
+    "below_hz": 100000,
+    "units": [
+      "Ω",
+      "F"
+    ]
+  },
+  "pin_functions": {
+    "1": "GND",
+    "2": "TRIG",
+    "3": "OUT",
+    "4": "RESET",
+    "5": "CONT",
+    "6": "THRES",
+    "7": "DISCH",
+    "8": "VDD"
+  },
+  "project": {
+    "timer": "U3",
+    "supply_assumption_v": [
+      3.3,
+      4.2
+    ],
+    "allowed_error_percent": 8,
+    "timing_refs": {
+      "RA": "R5",
+      "RB": "R6",
+      "C": "C5"
+    },
+    "cases": {
+      "A": {
+        "target_hz": 1,
+        "C5": "4.7uF"
+      },
+      "B": {
+        "target_hz": 0.5,
+        "C5": "10uF"
+      }
+    },
+    "pins": {
+      "U3": {
+        "1": "GND",
+        "2": "THRS",
+        "3": "OUT",
+        "4": "VBAT",
+        "5": "CTRL",
+        "6": "THRS",
+        "7": "DISCH",
+        "8": "VBAT"
+      },
+      "R5": {
+        "1": "VBAT",
+        "2": "DISCH"
+      },
+      "R6": {
+        "1": "DISCH",
+        "2": "THRS"
+      },
+      "C5": {
+        "1": "THRS",
+        "2": "GND"
+      },
+      "C3": {
+        "1": "VBAT",
+        "2": "GND"
+      },
+      "C7": {
+        "1": "VBAT",
+        "2": "GND"
+      },
+      "C4": {
+        "1": "CTRL",
+        "2": "GND"
+      }
+    },
+    "fixed_values": {
+      "R5": "100k",
+      "R6": "100k",
+      "C3": "100nF",
+      "C4": "100nF",
+      "C7": "10uF"
+    },
+    "review": [
+      "单节电池供电低于图 6-5 中的 5 V 示例下限，需实测启动、频率和占空比。",
+      "C4 标称 100 nF，与图 7-11 的 10 nF 控制端示例不同。",
+      "C7 标称 10 µF，需复核介质、偏压下有效容量、纹波和布局，不能直接认定与第 7.3 节的 1 µF 电解电容等效。"
+    ]
+  }
+}

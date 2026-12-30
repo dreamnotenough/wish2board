@@ -86,7 +86,15 @@ def main():
     demo=ROOT/'docs/demo'
     check(hashlib.sha256((demo/'wish2board-demo.mp4').read_bytes()).hexdigest()==read(demo/'qc-report.json')['sha256'],'视频校验失败')
     check(hashlib.sha256((demo/'wishboard-live.mp4').read_bytes()).hexdigest()==manifest['docs/demo/wishboard-live.mp4'],'实录版视频校验失败')
-    for f in (ROOT/'README.md',demo/'upload-copy.md'):
+    site=ROOT/'docs/watch'
+    check(hashlib.sha256((site/'review.mp4').read_bytes()).hexdigest()=='bb5bd4af2780dc63d8950b360b6d57b97820b47c1a449bc90fd418586367b370','参赛片数据与验收记录不符')
+    check((site/'review.srt').read_text('utf8').count('-->')==60,'参赛字幕条数异常')
+    check((site/'index.html').read_text('utf8').count('data-time=')==15,'章节数异常')
+    import subprocess
+    for script,flag in [('check_parts.py','--self-test'),('build_timer_lab.py','--check')]:
+        subprocess.run([sys.executable,str(ROOT/'tools'/script),flag],check=True,cwd=ROOT)
+    subprocess.run([sys.executable,'-m','unittest','discover','-s','tools','-p','test_review_demo.py'],check=True,cwd=ROOT)
+    for f in (ROOT/'README.md',demo/'upload-copy.md',demo/'README.md',site/'index.html',site/'lab.html',ROOT/'index.html'):
         check('#嘉立创EDA AI生态热身赛' in f.read_text('utf-8-sig'),'活动话题缺失')
     print('工程与视频文件检查通过，不代表实板验证通过。')
 if __name__=='__main__':main()
