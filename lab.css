@@ -1,0 +1,57 @@
+.mast{padding-top:24px}
+.mast h1{font-size:clamp(28px,3.2vw,44px)}
+.switch{display:flex;gap:clamp(14px,4vw,46px);margin-top:23px}
+.switch a{color:#b5cbd0;border-bottom:4px solid transparent;font-weight:bold;padding:9px 0}
+.switch a[aria-current]{color:var(--sea);border-color:currentColor}
+#timer,#climate{scroll-margin:260px}
+main.wrap{padding:24px 0 40px;max-width:1190px}
+.brief,.formhead,.meter,.caption,.alarm,.actions2,.quick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brief,.formhead,.caption,.meter{justify-content:space-between}
+.brief{margin:5px 0 18px;gap:3px}
+.brief h2{font-size:clamp(22px,2.2vw,32px)}
+.brief span,.caption{color:var(--pine);font:600 14px/1.55 Consolas,"Microsoft YaHei",sans-serif}
+.bench{display:grid;grid-template-columns:43% 57%;border:1px solid #bccecb;border-radius:8px;background:#fff;overflow:hidden}
+.bench>div,.bench>form{padding:clamp(20px,2.5vw,38px);min-width:0}
+.formhead{font-weight:700;font-size:18px}
+.formhead output{font-size:22px;color:var(--pine)}
+#hz{font:700 20px Consolas,monospace;color:var(--pine);padding:6px 10px;width:110px;border:1px solid #a9bfba;border-radius:4px}
+input[type=range]{margin:17px 0;width:100%;accent-color:var(--pine);height:22px}
+input[type=checkbox]{width:18px;height:18px;margin:0 7px 0 0;accent-color:var(--pine)}
+.quick{gap:6px}
+.quick button,.actions2 button:not(.action){font-size:14px;color:#19594e;border-radius:4px;background:#e4f0eb;padding:6px 11px}
+.quick button:hover,.actions2 button:not(.action):hover{background:#c1e5d8}
+fieldset{margin:16px 0 10px;padding:0;border:0}
+fieldset label{display:inline-flex;align-items:center;font-size:15px;margin:4px 14px 0 0;gap:1px}
+legend{padding:0;font-weight:650}
+.hint,#buildlog,#fileInfo{font-size:14px;color:#4c636b;line-height:1.65;margin:10px 0}
+#verdict{font-weight:600;font-size:15px;color:var(--pine);margin:12px 0;min-height:3.3em}
+#verdict.bad,#fileInfo.bad{color:#a5321d}
+.actions2{gap:12px;font-size:15px;margin-top:18px}
+.actions2 a,.notes a{font-weight:700;color:var(--pine)}
+.actions2 .action{padding:11px 16px;cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed}
+#buildlog:empty{display:none}
+.instrument{background:#0b2430;color:#f8f7ec;display:flex;flex-direction:column}
+.caption{color:#a8c8ce}
+.meter{margin:12px 0 6px;gap:4px}
+.meter strong{font:700 clamp(32px,4vw,58px)/1.22 Consolas,monospace;color:var(--sea);letter-spacing:-.03em}
+.meter span{color:var(--yellow);font-size:18px}
+#scope{width:100%;display:block;margin-top:8px}
+table{text-align:left;width:100%;border-collapse:collapse;margin:16px 0 0;font-size:15px}
+td,th{font-weight:400;padding:7px 0;border-bottom:1px solid #2a4751}
+th{color:#bad4d9}
+td:last-child,th:last-child{text-align:right}
+td:last-child{color:var(--sea)}
+.alarm{font-size:20px;margin:15px 0}
+#lamp{width:20px;height:20px;border-radius:50%;background:#749098}
+#lamp.hot{background:#f45840;box-shadow:0 0 20px #f4584088}
+#lamp.fault{background:var(--yellow)}
+.history{max-height:252px;overflow:auto}
+.history thead{position:sticky;top:0;background:#0b2430}
+#readings td{font:16px/1.5 Consolas,"Microsoft YaHei",monospace}
+.notes{margin:26px 0 10px;max-width:65em}
+.notes p{color:#3a545c;margin-top:8px}
+#importLog{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.actions2:has(#importLog:focus-visible) .action{outline:3px solid #df813b}
+@media(max-width:850px){.bench{grid-template-columns:1fr}.switch a{font-size:14px}.caption{font-size:13px}.meter span{font-size:16px}th,td{font-size:14px}}
+@media(max-width:420px){.bench>div,.bench>form{padding:16px}.switch{gap:12px}.quick button{padding:6px 8px}.switch a{font-size:13px}.actions2{gap:9px}.actions2 .action{padding:9px}}

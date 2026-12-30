@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a23">
+<title>许愿台 · 电路实验台</title>
+<link rel="stylesheet" href="watch.css">
+<link rel="stylesheet" href="lab.css">
+<script src="timer-data.js" defer></script>
+<script src="pack.js" defer></script>
+<script src="lab.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航"><a class="brand" href="index.html"><svg width="32" height="34" viewBox="0 0 32 34" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M2 9 16 2 30 9 16 16Z M2 16 16 23 30 16 M2 23 16 30 30 23"/></svg>许愿台 <span>WishBoard</span></a><a href="index.html">参赛演示</a><a href="https://github.com/dreamnotenough/wish2board">GitHub ↗</a></nav>
+<div class="wrap mast"><p class="topic">#嘉立创EDA AI生态热身赛</p>
+<h1>电路实验台</h1><div class="switch"><a href="#timer">定时灯改版</a><a href="#climate">温湿度监测</a><a href="audit.html">图板复核 ↗</a></div></div>
+</header>
+<main class="wrap">
+<noscript>请在浏览器启用 JavaScript 运行本地试算。</noscript>
+<section id="timer">
+  <div class="brief"><h2>保留 C5，只换一颗电阻</h2><span>示例 A　/　TLC555</span></div>
+  <div class="bench">
+    <form id="settings">
+      <div class="formhead"><label for="hz">目标频率 · Hz</label><input id="hz" type="number" value="2" min="0.2" max="5" step="0.01" required></div>
+      <input aria-label="滑动设置目标频率" id="slide" type="range" min="0.2" max="5" value="2" step="0.01">
+      <div class="quick"><button type="button" data-preset="2">2 Hz 调频</button><button type="button" data-preset="0.5">0.5 Hz 慢闪</button><button type="button" data-preset="lock">试一次冲突</button></div>
+      <fieldset><legend>保留原器件</legend>
+        <label><input id="lc" type="checkbox" checked>锁定 C5 · 4.7 µF</label>
+        <label><input id="lr" type="checkbox">锁定 R6 · 100 kΩ</label>
+      </fieldset>
+      <p class="hint">R5 固定 100 kΩ。优先少改元件，再选偏差最小的组合。允许偏差 8%。</p>
+      <p id="verdict" role="status"></p>
+      <div class="actions2"><button class="action" id="build" type="submit" disabled>导出改版副本 ↓</button><a href="WishBoard-A.zip" download>原工程 ↓</a><button type="button" id="undo">撤回</button></div>
+      <p id="buildlog" role="status"></p>
+    </form>
+    <div class="instrument">
+      <div class="caption"><span>OUT · 理想输出</span><span id="displayState"></span></div>
+      <div class="meter"><strong id="actual"></strong><span id="duty"></span></div>
+      <svg id="scope" viewBox="0 0 600 165" role="img" aria-label="按计算频率和占空比绘制的两秒输出波形">
+        <defs><pattern id="tick" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#294551" fill="none"/></pattern></defs>
+        <rect width="600" height="150" fill="url(#tick)"/><path id="curve" stroke="#7ae4cd" fill="none" stroke-width="3"/>
+      </svg>
+      <div class="caption"><span>0 s</span><span>1 s</span><span>2 s</span></div>
+      <table><thead><tr><th>检查项</th><th>原板</th><th id="targetColumn">改版预览</th></tr></thead>
+      <tbody><tr><th>R6</th><td>100 kΩ</td><td id="r6"></td></tr><tr><th>C5</th><td>4.7 µF</td><td id="c5"></td></tr><tr><th>频率</th><td>1.021 Hz</td><td id="fnew"></td></tr><tr><th>高电平占比</th><td>66.7%</td><td id="dnew"></td></tr></tbody></table>
+    </div>
+  </div>
+  <article class="notes"><h3>导出的是什么？</h3><p>浏览器只改示例 A 的原理图与 PCB 中获准的标称值。导出前逐文件比对预先验证的 SHA-256，保留原工程。下载包含可编辑的 .eprj3、sch、pcb 和改值清单。解压到新目录，关闭同名原工程后再打开副本。浏览器没有运行 EDA 规则检查，不能直接送厂。</p>
+  <p>波形为标称计算，未计入温漂、容差、负载和 LED 驱动延迟。按 TI TLC555 手册第 15 页计算，频率约为 1.44 ÷ [(R5 + 2 × R6) × C5]。<a href="https://github.com/dreamnotenough/wish2board/tree/main/docs/parts">引脚与公式依据 ↗</a>　<a href="audit.html">查看逐焊盘复核 ↗</a></p></article>
+</section>
+<section id="climate" hidden>
+  <div class="brief"><h2>超过 30 ℃ 报警，降至 27 ℃ 解除</h2><span>集成版 L4　/　SHT30</span></div>
+  <div class="bench">
+    <div class="settings">
+      <div class="formhead"><label for="temp">温度</label><output id="tval"></output></div>
+      <input id="temp" type="range" min="-20" max="60" value="25" step="0.1">
+      <div class="formhead"><label for="humidity">相对湿度</label><output id="hval"></output></div>
+      <input id="humidity" type="range" min="0" max="100" value="65" step="0.1">
+      <div class="quick"><button id="cycle">演示完整回差</button><button id="breakSensor">模拟掉线</button><button id="clear">重置</button></div>
+      <p class="hint">报警后降到 29 ℃ 仍保持报警。降至 27 ℃ 才解除。湿度仅显示，不触发报警。监测器读取故障与超温分开记录。</p>
+      <div class="actions2"><label class="action" for="importLog">读入串口日志</label><input type="file" id="importLog" accept=".csv,.txt,.log"><button id="saveLog">导出记录 ↓</button></div>
+      <p role="status" id="fileInfo">日志只在本机处理，未连接传感器。</p>
+    </div>
+    <div class="instrument">
+      <div class="caption"><span id="origin">模拟输入</span><span>温度与湿度</span></div>
+      <div class="meter"><strong id="tv"></strong><span id="hv"></span></div>
+      <div class="alarm"><i id="lamp"></i><strong id="signal" role="status"></strong></div>
+      <div class="history"><table><thead><tr><th>序号</th><th>℃</th><th>% RH</th><th>状态</th></tr></thead><tbody id="readings"></tbody></table></div>
+    </div>
+  </div>
+  <article class="notes"><h3>手机也能核对记录</h3><p>独立固件用集成版 L4 的红灯 D1 指示报警。断开 J7，禁止接入雾化器。板上故障用闪烁表示，页面用文字标明。<a href="https://github.com/dreamnotenough/wish2board/tree/main/integrated/L4">图板与物料 ↗</a></p><p>在手机浏览器打开本页，可手动试跑温湿度变化。也可从电脑将固件串口日志传到手机，再点“读入串口日志”。试跑不会遥控实际设备，文件导入也不提供实时联网监控。</p><p>每行依次为 WB、温度与湿度的十分之一单位整数、报警位、故障位。例如 <code>WB,301,652,1,0</code> 表示 30.1 ℃、65.2% RH，正在报警且无故障。<a href="https://github.com/dreamnotenough/wish2board/tree/main/examples/climate">固件、接线和硬件限制 ↗</a></p></article>
+</section>
+</main>
+<footer><div class="wrap">工程计算和模拟输入仅用于复现。上电前请核对料号、额定值、极性与供电保护。</div></footer>
+</body>
+</html>
