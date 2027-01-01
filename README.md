@@ -17,6 +17,8 @@
 
 **验证范围**　本项目已验证软件流程、工程文件和标称计算。视频中的 3.68 V 是模拟输入，尚未焊接上电。自动设计仅覆盖已实现的电路，工程库中的成品板不代表均可从任意描述自动生成。
 
+**源码新增检查**　[按原厂脚号查符号与 I²C 冲突](docs/parts/pin-audit.md) · [本机模型复算记录](docs/parts/model-runs.json)。B62 上两颗温度传感器的七位地址是 0x4C、0x4D。把 U6 第 5 脚在内存里改为接地，检查器会发现它和 U4 同占 0x48。此功能可从 main 源码运行，原 v1.2.0 下载包未包含。
+
 ## 先在浏览器里试
 
 | 体验 | 可复核的结果 |
@@ -68,6 +70,7 @@ python agent/pipeline.py --case cases/E --skip-llm --no-verify
 
 | 目标 | 实现和验收方法 | 状态 |
 |---|---|---|
+| 手册与总线核对 | [检查脚本](tools/check_pinrules.py)比对指定封装、脚号、脚名与静态地址，[反例](agent/test_pinrules.py)仅改内存副本 | [覆盖、限制及模型误答](docs/parts/pin-audit.md)，真实 ACK 仍需测量 |
 | 拆解需求、选型、预算与结构筛选 | [契约](agent/contract.py)校验字段，[组合器](agent/compose.py)核对功能、层数、预算和板框 | 命令行案例覆盖定时链路，桌面版另支持下列独立信号通道 |
 | 输出原理图、PCB、BOM 与制造数据 | [生成器](agent/timer_pipeline.py)构建工程，[制造检查](tools/timer_audit.py)核对位号、坐标、接口槽孔和铜区 | A、B、D、E 已实际回放 |
 | 增量改版 | 对比 A 和 B 的器件、位置和网络，改 C5 并增加 TP1 | 设计数据增量变更，重新生成工程 |

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--night:#071a23;--sea:#7ae4cd;--yellow:#ffd58c;--cream:#f7f7ef;--ink:#122d34;--pine:#08685a}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:20px;scrollbar-gutter:stable}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.72 "MiSans","Microsoft YaHei","PingFang SC",sans-serif}
 h1,h2,h3,p,ol{margin:0}
 a{color:inherit;text-decoration:none}
@@ -23,7 +23,7 @@ em{color:var(--yellow);font-style:normal;white-space:nowrap}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,25.5%);gap:24px}
 .screen{position:relative;align-self:center}
 video{width:100%;display:block;aspect-ratio:16/9;background:#000;border:1px solid #254550;border-radius:5px}
-#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(52px,6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--sea);color:#031a22;box-shadow:0 0 0 7px #05263066;transition:transform .18s}
+#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(52px,6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--sea);color:#031a22;transition:transform .18s}
 #start:not([hidden]){display:grid;place-items:center}
 #start:hover{transform:translate(-50%,-50%) scale(1.08)}
 aside{display:flex;flex-direction:column;height:0;min-height:100%;background:#0d2530;border:1px solid #25424d;border-radius:5px}

@@ -1,9 +1,24 @@
 let lastPlan=null, running=false, compact=false, started=0, pauseAt=0, reversed=false, costRows=[]
-const motions=['伸缩标签','浮岛让位','弹线落点','磨砂透镜','翻面选中','环轨居中','抽屉书签','聚光追踪','双岛开合','墨滴相连']
+const motions=['滑动标签','浮岛让位','弹线落点','圆角滑块','翻面选中','环轨居中','抽屉书签','顶线追踪','双岛开合','墨滴相连']
 const icons=['M4 6h16v14H4z M9 3h6v5H9z M8 12h8 M8 16h5','M6 6h12v12H6z M9 2v4m6-4v4 M9 18v4m6-4v4 M2 9h4M2 15h4m12-6h4m-4 6h4 M10 10h4v4h-4z','M2 12h5l2-6 5 12 3-6h5 M4 5h2 M18 19h2','M3 4h18v16H3z M7 8h3v3H7z M14 13h3v3h-3z M10 9h5v4 M8 11v5h6','M3 8l9-5 9 5v9l-9 5-9-5z M3 8l9 5 9-5 M12 13v9 M7 6l9 5','M3 19h18 M6 15v-5 M12 15V5 M18 15v-3']
+const paths={add:'M12 5v14M5 12h14',close:'M6 6l12 12M6 18L18 6',next:'M5 12h14m-6-6 6 6-6 6',check:'M4 12l5 5L20 6',wait:'M12 4a8 8 0 1 0 8 8M12 8v4l3 2'}
+function icon(path){
+ return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+}
+function historyLabel(id){
+ return id.replace(/^WB-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)-(\w+)$/,'$1-$2-$3 $4:$5:$6 · $7')
+}
+function historyOptions(items){
+ $('recent').disabled=!items.length||running
+ if(!items.length)return [new Option('生成后可查看历史版本','')]
+ return [new Option('历史版本',''),...items.map(x=>new Option(historyLabel(x),x))]
+}
 function setupDesk(){
+ $('reset').insertAdjacentHTML('afterbegin',icon(paths.add))
+ document.querySelector('.close').innerHTML=icon(paths.close)
+ document.querySelectorAll('.launch button').forEach(b=>b.insertAdjacentHTML('beforeend',icon(paths.next)))
  let nav=document.querySelector('nav');document.body.append(nav)
- nav.innerHTML=labels.map((s,i)=>'<button aria-label="'+s+'" title="'+s+'" onclick="goStep('+i+')"><svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg><span>'+['需求','选型','原理图','PCB','打样','测试'][i]+'</span></button>').join('')
+ nav.innerHTML=labels.map((s,i)=>'<button aria-label="'+s+'" title="'+s+'" onclick="goStep('+i+')">'+icon(icons[i])+'<span>'+['需求','选型','原理图','PCB','打样','测试'][i]+'</span></button>').join('')
  $('motion').replaceChildren(...motions.map((s,i)=>new Option(s,i)))
  motionPick('0')
  setInterval(()=>{if(step===0&&mode==='lamp'&&!pauseAt)lampFrame()},160)
@@ -34,7 +49,7 @@ function settingsPanel(){
  $('prefs').open=true;$('prefs').scrollIntoView({behavior:'smooth',block:'center'})
 }
 async function refreshHistory(){
- let r=await post('init');$('recent').replaceChildren(new Option('历史版本',''),...r.history.map(x=>new Option(x,x)))
+ let r=await post('init');$('recent').replaceChildren(...historyOptions(r.history))
 }
 function openModal(title,body){
  $('mTitle').textContent=title;$('mBody').innerHTML=body
@@ -71,21 +86,33 @@ function live(){
  let view='',caption=''
  if(mode==='timer'){
   const hz=Number(val('hz'))
-  let shape='M18 128',period=hz>0?135/hz:135
-  for(let j=18;j<315&&hz>0&&hz<=5;j+=period)shape+=' V53 h'+period*.667+' V128 h'+period*.333
-  view='<svg viewBox="0 0 334 180"><path d="M18 23v132h307" stroke="#61919b" fill="none"/><path d="'+shape+'" stroke="#77f5d7" stroke-linejoin="round" stroke-width="3.3" fill="none"/><text x="27" y="33" fill="#e0f7ec" font-size="15">'+(hz>0?hz+' Hz':'请核对频率')+'</text><text x="310" y="174" text-anchor="end" font-size="12" fill="#b4cecf">时间 / 秒</text></svg>'
-  caption='定时灯目标示意  ·  选型后核对实际偏差'
+  if(hz>0&&hz<=5){
+   const ticks=[0,1,2].map(i=>{
+    const x=18+i*140
+    return '<path d="M'+x+' 139v7" stroke="#98c2c3"/><text x="'+x+'" y="165" text-anchor="middle" fill="#c7e2e3" font-size="13">'+i+' s</text>'
+   }).join('')
+   let shape='M18 118'
+   for(let start=0;start<2;start+=1/hz){
+    shape+=' V51 H'+(18+140*Math.min(2,start+2/(3*hz)))
+    if(start+2/(3*hz)<2)shape+=' V118 H'+(18+140*Math.min(2,start+1/hz))
+   }
+   view='<svg role="img" aria-label="目标频率 '+hz+' 赫兹，前两秒波形示意" viewBox="0 0 334 180"><path d="M18 23v116h280" stroke="#61919b" fill="none"/>'+ticks+'<path d="'+shape+'" stroke="#77f5d7" stroke-linejoin="round" stroke-width="3.3" fill="none"/><text x="27" y="33" fill="#e0f7ec" font-size="15">'+hz+' Hz</text></svg>'
+   caption='目标周期 '+Number((1/hz).toPrecision(4))+' 秒  ·  占空比仅为示意'
+  }else{
+   view='<p>输入大于 0 且不超过 5 Hz 的频率查看波形。</p>'
+   caption='实际可用范围以选型结果为准'
+  }
  }else if(mode==='mcu'){
   let a=catalog.find(x=>x.id===val('board'))
-  if(!a)return
+  if(!a){$('liveView').textContent='请先选择基础电路';$('pvText').textContent='';return}
   view='<strong>'+esc(a.id)+'</strong><h3>'+esc(a.name)+'</h3><p>'+esc(a.chip)+'</p>'
   caption=a.layers+' 层   ·   '+a.size_mm.join(' × ')+' mm'
  }else if(mode==='signal'){
   let s=val('wish').split(/[；;、\n]/).map(v=>v.trim()).filter(Boolean)
-  view=s.slice(0,4).map((v,i)=>'<p>0'+(i+1)+'  ━  '+esc(v.slice(0,25))+'</p>').join('')
+  view=!s.length?'<p>每行输入一路需求，例如「低通 1 kHz」。</p>':s.slice(0,4).map((v,i)=>'<p>0'+(i+1)+'　'+esc(v.slice(0,25))+'</p>').join('')
   caption=val('width')+' × '+(val('height')||'自动')+' mm  ·  '+(val('inputSide')==='right'?'右':'左')+'侧输入  ·  双层共地'
  }else{
-  view='<p>✓　板框和器件位置</p><p>✓　原有网络与铜线</p><p>✓　封装和自定义属性</p>'
+  view=['板框和器件位置','原有网络与铜线','封装和自定义属性'].map(s=>'<p>'+icon(paths.check)+s+'</p>').join('')
   caption='附加锁定   '+(val('locks')||'暂未指定')
  }
  $('liveView').innerHTML=view;$('pvText').textContent=caption
@@ -147,30 +174,87 @@ function drawJob(r){
 
  let elapsed=Math.max(0,Math.floor(Date.now()/1000-r.started))
  let html='<article id="busy"><div class="row"><h2>'+esc(r.message)+'</h2><span class="runtime">'+elapsed+' 秒</span></div><progress></progress>'
- if(!compact)html+='<ol>'+r.events.map(([t,x],i)=>'<li>'+(i<r.events.length-1?'✓ ':'● ')+esc(x)+'　<small>'+t+' 秒</small></li>').join('')+'</ol>'
+ if(!compact)html+='<ol>'+r.events.map(([t,x],i)=>'<li>'+icon(i<r.events.length-1?paths.check:paths.wait)+esc(x)+'　<small>'+t+' 秒</small></li>').join('')+'</ol>'
  $('content').innerHTML=html+'<p>嘉立创操作可能需要数分钟，可收起记录。停止请求会在当前操作完成后的检查点生效。</p><div class="row"><button onclick="compact=!compact;drawJob(state)">'+(compact?'展开记录':'收起记录')+'</button><button onclick="abortJob()" '+(r.cancelled?'disabled':'')+'>停止任务</button></div></article>'
  if(!compact&&lastPlan?.preview){let place=document.createElement('div');place.className='tip';place.hidden=true;$('busy').append(place);showCanvas(lastPlan);if($('drawing')){$('drawing').open=open;for(let q of document.querySelectorAll('#layerFilter input'))if(muted.includes(q.value))q.click()}}
 }
 async function abortJob(){await post('cancel',{id:state.id});state.cancelled=true;drawJob(state)}
+let quoteRevision=0
 async function costPanel(id){
- openModal('BOM 物料成本','<p>只计算物料。加工、贴片、损耗和运费单独核对。没有报价的行单独标记。</p><div class="row"><input id="bomPath" class="grow" placeholder="粘贴 .xlsx 或 .csv 的完整路径"><button onclick="pickFile(1)">选择文件</button><button onclick="readCost()">读取 BOM</button></div><div id="quote"></div><p class="warn" id="qerr" hidden></p>')
+ openModal('BOM 物料成本','<p>只计算物料。加工、贴片、损耗和运费单独核对。没有报价的行单独标记。</p><div class="row"><input id="bomPath" class="grow" aria-label="物料清单路径" placeholder="粘贴 .xlsx 或 .csv 的完整路径"><button onclick="pickFile(1)">选择文件</button><button onclick="readCost()">读取 BOM</button></div><div id="quote"><p>选择物料清单，或粘贴完整路径后点“读取 BOM”。表头需要位号和数量，单价可稍后补填。</p></div><p class="warn" id="qerr" hidden></p>')
+ $('bomPath').oninput=()=>{
+  quoteRevision++
+  $('quote').replaceChildren()
+  $('qerr').hidden=true
+ }
  if(id)await readCost(id)
 }
 async function readCost(id){
- let box=$('quote');box.textContent='正在读取…';$('qerr').hidden=true
+ const box=$('quote'),source=val('bomPath'),revision=++quoteRevision
+ const current=()=>revision===quoteRevision&&box===$('quote')&&source===val('bomPath')
+ box.oninput=null;box.textContent='正在读取…';$('qerr').hidden=true
  try{
-  let data=await post(id?'bom':'bomload',id?{id}:{source:val('bomPath')});costRows=data.rows
-  box.innerHTML='<div class="grid"><label>生产数量 / 块<input type="number" id="qty" min="1" value="1"></label><label>整批预算 / 元<input type="number" id="maxcost" min="0" placeholder="可选"></label></div><p>'+data.warnings.map(esc).join(' · ')+'</p><div class="scroll"><table><thead><tr><th>位号</th><th>参数及料号</th><th>每板数量</th><th>单价 / 元</th></tr></thead><tbody>'+costRows.map((v,i)=>'<tr><td>'+esc(v.ref)+'</td><td>'+esc(v.value||v.part)+'<br><small>'+esc(v.code||'')+'</small></td><td>'+esc(v.qty)+'</td><td><input type="number" min="0" step="0.000001" class="cost" aria-label="'+esc(v.ref)+' 单价" placeholder="待询价" value="'+esc(v.price)+'"></td></tr>').join('')+'</tbody></table></div><div id="sum" class="tip"></div><button class="primary" onclick="saveCost()">另存核算表</button><p id="saved"></p>'
-  box.oninput=calc;calc()
- }catch(e){box.textContent=e.message}
+  let data=await post(id?'bom':'bomload',id?{id}:{source})
+  if(!current())return
+  costRows=data.rows
+  box.innerHTML='<div class="grid"><label>生产数量 / 块<input type="number" id="qty" min="1" max="100000" value="1"></label><label>整批预算 / 元<input type="number" id="maxcost" min="0" max="1000000000" step="0.000001" placeholder="可选"></label></div><p>'+data.warnings.map(esc).join(' · ')+'</p><div class="scroll"><table><thead><tr><th>位号</th><th>参数及料号</th><th>每板数量</th><th>单价 / 元</th></tr></thead><tbody>'+costRows.map((v,i)=>'<tr><td>'+esc(v.ref)+'</td><td>'+esc(v.value||v.part)+'<br><small>'+esc(v.code||'')+'</small></td><td data-label="每板数量">'+esc(v.qty)+'</td><td data-label="单价 / 元"><input type="number" min="0" max="1000000" step="0.000001" class="cost" aria-label="'+esc(v.ref)+' 单价" placeholder="待询价" value="'+esc(priceText(v.price))+'"></td></tr>').join('')+'</tbody></table></div><div id="sum" role="status" class="tip"></div><button class="primary" onclick="saveCost()">另存核算表</button><p id="saved"></p>'
+  box.oninput=calc
+  box.onfocusout=e=>{
+   if(e.target.matches('.cost,#maxcost')&&money(e.target)!==null)e.target.value=priceText(e.target.value)
+  }
+  calc()
+ }catch(e){if(!current())return;box.textContent='';$('qerr').textContent=e.message;$('qerr').hidden=false}
+}
+// 与导出端的 Decimal 对齐，金额以百万分之一元为单位。
+function money(input){
+ const s=input.value
+ if(input.validity.badInput||!/^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(s)||s.length>32)return null
+ const [whole,part='']=s.split('.')
+ const value=BigInt(whole||0)*1000000n+BigInt(part.padEnd(6,'0'))
+ return value<=BigInt(input.max)*1000000n?value:null
+}
+function priceText(value){
+ if(value==null||value==='')return ''
+ const [whole,part='']=String(value).split('.')
+ return (whole||'0')+'.'+part.replace(/0+$/,'').padEnd(2,'0')
 }
 function calc(){
- let t=0,n=0
- document.querySelectorAll('.cost').forEach((b,i)=>{costRows[i].price=b.value;if(b.value===''||Number(b.value)<0)n++;else t+=Number(b.value)*costRows[i].qty})
- t*=Number(val('qty'));let over=val('maxcost')!==''&&t>Number(val('maxcost'))
- $('sum').className=over?'warn':'tip';$('sum').textContent='已报价小计 ¥ '+t.toFixed(2)+'　·　'+n+' 行待询价'+(over?'　·　超出整批预算':'');$('saved').textContent=''
+ let t=0n,n=0,invalid=''
+ const qty=$('qty'),budget=$('maxcost'),limit=money(budget)
+ const boards=Number(qty.value)
+ if(!/^\d+(?:\.0*)?$/.test(qty.value)||!Number.isInteger(boards)||boards<1||boards>100000)invalid='生产数量应为 1 至 100000 的整数'
+ if(budget.validity.badInput||(budget.value!==''&&limit===null))invalid='预算应为 0 至 10 亿元，最多 6 位小数'
+ document.querySelectorAll('.cost').forEach((b,i)=>{
+  costRows[i].price=b.value
+  const unit=money(b)
+  if(!b.validity.badInput&&b.value==='')n++
+  else if(unit===null)invalid=costRows[i].ref+' 单价应为 0 至 100 万元，最多 6 位小数'
+  else t+=unit*BigInt(costRows[i].qty)
+ })
+ // 与导出端整批 10 亿元的上限相同。
+ if(!invalid){
+  t*=BigInt(boards)
+  if(t>1000000000n*1000000n)invalid='整批器件成本超过 10 亿元，请拆分批次'
+ }
+ const sum=$('sum')
+ $('saved').textContent=''
+ $('quote').querySelector('button.primary').disabled=!!invalid
+ if(invalid){sum.className='warn';sum.textContent=invalid;return false}
+ const over=limit!==null&&t>limit
+ const amount=priceText((t/1000000n).toLocaleString('zh-CN')+'.'+String(t%1000000n).padStart(6,'0'))
+ sum.className=over?'warn':'tip'
+ sum.textContent=(n===costRows.length?'暂无报价':'已报价小计 ¥ '+amount)+'　·　'+n+' 行待询价'+(over?'　·　超出整批预算':'')
+ return true
 }
 async function saveCost(){
- calc();try{let r=await post('bomexport',{rows:costRows,boards:val('qty'),budget:val('maxcost')});$('saved').textContent='已导出 '+r.path}
- catch(e){$('saved').textContent=e.message}
+ const saved=$('saved')
+ if(!saved||$('qty').disabled||!calc())return
+ const controls=$('mBody').querySelectorAll('input,button')
+ controls.forEach(el=>el.disabled=true)
+ saved.textContent='正在另存核算表…'
+ try{
+  const r=await post('bomexport',{rows:costRows,boards:val('qty'),budget:val('maxcost')})
+  saved.textContent='已导出 '+r.path
+ }catch(e){saved.textContent=e.message}
+ finally{controls.forEach(el=>el.disabled=false)}
 }

@@ -1,0 +1,8 @@
+﻿位号,型号,封装,规则脚数,方向待定脚数,数据线 / 时钟线与七位地址,依据,原厂资料,结果
+U1,STM32F103C8T6,LQFP-48,48,0,,ST LQFP48 的 Position 与 Name,https://github.com/STMicroelectronics/STM32_open_pin_data/blob/master/mcu/STM32F103C(8-B)Tx.xml,已比对
+U2,AP2112K-3.3TRG1,SOT-25-5,5,2,,第 2 页 SOT25 列,https://www.diodes.com/assets/Datasheets/AP2112.pdf,已比对
+U3,INA219AIDR,SOIC-8,8,5,SDA / SCL · 0x40,第 3 页 SOIC 列及第 14 页,https://www.ti.com/lit/ds/symlink/ina219.pdf,已比对
+U4,ADS1115IDGSR,MSOP-10,10,6,SDA / SCL · 0x48,第 3、20 页,https://www.ti.com/lit/ds/symlink/ads1115.pdf,已比对
+U5,SN65HVD230DR,SOIC-8,8,4,,第 5 页,https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf,已比对
+U6,TMP75AIDR,SOIC-8,8,5,SDA / SCL · 0x4C,第 3、11 页,https://www.ti.com/lit/ds/symlink/tmp75.pdf,已比对
+U7,TMP75AIDR,SOIC-8,8,5,SDA / SCL · 0x4D,第 3、11 页,https://www.ti.com/lit/ds/symlink/tmp75.pdf,已比对

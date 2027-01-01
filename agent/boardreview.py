@@ -10,6 +10,7 @@ import subprocess
 import zipfile
 
 from nativepatch import ensure
+import pinrules
 
 MAX_BYTES = 128 * 1024 * 1024
 
@@ -37,6 +38,9 @@ class Drawing:
     def __init__(self, data, target):
         self.lines = data.splitlines(keepends=True)
         self.devices = {}
+        self.packages = {}
+        self.pad_data = defaultdict(list)
+        self.pad_positions = defaultdict(lambda: defaultdict(list))
         self.components = {}
         self.attributes = defaultdict(dict)
         self.pads = defaultdict(dict)
@@ -66,10 +70,16 @@ class Drawing:
                     self.count += 1
             if doc == 'DEVICE' and tag == 'META':
                 self.devices[uid] = item
+            if doc == 'FOOTPRINT':
+                if tag == 'META':
+                    self.packages[uid] = item.get('title') or ''
+                elif tag == 'PAD':
+                    self.pad_data[uid].append(item)
+                    self.pad_positions[uid][str(item.get('num'))].append((item.get('centerX'), item.get('centerY')))
             if doc == 'SYMBOL':
                 if tag == 'PIN':
                     self.symbols[uid][key] = dict(x=item.get('x'), y=item.get('y'), rotation=item.get('rotation'))
-                elif tag == 'ATTR' and item.get('key') in ('Pin Number','Pin Name'):
+                elif tag == 'ATTR' and item.get('key') in ('Pin Number','Pin Name','Pin Type'):
                     pin = self.symbols[uid].get(item.get('parentId'))
                     if pin is not None:
                         pin[item['key']] = item.get('value')
@@ -156,7 +166,10 @@ def compare(sheets,boards):
                 a,b = page.info(ref),pcb.info(ref)
                 for k,label in [('code','采购料号'),('footprint','封装'),('value','标称值')]:
                     if a[k] and b[k] and a[k]!=b[k]:
-                        issues.append(f'{ref} {label}不一致，{a[k]} / {b[k]}')
+                        if k=='footprint' and page.pad_data.get(a[k]) and page.pad_data[a[k]]==pcb.pad_data.get(b[k]):
+                            issues.append(f'{ref} 封装标识不同，焊盘记录相同，需核对库版本和其余图形')
+                        else:
+                            issues.append(f'{ref} {label}不一致，{a[k]} / {b[k]}')
     by_name = defaultdict(set)
     for net in names:
         by_name[net.casefold()].add(net)
@@ -220,6 +233,10 @@ def inspect(path,with_pins=True):
                 parts[r]=[info['value'],info['code'] or '通用阻容']
     rows=[]
     status='仅检查图纸属性'
+    manual=None
+    if count==board_count==1:
+        manual=pinrules.inspect_pair(sheets[0],boards[0])
+        errors.extend(manual['errors'])
     if with_pins and count==board_count==1 and path.suffix.lower()!='.epro2':
         try:
             rows,issues=pins(path.parent if path.is_file() else path,sheets[0],boards[0])
@@ -229,7 +246,9 @@ def inspect(path,with_pins=True):
             errors.append(str(exc))
     if count==0 or board_count==0:
         errors.append('未同时取得原理图与 PCB')
-    return dict(pages=count,boards=board_count,parts=parts,errors=errors,pins=rows,status=status,
+    if manual and (manual['matched'] or manual['pending']):
+        status+=f" · 引脚表比对 {len(manual['matched'])} 件，未覆盖 {len(manual['pending'])} 件，方向未确认 {manual['unknown']} 脚"
+    return dict(manual=manual,pages=count,boards=board_count,parts=parts,errors=errors,pins=rows,status=status,
                 tracks=sum(p.tracks for p in boards),vias=sum(p.vias for p in boards))
 
 
@@ -242,6 +261,17 @@ def report(path, dest):
     data=inspect(path)
     dest.mkdir(parents=True,exist_ok=True)
     (dest/'review.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
+    manual=data['manual']
+    if manual and (manual['matched'] or manual['pending']):
+        with (dest/'pin_audit.csv').open('w',encoding='utf-8-sig',newline='') as f:
+            writer=csv.writer(f)
+            writer.writerow(['位号','型号','封装','规则脚数','方向待定脚数','数据线 / 时钟线与七位地址','依据','原厂资料','结果'])
+            for row in manual['matched']:
+                writer.writerow([safe_cell(str(v)) for v in row])
+            for ref,model,note in manual['pending']:
+                writer.writerow([safe_cell(ref),safe_cell(model),'','','','','','',safe_cell(note)])
+            for error in manual['errors']:
+                writer.writerow(['','','','','','','','',safe_cell(error)])
     if not data['pins'] or data['errors']:
         return data
     lines=['/* 仅表示已核对的物理引脚号，使用前按芯片手册配置复用功能。 */','#pragma once','']

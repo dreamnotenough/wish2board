@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F101C(8-B)Tx.xml",
+    "sha256": "4eb930ef757f6d963bc44765628df48e42eb636a619194d9ceee7cb572fe2265"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F103C(4-6)Tx.xml",
+    "sha256": "f45d3a71b99ea360d80bdd11a119cc04ca7903f76505e27ba29c69687ce6b611"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F103C(8-B)Tx.xml",
+    "sha256": "f3ba50d99567684e1aebcf644e6e9e4e09fcd3e96e8270a3f533d0072ccfbdcd"
+  },
+  {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf",
+    "sha256": "dc81cd89bee82d0c57b654d6315e03dec913fb8fe753cc80b2a3f1cca71cbb34"
+  },
+  {
+    "url": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+    "sha256": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033"
+  },
+  {
+    "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+    "sha256": "733a32a2833bc8336a917a86a7e839a7ce3f50477f098425fd5fc2f5e24be22e"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/dac7571.pdf",
+    "sha256": "daa60c532de7c4f81e5957107666144ada4bc681787b8a5e6e2e5c29d5a98ce5"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+    "sha256": "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/max3232.pdf",
+    "sha256": "4f0d1020363c6d7381f4cd84f0ec92bfbe4d37b6a7a7f1d37c9a27b4dc4563f1"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+    "sha256": "888b3cd9613bbd6335a1d436c68cfead52bcf6337b31f5ae9f517d3e8ccab54c"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf",
+    "sha256": "ff70d3f018b8d939fb3dfd8ffb4de17dd59ed405e5e8bf1af8dd5b6e0d34e862"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/tca9534.pdf",
+    "sha256": "17ec84a1fe609ff65eeac8624b8a723c27776626c8c4fd43d82a049860b5c2ea"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+    "sha256": "805226bf7e0771cbaabf6bc9b05811ed248c46c6636b839155e7d37ebf122414"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/tmp75.pdf",
+    "sha256": "30ddeda575764440fc4354326dd4eb17459839ca37eaee3593a0e5fb5c0cbc06"
+  },
+  {
+    "url": "https://www.ti.com/lit/ds/symlink/txu0304.pdf",
+    "sha256": "acdced0f699bb7873520626328c6e8e9aa8db412067e22ffe8a4bd33b6892aac"
+  }
+]
