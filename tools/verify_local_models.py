@@ -1,7 +1,10 @@
 """用本机已安装的 Ollama 模型复算脚号与七位地址。只向固定回环地址发送测试数据。"""
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import sys
 import urllib.request
 
@@ -33,7 +36,57 @@ def question(compact=False):
 
 
 def grade(answer):
-    return {k: type(answer.get(k)) is type(v) and answer[k] == v for k,v in EXPECTED.items()}
+    def matches(value, expected):
+        if type(value) is not type(expected):
+            return False
+        if isinstance(expected, list):
+            return len(value) == len(expected) and all(matches(a, b) for a, b in zip(value, expected))
+        return value == expected
+    return {k: matches(answer.get(k), v) for k,v in EXPECTED.items()}
+
+
+def verify_weights(root, item):
+    """按记录核对本机 Ollama 清单和所有数据文件，不启动模型服务。"""
+    name, tag = item['model'].split(':')
+    if not all(re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*', s) for s in (name, tag)):
+        raise ValueError('无效的模型名称')
+    path = root / 'manifests/registry.ollama.ai/library' / name / tag
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != item['manifest']:
+        raise ValueError('本机模型清单与记录版本不同')
+    manifest = json.loads(data)
+    entries = [manifest['config'], *manifest['layers']]
+    if len(entries) != len(item['entries']):
+        raise ValueError('模型文件数量与记录不同')
+    for entry, saved in zip(entries, item['entries']):
+        digest = saved['sha256']
+        if (not re.fullmatch('[0-9a-f]{64}', digest) or entry['digest'] != 'sha256:' + digest
+                or entry['size'] != saved['size']):
+            raise ValueError('模型清单中的文件信息与记录不同')
+        blob = root / 'blobs' / ('sha256-' + digest)
+        with blob.open('rb') as stream:
+            if (os.fstat(stream.fileno()).st_size != saved['size']
+                    or hashlib.file_digest(stream, 'sha256').hexdigest() != digest):
+                raise ValueError('本机数据文件指纹不符 ' + digest[:16])
+    if path.read_bytes() != data:
+        raise ValueError('核对过程中模型版本发生变化')
+
+
+def check_snapshot(weights=False):
+    snapshot = json.loads((ROOT/'docs/parts/model-fingerprints.json').read_text('utf8'))
+    prompt_sha = hashlib.sha256(question(True).encode()).hexdigest()
+    root = Path(os.getenv('OLLAMA_MODELS') or Path.home()/'.ollama/models')
+    names = [r['model'] for r in snapshot['runs']]
+    if not names or len(set(names)) != len(names):
+        raise ValueError('模型记录为空或重复')
+    for r in snapshot['runs']:
+        if (r['model'] != r['requested'] or r['prompt_sha256'] != prompt_sha
+                or grade(r['answer']) != r['checks'] or not re.fullmatch('[0-9a-f]{64}', r['manifest'])):
+            raise ValueError('模型名、题目、评分或指纹格式不一致')
+        if weights:
+            verify_weights(root, r)
+        print(snapshot['date'], r['model'], r['manifest'][:16], sum(r['checks'].values()), '/ 4',
+              '本机文件一致' if weights else '记录复评一致')
 
 
 def test(model, port, compact=False):
@@ -61,8 +114,9 @@ if __name__=='__main__':
     p.add_argument('--port',type=int,default=11434)
     p.add_argument('--compact',action='store_true',help='只列地址脚并约束答复字段')
     p.add_argument('--check-records',action='store_true',help='离线复核保存的答案和分数')
+    p.add_argument('--check-weights',action='store_true',help='核对存档中四款模型的本机清单和全部文件，约需读取 20 GB')
     args=p.parse_args()
-    if args.check_records:
+    if args.check_records or args.check_weights:
         raw=json.loads((ROOT/'docs/parts/model-runs.json').read_text('utf8'))
         if raw['expected'] != EXPECTED or raw['prompts'] != [question(),question(True)]:
             sys.exit('基准题或工程数据已变化，需要重新验证')
@@ -74,6 +128,10 @@ if __name__=='__main__':
             if scores!=item['checks']:
                 sys.exit('复评分数不一致')
             print(item['round'],item['model'],sum(scores.values()),'/',len(scores))
+        try:
+            check_snapshot(args.check_weights)
+        except (OSError,ValueError,KeyError) as exc:
+            sys.exit('模型复核未通过。' + str(exc))
         sys.exit(0)
     if not args.models:
         print(question(args.compact))

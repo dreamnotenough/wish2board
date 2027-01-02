@@ -64,6 +64,18 @@ python tools/check_pinrules.py --tracked --nets
 
 例如，qwen3:8b 在第二轮算对四个地址，却把冲突对象写为 U4 和 U7。实际改变的是 U6 的 A2。模型输出只供对照，不写入工程，也不解除打样限制。DeepSeek Harness 另做了静态复核，促成裸封装名 TSSOP-14、双向标注与 I2C_SCL／I2C_SDA 反向命名的回归检查。
 
+### 按文件指纹复算
+
+2027-01-02 使用同一道简化题再次复算，四款模型得分均与上表的简化题一致。[本轮清单、原答与分项评分](model-fingerprints.json)保留模型名称、清单和数据文件的 SHA-256、题目摘要及生成参数。作答前后均比对了本机服务返回的模型清单摘要。结果只说明本轮题目表现。静态接线无法证明器件实际返回 ACK。
+
+在仓库根目录运行以下命令。第一条只复评存档，第二条额外读取本机四款模型的 21 个文件，合计约 20.6 GB，不联网或下载权重。路径取自环境变量 `OLLAMA_MODELS`，默认是用户目录下的 `.ollama/models`。模型升级后同名标签可能指向新文件，差异需要重新核实。第三条用临时文件模拟清单替换、等长文件变更和答案类型错误。
+
+~~~powershell
+python -B tools/verify_local_models.py --check-records
+python -B tools/verify_local_models.py --check-weights
+python -B tools/test_model_fingerprints.py
+~~~
+
 已有 Ollama 服务和相应权重时，可选以下复算。脚本只请求 127.0.0.1，仅读取公开的 B62 示例。无模型参数时仅打印题目。
 
 ~~~powershell

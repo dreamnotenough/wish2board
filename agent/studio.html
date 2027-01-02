@@ -154,7 +154,7 @@ async function waitJob(){
  show()
 }
 async function load(id){if(id&&!running){lastPlan=null;state=await post('load',{id});show()}}
-function show(){if(state.status==='error'){page(0);fail(state.message);return}checked=!!state.packed;stage(state.packed?5:2)}
+function show(){if(state.status==='error'){page(0);fail(state.message);return}checked=!!(state.packed&&state.bundle_sha&&state.metadata);stage(checked?5:2)}
 function openfile(file=''){return post('open',{id:state.id,file})}
 function checkRows(arr){return '<div id="checks">'+arr.map(t=>'<label><input type="checkbox"> '+esc(t)+'</label>').join('')+'</div>'}
 function verify(){if(document.querySelector('#checks input:not(:checked)'))throw Error('请先逐项核对，确认后勾选对应检查项。')}
@@ -165,11 +165,12 @@ function stage(n){
  if((n===2||n===3)&&s.review)body+='<div class="'+(s.review.errors.length?'warn':'tip')+'">'+esc(s.review.status+' · '+s.review.tracks+' 段走线 · '+s.review.vias+' 个过孔')+(s.review.errors.length?'<br>打包暂停，详见 review.json<br>'+s.review.errors.slice(0,5).map(esc).join('<br>'):'')+'</div>'
  if(n===2)body+='<article>'+checkRows(['已打开原理图并核对位号和器件参数','电源方向、接口脚序与信号连接符合目标'])+'</article>'
  if(n===3)body+='<article>'+checkRows(['核对板框、定位、器件方向和插拔空间','检查布线、铜层、规则报告及保留的提示','已查看 BOM、坐标与钻孔，确认使用同一版本'])+'</article>'
- if(n===4)body+='<article><h2>打样前最后确认</h2><p>先比对外形、层数、板厚、最小线距、过孔及阻焊。板厂上传时只选资料包中的完整 Gerber ZIP，勿上传整个资料包。贴片再单独提交 BOM 与 CPL。</p>'+checkRows(['已复核器件采购规格、电气额定值与板厂工艺'])+'<div class="tip">只整理文件，不会代下单。<a href="https://www.jlc.com/" target="_blank" rel="noreferrer">打开嘉立创官网</a></div></article>'
- if(n===5)body+='<article><h2>样板测试</h2><p>先断电检查短路和极性，再按板级说明限流上电。先测供电，后测功能。超限、过热或异常电流时立即断电排查。</p><input id="serial" placeholder="样板编号与仪表"><div id="measures"></div><div class="row"><button onclick="measure()">增加测量项</button><button class="primary" onclick="record(this)">保存实测 CSV</button></div><div id="result"></div></article>'
+ if(n===2&&!s.metadata)body+='<div class="tip">旧版缺少生成时的文件指纹。请重新核对原理图、PCB、物料与生产资料，整理后将标记为旧版复核。无法证明历史文件未变。</div>'
+ if(n===4)body+='<article><h2>打样前最后确认</h2><p>先比对外形、层数、板厚、最小线距、过孔及阻焊。板厂上传时只选资料包中的完整 Gerber ZIP，勿上传整个资料包。贴片再单独提交 BOM 与 CPL。</p>'+checkRows(['已复核器件采购规格、电气额定值与板厂工艺',...(!s.metadata?['我已核对旧版的文件和实物来源，同意按当前资料建立指纹']:[])])+'<div class="tip">只整理文件，不会代下单。<a href="https://www.jlc.com/" target="_blank" rel="noreferrer">打开嘉立创官网</a></div></article>'
+ if(n===5)body+='<article><div class="row"><h2>打样包与工程核对</h2><button onclick="checkPackage()">重新核对</button></div><div id="packProof" role="status"></div><p>指纹只核对本地文件。请将实物批次与实际下单的生产文件对应后再填写读数。</p></article><article><h2>样板测试</h2><p>先断电检查短路和极性，再按板级说明限流上电。先测供电，后测功能。超限、过热或异常电流时立即断电排查。</p><input id="serial" placeholder="样板编号与仪表"><div id="measures"></div><div class="row"><button onclick="measure()">增加测量项</button><button class="primary" id="saveTest" disabled onclick="record(this)">保存实测 CSV</button></div><div id="result"></div></article>'
  $('content').innerHTML=body+'<div class="bar"><div class="row"><button onclick="openfile()">打开版本目录</button>'+(n>2?'<button onclick="stage('+(n-1)+')">上一步</button>':'')+'</div>'+(n<4?'<button class="primary" id="advance" onclick="advance()">下一步</button>':n===4?'<button class="primary" id="pack" onclick="pack()">整理打样包，进入测试</button>':'')+'</div>'
  for(let f of s.files.filter(x=>n===2?/led_map|hourglass|驱动说明|pin_audit|review|board_pins|check_pins|verified_pins|esch|sch.*png|schematic|eprj3|wiring|comparison.csv|patch.json|README/i.test(x):n===3?/led_map|驱动说明|pin_audit|review|verified_pins|pcb.*png|pcb.jpg|front.jpg|tilt.jpg|eprj3|drc|netcheck|comparison.csv|patch.json|bom|cpl|gerber|client.json|finish-note/i.test(x):/zip|xlsx|wiring|led_map|hourglass|驱动说明|pin_audit|review|board_pins|check_pins|verified_pins|README|hex|test.csv/i.test(x))){let b=document.createElement('button');b.textContent=f;b.onclick=()=>openfile(f);$('filebox').append(b)}
- if(n===5)measure()
+ if(n===5){measure();checkPackage()}
  if(s.files.some(f=>/bom.xlsx$/i.test(f))){let btn=document.createElement('button');btn.textContent='核算本版物料成本';btn.onclick=()=>costPanel(s.id);$('filebox').before(btn)}
  if(n===2||n===3){
   let image=s.files.find(x=>n===2?/sch.*png/i.test(x):/pcb.*(jpg|png)/i.test(x))
@@ -179,9 +180,53 @@ function stage(n){
   }
  }
 }
-async function pack(){verify();let btn=$("pack");btn.disabled=true;try{let x=await post('pack',{id:state.id,sch:checked,pcb:checked});state.packed=true;stage(5);$('intro').textContent='已导出 '+x.path}finally{btn.disabled=false}}
+async function pack(){
+ verify()
+ let btn=$('pack'),version=state
+ btn.disabled=true
+ try{
+  let x=await post('pack',{id:version.id,sch:checked,pcb:checked,confirmLegacy:!version.metadata})
+  if(state!==version||!btn.isConnected)return
+  const updated=await post('load',{id:version.id})
+  if(state!==version||!btn.isConnected)return
+  state=updated
+  stage(5)
+  $('intro').textContent='已导出 '+x.path+(x.backup?'。原包保留为 '+x.backup:'')
+ }finally{btn.disabled=false}
+}
+async function checkPackage(){
+ const box=$('packProof'),btn=$('saveTest'),id=state.id
+ if(!box||!btn||btn.dataset.saving)return
+ btn.disabled=true
+ box.textContent='正在核对工程、制造文件和打样包…'
+ const seq=box.dataset.seq=String(Number(box.dataset.seq||0)+1)
+ try{
+  const x=await post('auditpack',{id})
+  if(!box.isConnected||box.dataset.seq!==seq)return
+  const pairs=[['原生工程',x.project],['prototype.zip',x.bundle],...Object.entries(x.files)]
+  box.innerHTML='<strong>本地文件一致 · '+esc(x.id)+'</strong><p>包内 '+x.count+' 项 · '+(x.migrated?'旧版复核':'生成时登记')+' · 打样包指纹前 16 位 '+esc(x.bundle.slice(0,16))+'</p><details><summary>查看完整 SHA-256 和生产文件</summary>'+
+    pairs.map(([k,v])=>'<p style="overflow-wrap:anywhere">'+esc(k)+'<br><code>'+esc(v)+'</code></p>').join('')+'</details>'
+  btn.disabled=false
+ }catch(e){
+  if(!box.isConnected||box.dataset.seq!==seq)return
+  box.textContent='暂停保存。'+e.message
+ }
+}
 function measure(){let d=document.createElement('div');d.className='grid';d.style.margin='12px 0';d.innerHTML=['项目','单位','下限','上限','实测值'].map((x,i)=>'<input placeholder="'+x+'" '+(i>1?'type="number" step="any"':'')+'>').join('');$('measures').append(d)}
-async function record(btn){btn.disabled=true;try{let records=[...document.querySelectorAll('#measures .grid')].map(d=>[...d.children].map(x=>x.value));let r=await post('test',{id:state.id,serial:val('serial'),records});$('result').innerHTML=table(r.lines,['项目','单位','下限','上限','实测值','判定'])+'<p>'+esc(r.path)+'</p>'}finally{btn.disabled=false}}
+async function record(btn){
+ if(btn.disabled)return
+ btn.dataset.saving='1'
+ btn.disabled=true
+ const result=$('result')
+ result.textContent=''
+ try{
+  const records=[...document.querySelectorAll('#measures .grid')].map(d=>[...d.children].map(x=>x.value))
+  const r=await post('test',{id:state.id,serial:val('serial'),records})
+  result.innerHTML=table(r.lines,['项目','单位','下限','上限','实测值','判定'])+'<p>'+esc(r.path)+'</p>'
+ }catch(e){
+  result.textContent='未保存。'+e.message
+ }finally{delete btn.dataset.saving;if(btn.isConnected)await checkPackage()}
+}
 /*DESK_JS*/
 async function init(){setupDesk();let r=await post('init');catalog=r.catalog;sys(r.config);$('board').replaceChildren(...catalog.map(a=>new Option(a.id+'　'+a.name+'　·　'+a.chip+'　·　'+a.layers+' 层',a.id)));boardInfo()
  $('recent').replaceChildren(...historyOptions(r.history));page(0);choose('timer')

@@ -1,7 +1,8 @@
 """许愿台桌面工作区。仅在本机启动，原工程只读，每次生成新版本。"""
 from pathlib import Path
 import csv, datetime, hashlib, json, math, os, re, secrets, shutil, subprocess, sys, threading, time, traceback
-import urllib.request, webbrowser, zipfile
+import urllib.request, webbrowser
+import packcheck
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -256,7 +257,7 @@ def build(d, folder, progress):
     require(len(list(out.glob('*.eprj3')))==1 and list(out.rglob('*.esch2')) and list(out.rglob('*.epcb2')), '缺少完整原生工程')
     save(folder/'result.json',result)
     save(folder/'files.json',{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in files})
-    return dict(files=files,sha=digest(out),summary=v['summary'],review=dict(status=review['status'],errors=review['errors'],tracks=review['tracks'],vias=review['vias']),mode=mode,wish=d['wish'])
+    return dict(files=files,sha=digest(out),metadata=packcheck.metadata(folder),summary=v['summary'],review=dict(status=review['status'],errors=review['errors'],tracks=review['tracks'],vias=review['vias']),mode=mode,wish=d['wish'])
 
 TOKEN=secrets.token_urlsafe(32)
 lock=threading.Lock()
@@ -294,7 +295,17 @@ def localmodel(wish,model):
         data['reason']='本机模型建议 '+data['board']+'，请逐项核对。未提及的输入保留表单值，测试点需单独确认。'
         return data
 
+delivery_lock = threading.Lock()
+
+
 def act(op,d):
+    if op in ('pack', 'test', 'auditpack'):
+        with delivery_lock:
+            return _act(op,d)
+    return _act(op,d)
+
+
+def _act(op,d):
     if op=='init':
         return dict(config=settings(),catalog=mcuengine.catalog(),history=[p.parent.name for p in sorted(HOME.glob('WB-*/state.json'),reverse=True)[:40]])
     if op=='eda':
@@ -402,24 +413,17 @@ def act(op,d):
         return {}
     require(state['status']=='done' and digest(out)==state['sha'],'工程已变动或生成未通过，请重新检查')
     if op=='pack':
-        require(d.get('sch') and d.get('pcb'),'打样前须先核对原理图和 PCB')
+        require(d.get('sch') is True and d.get('pcb') is True,'打样前须先核对原理图和 PCB')
         require(not state.get('review',{}).get('errors'),'仍有图板核对项，详见 review.json')
-        bundle=folder/'prototype.zip'
-        listing=read(folder/'files.json')
-        items=[f for f in listing if f.lower().endswith(('.xlsx','.zip','.csv','.h','hourglass.c','驱动说明.md','check_pins.c','review.json','patch.json','drc.json','drc.txt','netcheck.txt'))]
-        require(any('gerber' in f.lower() and f.endswith('.zip') for f in items),'未找到 Gerber，停止打包')
-        for f in items:
-            require(hashlib.sha256((out/f).read_bytes()).hexdigest()==listing[f],f+' 文件已变更')
-            if f.endswith('.zip'):
-                with zipfile.ZipFile(out/f) as z:require(z.testzip() is None,'压缩包损坏')
-        with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
-            for f in items:z.write(out/f,f)
-            for f in ['request.json','files.json','result.json']:z.write(folder/f,f)
-        state['packed']=True
+        migrate='metadata' not in state and d.get('confirmLegacy') is True
+        bundle_sha, backup=packcheck.create(folder,state,artifacts(out),migrate=migrate)
+        state.update(packed=True,bundle_sha=bundle_sha)
         save(folder/'state.json',state)
-        return dict(path=str(bundle))
+        return dict(path=str(folder/'prototype.zip'),backup=backup,bundle=bundle_sha)
+    if op=='auditpack':
+        return packcheck.verify(folder,state,artifacts(out))
     if op=='test':
-        require(state.get('packed'),'请先核对并整理打样资料')
+        proof=packcheck.verify(folder,state,artifacts(out))
         require(d['serial'].strip() and d['records'],'请填写样板编号和实测值')
         lines=[]
         for row in d['records']:
@@ -431,10 +435,10 @@ def act(op,d):
         name='test-'+str(time.time_ns())+'.csv'
         with (folder/name).open('w',encoding='utf-8-sig',newline='') as f:
             w=csv.writer(f)
-            w.writerow(['样板','项目','单位','下限','上限','读数','判定'])
+            w.writerow(['样板','项目','单位','下限','上限','读数','判定','版本','工程SHA256','打样包SHA256','指纹来源'])
             for row in lines:
-                w.writerow(["'"+s if isinstance(s,str) and s.lstrip().startswith(('=','+','-','@')) else s for s in [d['serial']]+row])
-        return dict(lines=lines,path=str(folder/name))
+                w.writerow(["'"+s if isinstance(s,str) and s.lstrip().startswith(('=','+','-','@')) else s for s in [d['serial']]+row]+[proof['id'],proof['project'],proof['bundle'],'旧版复核' if proof['migrated'] else '生成时登记'])
+        return dict(lines=lines,path=str(folder/name),bundle=proof['bundle'])
     raise ValueError('操作不存在')
 
 
