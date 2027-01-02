@@ -66,7 +66,7 @@
     <div class="headline"><h2 id="how">跟做一次锁定改版</h2><a class="action" href="WishBoard-A.zip" download>下载示例 A ↓</a></div>
     <p class="lead">从同一块定时灯出发，先验证软件会阻止误改，再核对换一颗电阻后的结果。</p>
     <ol class="steps">
-      <li><h3>打开示例 A</h3>在 Windows x64 安装 Node.js，启动嘉立创 EDA 专业版和<a href="https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe">许愿台桌面版</a>。完整解压示例 A，保留相邻的 sch 和 pcb 目录。在“原工程改版”选中 .eprj3，点“检查工程”。</li>
+      <li><h3>打开示例 A</h3>在 Windows x64 安装 Node.js，启动嘉立创 EDA 专业版和<a href="https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/WishBoard-x64.exe">许愿台桌面版 1.3.0</a>。完整解压示例 A，保留相邻的 sch 和 pcb 目录。在“原工程改版”选中 .eprj3，点“检查工程”。</li>
       <li><h3>试一次冲突</h3>在“额外锁定位号”填 <code>C5</code>，尝试手动改为 <code>C5=10uF</code>。应看到冲突提示。清空手动改值，继续锁定 C5，将自动调频目标填为 <code>2</code> Hz，再生成副本。</li>
       <li><h3>对照改版副本</h3>电容应保持 4.7 µF，R6 从 100 kΩ 改为 27 kΩ。标称频率从 1.021 Hz 变为 1.989 Hz，高电平占空比从 66.7% 增至 82.5%。核对占空比是否适合实际负载。</li>
     </ol>

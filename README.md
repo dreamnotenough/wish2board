@@ -4,22 +4,26 @@
 
 许愿台把中文需求变成嘉立创 EDA 可编辑工程。输入预算、目标频率和不能动的器件，先看选型与偏差，再生成原理图、PCB 和制造文件。遇到锁定冲突、物料不一致或超出支持范围的需求，软件会停下并说明原因。
 
-[**免安装试用**](https://dreamnotenough.github.io/wish2board/lab.html) · [**▶ 在线看参赛演示 · 04:22**](https://dreamnotenough.github.io/wish2board/)　·　[**下载 Windows 桌面版 1.2.0**](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe)　·　[安装与使用](docs/desktop/)　·　[三个可运行案例](#三个可运行案例)　·　[目标验收表](#目标验收表)
+[**免安装试用**](https://dreamnotenough.github.io/wish2board/lab.html) · [**▶ 在线看参赛演示 · 04:22**](https://dreamnotenough.github.io/wish2board/)　·　[**下载 Windows 桌面版 1.3.0**](https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/WishBoard-x64.exe)　·　[安装与使用](docs/desktop/)　·　[三个可运行案例](#三个可运行案例)　·　[目标验收表](#目标验收表)
 
 | 从哪里开始 | 如何验证 |
 |---|---|
 | [00:37　预算拦截](https://dreamnotenough.github.io/wish2board/#t=37.37) | 将预算改为 1 元，检查停止生成的原因。12 元是筛选阈值，采购价格需另核 |
 | [00:42　锁定改版](https://dreamnotenough.github.io/wish2board/#t=42.38) | [下载示例 A](https://dreamnotenough.github.io/wish2board/WishBoard-A.zip)，完整解压后打开 cases/A/out 的工程。锁住 C5 再调到 2 Hz，核对 R6 和占空比 |
 | [01:08　三路设计](https://dreamnotenough.github.io/wish2board/#t=68.88) | 把低通、高通和采样分压放在同一块板上，对照原理图与物料表 |
-| [03:53　版本与复现](https://dreamnotenough.github.io/wish2board/#t=232.96) | 片中主体使用 v1.1.0 和早期录屏。片尾说明当前能力及安装步骤，另有 [v1.2.0 工程复核](docs/desktop/verification-v1.2.md) |
+| [03:53　版本与复现](https://dreamnotenough.github.io/wish2board/#t=232.96) | 片中主体使用 v1.1.0 和早期录屏。片尾说明当时版本的能力及安装步骤，另有 [v1.2.0 工程复核](docs/desktop/verification-v1.2.md) |
 
 [下载参赛视频](https://dreamnotenough.github.io/wish2board/review.mp4) · [备用下载，原版 03:53](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Demo.mp4) · [字幕和章节](docs/demo/) · [源码入口](agent/pipeline.py) · [模型原始答复](datasets/retest/)
 
 **验证范围**　本项目已验证软件流程、工程文件和标称计算。视频中的 3.68 V 是模拟输入，尚未焊接上电。自动设计仅覆盖已实现的电路，工程库中的成品板不代表均可从任意描述自动生成。
 
-**源码新增检查**　[按原厂脚号查符号与 I²C 冲突](docs/parts/pin-audit.md) · [本机模型复算记录](docs/parts/model-runs.json)。B62 上两颗温度传感器的七位地址是 0x4C、0x4D。把 U6 第 5 脚在内存里改为接地，检查器会发现它和 U4 同占 0x48。此功能可从 main 源码运行，原 v1.2.0 下载包未包含。
+### 1.3.0 新增了哪些检查？
 
-**打样包拿错了会怎样？**　即使文件名同为 `prototype.zip`，用另一块板的压缩包替换后，桌面版会暂停保存读数。恢复原文件并重新核对后，实测 CSV 会带上版本号、工程和打样包指纹。[打样与实测](docs/desktop/#打样与实测) · [错版回归用例](agent/test_packcheck.py) · [四款本机模型的指纹与答复](docs/parts/model-fingerprints.json)。需使用本版源码构建，原 v1.2.0 下载包未包含错版检查。
+**选对板子，也可能拿错打样包。** 把另一块板的 ZIP 改成相同文件名，桌面版会在保存读数前拦截。改动 BOM 后，界面会指出具体文件。恢复原件，点击“重新核对”，就能继续填写。CSV 附版本号、工程与打样包的 SHA-256。[两份工程的复现步骤与实测边界](docs/desktop/verification-v1.3.md)
+
+**符号和 PCB 一致，脚名仍可能错。** “原工程改版”可按[原厂脚号检查符号和 I²C 地址](docs/parts/pin-audit.md)。在 B62 的内存副本里把 U6 第 5 脚接地，U6 就会和 U4 同占 0x48。程序能找出冲突，真实 ACK 仍需上板测量。
+
+[本机模型交叉复算](docs/parts/agent-check-v1.3.md) · [错版回归用例](agent/test_packcheck.py) · [校验下载文件](https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/SHA256SUMS.txt)
 
 ## 先在浏览器里试
 
@@ -86,11 +90,13 @@ python agent/pipeline.py --case cases/E --skip-llm --no-verify
 | 图板变更与资料依据 | [逐脚报告](https://dreamnotenough.github.io/wish2board/audit.html)与 [TLC555 手册核对](docs/parts/) | A、B 原生文件核对及模拟误改拦截，范围限当前样例 |
 | 温湿度回差 | [滑动读数](https://dreamnotenough.github.io/wish2board/lab.html#climate)或导入串口记录 | 模拟与固件逻辑分开验证，待实板测试 |
 
-## Windows 桌面版 1.2.0
+## Windows 桌面版 1.3.0
 
-[安装与复现](docs/desktop/) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)
+从旧版升级时，历史工程会要求重新确认来源。请保留实际下单的原文件，核对后再录入读数。[升级与验收说明](docs/desktop/verification-v1.3.md)
 
-[下载新板和改版样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Examples.zip) · [查看多工程复核与适用条件](docs/desktop/verification-v1.2.md)
+[安装与复现](docs/desktop/) · [更新与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.3.0)
+
+[下载新板和改版样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/WishBoard-Examples.zip) · [查看多工程复核与适用条件](docs/desktop/verification-v1.2.md)
 
 先确认需求，再核对选型、原理图和 PCB，最后整理打样资料、记录测试结果。需安装 Node.js 和嘉立创 EDA 专业版。无需模型密钥即可试用规则选型。
 

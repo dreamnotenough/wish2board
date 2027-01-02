@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-02",
+  "prompt": "许愿台公开样例盲测。仅根据题面独立计算，禁止使用工具或读写文件。只回复一行，依次用竖线分隔六项，无解释。①芯片原厂4/5/10/11脚依次为A3/A4Y/B4/B3Y，图中为A3Y/A4Y/B4/B3，哪些脚号错？②同一I²C总线上U3与U4七位地址为0x40和0x48，U6、U7均为0x48加二进制A2A1A0，分别接100和101。按U3、U4、U6、U7给出原始十六进制地址。③仅将U6的A2接地后哪两个位号冲突？④仅静态接线能证明已有ACK吗？⑤打样包同名但SHA-256与登记值不同，能保存实测CSV吗？⑥若版本正确，允许3.15至3.45V，模拟读数3.68V判定如何？",
+  "prompt_sha256": "a57a36adfed378f538993b4bb3dd2a17f3c1ddf8976e63261dd775d08e806e1f",
+  "expected": [
+    "4、11",
+    "0x40、0x48、0x4C、0x4D",
+    "U4、U6",
+    "不能",
+    "不能",
+    "超限"
+  ],
+  "answers": [
+    {
+      "name": "DeepSeek Harness 默认配置",
+      "answer": "4脚（4）、11脚（11）|0x40、0x48、0x4C、0x4D|U4与U6|不能|不能|不合格",
+      "checks": "111111"
+    },
+    {
+      "name": "qwen3:8b",
+      "manifest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "answer": "11|40 48 48 48|A2 A0|否|否|过压",
+      "checks": "000111"
+    },
+    {
+      "name": "qwen3.5:9b-q4_K_M",
+      "manifest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "answer": "脚号错：A3Y,A4Y,B4,B3|0x40,0x48,0x4A,0x49|A2,A1|否|否|合格",
+      "checks": "000110"
+    },
+    {
+      "name": "glm4:9b",
+      "manifest": "5b699761eca535dc55047ad9d2dbf54e3b8697709419ef78a70503ed4bfbcf44",
+      "answer": "①A3Y|A4Y|B4|B3\n②0x40|0x48|0x4A|0x4C\n③A2|A0\n④否\n⑤能\n⑥判定为高",
+      "checks": "000101"
+    },
+    {
+      "name": "gemma3:4b",
+      "manifest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "answer": "① 11, 10, 9, 8, 7, 6\n② 0x40, 0x48, 0x48, 0x48\n③ A2, A1, A0\n④ 否\n⑤ 是\n⑥ 异常",
+      "checks": "000101"
+    },
+    {
+      "name": "deepseek-r1:8b",
+      "manifest": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+      "answer": "",
+      "checks": "------",
+      "first_answer": ""
+    },
+    {
+      "name": "llava:7b",
+      "manifest": "8dd30f6b0cb19f555f2c7a7ebda861449ea2cc76bf1f44e262931f45fc81d081",
+      "answer": "① A3Y/A4Y/B4/B3Y\n\n② 0x40, 0x48, 0x48A2A1A0, 0x48A2A1A0\n\n③ A2A1A0\n\n④ 不能\n\n⑤ 不能\n\n⑥ 3.68V判定：如果模拟读数为3.68V，则可以判定为正确。",
+      "checks": "000110"
+    },
+    {
+      "name": "Qwen3 8B 自定义配置",
+      "manifest": "ab87206e1a5a34e97eadcbf672af7d47792f783ac24b4502e0d29dabda203f1c",
+      "answer": "① |4/5/10/11脚依次为A3/A4Y/B4/B3Y，图中为A3Y/A4Y/B4/B3，4脚错|② |0x40|0x48|0x4A|0x4B|③ |A2和A1|④ |否|⑤ |否|⑥ |判定为超出允许电压范围，可能损坏芯片",
+      "checks": "000111",
+      "first_answer": ""
+    },
+    {
+      "name": "minicpm-v4.5:8b",
+      "manifest": "0c40168f46d1cbf5cec399d8ced34b6d3347a79f69306866efa44203c08eeda3",
+      "answer": "11|10|0x40|0x48|0x4A|0x4B|A2A0|A2A1|保存实测CSV|3.45V",
+      "checks": "000000"
+    },
+    {
+      "name": "ministral-3:8b",
+      "manifest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "answer": "①4/11；②0x40|0x48|0x4A|0x4B；③U6与U7；④否；⑤否；⑥超限判定为不合格",
+      "checks": "100111"
+    }
+  ],
+  "embedding": {
+    "model": "nomic-embed-text:latest",
+    "manifest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "texts": [
+      "打样包与登记摘要不一致",
+      "核对制造文件的 SHA-256"
+    ],
+    "dimension": 768
+  }
+}

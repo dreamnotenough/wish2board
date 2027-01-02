@@ -12,7 +12,7 @@
 
 ## 操作与复现
 
-1. 在 Windows 上安装 Node.js、启动嘉立创 EDA 专业版，打开[桌面版 v1.2.0](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0)。解压上方示例 A，保留 cases/A/out 内的 sch 和 pcb 目录。
+1. 在 Windows 上安装 Node.js、启动嘉立创 EDA 专业版，打开[桌面版 v1.3.0](https://github.com/dreamnotenough/wish2board/releases/tag/v1.3.0)。解压上方示例 A，保留 cases/A/out 内的 sch 和 pcb 目录。
 2. 选“原工程改版”，载入 .eprj3 后点“检查工程”。额外锁定填 C5，手动改值填 `C5=10uF`，应提示冲突。
 3. 清空手动改值，保持锁定，把自动调频目标设为 2 Hz。生成后核对 C5 仍为 4.7 µF，R6 从 100 kΩ 变为 27 kΩ，标称约 1.989 Hz。注意高电平占空比升至 82.5%。
 

@@ -1,16 +1,16 @@
 # 许愿台桌面版使用说明
 
-[在线参赛演示 · 04:22](https://dreamnotenough.github.io/wish2board/) · [下载 Windows x64 桌面版](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-x64.exe) · [发布记录与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.2.0) · [依赖与许可](THIRD_PARTY_NOTICES.md)
+[在线参赛演示 · 04:22](https://dreamnotenough.github.io/wish2board/) · [下载 Windows x64 桌面版](https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/WishBoard-x64.exe) · [发布记录与校验值](https://github.com/dreamnotenough/wish2board/releases/tag/v1.3.0) · [依赖与许可](THIRD_PARTY_NOTICES.md)
 
-[按负载设计与改版记录](verification-v1.2.md) · [下载配套样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.2.0/WishBoard-Examples.zip)
+[1.3.0 更新、校验与旧版升级](verification-v1.3.md) · [按负载设计与改版记录](verification-v1.2.md) · [下载配套样例](https://github.com/dreamnotenough/wish2board/releases/download/v1.3.0/WishBoard-Examples.zip)
 
 双击下载好的 **WishBoard-x64.exe**，首次启动会展开运行文件，随后用 Edge 独立窗口打开本机工作区。所有设计版本默认放在用户主目录下的 WishBoard 文件夹，右上角可打开历史记录。关闭窗口约三分钟后，空闲服务退出。
 
 ![桌面版预览](app.png)
 
-## 源码版查引脚表
+## 查引脚表与总线地址
 
-在 main 源码版选择“原工程改版”，打开工程后点“检查工程”，展开“查引脚表和 I²C 地址”。点击型号可查原厂资料。转入选型前先处理脚名、方向、焊盘次序和总线冲突。缺少依据的器件与方向需人工复查。生成工程后可查看 pin_audit.csv 和 review.json。旧版 v1.2.0 不含这项新增检查。
+在 1.3.0 桌面版选择“原工程改版”，打开工程后点“检查工程”，展开“查引脚表和 I²C 地址”。点击型号可查原厂资料。转入选型前先处理脚名、方向、焊盘次序和总线冲突。缺少依据的器件与方向需人工复查。生成工程后可查看 pin_audit.csv 和 review.json。旧版 v1.2.0 不含这项新增检查。
 
 [命令行复现与本机模型对照](../parts/pin-audit.md)
 
@@ -98,7 +98,7 @@
 
 本地指纹用于排查误混文件。它不能验证实物身份、抵御整套记录被改写，也不能证明设计或制造正确。
 
-上述指纹核对适用于含 `agent/packcheck.py` 的源码构建。原 v1.2.0 安装包没有这项检查。从仓库根目录运行 `python -B agent/test_packcheck.py`，预期 10 项通过。测试只操作临时副本，涵盖替换 ZIP、缺失生产文件、清单变化和旧版确认。
+[1.3.0 桌面版](verification-v1.3.md)已包含指纹核对。原 v1.2.0 安装包没有这项检查。从仓库根目录运行 `python -B agent/test_packcheck.py`，预期 10 项通过。测试只操作临时副本，涵盖替换 ZIP、缺失生产文件、清单变化和旧版确认。
 
 打开 .eprj3 核对原理图、PCB、三维插拔空间、器件方向和网络。对照生产预览检查板框、铜厚、层叠、钻槽、焊环、阻焊和坐标，再勾选整理资料。prototype.zip 可能含用户需求和路径，勿整包公开。制板只上传资料包中的完整 Gerber ZIP，贴片另核 BOM 和坐标。软件不会自动下单。
 

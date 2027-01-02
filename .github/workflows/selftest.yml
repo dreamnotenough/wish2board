@@ -39,6 +39,10 @@ jobs:
           python -m pip install openpyxl unicorn==2.1.4
           python labs/firmware/simulate.py
           python tools/check_release.py
+          python agent/test_packcheck.py
+          python -m unittest discover -s agent -p test_pinrules.py
+          python tools/test_model_fingerprints.py
+          python tools/verify_local_models.py --check-records
           python tools/model_audit.py
           python tools/check_labs.py
           python integrated/firmware/simulate.py
